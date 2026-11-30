@@ -33,6 +33,17 @@ def segs_of(msp, layers, min_len=500.0):
             for i in range(len(pts) - 1):
                 if math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) >= min_len:
                     out.append((pts[i], pts[i + 1]))
+        elif t == "INSERT":
+            try:
+                for v in e.virtual_entities():
+                    if v.dxftype() != "LINE" or v.dxf.layer not in layers:
+                        continue
+                    a = (v.dxf.start.x, v.dxf.start.y)
+                    b = (v.dxf.end.x, v.dxf.end.y)
+                    if math.hypot(b[0] - a[0], b[1] - a[1]) >= min_len:
+                        out.append((a, b))
+            except Exception:
+                continue
     return out
 
 
@@ -114,32 +125,41 @@ def main():
 
     # 多行集中标注: 同转角、法向间距 <= 1.8 倍字高、沿向重叠 -> 继承已匹配行
     inherited = 0
-    for i, e in enumerate(texts):
-        if rows[i][8] != "":
-            continue
-        p = (e.dxf.insert.x, e.dxf.insert.y)
-        rot = e.dxf.rotation % 180
-        h = e.dxf.height or 330.0
-        for j, e2 in enumerate(texts):
-            if j == i or rows[j][8] == "":
+    changed = True
+    rounds = 0
+    while changed and rounds < 6:
+        changed = False
+        rounds += 1
+        for i, e in enumerate(texts):
+            if rows[i][8] != "":
                 continue
-            rot2 = e2.dxf.rotation % 180
-            if adiff(rot, rot2) > 5:
-                continue
-            p2 = (e2.dxf.insert.x, e2.dxf.insert.y)
-            dx, dy = abs(p[0] - p2[0]), abs(p[1] - p2[1])
-            along, normal = (dx, dy) if adiff(rot, 0) <= 5 else (dy, dx)
-            if normal <= 1.8 * h and along <= 4.0 * h:
-                rows[i] = rows[i][:4] + rows[j][4:]
-                inherited += 1
-                break
+            p = (e.dxf.insert.x, e.dxf.insert.y)
+            rot = e.dxf.rotation % 180
+            h = e.dxf.height or 330.0
+            for j, e2 in enumerate(texts):
+                if j == i or rows[j][8] == "":
+                    continue
+                rot2 = e2.dxf.rotation % 180
+                if adiff(rot, rot2) > 5:
+                    continue
+                p2 = (e2.dxf.insert.x, e2.dxf.insert.y)
+                rr = math.radians(rot)
+                along = abs((p[0] - p2[0]) * math.cos(rr) + (p[1] - p2[1]) * math.sin(rr))
+                normal = abs(-(p[0] - p2[0]) * math.sin(rr) + (p[1] - p2[1]) * math.cos(rr))
+                if normal <= 1.8 * h and along <= 4.0 * h:
+                    rows[i] = rows[i][:4] + rows[j][4:]
+                    inherited += 1
+                    changed = True
+                    break
     print("多行继承补挂", inherited)
 
     with open(out, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
         w.writerow(["text", "x", "y", "rot", "x1", "y1", "x2", "y2", "u", "d_perp", "L"])
         w.writerows(rows)
-    print("归跨", matched, "/", len(texts), "=", round(matched * 100.0 / max(len(texts), 1), 1), "%")
+    total = matched + inherited
+    print("归跨", total, "/", len(texts), "=", round(total * 100.0 / max(len(texts), 1), 1), "%",
+          "(直接", matched, "+ 继承", inherited, ")")
 
 
 if __name__ == "__main__":
