@@ -181,6 +181,21 @@ def main():
     cols = col_boxes(msp)
     print("柱轮廓框", len(cols))
 
+    # 异常厚度定性: 打印顶点数与全部边长
+    print("== 异常厚度段 ==")
+    for e in msp.query('HATCH[layer=="A-Wall-Patt"]'):
+        for p in e.paths:
+            pts = [(v[0], v[1]) for v in p.vertices] if hasattr(p, "vertices") else []
+            if len(pts) < 4:
+                continue
+            edges = []
+            for i in range(len(pts)):
+                x1, y1 = pts[i]
+                x2, y2 = pts[(i + 1) % len(pts)]
+                edges.append(round(((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5, 1))
+            if round(min(edges)) in (232, 600):
+                print("  顶点", len(pts), "边长", edges, "起点", (round(pts[0][0], 1), round(pts[0][1], 1)))
+
     holes = gaps(bands)
     kept, unverified, dropped_col = [], [], 0
     for h in holes:
