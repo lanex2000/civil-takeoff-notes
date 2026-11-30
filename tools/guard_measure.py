@@ -214,12 +214,16 @@ def main():
             if b2[0] != ("v" if axis == "h" else "h"):
                 continue
             bc, bs, be, bt = b2[1], b2[2], b2[3], b2[4]
+            lo_s, hi_s, lo_c, hi_c = s, e, c, c
             if axis == "h":
-                if s <= bc <= e and bs <= c <= be:
+                lo_s, hi_s = s - bt / 2 - 20, e + bt / 2 + 20
+                lo_c, hi_c = c - 20, c + 20
+                if lo_s <= bc <= hi_s and bs - 20 <= c <= be + 20:
                     crossed = True
                     break
             else:
-                if s <= bc <= e and bs <= c <= be:
+                lo_s, hi_s = s - bt / 2 - 20, e + bt / 2 + 20
+                if lo_s <= bc <= hi_s and bs - 20 <= c <= be + 20:
                     crossed = True
                     break
         if crossed:
@@ -257,6 +261,14 @@ def main():
                 hits.append(e.dxf.text.strip()[:20])
         if hits:
             print("      周边文字:", hits[:6])
+        arcs = []
+        for arc in msp.query("ARC"):
+            p = arc.dxf.center
+            d = ((p.x - ctr[0]) ** 2 + (p.y - ctr[1]) ** 2) ** 0.5
+            if d <= 1200 and (abs(arc.dxf.radius - 1000) <= 80 or abs(arc.dxf.radius - 700) <= 80):
+                arcs.append((round(arc.dxf.radius), round(d)))
+        if arcs:
+            print("      周边开启弧:", arcs[:4])
     holes = kept
     print("同轴线缺口(洞口候选)", len(holes))
     for h in sorted(holes, key=lambda x: -x[4])[:15]:
