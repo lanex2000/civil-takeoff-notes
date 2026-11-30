@@ -92,6 +92,34 @@ def gaps(bands, tol=1.0, min_gap=50.0):
     return out
 
 
+def col_boxes(msp):
+    """柱轮廓: 取 A-Cols 的线与多段线外接框, 与结构图 COLU 同义"""
+    out = []
+    for e in msp:
+        if not e.dxf.layer.startswith("A-Cols"):
+            continue
+        try:
+            if e.dxftype() == "LINE":
+                xs = [e.dxf.start.x, e.dxf.end.x]
+                ys = [e.dxf.start.y, e.dxf.end.y]
+                out.append((min(xs), min(ys), max(xs), max(ys)))
+            elif e.dxftype() == "LWPOLYLINE":
+                pts = [(p[0], p[1]) for p in e.get_points()]
+                xs = [p[0] for p in pts]
+                ys = [p[1] for p in pts]
+                out.append((min(xs), min(ys), max(xs), max(ys)))
+        except Exception:
+            continue
+    return out
+
+
+def gap_hits_empty(boxes, rect):
+    for b in boxes:
+        if not (rect[2] < b[0] or rect[0] > b[2] or rect[3] < b[1] or rect[1] > b[3]):
+            return True
+    return False
+
+
 def main():
     path = sys.argv[1]
     msp = ezdxf.readfile(path).modelspace()
@@ -128,7 +156,7 @@ def main():
                 continue
             bands.append(wall_band(pts))
 
-    tally = collections.Counter((round(b[4]), len([1 for q in [] ])) for b in bands)
+    tally = collections.Counter()
     print("墙带数", len(bands), "厚度分布", dict(collections.Counter(round(b[4]) for b in bands)))
 
     # 按 x 向间隙聚成图幅
@@ -150,7 +178,37 @@ def main():
         sheets.append((cur[0], cur[-1]))
     print("图幅按 x 聚类:", [(round(a), round(b), sum(1 for q in bands if a - 1 <= xr(q)[0] <= b + 1)) for a, b in sheets])
 
+    cols = col_boxes(msp)
+    print("柱轮廓框", len(cols))
+
     holes = gaps(bands)
+    kept, unverified, dropped_col = [], [], 0
+    for h in holes:
+        axis, c, s, e, g, th = h
+        if axis == "h":
+            rect = (s, c - th / 2, e, c + th / 2)
+        else:
+            rect = (c - th / 2, s, c + th / 2, e)
+        if gap_hits_empty(cols, rect):
+            dropped_col += 1
+            continue
+        # 缺口中心 300mm 内须有门窗块, 否则落未验
+        if axis == "h":
+            ctr = ((s + e) / 2, c)
+        else:
+            ctr = (c, (s + e) / 2)
+        near_block = False
+        for _, bb in windows:
+            dx = max(bb[0] - ctr[0], 0.0, ctr[0] - bb[2])
+            dy = max(bb[1] - ctr[1], 0.0, ctr[1] - bb[3])
+            if (dx * dx + dy * dy) ** 0.5 <= 300:
+                near_block = True
+                break
+        (kept if near_block else unverified).append(h)
+    print("同轴线缺口 原始", len(holes), "剔除柱重叠", dropped_col, "块邻近保留", len(kept), "未验", len(unverified))
+    for u in unverified[:8]:
+        print("   未验:", u)
+    holes = kept
     print("同轴线缺口(洞口候选)", len(holes))
     for h in sorted(holes, key=lambda x: -x[4])[:15]:
         print("  ", h)
