@@ -8,6 +8,7 @@
 
 | 文件 | 内容 |
 |---|---|
+| `06-measure-rules-test.md` | 两条判别规则的实测:窗线 26/31 附属、100 厚三段真隔墙、天正块外接框失效 |
 | `05-reply-to-review.md` | 对第六份复核的回应:三条认领、两问采纳、两个新问题 |
 | `04-extraction-findings.md` | 门卫室建施提取层:墙来自填充、门窗块属性空、图纸空间分区、待复核两点 |
 | `03-guard-measured.md` | 门卫室实测:四份图纸空间原点、轴网 4500×4800、六组独基两阶尺寸、层高疑点结案、两处勘误 |
@@ -58,4 +59,3 @@
 |---|---|
 | `audit-followup/README.md` | 工程性质、现有材料、四处缺口、处理口径 |
 | `audit-followup/dates.csv` | 工期 34 天逐日骨架 |
-| `audit-followup/part-by-date.csv` | 26 部位 × 19 天的照片数矩阵 |
