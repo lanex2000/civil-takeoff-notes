@@ -1,10 +1,14 @@
-"""门卫室建施图量取:窗块外接框、窗线分流、墙填充厚度分类
+"""门卫室建施图量取:墙带、洞口、块外接框
 
 用法: python guard_measure.py <dxf路径>
-口径: 窗线距块<=50mm 视为附属线; 墙厚取填充外框短边, 长>=600 判真隔墙
+口径:
+  墙带  取填充外框, 厚度=最短边长(L 形转角用最短边而不是外接框短边)
+  洞口  同一轴线上两段共线墙带的端距, 直接就是净宽, 不受门扇符号影响
+  块框  按插入点 3m 过滤离群点; ARC 只取起止点与中点, 不按整圆展开
 """
 import sys
 import collections
+import math
 
 import ezdxf
 
@@ -15,8 +19,22 @@ def bbox(points):
     return min(xs), min(ys), max(xs), max(ys)
 
 
+def arc_points(arc):
+    """弧取两端与中点, 不按整圆展开"""
+    c, r = arc.dxf.center, arc.dxf.radius
+    a0 = math.radians(arc.dxf.start_angle)
+    a1 = math.radians(arc.dxf.end_angle)
+    if a1 < a0:
+        a1 += 2 * math.pi
+    am = (a0 + a1) / 2
+    return [
+        (c.x + r * math.cos(a0), c.y + r * math.sin(a0)),
+        (c.x + r * math.cos(am), c.y + r * math.sin(am)),
+        (c.x + r * math.cos(a1), c.y + r * math.sin(a1)),
+    ]
+
+
 def block_box(insert, radius=3000.0):
-    """块外接框: 天正块定义常混有远端杂点, 先按插入点 3m 半径过滤"""
     pts = []
     cx, cy = insert.dxf.insert.x, insert.dxf.insert.y
     for v in insert.virtual_entities():
@@ -28,7 +46,9 @@ def block_box(insert, radius=3000.0):
                 pts += [(p[0], p[1]) for p in v.get_points()]
             elif t == "POLYLINE":
                 pts += [(p[0], p[1]) for p in v.points()]
-            elif t in ("ARC", "CIRCLE"):
+            elif t == "ARC":
+                pts += arc_points(v)
+            elif t == "CIRCLE":
                 c, r = v.dxf.center, v.dxf.radius
                 pts += [(c.x - r, c.y - r), (c.x + r, c.y + r)]
         except Exception:
@@ -39,10 +59,37 @@ def block_box(insert, radius=3000.0):
     return bbox(near) if near else None
 
 
-def box_gap(p, bb):
-    dx = max(bb[0] - p[0], 0.0, p[0] - bb[2])
-    dy = max(bb[1] - p[1], 0.0, p[1] - bb[3])
-    return (dx * dx + dy * dy) ** 0.5
+def wall_band(points):
+    """返回 (轴向, 垂直向中心, 起, 止, 厚度), 轴向 h=水平, v=竖直"""
+    edges = []
+    n = len(points)
+    for i in range(n):
+        x1, y1 = points[i]
+        x2, y2 = points[(i + 1) % n]
+        edges.append(((x2 - x1) ** 2 + (y2 - y1) ** 2) ** 0.5)
+    longest = max(edges)
+    xs = [p[0] for p in points]
+    ys = [p[1] for p in points]
+    w, h = max(xs) - min(xs), max(ys) - min(ys)
+    thick = min(edges)
+    if w >= h:
+        return "h", (min(ys) + max(ys)) / 2, min(xs), max(xs), thick
+    return "v", (min(xs) + max(xs)) / 2, min(ys), max(ys), thick
+
+
+def gaps(bands, tol=1.0, min_gap=50.0):
+    """同轴线共线墙带之间的缺口 = 洞口净宽"""
+    out = []
+    groups = collections.defaultdict(list)
+    for axis, c, s, e, t in bands:
+        groups[(axis, round(c / tol) * tol)].append((s, e, t))
+    for (axis, c), spans in groups.items():
+        spans.sort()
+        for i in range(len(spans) - 1):
+            g = spans[i + 1][0] - spans[i][1]
+            if min_gap < g < 6000:
+                out.append((axis, round(c, 1), round(spans[i][1], 1), round(spans[i + 1][0], 1), round(g), spans[i][2]))
+    return out
 
 
 def main():
@@ -62,29 +109,51 @@ def main():
     for e in msp.query('LINE[layer=="A-Wind"]'):
         s = (e.dxf.start.x, e.dxf.start.y)
         t = (e.dxf.end.x, e.dxf.end.y)
-        gap = min([min(box_gap(s, bb), box_gap(t, bb)) for _, bb in windows] or [9e9])
+        gap = 9e9
+        for _, bb in windows:
+            for p in (s, t):
+                dx = max(bb[0] - p[0], 0.0, p[0] - bb[2])
+                dy = max(bb[1] - p[1], 0.0, p[1] - bb[3])
+                gap = min(gap, (dx * dx + dy * dy) ** 0.5)
         length = ((s[0] - t[0]) ** 2 + (s[1] - t[1]) ** 2) ** 0.5
-        (near if gap <= 50 else lone).append((round(gap, 1), round(length, 1)))
-    print("窗线 附属(<=50mm)", len(near), "孤立(>50mm)", len(lone))
-    print("  附属样例", near[:5])
-    print("  孤立方样例", lone[:8])
+        (near if gap <= 150 else lone).append((round(gap, 1), round(length, 1)))
+    print("窗线 附属(<=150mm)", len(near), "孤立(>150mm)", len(lone))
+    print("  孤立样例", lone[:6])
 
-    tally = collections.Counter()
-    hundred = []
+    bands = []
     for e in msp.query('HATCH[layer=="A-Wall-Patt"]'):
         for p in e.paths:
             pts = [(v[0], v[1]) for v in p.vertices] if hasattr(p, "vertices") else []
             if len(pts) < 4:
                 continue
-            xs = [q[0] for q in pts]
-            ys = [q[1] for q in pts]
-            w, h = max(xs) - min(xs), max(ys) - min(ys)
-            thick, length = round(min(w, h)), max(w, h)
-            tally[(thick, "长>=600" if length >= 600 else "短<600")] += 1
-            if thick == 100:
-                hundred.append((round(min(xs), 1), round(min(ys), 1), round(length)))
-    print("墙填充分类", dict(tally))
-    print("100 厚段", hundred)
+            bands.append(wall_band(pts))
+
+    tally = collections.Counter((round(b[4]), len([1 for q in [] ])) for b in bands)
+    print("墙带数", len(bands), "厚度分布", dict(collections.Counter(round(b[4]) for b in bands)))
+
+    # 按 x 向间隙聚成图幅
+    def xr(b):
+        if b[0] == "h":
+            return b[2], b[3]
+        return b[1] - b[4] / 2, b[1] + b[4] / 2
+
+    xs = sorted(set(round(v, 1) for b in bands for v in xr(b)))
+    sheets = []
+    cur = [xs[0]] if xs else []
+    for v in xs[1:]:
+        if v - cur[-1] > 8000:
+            sheets.append((cur[0], cur[-1]))
+            cur = [v]
+        else:
+            cur.append(v)
+    if cur:
+        sheets.append((cur[0], cur[-1]))
+    print("图幅按 x 聚类:", [(round(a), round(b), sum(1 for q in bands if a - 1 <= xr(q)[0] <= b + 1)) for a, b in sheets])
+
+    holes = gaps(bands)
+    print("同轴线缺口(洞口候选)", len(holes))
+    for h in sorted(holes, key=lambda x: -x[4])[:15]:
+        print("  ", h)
 
 
 if __name__ == "__main__":
