@@ -218,12 +218,12 @@ def main():
             if axis == "h":
                 lo_s, hi_s = s - bt / 2 - 20, e + bt / 2 + 20
                 lo_c, hi_c = c - 20, c + 20
-                if lo_s <= bc <= hi_s and bs - 20 <= c <= be + 20:
+                if lo_s <= bc <= hi_s and bs - th / 2 - 20 <= c <= be + th / 2 + 20:
                     crossed = True
                     break
             else:
                 lo_s, hi_s = s - bt / 2 - 20, e + bt / 2 + 20
-                if lo_s <= bc <= hi_s and bs - 20 <= c <= be + 20:
+                if lo_s <= bc <= hi_s and bs - th / 2 - 20 <= c <= be + th / 2 + 20:
                     crossed = True
                     break
         if crossed:
