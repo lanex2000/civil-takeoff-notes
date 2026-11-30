@@ -15,8 +15,10 @@ def bbox(points):
     return min(xs), min(ys), max(xs), max(ys)
 
 
-def block_box(insert):
+def block_box(insert, radius=3000.0):
+    """块外接框: 天正块定义常混有远端杂点, 先按插入点 3m 半径过滤"""
     pts = []
+    cx, cy = insert.dxf.insert.x, insert.dxf.insert.y
     for v in insert.virtual_entities():
         t = v.dxftype()
         try:
@@ -31,7 +33,10 @@ def block_box(insert):
                 pts += [(c.x - r, c.y - r), (c.x + r, c.y + r)]
         except Exception:
             continue
-    return bbox(pts) if pts else None
+    if not pts:
+        return None
+    near = [p for p in pts if abs(p[0] - cx) <= radius and abs(p[1] - cy) <= radius]
+    return bbox(near) if near else None
 
 
 def box_gap(p, bb):
