@@ -19,31 +19,33 @@ def norm(txt):
 
 
 def segs_of(msp, layers, min_len=500.0):
+    """梁线: 顶层与块内都收; 块内子实体在 0 层时继承父块层"""
     out = []
-    for e in msp:
-        if e.dxf.layer not in layers:
-            continue
+
+    def push(a, b):
+        if math.hypot(b[0] - a[0], b[1] - a[1]) >= min_len:
+            out.append((a, b))
+
+    def take(e, inherit_layer=None):
+        layer = e.dxf.layer
+        if layer == "0" and inherit_layer:
+            layer = inherit_layer
+        if layer not in layers:
+            return
         t = e.dxftype()
         if t == "LINE":
-            s, t2 = (e.dxf.start.x, e.dxf.start.y), (e.dxf.end.x, e.dxf.end.y)
-            if math.hypot(t2[0] - s[0], t2[1] - s[1]) >= min_len:
-                out.append((s, t2))
+            push((e.dxf.start.x, e.dxf.start.y), (e.dxf.end.x, e.dxf.end.y))
         elif t == "LWPOLYLINE":
             pts = [(p[0], p[1]) for p in e.get_points()]
             for i in range(len(pts) - 1):
-                if math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]) >= min_len:
-                    out.append((pts[i], pts[i + 1]))
-        elif t == "INSERT":
-            try:
-                for v in e.virtual_entities():
-                    if v.dxftype() != "LINE" or v.dxf.layer not in layers:
-                        continue
-                    a = (v.dxf.start.x, v.dxf.start.y)
-                    b = (v.dxf.end.x, v.dxf.end.y)
-                    if math.hypot(b[0] - a[0], b[1] - a[1]) >= min_len:
-                        out.append((a, b))
-            except Exception:
-                continue
+                push(pts[i], pts[i + 1])
+
+    for e in msp:
+        if e.dxftype() == "INSERT":
+            for v in e.virtual_entities():
+                take(v, e.dxf.layer)
+        else:
+            take(e)
     return out
 
 
