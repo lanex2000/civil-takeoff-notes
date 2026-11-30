@@ -198,6 +198,7 @@ def main():
 
     holes = gaps(bands)
     kept, unverified, dropped_col = [], [], 0
+    dropped_cross, dropped_mod = 0, 0
     for h in holes:
         axis, c, s, e, g, th = h
         if axis == "h":
@@ -206,6 +207,29 @@ def main():
             rect = (c - th / 2, s, c + th / 2, e)
         if gap_hits_empty(cols, rect):
             dropped_col += 1
+            continue
+        # 垂直墙穿插: T/L 交口让位, 不是洞口
+        crossed = False
+        for b2 in bands:
+            if b2[0] != ("v" if axis == "h" else "h"):
+                continue
+            bc, bs, be, bt = b2[1], b2[2], b2[3], b2[4]
+            if axis == "h":
+                if s <= bc <= e and bs <= c <= be:
+                    crossed = True
+                    break
+            else:
+                if s <= bc <= e and bs <= c <= be:
+                    crossed = True
+                    break
+        if crossed:
+            dropped_cross += 1
+            continue
+        # 模数: 洞口宽多为 50 整数倍且不小于 600
+        mod_ok = (min(g % 50, 50 - g % 50) <= 5) and g >= 600
+        if not mod_ok:
+            dropped_mod += 1
+            unverified.append(h)
             continue
         # 缺口中心 300mm 内须有门窗块, 否则落未验
         if axis == "h":
@@ -220,9 +244,19 @@ def main():
                 near_block = True
                 break
         (kept if near_block else unverified).append(h)
-    print("同轴线缺口 原始", len(holes), "剔除柱重叠", dropped_col, "块邻近保留", len(kept), "未验", len(unverified))
+    print("同轴线缺口 原始", len(holes), "剔除柱重叠", dropped_col, "剔除垂直墙穿插", dropped_cross, "模数不合", dropped_mod, "块邻近保留", len(kept), "未验", len(unverified))
     for u in unverified[:8]:
         print("   未验:", u)
+        ua, uc, us, ue, ug, _ut = u
+        ctr = ((us + ue) / 2, uc) if ua == "h" else (uc, (us + ue) / 2)
+        hits = []
+        for e in msp.query("TEXT"):
+            p = e.dxf.insert
+            d = ((p.x - ctr[0]) ** 2 + (p.y - ctr[1]) ** 2) ** 0.5
+            if d <= 1500:
+                hits.append(e.dxf.text.strip()[:20])
+        if hits:
+            print("      周边文字:", hits[:6])
     holes = kept
     print("同轴线缺口(洞口候选)", len(holes))
     for h in sorted(holes, key=lambda x: -x[4])[:15]:
