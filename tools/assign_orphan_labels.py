@@ -6,7 +6,9 @@
 入口
   python assign_orphan_labels.py <归跨csv> <中心线csv> <输出csv> [候选半径mm]
 判据
-  组内成员必须同转角(差 <= 5 度)、基线坐标差 <= 60mm、堆叠间距 <= 450mm(即行距)
+  组内成员必须同转角(差 <= 5 度)、堆叠间距 <= 450mm(即行距)、沿向错位 <= 600mm
+  第 9／10／11 组实测是一条 4 行标注横向错位约 400mm 被拆散的. 两处要同时改:
+  沿向容差放到 600, 且聚组距离只比堆叠方向, 否则错位 428 与行距 420 一算成 600 又超阈值
   候选按组心到梁段距离排序，取不超过半径的那些
 变更
   2026-12-03 首版. 按 Neon 口径: 不写复杂引线识别，只聚组打候选，人工点
@@ -15,10 +17,15 @@
 """
 import csv
 import math
+import re
 import sys
+
+SEC = re.compile(r"(\d{3,4})\s*[xX×]\s*(\d{3,4})")
 
 STACK_GAP = 450.0
 BASE_TOL = 60.0
+STAGGER_TOL = 600.0
+WIDTH_TOL = 10.0
 ANG_TOL = 5.0
 
 
@@ -69,7 +76,7 @@ def group_orphans(items):
                     continue
                 ua0 = x * ca + y * sa
                 ub0 = x2 * ca + y2 * sa
-                if abs(ua0 - ub0) > BASE_TOL:
+                if abs(ua0 - ub0) > STAGGER_TOL:
                     continue
                 ua, ub = ua0, ub0
                 vb = -x2 * sa + y2 * ca
@@ -78,7 +85,8 @@ def group_orphans(items):
                     tm, xm, ym, _ = items[m]
                     um = xm * ca + ym * sa
                     vm = -xm * sa + ym * ca
-                    if math.hypot(ub - um, vb - vm) <= STACK_GAP:
+                    # 只比堆叠方向: 沿向错位是标注排版, 不该算进行距
+                    if abs(vb - vm) <= STACK_GAP:
                         near = True
                         break
                 if near:
@@ -123,7 +131,16 @@ def main():
                 cands.append((d, k, ln))
         cands.sort()
         texts = " | ".join(items[m][0][:18] for m in members)
-        if len(cands) == 1:
+        # 文字里能读到 宽x高 时, 预填候选必须与梁宽对得上, 否则留空给人工
+        tb = 0
+        for m in members:
+            hit = SEC.search(items[m][0])
+            if hit:
+                tb = int(hit.group(1))
+                break
+        ok_width = [c for c in cands if not tb or abs(c[2][4] - tb) <= WIDTH_TOL]
+        pickable = len(ok_width) == 1
+        if pickable:
             auto += 1
         elif cands:
             amb += 1
@@ -134,8 +151,9 @@ def main():
                          "", "", "", "", ""])
             continue
         for d, k, ln in cands[:4]:
+            picked = k if (pickable and ok_width and ok_width[0][1] == k) else ""
             rows.append([gi, len(members), texts, round(cx, 1), round(cy, 1), round(rot),
-                         k, ln[4], round(ln[5], 1), round(d, 1), ""])
+                         k, ln[4], round(ln[5], 1), round(d, 1), picked])
 
     with open(out_csv, "w", newline="", encoding="utf-8") as f:
         w = csv.writer(f)
@@ -145,6 +163,7 @@ def main():
 
     print("未归跨标注", len(items), "聚成", len(groups), "组")
     print("唯一候选", auto, "组，多候选", amb, "组，无候选", none, "组")
+    print("预填条件: 唯一候选且文字梁宽与候选宽相差不超过", WIDTH_TOL, "mm")
     print("候选清单 ->", out_csv)
 
 
