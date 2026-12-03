@@ -39,9 +39,9 @@
 
 | 现象 | 真因 | 处置 |
 |---|---|---|
-| 脚本一跑就崩，只报 Application unexpectedly terminated，什么都不打印 | 脚本路径或源码里带非 ASCII 字符，FreeCADCmd 按系统 GBK 解码 | 脚本源码全 ASCII，且放在全 ASCII 目录里执行；从仓库拷到临时目录再跑 |
+| 脚本一跑就崩，只报 Application unexpectedly terminated，什么都不打印 | **脚本自身的路径**含中文，FreeCADCmd 打不开脚本就直接终止 | 调用时先把脚本拷到全 ASCII 的临时路径再执行；仓库里仍存正本 |
 | 传进去的输出路径不生效，存出个 `bg.py.FCStd` | FreeCADCmd 里拿不到外部参数，argv 只有脚本名 | 走环境变量 G8_OUT |
 | 连续崩几次之后连最小脚本也跑不了 | 用户配置被崩坏的进程写脏 | 每次跑指定干净的 FREECAD_USER_HOME |
-| 存盘时崩 | 输出路径含中文 | 输出走全 ASCII 路径，中文名由外部复制过去 |
+| 曾经以为「输出路径也不能有中文」 | **实测是错的**: 输出到 C测试.FCStd 完全正常，中文名一字不差 | 输出路径不受限，中文名可直接写. 受限的只有脚本路径 |
 
 这四条写进脚本头部踩过栏. 为了让无头能跑，模型里对象名用 ASCII（AxisX／Foot／Col／WallS 等），中文只出现在文档里.
