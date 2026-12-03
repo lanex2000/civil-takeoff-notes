@@ -23,6 +23,7 @@
 | `01-takeoff-brief.md` | 主文:项目与图纸链路、国产算量软件逆向结论、FreeCAD 建模工法与读数、毛量/净量/对差、七条断口、八个待复核问题、七条复现过的坑 |
 | `data/sheet-blocks-2s.csv` | 2# 12 个图幅块: 包围盒、中线数、图名、层数倍数 |
 | `data/line-sheet-map-2s.csv` | 903 根中线到图幅块的归属 |
+| `data/beam-volume-2s.csv` | 547 根次梁的体积表: 截面来源分实测/推定/未验, 全高与扣板两口径 |
 | `data/orphan-candidates-2s.csv` | 未归跨标注聚 9 组与 800mm 内候选梁, 人工填 picked_id |
 | `data/beam-centerline-2s.csv` | 2# 903 根梁中心线:两端坐标、宽、长、角度，并带两条源边坐标可回溯 |
 | `data/beam-centerline-3s.csv` | 3# 88 根梁中心线，字段同上 |
