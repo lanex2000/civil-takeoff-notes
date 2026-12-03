@@ -109,19 +109,17 @@ def support_deduction(ends, ang, cols, lines, self_i, width=0.0):
         for cx, cy, w, h in cols:
             if abs(px - cx) <= w / 2.0 + 120 and abs(py - cy) <= h / 2.0 + 120:
                 ded = max(ded, (abs(c) * w + abs(s) * h) / 2.0)
-        if ded == 0.0:
-            for j, ln in enumerate(lines):
-                if j == self_i:
-                    continue
-                ang2 = math.degrees(math.atan2(ln["y2"] - ln["y1"], ln["x2"] - ln["x1"])) % 180.0
-                if min(abs(ang2 - ang), 180 - abs(ang2 - ang)) < 60:
-                    continue
-                d = point_seg(px, py, ln)
-                if d <= 400:
-                    ded = max(ded, ln["w"] / 2.0)
-        if ded == 0.0:
-            # 梁平法图多数不画柱轮廓, 端部无柱无横梁时按支座类型定额: 主梁 250, 次梁 150
-            ded = 250.0 if width >= 250 else 150.0
+        for j, ln in enumerate(lines):
+            if j == self_i:
+                continue
+            ang2 = math.degrees(math.atan2(ln["y2"] - ln["y1"], ln["x2"] - ln["x1"])) % 180.0
+            if min(abs(ang2 - ang), 180 - abs(ang2 - ang)) < 60:
+                continue
+            if point_seg(px, py, ln) <= 400:
+                ded = max(ded, ln["w"] / 2.0)
+        # 三者取最大, 不许短路: 主梁端在柱位会先撞到垂直主梁拿到 125~150,
+        # 若就此返回, 就永远走不到 250 的柱宽回退, 全楼主梁每跨白少扣 200~300mm
+        ded = max(ded, 250.0 if width >= 250 else 150.0)
         out.append(ded)
     return out
 
