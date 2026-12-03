@@ -8,6 +8,7 @@
 判据
   每个图幅块必须恰好挂到 1 条图名; 全部中线 100% 归入唯一块
   图名解析出楼层段与层数倍数, 「二~四层」记 mult=3, 供全楼梁量累算
+  顶层类(屋面层/轿顶层/机房层/构架层)必须各自成 floor 值, 留空会让键撞车
 变更
   2026-12-03 首版, 按 Neon 口径: gap 10000 切幅, 图名取块内或块下方 8000 内
   图名实测落在块下 1800 至 5800mm, 取 5000 会漏掉最远那张, 故放到 8000
@@ -24,6 +25,8 @@ import ezdxf
 FLOORS = "一二三四五六七八九十"
 NAME_PAT = re.compile(r"([%s]+)\s*[~～至]\s*([%s]+)?层" % (FLOORS, FLOORS))
 SINGLE_PAT = re.compile(r"([%s]+)层" % FLOORS)
+# 顶层类没有层号, 但必须有自己的 floor 值: 留空会让 (floor, beam_code) 撞车
+TOP_PAT = re.compile(r"(屋面层|轿顶层|机房层|构架层|屋顶层)")
 
 
 def cn2int(s):
@@ -49,6 +52,9 @@ def parse_floor(name):
     m = SINGLE_PAT.search(name)
     if m:
         return m.group(0), 1
+    m = TOP_PAT.search(name)
+    if m:
+        return m.group(1), 1
     return "", 1
 
 
