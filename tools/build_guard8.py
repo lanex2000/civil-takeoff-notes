@@ -75,6 +75,16 @@ def main():
     box(doc, "WallN", "_", ox0, oy1 - WALL_T, Z_BASE, ox1 - ox0, WALL_T, hz)
     box(doc, "WallW", "_", ox0, oy0 + WALL_T, Z_BASE, WALL_T, oy1 - oy0 - 2 * WALL_T, hz)
     box(doc, "WallE", "_", ox1 - WALL_T, oy0 + WALL_T, Z_BASE, WALL_T, oy1 - oy0 - 2 * WALL_T, hz)
+    # DAG order: columns outrank walls, so cut column overlaps out of the walls
+    cuts = 0.0
+    walls = [o for o in doc.Objects if o.Name.startswith("Wall")]
+    cols = [o for o in doc.Objects if o.Name.startswith("Col")]
+    for wl in walls:
+        for cl in cols:
+            inter = wl.Shape.common(cl.Shape)
+            if inter.Volume > 1.0:
+                cuts += inter.Volume / 1e9
+                wl.Shape = wl.Shape.cut(cl.Shape)
     doc.recompute()
     v_col = sum(o.Shape.Volume for o in doc.Objects if o.Name.startswith("Col"))
     v_foot = sum(o.Shape.Volume for o in doc.Objects if o.Name.startswith("Foot"))
