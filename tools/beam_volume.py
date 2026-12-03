@@ -89,6 +89,52 @@ def chains_of(lines, meta, titles):
     return [find(i) for i in range(n)]
 
 
+def load_columns(path):
+    rows = []
+    with open(path, encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            rows.append((float(r["cx"]), float(r["cy"]), float(r["w"]), float(r["h"])))
+    return rows
+
+
+def support_deduction(ends, ang, cols, lines, self_i, width=0.0):
+    """端点处的真实支座扣减: 落柱扣半个柱宽, 搭主梁扣半个主梁宽, 悬挑端不扣
+
+    统一按常数扣会把次梁也按 500 扣, 多扣 200~250mm, 恰好抵消本该扣的交叠.
+    """
+    c, s = math.cos(math.radians(ang)), math.sin(math.radians(ang))
+    out = []
+    for (px, py) in ends:
+        ded = 0.0
+        for cx, cy, w, h in cols:
+            if abs(px - cx) <= w / 2.0 + 120 and abs(py - cy) <= h / 2.0 + 120:
+                ded = max(ded, (abs(c) * w + abs(s) * h) / 2.0)
+        if ded == 0.0:
+            for j, ln in enumerate(lines):
+                if j == self_i:
+                    continue
+                ang2 = math.degrees(math.atan2(ln["y2"] - ln["y1"], ln["x2"] - ln["x1"])) % 180.0
+                if min(abs(ang2 - ang), 180 - abs(ang2 - ang)) < 60:
+                    continue
+                d = point_seg(px, py, ln)
+                if d <= 400:
+                    ded = max(ded, ln["w"] / 2.0)
+        if ded == 0.0:
+            # 梁平法图多数不画柱轮廓, 端部无柱无横梁时按支座类型定额: 主梁 250, 次梁 150
+            ded = 250.0 if width >= 250 else 150.0
+        out.append(ded)
+    return out
+
+
+def point_seg(px, py, ln):
+    dx, dy = ln["x2"] - ln["x1"], ln["y2"] - ln["y1"]
+    L2 = dx * dx + dy * dy
+    if L2 == 0:
+        return math.hypot(px - ln["x1"], py - ln["y1"])
+    t = max(0.0, min(1.0, ((px - ln["x1"]) * dx + (py - ln["y1"]) * dy) / L2))
+    return math.hypot(px - (ln["x1"] + t * dx), py - (ln["y1"] + t * dy))
+
+
 def main():
     if len(sys.argv) < 5:
         print(__doc__)
@@ -96,6 +142,7 @@ def main():
     cl_csv, sheet_csv, match_csv, out_csv = sys.argv[1:5]
     slab = float(sys.argv[5]) if len(sys.argv) > 5 else 120.0
     col = float(sys.argv[6]) if len(sys.argv) > 6 else 0.0
+    cols = load_columns(sys.argv[7]) if len(sys.argv) > 7 else []
 
     lines = load_centerlines(cl_csv)
     idx = {}
@@ -141,11 +188,18 @@ def main():
                 by_code[(meta[i][0], code)][(b, h)] += 1
     chain_default = {k: c.most_common(1)[0][0] for k, c in chain_sec.items()}
 
+    # 按 (图幅, 梁宽) 取众数, 避免 300x500 的层把 300x700 的层拖偏; 图幅内无样本再回退全楼同宽
     w2h = collections.defaultdict(collections.Counter)
-    for c in by_code.values():
-        for (b, h), n in c.items():
-            w2h[b][h] += n
-    guess = {w: c.most_common(1)[0][0] for w, c in w2h.items()}
+    for i, cl in enumerate(lines):
+        for b, h, code in cand.get(i, []):
+            if h and abs(b - cl["w"]) <= 10 and code:
+                w2h[(meta[i][0], cl["w"])][h] += 1
+    guess_sheet = {k: c.most_common(1)[0][0] for k, c in w2h.items()}
+    w2h_all = collections.defaultdict(collections.Counter)
+    for (blk, w), c in w2h.items():
+        for h, n in c.items():
+            w2h_all[w][h] += n
+    guess = {w: c.most_common(1)[0][0] for w, c in w2h_all.items()}
 
     rows = []
     stat = collections.Counter()
@@ -170,12 +224,21 @@ def main():
             if code and (blk, code) in by_code:
                 b, h = by_code[(blk, code)].most_common(1)[0][0]
                 src = "同编号集中"
+        if not h and (blk, cl["w"]) in guess_sheet:
+            b, h = cl["w"], guess_sheet[(blk, cl["w"])]
+            src = "图幅同宽众数"
         if not h and cl["w"] in guess:
             b, h = cl["w"], guess[cl["w"]]
-            src = "按宽度推定"
+            src = "全楼同宽众数"
         stat[src if h else "未验"] += 1
-        # 中线是柱心到柱心, 梁体积按净跨算至柱侧面, 两端各扣半个柱宽
-        ded = min(col, cl["L"] * 0.4) if col else 0.0
+        # 中线是柱心到柱心, 梁体积按净跨算: 端遇柱扣半个柱宽, 端遇主梁扣半个主梁宽
+        ang_i = math.degrees(math.atan2(cl["y2"] - cl["y1"], cl["x2"] - cl["x1"])) % 180.0
+        if cols:
+            ends = [support_deduction([(cl["x1"], cl["y1"])], ang_i, cols, lines, i, cl["w"])[0],
+                    support_deduction([(cl["x2"], cl["y2"])], ang_i, cols, lines, i, cl["w"])[0]]
+            ded = min(sum(ends), cl["L"] * 0.4)
+        else:
+            ded = min(col, cl["L"] * 0.4) if col else 0.0
         Ln = max(0.0, cl["L"] - ded) / 1000.0
         v_full = b / 1000.0 * (h / 1000.0) * Ln if h else 0.0
         v_net = b / 1000.0 * max(0.0, h - slab) / 1000.0 * Ln if h else 0.0
@@ -194,15 +257,17 @@ def main():
     print("梁平法图中线", len(rows), "根, 折算全楼", sum(r[2] for r in rows), "根次, 总长",
           round(tot_len / 1000.0, 1), "m, 连续梁链", len({r[3] for r in rows}))
     print("截面来源", dict(stat))
-    real = sum(v for k, v in stat.items() if k not in ("按宽度推定", "未验"))
+    real = sum(v for k, v in stat.items() if k not in ("图幅同宽众数", "全楼同宽众数", "未验"))
     print("实测覆盖率", round(real * 100.0 / max(len(rows), 1), 1), "%")
-    print("宽度推定映射", dict(sorted(guess.items())))
+    print("全楼同宽映射", dict(sorted(guess.items())))
+    print("图幅同宽样本", len(guess_sheet), "条")
     split = collections.defaultdict(float)
     for r in rows:
-        split["实测" if r[9] not in ("按宽度推定", "未验") else "推定"] += r[11] * r[2]
+        split["实测" if r[9] not in ("图幅同宽众数", "全楼同宽众数", "未验") else "推定"] += r[11] * r[2]
     print("扣板厚体积拆分 实测 {:.3f} + 推定 {:.3f}".format(split["实测"], split["推定"]))
     print("梁砼体积 全高 {:.3f} m3, 扣板厚 {} {:.3f} m3".format(tot_full, int(slab), tot_net))
-    print("柱宽扣减", int(col), "mm, 软件值 173.816, 差比", round(tot_net / 173.816, 3), "倍(扣板)")
+    print("扣减方式", "真实支座(柱与主梁)" if cols else f"常数柱宽 {int(col)}mm",
+          "软件值 173.816, 差比", round(tot_net / 173.816, 3), "倍(扣板)")
     if col:
         print("注: 柱宽是假设值, 需按柱大样图核; 梁梁交叠仍未扣")
 
