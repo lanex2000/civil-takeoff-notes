@@ -1,7 +1,8 @@
 """平法归跨:把梁标注文字挂到梁跨上
 
-用法: python pingfa_match.py <dxf> <输出csv> <文字层> <梁层1[,梁层2...]>
+用法: python pingfa_match.py <dxf> <输出csv> <文字层> [梁层1,梁层2... | @中心线.csv]
 规则: 多梁层合并 -> 短段过滤 -> 3x3 邻域 -> 角度硬过滤 -> 严格落跨优先 -> 侧偏置 150
+      第4参以 @ 开头时读 beam_centerline.py 的 csv 当梁段, 不再按图层取线
 """
 import csv
 import math
@@ -84,17 +85,33 @@ def side_penalty(seg, p, rot):
 
 def main():
     dxf, out, text_layer = sys.argv[1], sys.argv[2], sys.argv[3]
-    beam_layers = set(sys.argv[4].split(",")) if len(sys.argv) > 4 else {text_layer}
+    arg4 = sys.argv[4] if len(sys.argv) > 4 else ""
     msp = ezdxf.readfile(dxf).modelspace()
 
-    segs = segs_of(msp, beam_layers)
+    if arg4.startswith("@"):
+        segs = []
+        with open(arg4[1:], encoding="utf-8") as f:
+            for r in csv.DictReader(f):
+                segs.append(((float(r["x1"]), float(r["y1"])), (float(r["x2"]), float(r["y2"]))))
+        beam_layers = {"@中心线"}
+    else:
+        beam_layers = set(arg4.split(",")) if arg4 else {text_layer}
+        segs = segs_of(msp, beam_layers)
     texts = [e for e in msp if e.dxftype() == "TEXT" and e.dxf.layer == text_layer]
     print("梁层", sorted(beam_layers), "段", len(segs), "标注", len(texts))
 
     def cell(x, y, s=30000.0):
         return (int(x // s), int(y // s))
 
-    scell = [cell((s[0][0] + s[1][0]) / 2, (s[0][1] + s[1][1]) / 2) for s in segs]
+    # 按外接框覆盖的所有格子登记: 只按中点登记时, 长梁中点可能落到隔一格的图幅,
+    # 该格的标注就只剩极少数候选, 命中率虚低 (2# 实测 88 降到 52 就是这么来的)
+    index = {}
+    for i, s in enumerate(segs):
+        x_lo, x_hi = sorted((s[0][0], s[1][0]))
+        y_lo, y_hi = sorted((s[0][1], s[1][1]))
+        for cx in range(cell(x_lo, y_lo)[0], cell(x_hi, y_hi)[0] + 1):
+            for cy in range(cell(x_lo, y_lo)[1], cell(x_hi, y_hi)[1] + 1):
+                index.setdefault((cx, cy), []).append(i)
 
     rows, matched = [], 0
     for e in texts:
@@ -102,8 +119,12 @@ def main():
         rot = e.dxf.rotation % 180
         txt = norm(e.dxf.text.strip())
         tc = cell(p[0], p[1])
-        local = [s for i, s in enumerate(segs)
-                 if abs(scell[i][0] - tc[0]) <= 1 and abs(scell[i][1] - tc[1]) <= 1] or segs
+        local = []
+        for cx in range(tc[0] - 1, tc[0] + 2):
+            for cy in range(tc[1] - 1, tc[1] + 2):
+                for i in index.get((cx, cy), ()):
+                    local.append(segs[i])
+        local = local or segs
         best = None
         for seg in local:
             if adiff(ang(seg), rot) > 5:
