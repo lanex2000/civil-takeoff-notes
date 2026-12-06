@@ -1,4 +1,5 @@
-"""优邦 3# 门卫室及设备用房 双翼斜交结构骨架 FreeCAD 建模 (build_ub3s.py):
+"""PJ-A 3# 门卫室及设备用房 双翼斜交结构骨架 FreeCAD 建模 (build_ub3s.py):
+# 项目名去名化, 代号对照见内部台账
   - 北正交翼 (0.00 deg): DJ-1x2 + 正交柱 + 1F/屋面正交梁 + 北翼屋面板
   - 南斜交翼 (42.5416 deg 显式 Placement/Rotation 旋转基元): DJ-2x2 + 斜交柱 + 1F/屋面斜交梁 + 南翼屋面板
   - 折弯转角 & 消防水池: 500厚6边形筏板基础 (RAFT_500) + 4片300厚SCQ1挡水剪力墙 + 2根转角异形柱 + h=250水池顶板
@@ -314,7 +315,7 @@ def main():
 
     n_axis = sum(1 for n in obj_names if n.startswith("Axis"))
     lines = [
-        "优邦 3# 门卫室及设备用房 双翼斜交结构骨架 自核报告 (2026-12-06 build_ub3s.py)",
+        "PJ-A 3# 门卫室及设备用房 双翼斜交结构骨架 自核报告 (2026-12-06 build_ub3s.py)",
         f"模型文件: 产出/整栋/3#门卫室及设备用房-结构骨架.FCStd",
         f"对象总数: {len(obj_names)} (可见 {len(obj_names)-n_axis} / Axis 隐藏 {n_axis} [北7+南8]; GuiDocument.xml 断言 PASS)",
         f"斜角与轴网复核: 南翼旋转角 {rot_s} deg, 全部斜交独基/柱/梁最大角度偏差 = {g['max_south_angle_dev_deg']:.4f} deg (<0.05deg PASS); 6张结施轴网跨图误差 0.00mm (建施<=0.52mm)",

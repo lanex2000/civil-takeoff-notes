@@ -1,4 +1,5 @@
-"""优邦 2# 综合楼建筑围护提取与 Z 向冲梁底校验 (extract_ub2s_arch.py):
+"""PJ-A 2# 综合楼建筑围护提取与 Z 向冲梁底校验 (extract_ub2s_arch.py):
+# 项目名去名化, 代号对照见内部台账
   真源:
     - a_bldg_t3.dxf (PROXY=0, 2# 1F~RF 6 张建筑平面图 + 门窗表 + 1:50 大样图实测窗台高)
     - data/openings.csv (2# 18 型 140 樘主表, P1 优先级)

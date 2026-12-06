@@ -1,4 +1,5 @@
-"""优邦 2# 综合楼六层正交结构骨架 3D 建模与逐层断言 (build_ub2s.py):
+"""PJ-A 2# 综合楼六层正交结构骨架 3D 建模与逐层断言 (build_ub2s.py):
+# 项目名去名化, 代号对照见内部台账
   真源:
     - data/ub-grid-2s.csv             (18张图锁原点, 轴网误差 0.00mm)
     - data/foundation-2s-caps-piles.csv (20 灌注桩 + 20 承台 + 20 主柱)
@@ -176,7 +177,7 @@ def inject_gui_document(fcstd_path, obj_names):
 
 
 def main():
-    data_dir = os.environ.get("UB2_DATA", r"e:\Dev\工作\斯维尔建模\模型\data")
+    data_dir = os.environ.get("UB2_DATA", os.environ["UB2_DATA"])
     out_fcstd = os.environ.get("UB2_OUT", "")
     slab_json_path = os.environ.get("SLAB_GEOM_JSON", "")
     sum_csv_path = os.environ.get("UB2_SUM_CSV", os.path.join(data_dir, "ub2s-skeleton-summary.csv"))
@@ -439,7 +440,7 @@ def main():
 
     n_axis = sum(1 for n in obj_names if n.startswith("Axis"))
     report_lines = [
-        "优邦 2# 综合楼六层正交结构骨架 自核报告 (2026-12-06 build_ub2s.py)",
+        "PJ-A 2# 综合楼六层正交结构骨架 自核报告 (2026-12-06 build_ub2s.py)",
         f"模型文件: {out_fcstd}",
         f"对象总数: {len(obj_names)} (可见 {len(obj_names)-n_axis} / Axis 隐藏 {n_axis}; GuiDocument.xml 断言 PASS)",
         f"轴网锁原点误差: max = {grid_max_err:.2f} mm (ub-grid-2s.csv, 18张图全0.00mm)",
