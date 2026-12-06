@@ -1,0 +1,24 @@
+id,building,item,blocker,needs,evidence
+OI-01,共用,规费官方费率,"23% 为估值, N10 FY1 内嵌费率为二进制 double 无标注字段",外部图纸,data/fee-rates.csv
+OI-02,共用,安全生产措施费费率,"定额册与 FY1 均无费率值",外部图纸,data/fee-rates.csv
+OI-03,共用,环境保护费费率,"同上",外部图纸,data/fee-rates.csv
+OI-04,共用,文明施工费费率,"同上",外部图纸,data/fee-rates.csv
+OI-05,共用,临时设施费费率,"同上",外部图纸,data/fee-rates.csv
+OI-06,共用,夜间施工费费率,"同上",外部图纸,data/fee-rates.csv
+OI-07,共用,二次搬运费费率,"同上",外部图纸,data/fee-rates.csv
+OI-08,共用,冬雨季施工费费率,"同上",外部图纸,data/fee-rates.csv
+OI-09,共用,数字化施工增加费费率,"同上",外部图纸,data/fee-rates.csv
+OI-10,1#,钢构制作安装费,"定额册 AA-AK 无钢构子目, 361.099t 无单价",询价,data/ub1s-steel-cost.csv
+OI-11,1#,钢构防腐与防火涂料,"无子目无信息价",询价,data/ub1s-steel-cost.csv
+OI-12,1#,高强螺栓,"无子目",询价,data/ub1s-steel-cost.csv
+OI-13,1#,压型钢板墙洞口净面积,"建施门窗表散在 Model_Space 14298 条文字, 表体图形化",人抄表,data/ub1s-envelope.csv
+OI-14,1#,压型钢板板型与板厚,"设计未注 YX 型号",外部图纸,data/ub1s-envelope.csv
+OI-15,2#,洞口清单与面积,"结构图无编号洞口; 425 候选与降板区/楼梯分不开",实测,data/ub2s-audit.csv
+OI-16,2#,门窗 25 型对账,"建施门窗表未解码",人抄表,data/ub2s-audit.csv
+OI-17,2#,悬挑板 160 厚,"图纸未注, 现按 120 默认",外部图纸,data/ub2s-audit.csv
+OI-18,3#,基顶标高定案,"说明给独基底 -2.900, 无筏板顶读数; a/b 两套并存",外部图纸,data/ub3s-base-case.csv
+OI-19,3#,储水/非储水区定案,"108 m3 与内腔 45.6339 需 12.89 m2 非储水, 缺泵房布置",外部图纸,data/ub3s-pool-closure.csv
+OI-20,2#,天棚抹灰子目,"2025 装饰册未解码",外部图纸,data/decor-cost.csv
+OI-21,2#,外墙饰面,"缺 2# 外轮廓周长, 量未取",外部图纸,data/decor-cost.csv
+OI-22,8#/9#,天棚抹灰子目,"同 OI-20",外部图纸,data/decor-cost.csv
+OI-23,8#/9#,幕墙 10.981 m3,"缺幕墙专业子目",询价,data/ub3s-audit.csv
