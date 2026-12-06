@@ -1,0 +1,19 @@
+category,obj_name,description,z_bot_mm,z_top_mm,thick_mm,basis,vol_m3,source_note
+floor,FloorPad1F,100厚C20配筋垫层(地3),-150.0,-50.0,100.0,measured,4.504,arch_spec 地3
+roof,RoofL1_WP,Roof_WP1_3mm_PaintAndMembrane,3800.0,3803.0,3.0,measured,0.1214,屋2-2/3: 1.5涂料+1.5自粘卷材
+roof,RoofL2_Prot1,Roof_Prot1_20mm_DSM15,3803.0,3823.0,20.0,measured,0.8096,屋2-4: 20厚DSM15水泥砂浆保护层
+roof,RoofL3_Slope,Roof_Slope_50mm_FoamConc,3823.0,3873.0,50.0,assumed(min30_measured),2.024,屋2-5: 泡沫混凝土找坡最薄30(2%均值50)
+roof,RoofL4_Level,Roof_Level_20mm_Mortar,3873.0,3893.0,20.0,measured,0.8096,屋2-6: 20厚1:3水泥砂浆找平层
+roof,RoofL5_WP2,Roof_WP2_2mm_Membrane,3893.0,3895.0,2.0,measured(1.5mm),0.081,屋2-7: 1.5厚自粘卷材防水层
+roof,RoofL6_Insul,Roof_Insul_75mm_XPS,3895.0,3970.0,75.0,assumed,3.036,"屋2-8: XPS保温(节能x1.25,专篇缺取60x1.25)"
+roof,RoofL7_Prot2,Roof_Prot2_40mm_C20Fine,3970.0,4010.0,40.0,measured,1.6192,屋2-9: 40厚C20细石混凝土配φ6.5@150
+floor,FloorL1_Level,Floor_Level_20mm_MoistAndMortar,-50.0,-30.0,20.0,measured,0.852,地3-3/4: 1.5防潮涂料+20厚1:3找平
+floor,FloorL2_Bond,Floor_Bond_20mm_DryMortar,-30.0,-10.0,20.0,measured,0.852,地3-5: 20厚1:2.5干硬性砂浆结合层
+floor,FloorL3_Tile,Floor_Tile_10mm_AntiSlipTile,-10.0,0.0,10.0,measured,0.426,地3-6: 8~10厚防滑地砖面层
+outdoor,ExtApron,"室外散水(实测外框-2400..9900x-1100..6100,厚100)",-250.0,-150.0,100.0,plan_measured/thk_assumed,3.968,g8_exp A-Elev-Line
+outdoor,ExtDrain,室外明排水沟(实测宽300),-250.0,-150.0,100.0,plan_measured/thk_assumed,1.206,g8_exp 排水沟标注
+outdoor,ExtStepM1224,南门M1224一级台阶(1600x400x150),-150.0,0.0,150.0,assumed(z_measured),0.096,衔接室外-0.150与室内±0.000
+outdoor,ExtCanopyDrip,东挑檐底面三侧滴水线(20x20),4160.0,4180.0,20.0,assumed,0.0036,arch_spec 飘板/雨篷底作滴水线
+wall,WallFinishExt,"外墙饰面层(25抹灰实测+35饰面/保温推算=60,切M1224)",-150.0,4300.0,60.0,25_measured+35_assumed,3.8065,arch_spec 外1/外2+深灰色石材
+wall,DoorFrameM1224,M1224门套门框(框宽60x深260),0.0,2400.0,60.0,assumed(opening_measured),0.0917,贴合M1224实测洞口
+wall,CurtainFrameMQ,MQ1(8格x1175)/MQ2(4格x1125)幕墙竖挺横梁(50x150),-150.0,3800.0,50.0,w50_measured/d150_assumed,0.7117,g8_exp立面实测框宽50

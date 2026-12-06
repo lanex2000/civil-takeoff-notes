@@ -1,0 +1,16 @@
+category,obj_name,description,z_bot_mm,z_top_mm,thick_mm,basis,vol_m3,area_m2,notes
+envelope_wall,Walls_1F,1F砌体填充墙+窗台/洞顶墙(预消重扣柱梁板及洞口),0.0,4450.0,200.0,measured(a_bldg_t3),103.1444,515.72,"净块147, 实墙72段"
+envelope_opening,Openings_1F,1F门窗与带窗玻璃(P1门窗表+1:50大样实测),0.0,4450.0,50.0,measured(P1),8.7933,175.865,"21樘, 0未验, 0冲梁底"
+envelope_wall,Walls_2F,2F砌体填充墙+窗台/洞顶墙(预消重扣柱梁板及洞口),4450.0,8050.0,200.0,measured(a_bldg_t3),84.0306,420.15,"净块148, 实墙56段"
+envelope_opening,Openings_2F,2F门窗与带窗玻璃(P1门窗表+1:50大样实测),4450.0,8050.0,50.0,measured(P1),8.6368,172.735,"20樘, 0未验, 0冲梁底"
+envelope_wall,Walls_3F,3F砌体填充墙+窗台/洞顶墙(预消重扣柱梁板及洞口),8050.0,11650.0,200.0,measured(a_bldg_t3),92.4353,462.18,"净块172, 实墙61段"
+envelope_opening,Openings_3F,3F门窗与带窗玻璃(P1门窗表+1:50大样实测),8050.0,11650.0,50.0,measured(P1),8.8568,177.135,"22樘, 0未验, 0冲梁底"
+envelope_wall,Walls_4F,4F砌体填充墙+窗台/洞顶墙(预消重扣柱梁板及洞口),11650.0,15250.0,200.0,measured(a_bldg_t3),108.4454,542.23,"净块254, 实墙96段"
+envelope_opening,Openings_4F,4F门窗与带窗玻璃(P1门窗表+1:50大样实测),11650.0,15250.0,50.0,measured(P1),9.1795,183.59,"38樘, 0未验, 0冲梁底"
+envelope_wall,Walls_5F,5F砌体填充墙+窗台/洞顶墙(预消重扣柱梁板及洞口),15250.0,18850.0,200.0,measured(a_bldg_t3),109.3516,546.76,"净块255, 实墙96段"
+envelope_opening,Openings_5F,5F门窗与带窗玻璃(P1门窗表+1:50大样实测),15250.0,18850.0,50.0,measured(P1),9.1795,183.59,"38樘, 0未验, 0冲梁底"
+envelope_wall,Walls_RF,RF砌体填充墙+窗台/洞顶墙(预消重扣柱梁板及洞口),18850.0,22150.0,200.0,measured(a_bldg_t3),14.5674,72.84,"净块10, 实墙7段"
+envelope_opening,Openings_RF,RF门窗与带窗玻璃(P1门窗表+1:50大样实测),18850.0,22150.0,50.0,measured(P1),0.2775,5.55,"2樘, 0未验, 0冲梁底"
+roof_layer,Parapet_RF,"屋面四周女儿墙(18.850->19.950,高1100厚200)",18850.0,19950.0,200.0,assumed(z_top=19.95),24.2,121.0,屋面围护闭合
+roof_layer,RoofBuildup_RF,"屋面保温防水找坡保护构造层(200mm, 18.85->19.05)",18850.0,19050.0,200.0,assumed(comp_200),72.416,362.08,距女儿墙顶余900mm>=250mm
+outdoor,ExtApron_2s,首层四周室外散水(宽600x厚100),-400.0,-300.0,100.0,assumed,7.236,72.36,沿首层外轮廓
