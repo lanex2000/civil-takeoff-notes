@@ -1,4 +1,5 @@
-"""优邦 2# 综合楼整栋 v1 (build_ub2s_v1.py, 快速精确版):
+"""PJ-A 2# 综合楼整栋 v1 (build_ub2s_v1.py, 快速精确版):
+# 项目名去名化, 代号对照见内部台账
   在已验收的 2#综合楼-结构骨架.FCStd (32对象) 上直接拉伸 Shapely 预消重/预扣柱梁板及141樘洞口的净墙体多边形,
   叠加 141 樘门窗玻璃、屋面女儿墙与200mm屋面做法层、室外散水, 5 秒出件并执行零侵入硬断言与 GuiDocument.xml 注入。
 """
@@ -239,7 +240,7 @@ def main():
 
     n_axis = sum(1 for n in obj_names if n.startswith("Axis"))
     lines = [
-        "优邦 2# 综合楼整栋 v1 (结构骨架 + 建筑围护) 自核报告 (2026-12-06 build_ub2s_v1.py)",
+        "PJ-A 2# 综合楼整栋 v1 (结构骨架 + 建筑围护) 自核报告 (2026-12-06 build_ub2s_v1.py)",
         f"模型文件: 产出/整栋/2#综合楼-整栋.FCStd",
         f"对象总数: {len(obj_names)} (可见 {len(obj_names)-n_axis} / Axis 隐藏 {n_axis}; GuiDocument.xml 断言 PASS)",
         "轴网误差: 0.00 mm (ub-grid-2s.csv 18张图锁定, 建施 Y+3700 与结构 0.00mm 对位)",
