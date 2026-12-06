@@ -1,0 +1,10 @@
+category,obj_name,description,z_bot_mm,z_top_mm,thick_mm,basis,vol_m3,area_m2,notes
+envelope_wall,Walls_North,"北正交翼砌体墙+窗台/洞顶墙(200厚,扣柱梁洞口)",0.0,3000.0,200.0,measured(a_bldg_t3),6.1632,30.82,20净块
+envelope_wall,Walls_South,"南42.54°斜翼砌体墙+窗台/洞顶墙(200厚,扣柱梁洞口)",0.0,3000.0,200.0,measured(a_bldg_t3),11.6798,58.4,23净块
+envelope_opening,Openings_North,"北正交翼门窗(7樘,P1洞高0冲梁底)",0.0,2500.0,50.0,measured(P1),1.5448,30.895,含MLC4027/C2427/C2127/C0810/M1022/M0821
+envelope_opening,Openings_South,"南42.54°斜翼门窗(5樘,P1/P2洞高0冲梁底)",0.0,2500.0,50.0,measured(P1/P2),0.665,13.3,含M1522x2/C1515x2/FM甲1022x1
+pool_lining,PoolLining_Wall27,水池内壁防水衬层(1.5JS+15纤维砂浆+10压光=27mm),-550.0,2750.0,27.0,measured(a_bldg_t3),2.4722,94.42,"净周长28.611m, 净高3.30m"
+pool_lining,PoolLining_Floor50,水池池底找坡+防水衬层(50mm),-550.0,-500.0,50.0,27_measured+23_slope_assumed,2.2442,45.6339,水池内腔面积45.6339m2
+pool_lining,PoolLining_Ceil20,水池顶板底防水衬层(1.5JS+15纤维砂浆~20mm),2730.0,2750.0,20.0,measured(a_bldg_t3),0.8977,45.6339,贴合h=250水池顶板底
+roof_layer,Parapet_3s,"屋面女儿墙(3.000->3.600,高600厚200)",3000.0,3600.0,200.0,z_measured(a_bldg_t3),7.8266,39.13,3#建施立面女儿墙3.600
+roof_layer,RoofBuildup_3s,"屋面三道防水保温构造层(200mm,3.00->3.20)",3000.0,3200.0,200.0,assumed(comp_200),22.2635,111.32,距女儿墙顶余400mm>=250mm
