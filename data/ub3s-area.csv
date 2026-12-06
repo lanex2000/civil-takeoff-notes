@@ -1,0 +1,9 @@
+item,value_m2,basis,source,note
+北正交翼轴网矩形,47.34,measured,ub-grid-3s.csv,"X 1-2=4800, Y F-I=9862"
+南斜交翼轴网矩形,101.26,measured,ub-grid-3s.csv,"U 0-5700, V 0-17764.96, 旋转42.543deg, 平移(+12011.8,-16288.9)见ub-struct-3s.csv"
+两翼并集(外墙外皮+100),155.78,推定,ub-grid-3s.csv+ub-struct-3s.csv,"20mm网格采样, 重叠0.81m2; 轴网并集154.9 + 外皮偏移"
+屋面构造层覆盖面积,111.32,measured,ub3s-envelope-layers.csv,RoofBuildup_3s area_m2
+差异说明,,,,与屋面面积差28.5%(挑檐/池顶/室外未围护部分)
+建筑面积取值,155.78,推定,同上,"3#建筑面积=有围护外墙外皮并集; 单方基数"
+3#造价(模板更新后),202570.07,推定,cost-summary-4buildings.csv,"混凝土砌体62356.32+模板42861.49+钢筋77757.90+规费2868.39, x1.09"
+3#单方,1300.36,推定,cost-summary-4buildings.csv,"元每平方米; 规费仍按23%估值"
