@@ -1,0 +1,6 @@
+scope,floor,thickness_mm,src,count,drawing_reading,note
+汇总,全楼,120,default_120,160,图注'图中未注明板厚均为120mm',一致
+汇总,全楼,140,explicit_text,21,图纸 h=140 文本点 21 处(3幅图: X 957k-985k/1174k-1202k/1382k-1404k),一致
+汇总,乙部,160(悬挑),default_120_cant,18,-,悬挑板按120默认, 未验
+汇总,全楼,0,opening_excluded,11,-,洞口剔除片 11, 图纸洞口无编号, 未验
+落位,3F/4~5F/RF,140,explicit_text,21,21 处与 21 片一一对应(4~5F mult=2 计两层),matched by count+sheet
