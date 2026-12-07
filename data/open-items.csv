@@ -1,5 +1,5 @@
 id,building,item,blocker,needs,evidence
-OI-01,共用,规费官方费率,"23% 为估值; N10 库无数值(2022ZJXZYFLXX 仅类别编码/GCFYHZ 仅费用树/HELP 仅定额说明); 工程文件中 3 份有规费行但列未绑定",外部图纸,"data/fee-backsolve.csv"
+OI-01,共用,规费官方费率,"N10 库无数值; 已用 GCFX 反算: 1005 规费/安全文明费金额已绑定(化粪池 8817.32/10817.89 与已知一致), 3005 人工合价列待记录级切分",实测,"data/fee-backsolve.csv"
 OI-02,共用,安全生产措施费费率,"定额册与 FY1 均无费率值",外部图纸,data/fee-rates.csv
 OI-03,共用,环境保护费费率,"同上",外部图纸,data/fee-rates.csv
 OI-04,共用,文明施工费费率,"同上",外部图纸,data/fee-rates.csv
