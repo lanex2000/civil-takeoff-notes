@@ -14,7 +14,7 @@ def strings(b):
         i += 1
     return out
 
-src = sys.argv[1]; root = sys.argv[2]
+src = sys.argv[1]; root = sys.argv[2] if len(sys.argv) > 2 else os.path.join(os.environ.get("SCRATCH", r"E:/Dev/Cache/dsh-scratch"), "gcfx-out")
 name = os.path.splitext(os.path.basename(src))[0]
 outdir = os.path.join(root, "gcfx-" + name); os.makedirs(outdir, exist_ok=True)
 z = zipfile.ZipFile(src)
