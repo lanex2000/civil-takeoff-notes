@@ -3,7 +3,7 @@ building,item,per_piece,summary,diff,basis,note
 2#,板面积(乘mult),2270.02,2060.15,+209.87,measured,"乘 mult 后大于汇总; 洞口 0 厚片 183.61m2 应剔除 -> 2086.41, 与汇总差 26.26(悬挑/挑檐口径)"
 2#,板体积(不乘mult),214.12,226.3645,-12.24,measured,同上未乘 mult
 2#,板体积(乘mult),264.67,264.6661,0.00,measured,"乘 mult 后与 slab-2s-summary total_vol 264.6661 完全一致"
-2#,板体积(乘mult)vs 3D净方,264.67,226.3645,+38.31,measured,"skeleton slab_3d_net=226.3645 为 3D 布尔扣梁后净方; 差=板梁重叠体积"
+2#,板体积(乘mult)vs 3D净方,264.67,226.3645,+38.31,measured,"skeleton slab_3d_net=226.3645 为 3D 布尔扣梁后净方; 口径留痕: 板梁重叠 38.31m3; 2D 逐片(乘mult)=264.67 为计算量, 3D 布尔扣梁净方 226.3645 为构件量与造价口径, 差额即板梁重叠"
 3#,筏板,48.5138,48.5137,0.0001,measured,ub-struct-3s RAFT_500
 3#,池墙SCQ1,24.7988,28.864,-4.0652,measured,"ub-struct 4 段合计 vs 骨架 pool_wall(含转角柱)"
 3#,独基,14.318,14.318,0.00,measured,"DJ-1x2(6.638)+DJ-2x2(7.68)"
