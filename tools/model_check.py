@@ -38,7 +38,12 @@ def main():
         groups = [g.Label for g in d.Objects if g.TypeId.endswith("DocumentObjectGroup")]
         miss = [c for c in CATS if c not in groups]
         errs = []
-        if len(vis) + len(groups and []) > len(objs): errs.append("可见数异常")
+        hidden = [o for o in objs if o.ViewObject is not None and not o.ViewObject.Visibility]
+        stray = [o.Label for o in hidden if not (o.Label or "").startswith("轴网")]
+        if len(vis) + len(hidden) != len(objs):
+            errs.append("可见+隐藏≠总件 %d+%d/%d" % (len(vis), len(hidden), len(objs)))
+        if stray:
+            errs.append("非轴网被隐藏 " + ",".join(stray[:5]))
         if colored != len(objs): errs.append("上色 %d/%d" % (colored, len(objs)))
         if miss: errs.append("缺组 " + ",".join(miss))
         FreeCAD.closeDocument(d.Name)

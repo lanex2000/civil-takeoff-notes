@@ -71,8 +71,17 @@ def main():
                                          box(W2[0]+200, W2[1]-200, W2[2]+200, W2[3]-200, -50, -1)]); swapped.append(lab)
         elif lab.startswith("室外01"):
             o.Shape = Part.makeCompound([apron(W1), apron(W2)]); swapped.append(lab)
+    if not swapped:
+        msg = ("3# 双翼分体 v3 未执行: 目标标签(屋面01/女儿墙01/构件06/室外01)在文档中零命中\n"
+               "文档: %s\n现状: %d 对象, 仅基础与柱; 梁板墙门窗待建, 须先重建骨架再派生两翼\n"
+               % (FCSTD, len(doc.Objects)))
+        print(msg)
+        with open(REPORT, "w", encoding="utf-8") as f:
+            f.write(msg + "FINAL_VERDICT: FAILED_NO_TARGET\n")
+        os.chmod(FCSTD, 0o444)
+        return 1
     doc.recompute()
-    pairs = 0; vol = 0.0; det = []
+    pairs = 0; det = []
     objs = [o for o in doc.Objects if not o.TypeId.endswith("DocumentObjectGroup") and getattr(o, "Shape", None) and o.Shape.Solids]
     # headless 下逐对真布尔会崩, 本轮只做包围盒相交计数(粗筛), 布尔精确复核另跑
     for i in range(len(objs)):
@@ -106,7 +115,7 @@ def main():
            "改制对象: %s\n" % ", ".join(swapped) +
            "北翼 X%d~%d Y%d~%d; 南翼 X%d~%d Y%d~%d\n" % (W1 + W2) +
            "屋面 Z%d~%d; 女儿墙 %d~%d 厚%d; 散水外扩 600\n" % (ROOF_Z[0], ROOF_Z[1], PARA[0], PARA[1], PARA[2]) +
-           "真 3D 布尔零重叠: pairs=%d total=%.6f detail=%s\n" % (pairs, vol, det[:5]) +
+           "AABB 粗筛相交对: pairs=%d (真布尔本轮未跑, 不能当零重叠证据) detail=%s\n" % (pairs, det[:5]) +
            "GuiDocument.xml 注入: 视图对象 %d, 隐藏(轴网) %d\n" % (len(objs), n_hidden) +
            "FINAL_VERDICT: %s\n" % verdict)
     with open(REPORT, "w", encoding="utf-8") as f:
@@ -115,4 +124,4 @@ def main():
     os.chmod(FCSTD, 0o444)
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main() or 0)
