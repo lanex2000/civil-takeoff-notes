@@ -1,5 +1,5 @@
 id,building,item,blocker,needs,evidence
-OI-01,共用,规费官方费率,"N10 库无数值; 已用 GCFX 反算: 1005 规费/安全文明费金额已绑定(化粪池 8817.32/10817.89 与已知一致), 3005 人工合价列待记录级切分",实测,"data/fee-backsolve.csv"
+OI-01,共用,规费官方费率,"N10 库无数值; GCFX 反算: 1005 规费/安全文明费金额已绑定(化粪池 8817.32 与已知一致), 但 3005 是项目信息树非定额明细(0 条定额编号), 定额表条目号待定位",实测,"data/fee-backsolve.csv"
 OI-02,共用,安全生产措施费费率,"定额册与 FY1 均无费率值",外部图纸,data/fee-rates.csv
 OI-03,共用,环境保护费费率,"同上",外部图纸,data/fee-rates.csv
 OI-04,共用,文明施工费费率,"同上",外部图纸,data/fee-rates.csv
