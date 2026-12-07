@@ -21,4 +21,12 @@ OI-19,3#,储水/非储水区定案,"108 m3 与内腔 45.6339 需 12.89 m2 非储
 OI-20,2#,天棚抹灰子目,"2025 装饰册未解码",外部图纸,data/decor-cost.csv
 OI-21,2#,外墙饰面,"缺 2# 外轮廓周长, 量未取",外部图纸,data/decor-cost.csv
 OI-22,8#/9#,天棚抹灰子目,"同 OI-20",外部图纸,data/decor-cost.csv
-OI-23,8#/9#,幕墙 10.981 m3,"缺幕墙专业子目",询价,data/ub3s-audit.csv
+OI-23,8#/9#,幕墙 10.981 m3,"缺幕墙专业子目",询价,data/ub3s-audit.csvOI-24,1#,基础短柱/地脚螺栓/C40二次灌浆,图纸有做法未计价,询价,data/ub1s-account.csv
+OI-25,1#,9600 m2 重型地坪,地坪做法与荷载未取,外部图纸,data/open-items.csv
+OI-26,1#,防火涂料展开面积,无子目且展开面积未算,询价,data/ub1s-steel-estimate.csv
+OI-27,2#,桩基检测/声测管/凿桩头/泥浆外运,检测与措施项未取价,询价,data/ub2s-audit.csv
+OI-28,2#,电梯坑 P8 抗渗与护窗栏杆,做法在图未计价,外部图纸,data/open-items.csv
+OI-29,3#,300mm 挡水门槛,构造未计入,外部图纸,data/ub3s-audit.csv
+OI-30,共用,节能与三性检测,检测费无依据,询价,data/open-items.csv
+OI-31,共用,机电消防与室外总平边界,本批不含,外部图纸,data/open-items.csv
+OI-32,2#,建筑面积按 GB/T 50353 重核,现用结构 ref_area 代替不合规,实测,data/slab-2s-summary.csv
