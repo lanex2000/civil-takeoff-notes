@@ -1,8 +1,14 @@
 item,count,qty_m3,basis,source,note
-筏板,1,48.5138,measured,ub-struct-3s.csv,RAFT_500 六边形
-池墙SCQ1,4,24.7988,measured,ub-struct-3s.csv,四段 L=27.1024m x0.3x3.05
+筏板,1,48.5138,measured,ub3s_objects.csv Found_Raft500,RAFT_500 六边形
+池墙-SCQ1段1,1,4.8818,measured,ub-struct-3s.csv,中心(50.0,-205.7) L5335.3 厚300 高3050
+池墙-SCQ1段2,1,7.9959,measured,ub-struct-3s.csv,中心(3211.9,-6626.2) L8738.6 300 3050
+池墙-SCQ1段3,1,7.2546,measured,ub-struct-3s.csv,中心(7611.7,-3138.2) L7928.5 300 3050
+池墙-SCQ1段4,1,4.6665,measured,ub-struct-3s.csv,中心(8330.7,-8062.4) L5100.0 300 3050
+池墙-折弯延伸段,1,4.0652,推定,反算,长4.443m x0.3x3.05; 骨架按多边形ext建含折弯延伸, 无独立中心记录(未验)
+池墙合计,5,28.864,混合,ub3s_objects.csv PoolWalls_SCQ1_300mm_4segs,与骨架 pool_wall 28.864 一致
 独基,4,14.318,measured,ub-struct-3s.csv,DJ-1x2 6.638 + DJ-2x2 7.68
-梁,88,14.3771,measured(合并),beam-centerline-3s.csv + ub3s-skeleton-summary,逐根L与b有; h按平法三档推定; 合计取骨架 1F6.2065+RF8.1706
-柱,-,6.7817,summary-only,ub3s-skeleton-summary.csv,无逐件表(缺柱表)
-板,-,19.3569,summary-only,ub3s-skeleton-summary.csv,北2.8374/南5.5367/池顶10.9828
-合计,-,127.8371,混合,同上,逐件可得102.0076(筏板+池墙+独基+梁); 柱板仅汇总26.1386; 骨架129.5394差1.7023
+柱,10,6.7817,measured,ub3s-columns.csv,3 个对象(北4/南4/转角2 已fuse)
+梁,44,14.3771,measured,ub3s-beams.csv,1F+RF 4 个对象(已fuse)
+板,3,19.3569,measured,ub3s-slabs.csv,北/南/池顶
+骨架合计,-,129.5394,measured,ub3s_objects.csv,筏板48.5138+独基14.318+池墙28.864+柱6.7817+梁14.3771+板19.3569
+对象总量,-,129.9469,measured,同上,另含轴网图形 0.4075(非构件)

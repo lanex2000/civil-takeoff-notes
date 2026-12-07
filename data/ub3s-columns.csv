@@ -1,0 +1,4 @@
+id,label,vol_m3,dx_mm,dy_mm,dz_mm,source,note
+Cols_North,Cols_NorthOrtho_4pcs,2.5737,5000,7500,3550,3#FCStd,骨架内置几何
+Cols_South,Cols_SouthRot42_4pcs,2.5737,10297,10473,3550,3#FCStd,骨架内置几何
+Cols_Bend,Cols_BendCorner_2pcs,1.6343,5142,3757,3550,3#FCStd,骨架内置几何

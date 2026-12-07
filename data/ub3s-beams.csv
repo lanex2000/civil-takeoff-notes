@@ -1,0 +1,5 @@
+id,label,vol_m3,dx_mm,dy_mm,dz_mm,source,note
+Beams_1F_North,Beams_1F_NorthOrtho_11spans,2.849,5000,7200,500,3#FCStd,骨架内置几何
+Beams_1F_South,Beams_1F_SouthRot42_13spans,3.3575,9722,9874,500,3#FCStd,骨架内置几何
+Beams_RF_North,Beams_RF_NorthOrtho_11spans,3.375,5000,8900,500,3#FCStd,骨架内置几何
+Beams_RF_South,Beams_RF_SouthRot42_9spans,4.7956,15784,16072,500,3#FCStd,骨架内置几何
