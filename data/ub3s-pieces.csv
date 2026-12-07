@@ -1,0 +1,8 @@
+item,count,qty_m3,basis,source,note
+筏板,1,48.5138,measured,ub-struct-3s.csv,RAFT_500 六边形
+池墙SCQ1,4,24.7988,measured,ub-struct-3s.csv,四段 L=27.1024m x0.3x3.05
+独基,4,14.318,measured,ub-struct-3s.csv,DJ-1x2 6.638 + DJ-2x2 7.68
+梁,88,14.3771,measured(合并),beam-centerline-3s.csv + ub3s-skeleton-summary,逐根L与b有; h按平法三档推定; 合计取骨架 1F6.2065+RF8.1706
+柱,-,6.7817,summary-only,ub3s-skeleton-summary.csv,无逐件表(缺柱表)
+板,-,19.3569,summary-only,ub3s-skeleton-summary.csv,北2.8374/南5.5367/池顶10.9828
+合计,-,127.8371,混合,同上,逐件可得102.0076(筏板+池墙+独基+梁); 柱板仅汇总26.1386; 骨架129.5394差1.7023
