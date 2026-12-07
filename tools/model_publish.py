@@ -92,3 +92,4 @@ if __name__ in ("__main__", "model_publish"):
     _code = main()
     with open(r"E:\Dev\Cache\dsh-scratch\20261208\publish_result.txt", "w", encoding="utf-8") as _f:
         _f.write("PUBLISH_EXIT %d\n" % _code)
+    sys.exit(_code)

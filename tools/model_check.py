@@ -56,3 +56,4 @@ if __name__ in ("__main__", "model_check"):
     _code = main()
     with open(r"E:\Dev\Cache\dsh-scratch\20261208\check_result.txt", "w", encoding="utf-8") as _f:
         _f.write("CHECK_EXIT %d\n" % _code)
+    sys.exit(_code)

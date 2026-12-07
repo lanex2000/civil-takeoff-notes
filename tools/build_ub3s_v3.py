@@ -3,7 +3,7 @@
 做什么: 把 3# 的屋面/女儿墙/地坪面层/散水由「盖住两翼的一整块」改为「按翼各做一套」, 中间通道留空
 入口: FREECAD_USER_HOME=... FreeCADCmd -c "import runpy; runpy.run_path(r'...build_ub3s_v3.py', run_name='__main__')"
 判据: 真 3D 布尔零重叠 pairs=0; GuiDocument.xml 注入且 Axis 隐藏其余可见; 各件体积>0
-变更: 2026-12-08 建立, 依 Neon 的 build_1s_v3 管线惯例(数据驱动 + zipfile 注入 + 自核 txt)
+变更: 2026-12-08 建立, 依 Neon 的 build_1s_v3 管线惯例(数据驱动 + zipfile 注入 + 自核 txt); 同日标废(3# 转骨架重建, 本脚本只留作两翼标签与派生口径参考)
 踩过: FreeCADCmd 下 __name__ 不是 __main__, 必须用 runpy.run_path(run_name='__main__') 才会进 main
 """
 import os, zipfile, sys
