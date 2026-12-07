@@ -1,0 +1,4 @@
+id,label,vol_m3,dx_mm,dy_mm,dz_mm,source,note
+SlabRF_Pool250,SlabRF_PoolTop_h250_4pcs,10.9828,10323,9895,250,3#FCStd,骨架内置几何
+SlabRF_North120,SlabRF_NorthOrtho_h120_2pcs,2.8374,4750,5700,120,3#FCStd,骨架内置几何
+SlabRF_South120,SlabRF_SouthRot42_h120_4pcs,5.5367,9728,9634,120,3#FCStd,骨架内置几何
