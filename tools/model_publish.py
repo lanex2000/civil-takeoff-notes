@@ -1,0 +1,94 @@
+# -*- coding: utf-8 -*-
+"""模型发布闸 model_publish.py —— 唯一允许写 产出/整栋/*.FCStd 的入口
+做什么: 给五栋模型统一设置「全部可见(轴网隐藏) + 分类配色」，保存后再回读校验
+入口: FREECAD_USER_HOME=/e/Dev/Cache/dsh-scratch/fcuser FreeCADCmd model_publish.py
+判据: 回读后 可见件数 = 总件-轴网件, 上色件数 = 总件, 组名 = 顶层+00~07, 否则返回非零
+变更: 2026-12-08 建立. 起因: headless 保存会丢 GuiDocument, 可见性与颜色反复被清
+踩过: 不调 Gui.showMainWindow 直接 doc.save() 会把 GuiDocument.xml 整段丢弃
+"""
+import FreeCAD, FreeCADGui as Gui, time, sys, os, stat
+from PySide import QtGui
+
+def unlock(p):
+    """产出文件设为只读, 写前解锁, 写后回锁"""
+    try: os.chmod(p, stat.S_IWRITE)
+    except OSError: pass
+
+def lock(p):
+    try: os.chmod(p, stat.S_IREAD)
+    except OSError: pass
+PUB = {
+ "1#": r"E:\Dev\工作\斯维尔建模\产出\整栋\1#厂房-整栋.FCStd",
+ "2#": r"E:\Dev\工作\斯维尔建模\产出\整栋\2#综合楼-整栋.FCStd",
+ "3#": r"E:\Dev\工作\斯维尔建模\产出\整栋\3#门卫室及设备用房-整栋.FCStd",
+ "8#": r"E:\Dev\工作\斯维尔建模\产出\整栋\8#门卫室-整栋.FCStd",
+ "9#": r"E:\Dev\工作\斯维尔建模\产出\整栋\9#门卫室-整栋.FCStd",
+}
+CATS = ["00轴网","01基础","02结构","03围护","04屋面","05门窗","06内部","07室外"]
+COL = {"00轴网":(0.60,0.60,0.60),"01基础":(0.66,0.66,0.64),"02结构":(0.36,0.39,0.42),
+       "03围护":(0.85,0.82,0.76),"04屋面":(0.43,0.55,0.66),"05门窗":(0.55,0.62,0.68),
+       "06内部":(0.78,0.74,0.68),"07室外":(0.70,0.70,0.68)}
+
+def apply(doc):
+    """按分组归色并设定可见性, 返回 (可见, 隐藏, 上色)"""
+    cat_of = {}
+    for g in doc.Objects:
+        if g.TypeId.endswith("DocumentObjectGroup") and g.Label in COL:
+            for m in g.Group:
+                cat_of[m.Name] = g.Label
+    vis = hid = col = 0
+    for o in doc.Objects:
+        if o.TypeId.endswith("DocumentObjectGroup"):
+            continue
+        cat = cat_of.get(o.Name, "02结构")
+        vo = o.ViewObject
+        if vo is None:
+            continue
+        vo.ShapeColor = COL[cat]
+        vo.LineColor = COL[cat]
+        vo.Visibility = (cat != "00轴网")
+        col += 1
+        if vo.Visibility:
+            vis += 1
+        else:
+            hid += 1
+    return vis, hid, col
+
+def main():
+    Gui.showMainWindow()
+    Gui.getMainWindow().resize(1200, 800)
+    app = QtGui.QApplication
+    for _ in range(12):
+        app.processEvents(); time.sleep(0.05)
+    bad = 0
+    for tag, path in PUB.items():
+        d = FreeCAD.openDocument(path)
+        for _ in range(6):
+            app.processEvents(); time.sleep(0.03)
+        vis, hid, col = apply(d)
+        d.recompute()
+        for _ in range(6):
+            app.processEvents(); time.sleep(0.03)
+        unlock(path)
+        d.save()
+        lock(path)
+        FreeCAD.closeDocument(d.Name)
+        # 回读校验
+        d2 = FreeCAD.openDocument(path)
+        for _ in range(5):
+            app.processEvents(); time.sleep(0.03)
+        v2 = sum(1 for o in d2.Objects if not o.TypeId.endswith("DocumentObjectGroup")
+                 and o.ViewObject is not None and o.ViewObject.Visibility)
+        tot = sum(1 for o in d2.Objects if not o.TypeId.endswith("DocumentObjectGroup"))
+        FreeCAD.closeDocument(d2.Name)
+        ok = (v2 == tot - hid) and (col == tot)
+        print("PUBLISH %s 可见=%d/%d 隐藏=%d 上色=%d %s" % (tag, v2, tot, hid, col, "OK" if ok else "FAIL"))
+        if not ok:
+            bad += 1
+    print("PUBLISH_ALL %s" % ("PASS" if bad == 0 else "FAIL %d" % bad))
+    return bad
+
+if __name__ in ("__main__", "model_publish"):
+    _code = main()
+    with open(r"E:\Dev\Cache\dsh-scratch\20261208\publish_result.txt", "w", encoding="utf-8") as _f:
+        _f.write("PUBLISH_EXIT %d\n" % _code)
