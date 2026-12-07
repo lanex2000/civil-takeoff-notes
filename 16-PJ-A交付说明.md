@@ -24,7 +24,7 @@
 
 - **2# 板筋: 16.08 t 为保守推定, 待 181 块闭合板实算复核**(按图面 168 条配筋文字分层推定; 若按 10.5 kg/㎡ 上限约 21.9 t)
 - **2# 板: 2D 逐片 264.67 m³ 与 3D 净方 226.3645 m³ 不是一个口径**; 逐片(乘楼层倍数 mult)是计算量, 3D 布尔扣梁后的净方才是构件量与造价口径, 两者差 38.31 m³ 即板梁重叠; 造价一律用净方
-- **1# 钢构: 模型 273.43 t 与图纸吨位表 361.099 t 差 87.67 t**; 差的不是错算, 是支撑系杆(55.581 t)、檩条墙梁(94.480 t)、节点板(15.549 t)这些次结构按线长记账、未建实体
+- **1# 钢构: 模型 273.43 t 与图纸吨位表 361.099 t 差 87.67 t**; 差 87.67 t = 图纸补差 72.12 t(支撑系杆与檩条未建部分) + 节点板 15.549 t(未验), 三层拆列见 data/ub1s-tonnage-layers.csv
 
 3# 池墙: 逐件 SCQ1 四段 24.7988 m³, 骨架 pool_wall 28.864 m³, 差 4.0652 m³ —— 等价 0.3×3.05×4.443 m 墙长, 为四段之外的折弯段与墙垛, 骨架内有量但无逐件记录, 记未验
 
@@ -47,4 +47,5 @@
 - 价: `data/cost-summary-4buildings.csv`、`data/fee-labor-audit.csv`、`data/ub2s-facade.csv`、`data/ub1s-steel-cost.csv`
 - 对账: `data/quantity-chain-audit.csv`、`data/ub2s-openings-v2.csv`、`data/ub1s-openings.csv`
 - 脚本: `tools/build_ub2s.py`、`tools/build_ub3s.py`、`tools/extract_*.py`; 建模件在 `产出/整栋/` 与 `产出/基础/`
+- PDF: 交付包不含 PDF, 由接收方自行转(源文件为 16-PJ-A交付说明.docx)
 - 说明: 正式册 `15-cost-takeoff.md`、本文件
