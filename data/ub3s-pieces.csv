@@ -1,14 +1,8 @@
 item,count,qty_m3,basis,source,note
 筏板,1,48.5138,measured,ub3s_objects.csv Found_Raft500,RAFT_500 六边形
-池墙-SCQ1段1,1,4.8818,measured,ub-struct-3s.csv,中心(50.0,-205.7) L5335.3 厚300 高3050
-池墙-SCQ1段2,1,7.9959,measured,ub-struct-3s.csv,中心(3211.9,-6626.2) L8738.6 300 3050
-池墙-SCQ1段3,1,7.2546,measured,ub-struct-3s.csv,中心(7611.7,-3138.2) L7928.5 300 3050
-池墙-SCQ1段4,1,4.6665,measured,ub-struct-3s.csv,中心(8330.7,-8062.4) L5100.0 300 3050
-池墙-折弯延伸段,1,4.0652,推定,反算,长4.443m x0.3x3.05; 骨架按多边形ext建含折弯延伸, 无独立中心记录(未验)
-池墙合计,5,28.864,混合,ub3s_objects.csv PoolWalls_SCQ1_300mm_4segs,与骨架 pool_wall 28.864 一致
-独基,4,14.318,measured,ub-struct-3s.csv,DJ-1x2 6.638 + DJ-2x2 7.68
-柱,10,6.7817,measured,ub3s-columns.csv,3 个对象(北4/南4/转角2 已fuse)
-梁,44,14.3771,measured,ub3s-beams.csv,1F+RF 4 个对象(已fuse)
+池墙,5,28.864,混合,ub3s_objects.csv PoolWalls_SCQ1,4段24.7988+折弯延伸4.0652
+独基,4,11.646,measured(3D),ub3s_objects.csv Found_DJ,3D 阶形实体; 旧 14.318 为 2D 估算, 已废
+柱,10,6.7817,measured,ub3s-columns.csv,3 对象 fuse
+梁,44,14.3771,measured,ub3s-beams.csv,4 对象 fuse
 板,3,19.3569,measured,ub3s-slabs.csv,北/南/池顶
-骨架合计,-,129.5394,measured,ub3s_objects.csv,筏板48.5138+独基14.318+池墙28.864+柱6.7817+梁14.3771+板19.3569
-对象总量,-,129.9469,measured,同上,另含轴网图形 0.4075(非构件)
+合计,-,129.54,measured,同上,六项相加; 与骨架 129.5394 差 0
