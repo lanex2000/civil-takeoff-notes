@@ -1,14 +1,14 @@
-beam,code,b_mm,h_mm,ends,ded_m2
-Beam1F_KL1_1,KL1(1),200,400,2,0.16
-Beam1F_KL1_2,KL1(1),200,400,2,0.16
-Beam1F_KL1_3,KL1(1),200,400,2,0.16
-Beam1F_KL2_A,KL2(2A),10900,400,2,8.72
-Beam1F_KL2_B,KL2(2A),10900,400,2,8.72
-Beam1F_L1_W,L1(1)_1F,200,400,2,0.16
-BeamRF_WKL1_1,WKL1(1),200,400,2,0.16
-BeamRF_WKL1_2,WKL1(1),200,400,2,0.16
-BeamRF_WKL3_3,WKL3(1),200,700,2,0.28
-BeamRF_WKL2_A,WKL2(2A),11200,630,2,14.11
-BeamRF_WKL2_B,WKL2(2A),11200,630,2,14.11
-BeamRF_L1_E,L1(1)_RF,200,400,2,0.16
-合计,-,-,-,24,47.06
+beam,code,b_mm,h_mm,ends,ded_m2,note
+Beam1F_KL1_1,KL1(1),200,400,2,0.16,梁端交接断面 b x h
+Beam1F_KL1_2,KL1(1),200,400,2,0.16,梁端交接断面 b x h
+Beam1F_KL1_3,KL1(1),200,400,2,0.16,梁端交接断面 b x h
+Beam1F_KL2_A,KL2(2A),200,400,2,0.16,梁端交接断面 b x h
+Beam1F_KL2_B,KL2(2A),200,400,2,0.16,梁端交接断面 b x h
+Beam1F_L1_W,L1(1)_1F,200,400,2,0.16,梁端交接断面 b x h
+BeamRF_WKL1_1,WKL1(1),200,400,2,0.16,梁端交接断面 b x h
+BeamRF_WKL1_2,WKL1(1),200,400,2,0.16,梁端交接断面 b x h
+BeamRF_WKL3_3,WKL3(1),200,700,2,0.28,梁端交接断面 b x h
+BeamRF_WKL2_A,WKL2(2A),200,630,2,0.25,梁端交接断面 b x h
+BeamRF_WKL2_B,WKL2(2A),200,630,2,0.25,梁端交接断面 b x h
+BeamRF_L1_E,L1(1)_RF,200,400,2,0.16,梁端交接断面 b x h
+合计,-,-,-,24,2.22,"原 47.06 系误扣(把整梁侧底模当梁头), 已作废"
