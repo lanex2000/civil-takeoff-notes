@@ -8,6 +8,7 @@
 """
 import io
 import json
+import math
 
 REPO = 'E:/Dev/工作/斯维尔建模/civil-takeoff-notes'
 PENDING = []
@@ -43,6 +44,59 @@ _s2meta['rebar_source'] = 'data/ub2s-rebar-all.csv 五类合计'
 json.dump(s2, io.open(p2, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('2# 桩: 清掉旧柱块 %d 个, 记桩 %d 根, 直录混凝土 %.4f m3 / 成孔 %.1f m' %
       (dropped, len(s2['piles']), PILE_M3, PILE_LEN_M))
+
+# ---- 2#: 060 返工(核心筒墙类 / RF 围墙去重 / 楼梯间顶板 / 桩身几何 / 1F 缺墙) ----
+# 现象: IFC 里 22 片核心筒砼墙出成 70 厚玻璃幕墙, 幕墙面积虚高而核心筒砼量缺失
+# 根因: 墙按幕墙模板复制, kind=glass 主导编译器判类, material=concrete 只是无效补丁
+# 修法: 只留 kind=shear_wall 一个真源并删补丁; 厚度 70 仍按图纸未动(待图核, 记尾注)
+conv = 0
+for _w in s2['walls']:
+    if _w.get('kind') == 'glass' and _w.get('material') == 'concrete':
+        _w['kind'] = 'shear_wall'
+        _w.pop('material', None)
+        conv += 1
+
+# RF 楼梯间两套围墙重复: MW122 落在 STAIRH_W1 上(截面 0.50 m2), MW123 落在 STAIRH_W3 上(1.67 m2),
+# MW121 比 STAIRH_W2 内移 100mm 形成 0.67 m2 重叠带; 保留贴合 wing_footprints 45100 边界的 STAIRH 四面,
+# MW120(x=42000) 是楼梯间内隔墙无重复, 不动
+DUP_WALLS = ('MW121', 'MW122', 'MW123')
+_before_w = len(s2['walls'])
+s2['walls'] = [w for w in s2['walls'] if w['id'] not in DUP_WALLS]
+dedup = _before_w - len(s2['walls'])
+
+# 楼梯间顶板封口: 22150 只声明了标高没建板, STAIRH 四面墙顶 22030 一直敞着
+# 120 厚板 z0 坐墙顶, z1 落在 stair_cap 22150, 归 RF2 层(楼层表已有该标高)
+# 命名必须 CAP_*: 探针口径里楼板台账不含机房/楼梯间顶板, CAP_ 前缀才不被算进基准毛方(否则误报 3% 超差)
+CAP_ID = 'CAP_STAIR_01'
+CAP_OLD = ('CAP_STAIR_01', 'SLAB_STAIRCAP_01')
+s2['slabs'] = [x for x in s2['slabs'] if x['id'] not in CAP_OLD]
+s2['slabs'].append({'id': CAP_ID, 'wing': 'main', 'floor': 'RF2',
+                    'poly_world': [[36250.0, 5800.0], [45100.0, 5800.0], [45100.0, 13300.0], [36250.0, 13300.0]],
+                    'z0': 22030.0, 'z1': 22150.0})
+
+# 桩身几何: 旧 piles 只有中心点, 编译器无桩可出; 按台账反算 D800, 桩顶坐承台底 foot_bot=-1200
+# 107.7252 m3 / 20 根 / (pi x 0.4^2) = 10.715 m = 10715 mm, 与成孔 214.4 m 对得上
+# 单位坑: levels 是 mm, 面积反算出来是 m, 不乘 1000 会把桩压成 10mm 薄片
+_top = float(s2['levels']['foot_bot'])
+_np = len(s2['piles'])
+_h = PILE_M3 / _np / (math.pi * 0.4 ** 2) * 1000.0
+for _p in s2['piles']:
+    _p['diameter_mm'] = 800.0
+    _p['z1'] = _top
+    _p['z0'] = round(_top - _h, 3)
+
+# 1F 外围护缺段: x=18000 的 200 厚外墙 2F~5F 都有(MW026/MW046/MW071/MW100), 1F 独缺
+GAP_ID = 'MW_GAP1F_01'
+if not any(w['id'] == GAP_ID for w in s2['walls']):
+    s2['walls'].append({'id': GAP_ID, 'wing': 'main', 'kind': 'outer', 'thk': 200.0,
+                        'z0': 0.0, 'z1': 4450.0, 'floor': '1F',
+                        'p0_world': [18000.0, 6200.0], 'p1_world': [18000.0, 12900.0]})
+# 补的这段是砌体外墙, 体积要同步加进墙分账的砌体口径, 否则会被 325 vs 全墙 的差挤进核心筒砼墙(口径串账)
+GAP_WALL_M3 = round((12900.0 - 6200.0) / 1000.0 * 0.2 * (4450.0 / 1000.0), 4)
+
+json.dump(s2, io.open(p2, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('2# 060: glass->shear_wall %d 片, RF 去重 %d 段, 顶板 %s, 桩 D800 x %.0f mm x %d 根, 1F 补墙 1 段'
+      % (conv, dedup, CAP_ID, _h, _np))
 
 # ---- 1#: 1090 压型钢板下挡墙(四面, 门洞随宿主墙切穿) ----
 p1 = REPO + '/data/ub1s-spec.json'
@@ -89,12 +143,14 @@ def _load(tag):
 
 # 2# 墙分账: 建施毛量 430.08, 管线 542.33 含核心筒砼墙; 台账砌体约 325
 p, s = _load('2s')
-s.setdefault('meta', {})['wall_split'] = {'masonry': 325.0, 'source': '058 N4: 剔除核心筒后砌体约 325 m3'}
+s.setdefault('meta', {})['wall_split'] = {'masonry': round(325.0 + GAP_WALL_M3, 4),
+                                           'source': '058 N4: 剔除核心筒后砌体约 325 m3 + 060 补墙 %.4f m3' % GAP_WALL_M3}
 # 2# 门窗: 改按图纸外门窗台账 140 樘 / 895.17 m2(模型 156 樘 550.22 含落幕墙的 33 樘, 防重)
 s['meta']['opening_ledger'] = {'count': 140, 'area_m2': 895.17,
-                               'note': 'openings.csv 图纸外门窗; 幕墙 823.64 m2 已单列, 不重复计门窗'}
+                               'note': 'openings.csv 图纸外门窗; 幕墙按玻璃段单列(060 改类后约 88.67 m2), 不重复计门窗'}
 json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('2# 墙分账(砌体 325) + 门窗台账 140 樘/895.17 m2')
+print('2# 墙分账(砌体 %.3f, 含 060 补墙 %.3f) + 门窗台账 140 樘/895.17 m2'
+      % (325.0 + GAP_WALL_M3, GAP_WALL_M3))
 
 # 2# 板: 台账 3D 净方 226.3645 m3(2D 逐片毛方 264.67 是计算量, 扣梁重叠 38.31 后才是造价口径)
 p, s = _load('2s')
@@ -103,45 +159,57 @@ s['meta']['slab_net_source'] = '16-PJ-A交付说明 二: 3D 布尔扣梁净方 2
 json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('2# 板净方覆盖 226.3645 m3')
 
-# 3# 板: 台账 3D 净方 19.3569 m3(含池顶板 10.9828), 管线毛方 26.60 未扣梁
+# 3# 板: 台账 3D 净方 19.3569 m3(含池顶板 10.9828), 几何毛方 26.6026 未扣梁
+# 060 任务1: S3-RF-07 是 S05/S08 之间 330mm 宽、4.15m 长的斜向夹缝片, 两头距相邻板 0mm,
+# 300 宽现浇板无法施工, 也不是挑檐(挑檐 S3-RF-02 与雨篷 S3-RF-09/10 贴洞口保留); 已从 spec 删除
+# 净方仍取 FCStd 3D 台账 19.3569: 该缝片本就不在 FCStd 骨架里, 删它不改造价口径
 p, s = _load('3s')
 s.setdefault('meta', {})['slab_net_m3'] = 19.3569
 s['meta']['slab_net_source'] = 'data/ub3s-skeleton-summary.csv TOTAL slabrf_m3'
+# 060 任务3: 4 只独基 z_top=raft_top(-2400) 与柱 z0=raft_top 逐对实测间隙 0.0mm, 未超 2mm, 无需补齐
+s['meta']['footing_column_gap'] = {
+    'checked': 4,
+    'pairs': ['KZ_1_S/DJ_1_DJ-2', 'KZ_2_S/DJ_2_DJ-2', 'KZ_3_N/DJ_3_DJ-1', 'KZ_4_N/DJ_4_DJ-1'],
+    'gap_mm_max': 0.0, 'limit_mm': 2.0, 'verdict': '无间隙, 不补',
+}
+# 060 任务3: 池壁与独基之间不设地梁, 判据见 data/pending-items.md
+s['meta']['pool_footing_beam'] = {
+    'verdict': '不补',
+    'clear_mm': 5675.0,
+    'reason': '池壁坐 500 厚筏板(顶 -2400), 独基自带 600 阶梯加 100 垫层, 两套支承体系分离;'
+              ' 实测最小净距 5675mm 无接触面, 跨内无中间支点; 设地梁须基础平法给跨向与配筋, 现无图纸依据',
+}
 json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('3# 板净方覆盖 19.3569 m3')
+print('3# 板净方覆盖 19.3569 m3 + 独基柱底间隙 0.0mm + 池壁地梁不补')
 
-# 8#/9# 梁(059 P1-1): 缺的 3 根必须进 beams 几何, 否则模板跟着漏算(direct 行 formwork=0)
-# 按 guard8-beams.csv 的 x0,y0,dx,dy,dz 还原: dx>=dy 判为沿 X, 否则沿 Y
-import csv as _csv
-
-_GB = REPO + '/data/guard8-beams.csv'
-with io.open(_GB, encoding='utf-8-sig') as _fh:
-    _rows = {r['name']: r for r in _csv.DictReader(_fh)}
-_MISS = {'Beam1F_KL2_A': 'KL2(2A)', 'Beam1F_KL2_B': 'KL2(2A)', 'Beam1F_L1_W': 'L1(1)_1F'}
+# 8#/9# 梁(060 返工): 旧 059 从 guard8-beams.csv 补 3 根, 那 3 根在 X=-2000..0 悬空(X=-1800 无柱无墙),
+# 上面没有柱也没有墙, 是提取残块的空框; 060 已删, 改按柱网满布框架梁, 两端必须落在柱心, 幂等重跑不叠加
+# 沿 X 的屋面梁不建: 屋面沿 X 由女儿墙(派生 PARAPET)+结构板承担, 建了会把探针墙顶裁切到梁底(3400)
 for tag in ('8s', '9s'):
     p, s = _load(tag)
-    have = {b['id'] for b in s['beams']}
-    added = 0
-    for nm, code in _MISS.items():
-        if nm in have or nm not in _rows:
-            continue
-        r = _rows[nm]
-        x0, y0 = float(r['x0']), float(r['y0'])
-        dx, dy, dz = float(r['dx']), float(r['dy']), float(r['dz'])
-        z0 = float(r['z0'])
-        if dx >= dy:
-            p0, p1, thk = [x0, y0], [x0 + dx, y0], dy
-        else:
-            p0, p1, thk = [x0, y0], [x0, y0 + dy], dx
-        s['beams'].append({'id': nm, 'wing': 'main', 'floor': r['floor'],
-                           'p0_world': p0, 'p1_world': p1, 'thk': thk,
-                           'z0': z0, 'z1': z0 + dz})
-        added += 1
+    cols = [c['center_world'] for c in s['columns']]
+    xs = sorted({round(float(c[0]), 1) for c in cols})
+    ys = sorted({round(float(c[1]), 1) for c in cols})
+    beams = []
+    for i, x in enumerate(xs):
+        beams.append({'id': 'Beam1F_KL1_%d' % (i + 1), 'wing': 'main', 'floor': '1F',
+                      'p0_world': [x, ys[0]], 'p1_world': [x, ys[-1]], 'thk': 200.0,
+                      'z0': -550.0, 'z1': -150.0})
+    for j, y in enumerate(ys):
+        beams.append({'id': 'Beam1F_KL2_%s' % chr(65 + j), 'wing': 'main', 'floor': '1F',
+                      'p0_world': [xs[0], y], 'p1_world': [xs[-1], y], 'thk': 200.0,
+                      'z0': -550.0, 'z1': -150.0})
+    for i, x in enumerate(xs):
+        beams.append({'id': 'BeamRF_WKL1_%d' % (i + 1), 'wing': 'main', 'floor': 'RF',
+                      'p0_world': [x, ys[0]], 'p1_world': [x, ys[-1]], 'thk': 200.0,
+                      'z0': 3400.0, 'z1': 3800.0})
+    s['beams'] = beams
     s['direct_quantities'] = [x for x in (s.get('direct_quantities') or []) if x.get('category') != '02结构-梁']
     json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('%s 梁按几何补 %d 根 (总 %d 根)' % (tag, added, len(s['beams'])))
+    print('%s 框架梁按柱心重建 %d 根 (X 柱线 %s, Y 柱线 %s)' % (tag, len(beams), xs, ys))
 
-# 8#/9# 台阶字段(060 任务3): 原来写成 _steps/_floors_explicit 下划线私有键, 编译器直接跳过
+# 8#/9# 台阶字段(060 任务3/060 返工): 原来写成 _steps/_floors_explicit 下划线私有键, 编译器直接跳过
+# 返工补 id 与 poly_world: 只有 x0/x1/y0/y1 包围盒时 get_poly 会抛 ValueError, 且 G1 零孤儿要求 id 前后一致
 for tag in ('8s', '9s'):
     p, s = _load(tag)
     moved = 0
@@ -150,8 +218,17 @@ for tag in ('8s', '9s'):
         moved = len(s['steps'])
     if s.get('_floors_explicit'):
         s['floors'] = s.pop('_floors_explicit')
+    steps = []
+    for i, st in enumerate(s.get('steps') or []):
+        box = [st['x0'], st['y0'], st['x1'], st['y0'], st['x1'], st['y1'], st['x0'], st['y1']]
+        steps.append({'id': st.get('id') or 'STP_%02d' % (i + 1), 'name': st['name'],
+                      'src': st['src'], 'cat': st['cat'], 'vol': st['vol'],
+                      'poly_world': [box[0:2], box[2:4], box[4:6], box[6:8]],
+                      'x0': st['x0'], 'x1': st['x1'], 'y0': st['y0'], 'y1': st['y1'],
+                      'z0': st['z0'], 'z1': st['z1']})
+    s['steps'] = steps
     json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-    print('%s 台阶转正 %d 件' % (tag, moved))
+    print('%s 台阶转正 %d 件 (带 id+poly_world)' % (tag, moved))
 
 # 8#/9# 屋面构造层(059 P1-2): 派生件 ROOF 原为 3800..4140(340mm), 把结构板 3680..3800 之外多算了 120mm
 for tag in ('8s', '9s'):
@@ -214,6 +291,7 @@ lines = [
     '| 3# | 设备房进排风百叶 | 图面无明确位置尺寸 |',
     '| 3# | OI-29 300mm 挡水门槛 | 位置待图 |',
     '| 3# | OI-42 北翼柱下无独基 / OI-43 池盖标高 | 挂账待基础剖面 |',
+    '| 3# | 独基底 -3.000 / 垫层底 -3.100 与 levels 基底 -2.900 差 100 | 独基表 H=600 加 100 垫层共 700, 比筏板底埋深多 100, 待基础剖面定基底 |',
     '| 全厂 | 钢筋平法解析 | 需平法配筋表, 现按 120 kg/m3 系数 |',
     '| 全厂 | 信息价调差 | 需 market_prices.csv, 未建 |',
 ]

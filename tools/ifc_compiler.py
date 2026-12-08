@@ -85,6 +85,9 @@ def make_style(f, name: str, rgb, transparency: float = 0.0):
 def _solid_volume(item) -> float:
     """从 IfcExtrudedAreaSolid 自身反算体积(轮廓多边形面积 × 挤出高), 不另算一套几何"""
     prof = item.SweptArea
+    # 圆柱桩(IfcCircleProfileDef)没有 OuterCurve, 按 pi*r^2 反算, 别硬套多边形分支
+    if prof.is_a("IfcCircleProfileDef"):
+        return math.pi * float(prof.Radius) ** 2 * float(item.Depth) / 1e9
     ext = [(float(p.Coordinates[0]), float(p.Coordinates[1])) for p in prof.OuterCurve.Points]
     holes = []
     if prof.is_a("IfcArbitraryProfileDefWithVoids"):
@@ -125,6 +128,26 @@ def make_extruded_items(f, poly, z0: float, z1: float, style=None):
             f.createIfcStyledItem(solid, [style], None)
         items.append(solid)
     return items
+
+
+def make_cylinder_item(f, cx: float, cy: float, diameter_mm: float, z0: float, z1: float, style=None):
+    """Create one IfcExtrudedAreaSolid with IfcCircleProfileDef (060 桩身).
+
+    为什么不用 make_extruded_items: 多边形硬凑圆会把 D800 桩画成折线柱且截面积偏小,
+    真圆轮廓既省顶点, IfcOpenShell/FreeCAD 也都认得出是圆柱
+    """
+    dz = z1 - z0
+    if dz <= 0.5 or diameter_mm <= 0.0:
+        return []
+    dir_z = f.createIfcDirection((0.0, 0.0, 1.0))
+    dir_x = f.createIfcDirection((1.0, 0.0, 0.0))
+    pos = f.createIfcAxis2Placement3D(f.createIfcCartesianPoint((0.0, 0.0, float(z0))), dir_z, dir_x)
+    prof_pos = f.createIfcAxis2Placement2D(f.createIfcCartesianPoint((float(cx), float(cy))), None)
+    prof = f.createIfcCircleProfileDef("AREA", None, prof_pos, float(diameter_mm) / 2.0)
+    solid = f.createIfcExtrudedAreaSolid(prof, pos, dir_z, float(dz))
+    if style is not None:
+        f.createIfcStyledItem(solid, [style], None)
+    return [solid]
 
 
 def _items_volume(items) -> float:
@@ -297,7 +320,8 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
     MAT_GLASS = f.createIfcMaterial("Glass70钢化玻璃")
     # IfcWall 默认砌块(女儿墙也走这条), 玻璃幕墙与池墙由调用点显式覆盖
     CLASS_MATERIAL = {"IfcFooting": MAT_CONCRETE, "IfcColumn": MAT_CONCRETE, "IfcBeam": MAT_CONCRETE,
-                      "IfcSlab": MAT_CONCRETE, "IfcStair": MAT_CONCRETE, "IfcWall": MAT_MASONRY,
+                      "IfcSlab": MAT_CONCRETE, "IfcStair": MAT_CONCRETE, "IfcPile": MAT_CONCRETE,
+                      "IfcWall": MAT_MASONRY,
                       "IfcDoor": MAT_MASONRY, "IfcWindow": MAT_GLASS}
     mat_counts = {}
     qto_pending = []
@@ -350,6 +374,8 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
             el = f.createIfcWall(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, predefined or "SOLIDWALL")
         elif ifc_cls == "IfcStair":
             el = f.createIfcStair(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, "STRAIGHT_RUN_STAIR")
+        elif ifc_cls == "IfcPile":
+            el = f.createIfcPile(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, predefined or "BORED")
         elif ifc_cls == "IfcCurtainWall":
             el = f.createIfcCurtainWall(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, "USERDEFINED")
         elif ifc_cls == "IfcCovering":
@@ -383,6 +409,15 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
     for it in resolved["cushions"]:
         add_element("IfcFooting", storey_for({"id": it["id"], "z0": it["z0"]}), it["id"], f"垫层_{it['id']}", make_extruded_items(f, it["poly"], it["z0"], it["z1"], styles["cushion"]), "USERDEFINED", group="CUSHION")
 
+    # 1b. Piles (060): 桩身由 spec.piles 的 center_world + diameter_mm + z0/z1 直出
+    # 桩不进 spatial_core 的 resolved(探针只查落地柱/墙与屋面), 免得把桩当悬空构件误报
+    for it in spec.get("piles") or []:
+        _px, _py = float(it["center_world"][0]), float(it["center_world"][1])
+        _p_items = make_cylinder_item(f, _px, _py, float(it["diameter_mm"]),
+                                      float(it["z0"]), float(it["z1"]), styles["foundation"])
+        add_element("IfcPile", storey_for({"id": it["id"], "z0": it["z0"]}), it["id"],
+                    f"桩_{it['id']}", _p_items, "BORED", group="PILE")
+
     # 2. Columns & Pool Shear Walls
     for it in resolved["columns"]:
         add_element("IfcColumn", storey_for({"id": it["id"], "z0": it["z0"]}), it["id"], f"柱_{it['id']}", make_extruded_items(f, it["poly"], it["z0"], it["z1"], styles["structure"]))
@@ -400,16 +435,18 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
     # 4. Walls + Native IFC4 IfcOpeningElement Voids + IfcDoor / IfcWindow Fills!
     ifc_wall_by_id = {}
     for it in resolved["walls"]:
-        w_style = styles["window"] if it.get("kind") == "glass" else styles["wall"]
+        # 判类只看 kind 一个真源(060): 核心筒/楼梯间砼墙 kind=shear_wall 出灰色 IfcWall,
+        # 幕墙 kind=glass 出 IfcCurtainWall; material 只留给个别外墙自报材质, 不再兼职判类
+        _wk = it.get("kind")
         w_sk = storey_for(it)
-        if it.get("kind") == "glass":
-            w_mat = MAT_GLASS
-        elif (it.get("raw") or {}).get("material") == "concrete":
-            w_mat = MAT_CONCRETE  # 核心筒/楼梯间砼墙, spec 自动推断标注(待图核)
+        if _wk == "glass":
+            w_style, w_cls, w_pd, w_mat = styles["window"], "IfcCurtainWall", "USERDEFINED", MAT_GLASS
+        elif _wk == "shear_wall":
+            w_style, w_cls, w_pd, w_mat = styles["structure"], "IfcWall", "SOLIDWALL", MAT_CONCRETE
         else:
-            w_mat = MAT_MASONRY
-        w_cls = "IfcCurtainWall" if it.get("kind") == "glass" else "IfcWall"
-        w_pd = "USERDEFINED" if it.get("kind") == "glass" else ("PARTITIONING" if it["kind"] == "inner" else "SOLIDWALL")
+            w_style, w_cls = styles["wall"], "IfcWall"
+            w_pd = "PARTITIONING" if _wk == "inner" else "SOLIDWALL"
+            w_mat = MAT_CONCRETE if (it.get("raw") or {}).get("material") == "concrete" else MAT_MASONRY
         w_el = add_element(w_cls, w_sk, it["id"], f"墙_{it['id']}", make_extruded_items(f, it["poly"], it["z0"], it["z1"], w_style), w_pd, material=w_mat)
         if w_el:
             ifc_wall_by_id[it["id"]] = (w_el, it, w_sk)

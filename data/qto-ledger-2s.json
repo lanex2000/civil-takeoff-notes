@@ -6576,297 +6576,306 @@
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.2484,
-   "formwork_m2": 2.0698,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.2411,
+   "formwork_m2": 2.0093,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_2F_02",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 43.2682,
-   "formwork_m2": 360.5683,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 42.0041,
+   "formwork_m2": 350.0342,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_2F_03",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.1755,
-   "formwork_m2": 1.4625,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.1704,
+   "formwork_m2": 1.4198,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_2F_04",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_2F_05",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_2F_06",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.2484,
-   "formwork_m2": 2.0698,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.2411,
+   "formwork_m2": 2.0093,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_2F_07",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_2F_08",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_2F_09",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.4249,
-   "formwork_m2": 3.5409,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.4125,
+   "formwork_m2": 3.4374,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_3F_01",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 21.4039,
-   "formwork_m2": 152.8851,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 20.7786,
+   "formwork_m2": 148.4185,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_3F_02",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 21.3962,
-   "formwork_m2": 178.302,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 20.7711,
+   "formwork_m2": 173.0929,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_3F_03",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_3F_04",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_3F_05",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_3F_06",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_4F_01",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 21.4039,
-   "formwork_m2": 152.8851,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 20.7786,
+   "formwork_m2": 148.4185,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_4F_02",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 21.4266,
-   "formwork_m2": 178.5544,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 20.8006,
+   "formwork_m2": 173.3379,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_4F_03",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_4F_04",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_4F_05",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_4F_06",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_4F_07",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_5F_01",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 21.4039,
-   "formwork_m2": 152.8851,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 20.7786,
+   "formwork_m2": 148.4185,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_5F_02",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 21.4266,
-   "formwork_m2": 178.5544,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 20.8006,
+   "formwork_m2": 173.3379,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_5F_03",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_5F_04",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_5F_05",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_5F_06",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_5F_07",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.0801,
-   "formwork_m2": 0.6671,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.0777,
+   "formwork_m2": 0.6476,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_RF_01",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 21.3861,
-   "formwork_m2": 152.7579,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 20.7613,
+   "formwork_m2": 148.2951,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_RF_02",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 23.8799,
-   "formwork_m2": 198.9999,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 23.1823,
+   "formwork_m2": 193.186,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_RF2_01",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.157,
-   "formwork_m2": 1.3086,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 0.1524,
+   "formwork_m2": 1.2704,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "slabs/SLAB_RF2_02",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 6.674,
-   "formwork_m2": 55.617,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/264.6660 缩放 x0.8553"
+   "net_qty": 6.4791,
+   "formwork_m2": 53.9921,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
+  },
+  {
+   "element_id": "slabs/CAP_STAIR_01",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 6.6133,
+   "formwork_m2": 55.1109,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 226.3645/272.6310 缩放 x0.8303"
   },
   {
    "element_id": "roof_buildups/ROOF",
@@ -7701,18 +7710,18 @@
    "category": "03围护-墙",
    "material_grade": "砌体",
    "unit": "m3",
-   "net_qty": 325.0,
+   "net_qty": 330.963,
    "formwork_m2": 0.0,
-   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 542.3318 m3 (逐段毛量 696.6578 会重复计重叠段) | 砌体墙不支模板, formwork 记 0 | 砌体部分 x0.5993 (台账 砌体 325.00 / 全墙 542.33)"
+   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 577.6998 m3 (逐段毛量 687.6759 会重复计重叠段) | 砌体墙不支模板, formwork 记 0 | 砌体部分 x0.5729 (台账 砌体 330.96 / 全墙 577.70)"
   },
   {
    "element_id": "walls/core",
    "category": "02结构-核心筒墙",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 217.3318,
-   "formwork_m2": 2173.318,
-   "formula_trace": "核心筒砼墙 = 全墙 542.33 - 台账砌体 325.00 (058 分账)"
+   "net_qty": 246.7368,
+   "formwork_m2": 2467.368,
+   "formula_trace": "核心筒砼墙 = 全墙 577.70 - 台账砌体 330.96 (058 分账)"
   },
   {
    "element_id": "measure/ultra_梁",
@@ -7728,9 +7737,9 @@
    "category": "11措施-支模超高·板",
    "material_grade": "",
    "unit": "m2",
-   "net_qty": 372.3797,
+   "net_qty": 361.5004,
    "formwork_m2": 0.0,
-   "formula_trace": "支撑高度 4330mm 超 3.6m, 取 1 档; 模板面积 372.38 m2"
+   "formula_trace": "支撑高度 4330mm 超 3.6m, 取 1 档; 模板面积 361.50 m2"
   },
   {
    "element_id": "measure/ultra_柱",
@@ -7764,9 +7773,9 @@
    "category": "05装饰-幕墙",
    "material_grade": "",
    "unit": "m2",
-   "net_qty": 823.635,
+   "net_qty": 88.67,
    "formwork_m2": 0.0,
-   "formula_trace": "玻璃幕墙: 33 段, 周长×高"
+   "formula_trace": "玻璃幕墙: 11 段, 周长×高"
   },
   {
    "element_id": "finish/roof_wp",
@@ -7804,17 +7813,17 @@
   "02结构-柱": 88.7425,
   "02结构-梁": 288.3321,
   "02结构-板": 226.3645,
-  "03围护-墙": 325.0,
+  "03围护-墙": 330.963,
   "04屋面-构造": 89.2918,
   "04屋面-女儿墙": 24.2729,
   "06内部-地坪": 59.2061,
   "07室外-散水": 8.1741,
   "07室外-踏步": 32.596,
-  "02结构-核心筒墙": 217.3318,
+  "02结构-核心筒墙": 246.7368,
   "01基础-灌注桩": 107.7252
  },
- "concrete_total_m3": 1180.457,
- "masonry_total_m3": 325.0,
+ "concrete_total_m3": 1209.862,
+ "masonry_total_m3": 330.963,
  "openings": 156,
  "opening_area_m2": 550.225,
  "probe_takeoff": {
@@ -7824,9 +7833,9 @@
   "columns_m3": 88.7425,
   "pool_walls_m3": 0.0,
   "beams_net_m3": 279.4465,
-  "slabs_net_m3": 227.2136,
-  "walls_net_m3": 542.3318,
-  "curtain_glass_m3": 47.1488,
+  "slabs_net_m3": 234.7778,
+  "walls_net_m3": 577.6998,
+  "curtain_glass_m3": 2.9309,
   "roof_buildups_m3": 89.2918,
   "parapets_m3": 24.2729,
   "floors_m3": 59.2061,

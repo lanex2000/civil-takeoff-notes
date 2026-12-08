@@ -5,13 +5,13 @@
    "ok": true,
    "messages": [],
    "data": {
-    "spec_entities": 36,
+    "spec_entities": 55,
     "spec_doors": 2,
-    "spec_windows": 0,
+    "spec_windows": 12,
     "spec_door_window": 0,
-    "openings_total": 2,
-    "covered": 53,
-    "mapped_categories": 16
+    "openings_total": 14,
+    "covered": 73,
+    "mapped_categories": 18
    }
   },
   {
@@ -19,7 +19,7 @@
    "ok": true,
    "messages": [],
    "data": {
-    "checked": 21,
+    "checked": 23,
     "worst_gap_pct": 0.0
    }
   },
@@ -27,13 +27,13 @@
    "name": "G3 指标护栏",
    "ok": true,
    "messages": [
-    "单方造价 1869.53 元/m2 对定稿 1433.93 偏差 30.4% (>30%)",
+    "单方造价 2074.66 元/m2 对定稿 1433.93 偏差 44.7% (>30%)",
     "假定/缺价项 6 类: 钢筋,屋面保温,木质门,主材信息价调差,支模超高,木质内门"
    ],
    "data": {
-    "per_m2": 1869.53,
+    "per_m2": 2074.66,
     "baseline_per_m2": 1433.93,
-    "drift_pct": 30.38
+    "drift_pct": 44.68
    }
   },
   {
@@ -52,11 +52,11 @@
  "reconcile": [
   {
    "name": "含税合计",
-   "pipeline": 91382.81,
+   "pipeline": 101409.45,
    "baseline": 70090.71,
    "reason": "定稿-3 仅有总额, 分项未拆; 本管线全口径含围护/屋面/地坪/保温"
   }
  ],
- "total_incl_tax": 91382.81,
+ "total_incl_tax": 101409.45,
  "xlsx": "deliverables/cost/8#门卫室-清单组价.xlsx"
 }
