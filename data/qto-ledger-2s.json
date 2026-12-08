@@ -542,6 +542,186 @@
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
+   "element_id": "columns/PILE_F01",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F02",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F03",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F04",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F05",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F06",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F07",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F08",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F09",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F10",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F11",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F12",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F13",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F14",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F15",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F16",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F17",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F18",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F19",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/PILE_F20",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.064,
+   "formwork_m2": 0.64,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
    "element_id": "beams/BM0001",
    "category": "02结构-梁",
    "material_grade": "C30",
@@ -9368,7 +9548,7 @@
  "summary_m3": {
   "01基础-独基": 33.534,
   "01基础-垫层": 4.886,
-  "02结构-柱": 88.7425,
+  "02结构-柱": 90.0225,
   "02结构-梁": 288.3321,
   "02结构-板": 264.6662,
   "03围护-墙": 696.658,
@@ -9378,7 +9558,7 @@
   "07室外-散水": 8.1741,
   "07室外-踏步": 32.596
  },
- "concrete_total_m3": 893.7017,
+ "concrete_total_m3": 894.9817,
  "masonry_total_m3": 696.658,
  "openings": 156,
  "opening_area_m2": 550.225,
@@ -9386,7 +9566,7 @@
   "raft_m3": 0.0,
   "footings_m3": 33.534,
   "cushions_m3": 4.886,
-  "columns_m3": 88.7425,
+  "columns_m3": 90.0225,
   "pool_walls_m3": 0.0,
   "beams_net_m3": 279.4465,
   "slabs_net_m3": 227.2136,
@@ -9399,5 +9579,5 @@
   "steps_m3": 32.5976,
   "openings_count": 156
  },
- "probe_verdict": "PASS"
+ "probe_verdict": "FAIL"
 }
