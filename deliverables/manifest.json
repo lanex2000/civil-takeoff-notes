@@ -41,6 +41,70 @@
    "read_with": "ezdxf / LibreCAD",
    "sha256": "b33b80aae1b65e90fe5a6c780728f1394625af9054dcffbee201975f9c767bc9",
    "desc": "卓达结构(板厚 130mm 依据)"
+  },
+  {
+   "path": "deliverables/ifc/8#门卫室-整栋.ifc",
+   "bytes": 72338,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "3c21cdd7c34e82209de914d92dbbceb18fe3264796eecf0cd74e9a327e1d9772",
+   "desc": "8#门卫室-整栋.ifc"
+  },
+  {
+   "path": "deliverables/ifc/8#门卫室-整栋.自核.txt",
+   "bytes": 1803,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "44f416d000e8aa3b04bd1012f1e1f531c8cd1969ad813924f5b118a62a4e8694",
+   "desc": "8#门卫室-整栋.自核.txt"
+  },
+  {
+   "path": "deliverables/glb/8#门卫室-整栋.glb",
+   "bytes": 50624,
+   "format": "glTF-Binary",
+   "read_with": "任意 glTF 查看器",
+   "sha256": "787eaf077f40fd4fd39496aa53dad2f36109d4de4def1821de4de5a426bbd50d",
+   "desc": "8#门卫室-整栋.glb"
+  },
+  {
+   "path": "deliverables/qa_png/ub8s_01_foundation.png",
+   "bytes": 64286,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "c37352756188bcd292550ac7e6fcd95d588b0d600be65ff9a5558f041a7db7ee",
+   "desc": "ub8s_01_foundation.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub8s_02_plan_openings.png",
+   "bytes": 50518,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "502ba5f88d0e69c0b1dab6c8126f96e5ad699fa927a38d9a96ee549c39197ebd",
+   "desc": "ub8s_02_plan_openings.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub8s_03_roof_apron.png",
+   "bytes": 71636,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "ceb1db4040d1e8cbdfd234d7c7bf1c78e61eb10dc5fc888fb7659f8020525044",
+   "desc": "ub8s_03_roof_apron.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub8s_04_axon3d.png",
+   "bytes": 245931,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "51a2a8100f239a94a31edb0e6af0ac4bc6a167c28da2c73b53dfda564e596ec5",
+   "desc": "ub8s_04_axon3d.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub8s_05_axon_full.png",
+   "bytes": 330202,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "cfd88c4793712c557fb650e82cd3be63fe2941175bcb1f96a3124a64196597b0",
+   "desc": "ub8s_05_axon_full.png"
   }
  ],
  "decoded_tables": {

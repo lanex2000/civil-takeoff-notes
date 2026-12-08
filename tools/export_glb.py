@@ -29,15 +29,15 @@ PALETTE = {
     "IfcDoor": ((150, 105, 70, 255), "门木色"),
     "IfcRoof": ((110, 130, 160, 255), "屋面蓝灰"),
     "IfcCovering": ((200, 190, 170, 255), "饰面米色"),
+    "IfcMember": ((47, 74, 107, 255), "铝合金龙骨深蓝"),
+    "IfcCurtainWall": ((120, 170, 220, 110), "玻璃幕墙半透明"),
 }
 DEFAULT = ((170, 170, 170, 255), "其它灰")
 
 
 def color_of(product):
-    for cls in product.is_a():
-        if cls in PALETTE:
-            return PALETTE[cls]
-    return DEFAULT
+    # ifcopenshell 0.9 的 is_a() 无参返回字符串; 逐字符遍历是坑, 直接查表
+    return PALETTE.get(product.is_a(), DEFAULT)
 
 
 def main():
