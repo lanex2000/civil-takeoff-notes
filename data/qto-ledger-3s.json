@@ -1,0 +1,985 @@
+{
+ "spec": "ub3s-spec.json",
+ "rows": [
+  {
+   "element_id": "raft/RAFT_500",
+   "category": "01基础-筏板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 48.5137,
+   "formwork_m2": 97.0274,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "footings/DJ_1_DJ-2",
+   "category": "01基础-独基",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 3.12,
+   "formwork_m2": 6.72,
+   "formula_trace": "阶形独基: 逐阶面积×阶高; 模板按外周长×总高"
+  },
+  {
+   "element_id": "footings/DJ_2_DJ-2",
+   "category": "01基础-独基",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 3.12,
+   "formwork_m2": 6.72,
+   "formula_trace": "阶形独基: 逐阶面积×阶高; 模板按外周长×总高"
+  },
+  {
+   "element_id": "footings/DJ_3_DJ-1",
+   "category": "01基础-独基",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 2.703,
+   "formwork_m2": 6.24,
+   "formula_trace": "阶形独基: 逐阶面积×阶高; 模板按外周长×总高"
+  },
+  {
+   "element_id": "footings/DJ_4_DJ-1",
+   "category": "01基础-独基",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 2.703,
+   "formwork_m2": 6.24,
+   "formula_trace": "阶形独基: 逐阶面积×阶高; 模板按外周长×总高"
+  },
+  {
+   "element_id": "cushions/RAFT_500_Cushion",
+   "category": "01基础-垫层",
+   "material_grade": "C15",
+   "unit": "m3",
+   "net_qty": 10.1292,
+   "formwork_m2": 0.0,
+   "formula_trace": "垫层: 面积×厚, 模板随基础外扩已含"
+  },
+  {
+   "element_id": "cushions/DJ_1_DJ-2_Cushion",
+   "category": "01基础-垫层",
+   "material_grade": "C15",
+   "unit": "m3",
+   "net_qty": 0.9,
+   "formwork_m2": 0.0,
+   "formula_trace": "垫层: 面积×厚, 模板随基础外扩已含"
+  },
+  {
+   "element_id": "cushions/DJ_2_DJ-2_Cushion",
+   "category": "01基础-垫层",
+   "material_grade": "C15",
+   "unit": "m3",
+   "net_qty": 0.9,
+   "formwork_m2": 0.0,
+   "formula_trace": "垫层: 面积×厚, 模板随基础外扩已含"
+  },
+  {
+   "element_id": "cushions/DJ_3_DJ-1_Cushion",
+   "category": "01基础-垫层",
+   "material_grade": "C15",
+   "unit": "m3",
+   "net_qty": 0.784,
+   "formwork_m2": 0.0,
+   "formula_trace": "垫层: 面积×厚, 模板随基础外扩已含"
+  },
+  {
+   "element_id": "cushions/DJ_4_DJ-1_Cushion",
+   "category": "01基础-垫层",
+   "material_grade": "C15",
+   "unit": "m3",
+   "net_qty": 0.784,
+   "formwork_m2": 0.0,
+   "formula_trace": "垫层: 面积×厚, 模板随基础外扩已含"
+  },
+  {
+   "element_id": "columns/KZ_1_S",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.7189,
+   "formwork_m2": 6.39,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/KZ_2_S",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.7189,
+   "formwork_m2": 6.39,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/KZ_3_N",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.7189,
+   "formwork_m2": 6.39,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/KZ_4_N",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.7189,
+   "formwork_m2": 6.39,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/KZ_5_S",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.568,
+   "formwork_m2": 5.68,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/KZ_6_S",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.568,
+   "formwork_m2": 5.68,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/KZ_7_N",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.568,
+   "formwork_m2": 5.68,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/KZ_8_N",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.568,
+   "formwork_m2": 5.68,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/KZ_9_BEND",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.8171,
+   "formwork_m2": 6.9257,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "columns/KZ_10_BEND",
+   "category": "02结构-柱",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.8171,
+   "formwork_m2": 6.9257,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "pool_walls/SCQ1_1",
+   "category": "02结构-池墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 5.6821,
+   "formwork_m2": 40.011,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "pool_walls/SCQ1_2",
+   "category": "02结构-池墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 9.3066,
+   "formwork_m2": 64.1743,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "pool_walls/SCQ1_3",
+   "category": "02结构-池墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 8.4439,
+   "formwork_m2": 58.4225,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "pool_walls/SCQ1_4",
+   "category": "02结构-池墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 5.4315,
+   "formwork_m2": 38.34,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "beams/BM_1F_01",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.285,
+   "formwork_m2": 3.05,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_02",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.5125,
+   "formwork_m2": 4.35,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_03",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.116,
+   "formwork_m2": 1.32,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_04",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.116,
+   "formwork_m2": 1.32,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_05",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.4437,
+   "formwork_m2": 3.8,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_06",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.1562,
+   "formwork_m2": 1.5,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_07",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.116,
+   "formwork_m2": 1.3199,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_08",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.3,
+   "formwork_m2": 3.16,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_09",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.145,
+   "formwork_m2": 1.6501,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_10",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.375,
+   "formwork_m2": 3.25,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_11",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.4313,
+   "formwork_m2": 3.7,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_12",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.144,
+   "formwork_m2": 1.6,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_13",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.088,
+   "formwork_m2": 1.04,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_14",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.2125,
+   "formwork_m2": 1.95,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_15",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.1375,
+   "formwork_m2": 1.35,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_16",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.4313,
+   "formwork_m2": 3.7,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_17",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.2063,
+   "formwork_m2": 1.9001,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_18",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.1937,
+   "formwork_m2": 1.8,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_19",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.525,
+   "formwork_m2": 4.4499,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_20",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.2375,
+   "formwork_m2": 2.15,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_21",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.525,
+   "formwork_m2": 4.45,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_22",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.14,
+   "formwork_m2": 1.5599,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_23",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.144,
+   "formwork_m2": 1.6,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_1F_24",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.225,
+   "formwork_m2": 2.05,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_01",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.45,
+   "formwork_m2": 4.7,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_02",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.45,
+   "formwork_m2": 4.7,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_03",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.5125,
+   "formwork_m2": 4.35,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_04",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.6354,
+   "formwork_m2": 5.3335,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_05",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.625,
+   "formwork_m2": 5.25,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_06",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.53,
+   "formwork_m2": 5.5,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_07",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.53,
+   "formwork_m2": 5.5,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_08",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.54,
+   "formwork_m2": 5.6,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_09",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.375,
+   "formwork_m2": 3.25,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_10",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.3312,
+   "formwork_m2": 2.9,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_11",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.075,
+   "formwork_m2": 0.85,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_12",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.2,
+   "formwork_m2": 1.85,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_13",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.375,
+   "formwork_m2": 3.25,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_14",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.3312,
+   "formwork_m2": 2.9,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_15",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.075,
+   "formwork_m2": 0.85,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_16",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.2,
+   "formwork_m2": 1.85,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_17",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.525,
+   "formwork_m2": 4.45,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_18",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.4437,
+   "formwork_m2": 3.8,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_19",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.525,
+   "formwork_m2": 4.45,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/BM_RF_20",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.4437,
+   "formwork_m2": 3.8,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "slabs/S3-RF-01",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 2.2087,
+   "formwork_m2": 18.4062,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "slabs/S3-RF-02",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 1.0402,
+   "formwork_m2": 8.6687,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "slabs/S3-RF-03",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 3.6701,
+   "formwork_m2": 14.6803,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "slabs/S3-RF-04",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 2.695,
+   "formwork_m2": 22.4585,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "slabs/S3-RF-05",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 4.2698,
+   "formwork_m2": 17.0791,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "slabs/S3-RF-06",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 4.3401,
+   "formwork_m2": 17.3603,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "slabs/S3-RF-07",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.2375,
+   "formwork_m2": 1.9793,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "slabs/S3-RF-08",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 2.8475,
+   "formwork_m2": 23.7293,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "slabs/S3-RF-09",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.2268,
+   "formwork_m2": 1.89,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "slabs/S3-RF-10",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.2268,
+   "formwork_m2": 1.89,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "walls/W_N_North",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 2.4,
+   "formwork_m2": 25.0,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_N_West",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 3.65,
+   "formwork_m2": 37.5,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_N_East",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 3.65,
+   "formwork_m2": 37.5,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_N_Int1",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 2.4,
+   "formwork_m2": 25.0,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_N_Int2",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 1.2672,
+   "formwork_m2": 13.824,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_N_Int3",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 1.9584,
+   "formwork_m2": 20.736,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_S_South",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 2.85,
+   "formwork_m2": 29.5,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_S_East",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 4.25,
+   "formwork_m2": 43.5,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_S_West",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 4.25,
+   "formwork_m2": 43.5,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_S_North",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 2.85,
+   "formwork_m2": 29.5,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_S_Int1",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 2.85,
+   "formwork_m2": 29.5,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_S_Int2",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 1.152,
+   "formwork_m2": 12.672,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/W_S_Int3",
+   "category": "03围护-墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 1.0944,
+   "formwork_m2": 12.096,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "roof_buildups/Roof_North",
+   "category": "04屋面-构造",
+   "material_grade": "C20",
+   "unit": "m3",
+   "net_qty": 7.5,
+   "formwork_m2": 37.5,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "roof_buildups/Roof_South",
+   "category": "04屋面-构造",
+   "material_grade": "C20",
+   "unit": "m3",
+   "net_qty": 10.266,
+   "formwork_m2": 51.33,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "parapets/Parapet_North",
+   "category": "04屋面-女儿墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 2.904,
+   "formwork_m2": 29.04,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "parapets/Parapet_South",
+   "category": "04屋面-女儿墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 3.408,
+   "formwork_m2": 34.08,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "floors/Floor_North_Pad100",
+   "category": "06内部-地坪",
+   "material_grade": "C20",
+   "unit": "m3",
+   "net_qty": 3.0845,
+   "formwork_m2": 30.8453,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "floors/Floor_North_Slab150",
+   "category": "06内部-地坪",
+   "material_grade": "C20",
+   "unit": "m3",
+   "net_qty": 4.6268,
+   "formwork_m2": 30.8453,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "floors/Floor_North_Fin50",
+   "category": "06内部-地坪",
+   "material_grade": "C20",
+   "unit": "m3",
+   "net_qty": 1.8388,
+   "formwork_m2": 36.775,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "floors/Floor_South_Pad100",
+   "category": "06内部-地坪",
+   "material_grade": "C20",
+   "unit": "m3",
+   "net_qty": 4.2601,
+   "formwork_m2": 42.6014,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "floors/Floor_South_Slab150",
+   "category": "06内部-地坪",
+   "material_grade": "C20",
+   "unit": "m3",
+   "net_qty": 6.3902,
+   "formwork_m2": 42.6014,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "floors/Floor_South_Fin50",
+   "category": "06内部-地坪",
+   "material_grade": "C20",
+   "unit": "m3",
+   "net_qty": 2.4833,
+   "formwork_m2": 49.6657,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "aprons/Apron_North",
+   "category": "07室外-散水",
+   "material_grade": "C15",
+   "unit": "m3",
+   "net_qty": 1.368,
+   "formwork_m2": 11.4,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "aprons/Apron_South",
+   "category": "07室外-散水",
+   "material_grade": "C15",
+   "unit": "m3",
+   "net_qty": 1.6631,
+   "formwork_m2": 13.8589,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "steps/Steps_North_Entry",
+   "category": "07室外-踏步",
+   "material_grade": "C20",
+   "unit": "m3",
+   "net_qty": 0.162,
+   "formwork_m2": 1.08,
+   "formula_trace": "板类: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "openings/all",
+   "category": "05门窗-洞口",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 4.51,
+   "formwork_m2": 0.0,
+   "formula_trace": "12 樘, 洞口面积合计"
+  }
+ ],
+ "summary_m3": {
+  "01基础-筏板": 48.5137,
+  "01基础-独基": 11.646,
+  "01基础-垫层": 13.4972,
+  "02结构-柱": 6.7818,
+  "02结构-池墙": 28.8641,
+  "02结构-梁": 14.3793,
+  "02结构-板": 21.7625,
+  "03围护-墙": 34.622,
+  "04屋面-构造": 17.766,
+  "04屋面-女儿墙": 6.312,
+  "06内部-地坪": 22.6836,
+  "07室外-散水": 3.0311,
+  "07室外-踏步": 0.162
+ },
+ "concrete_total_m3": 230.0213,
+ "openings": 12,
+ "opening_area_m2": 4.51,
+ "probe_takeoff": {
+  "raft_m3": 48.5137,
+  "footings_m3": 11.646,
+  "cushions_m3": 13.4972,
+  "columns_m3": 6.7818,
+  "pool_walls_m3": 28.864,
+  "beams_net_m3": 14.377,
+  "slabs_net_m3": 19.2202,
+  "walls_net_m3": 21.0347,
+  "roof_buildups_m3": 17.766,
+  "parapets_m3": 6.312,
+  "floors_m3": 22.6837,
+  "aprons_m3": 3.0311,
+  "steps_m3": 0.162,
+  "openings_count": 12
+ },
+ "probe_verdict": "PASS"
+}
