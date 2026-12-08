@@ -69,7 +69,8 @@ def build(norm, parts, tag, building, project):
     roofs = [r for r in norm if r["cat"] == "04屋面" and "女儿墙" not in r["name"]]
     parapets = [r for r in norm if r["src"].startswith("Parapet")]
     floors = [r for r in norm if "地坪" in r["name"]]
-    aprons = [r for r in norm if r["cat"] == "07室外" and r["src"].startswith("Ext_")]
+    # 只认散水与排水沟; 07室外 里还有雨篷滴水和雨篷挑板(Ext_Canopy*), 混进来会把散水写成 4.4 m 高
+    aprons = [r for r in norm if r["src"].startswith("Ext_Apron") or r["src"].startswith("Ext_Drain")]
     spec = {
         "meta": {"project": project, "building": building, "tag": tag, "unit": "mm",
                  "source": "model-norm + ub8s-partitions-final"},
@@ -95,7 +96,9 @@ def build(norm, parts, tag, building, project):
                               "p0_world": [w["x1"], w["y1"]], "p1_world": [w["x2"], w["y2"]],
                               "thk": w["thk"], "z0": 0.0, "z1": top_wall})
     for r in norm:
-        if r["cat"] == "05门窗" and (r["src"].startswith("Curtain_MQ1") or r["src"].startswith("Curtain_MQ2")):
+        # 只认 MQ1(北)/MQ2(东) 两片幕墙; MQ3 是竖挺明细(Curtain_MQ1_MQ2_Mullions), 长边取成 9.4m 会把体积放大 15 倍
+        if (r["cat"] == "05门窗" and ("Curtain_MQ1" in r["src"] or "Curtain_MQ2" in r["src"])
+                and "Mullions" not in r["src"]):
             p0, p1, thk = long_axis(r)
             spec["walls"].append({"id": r["name"], "wing": "main", "kind": "glass",
                                   "p0_world": p0, "p1_world": p1, "thk": max(thk, 80.0),
@@ -139,9 +142,14 @@ def build(norm, parts, tag, building, project):
                                  "cushion_thk": 100.0, "cushion_ext": 100.0})
     # 派生件: 屋面 / 女儿墙 / 地坪 / 散水
     lv = spec["levels"]
+    # 主屋面结构板: 声明式模型里必须显式给, 否则派生屋面悬空(Neon 043 诊断)
+    spec["slabs"].append({"id": "SLAB_ROOF_MAIN", "wing": "main", "floor": "RF",
+                          "poly_world": [[-100.0, -100.0], [9100.0, -100.0], [9100.0, 4900.0], [-100.0, 4900.0]],
+                          "z0": 3680.0, "z1": 3800.0})
     if roofs:
+        thick = lv["roof_top"] - lv["roof_bot"]
         spec["derived_from_footprint"].append({"id": "ROOF", "kind": "roof_buildup", "footprint_id": "Main",
-                                               "z0": lv["roof_bot"], "z1": lv["roof_top"], "offset_mm": 0.0})
+                                               "z0": 3800.0, "z1": 3800.0 + thick, "offset_mm": 0.0})
     if parapets:
         pz0 = min(p["z0"] for p in parapets)
         pz1 = max(p["z1"] for p in parapets)
@@ -180,6 +188,43 @@ def build(norm, parts, tag, building, project):
     return spec, norm
 
 
+def spec_volumes(spec):
+    """按 spec 自身几何复算方量(不依赖引擎), 用于与台账互核"""
+    out = {}
+
+    def acc(k, v):
+        out[k] = out.get(k, 0.0) + v
+
+    for w in spec["walls"]:
+        L = ((w["p1_world"][0] - w["p0_world"][0]) ** 2 + (w["p1_world"][1] - w["p0_world"][1]) ** 2) ** 0.5
+        acc("walls" if w.get("kind") != "glass" else "glass_walls", L * w["thk"] * (w["z1"] - w["z0"]) / 1e9)
+    for c in spec["columns"]:
+        acc("columns", c["dx"] * c["dy"] * (c["z1"] - c["z0"]) / 1e9)
+    for b in spec["beams"]:
+        L = ((b["p1_world"][0] - b["p0_world"][0]) ** 2 + (b["p1_world"][1] - b["p0_world"][1]) ** 2) ** 0.5
+        acc("beams", L * b["thk"] * (b["z1"] - b["z0"]) / 1e9)
+    for f in spec["footings"]:
+        acc("footings", sum(st["dx"] * st["dy"] * st["h"] for st in f["steps"]) / 1e9)
+    for s in spec["slabs"]:
+        pts = s["poly_world"]
+        x0 = min(p[0] for p in pts); x1 = max(p[0] for p in pts)
+        y0 = min(p[1] for p in pts); y1 = max(p[1] for p in pts)
+        acc("slabs", (x1 - x0) * (y1 - y0) * (s["z1"] - s["z0"]) / 1e9)
+    return out
+
+
+def ledger_volumes(norm):
+    out = {}
+    for r in norm:
+        nm = r["src"]
+        k = ("columns" if nm.startswith("Col_") else "beams" if nm.startswith("Beam")
+             else "footings" if nm.startswith("FootStep") else "glass_walls" if nm.startswith("Curtain_MQ1") or nm.startswith("Curtain_MQ2")
+             else None)
+        if k:
+            out[k] = out.get(k, 0.0) + r["vol"]
+    return out
+
+
 def main():
     here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     ap = argparse.ArgumentParser()
@@ -197,6 +242,14 @@ def main():
           (len(spec["walls"]), len(spec["columns"]), len(spec["beams"]), len(spec["footings"]),
            len(spec["derived_from_footprint"]), len(spec["openings"])))
     print("SPEC -> " + a.out)
+    norm_rows = read_norm(a.norm)
+    mine, led = spec_volumes(spec), ledger_volumes(norm_rows)
+    print("RECON 类别       spec(m3)    台账(m3)     差%")
+    for k in sorted(set(mine) | set(led)):
+        sv, lv = mine.get(k, 0.0), led.get(k, 0.0)
+        gap = (sv - lv) / lv * 100 if lv else 0.0
+        flag = "" if abs(gap) <= 5 else "  <-- WARN"
+        print("RECON %-12s %9.3f %9.3f %+8.1f%%%s" % (k, sv, lv, gap, flag))
     return 0
 
 
