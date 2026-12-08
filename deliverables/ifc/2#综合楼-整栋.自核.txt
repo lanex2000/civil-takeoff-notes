@@ -17,27 +17,27 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   cushions_m3         : 4.886
   columns_m3          : 88.7425
   pool_walls_m3       : 0.0
-  beams_net_m3        : 281.6531
+  beams_net_m3        : 279.4465
   slabs_net_m3        : 227.2136
   walls_net_m3        : 542.3318
   curtain_glass_m3    : 47.1488
   roof_buildups_m3    : 89.2918
   parapets_m3         : 24.2729
-  floors_m3           : 60.6713
+  floors_m3           : 59.2061
   aprons_m3           : 8.1741
   steps_m3            : 32.5976
   openings_count      : 156
 === IFC4 实体统计 ===
-  IfcBeam=739, IfcColumn=20, IfcCovering=2, IfcCurtainWall=33, IfcDoor=105, IfcFooting=40, IfcMember=624, IfcOpeningElement=156, IfcSlab=36, IfcStair=88, IfcWall=132, IfcWindow=51 | TOTAL=2026
-  构件实体(不含洞口)=1870 | 产品总数(含洞口)=2026 | IfcOpeningElement=156
+  IfcBeam=670, IfcColumn=20, IfcCovering=2, IfcCurtainWall=33, IfcDoor=105, IfcFooting=40, IfcMember=624, IfcOpeningElement=156, IfcSlab=36, IfcStair=88, IfcWall=132, IfcWindow=51 | TOTAL=1957
+  构件实体(不含洞口)=1801 | 产品总数(含洞口)=1957 | IfcOpeningElement=156
 === 楼层树与归层件数(spec levels 派生) ===
   FOUND  elev=  -1200.0 mm  归层件数=291
-  1F     elev=      0.0 mm  归层件数=244
-  2F     elev=   4450.0 mm  归层件数=295
-  3F     elev=   8050.0 mm  归层件数=262
-  4F     elev=  11650.0 mm  归层件数=316
-  5F     elev=  15250.0 mm  归层件数=328
-  RF     elev=  18850.0 mm  归层件数=106
+  1F     elev=      0.0 mm  归层件数=232
+  2F     elev=   4450.0 mm  归层件数=284
+  3F     elev=   8050.0 mm  归层件数=248
+  4F     elev=  11650.0 mm  归层件数=301
+  5F     elev=  15250.0 mm  归层件数=313
+  RF     elev=  18850.0 mm  归层件数=104
   RF2    elev=  22150.0 mm  归层件数=28
 === 门窗族样板(step3 只做样板; 面数口径=IfcExtrudedAreaSolid 件数×6 棱柱面, 三角面数=件数×12) ===
   样板件: OP001/M1522=普门, OP002/M1522=带窗门, OP003/M1522=百叶, OP005/M1022=防火门, OP008/MLC8038B=门联窗
@@ -48,10 +48,10 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   OP008/MLC8038B   门联窗  件数=3 折合棱柱面=18 三角面=36 | 左 0.6w 门扇到顶 + 右 0.4w 上窗(sill 0.4h) + 下槛(3 件)
   门窗几何口径: 单实体 151 件, 多实体 5 件(即样板件), 其余保持原单片几何
 === 材质与 Qto(件级 GrossVolume; 类毛量 vs takeoff 类净量 两套口径) ===
-  IfcMaterial: 3 条 | 材质关联件数: C30混凝土=923, Glass70钢化玻璃=84, 砌块=237
-  IfcElementQuantity: 1870 条 | 实体件 1870 件 | NotCounted 剔除 0 件(几何保留, 不进类合计)
+  IfcMaterial: 3 条 | 材质关联件数: C30混凝土=854, Glass70钢化玻璃=84, 砌块=237
+  IfcElementQuantity: 1801 条 | 实体件 1801 件 | NotCounted 剔除 0 件(几何保留, 不进类合计)
   口径: 件级=几何毛方 GrossVolume; takeoff=聚合净量(union 去重叠 + 扣柱/池墙/洞口/梁)
-  IfcBeam      QtoGross=  288.2587 | takeoff.beams_net_m3=  281.6531 | 差   +2.35% | 交叉梁 union 去重 + 扣柱/池墙
+  IfcBeam      QtoGross=  288.3324 | takeoff.beams_net_m3=  279.4465 | 差   +3.18% | 交叉梁 union 去重 + 扣柱/池墙
   IfcSlab      QtoGross=  264.6661 | takeoff.slabs_net_m3=  227.2136 | 差  +16.48% | 板 union 去重 + 扣梁柱 + 构造板已剔
   IfcWall      QtoGross=  639.0035 | takeoff.walls_net_m3=  542.3318 | 差  +17.83% | 分段墙 union 去重 + 扣柱/池墙/洞口
   IfcColumn    QtoGross=   88.7425 | takeoff.columns_m3=   88.7425 | 差   +0.00% | 无重叠, 应逐件相等
@@ -59,7 +59,7 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   FOOTING      QtoGross=   33.5340 | takeoff.footings_m3=   33.5340 | 差   -0.00% | 独基台阶累加, 应相等
   CUSHION      QtoGross=    4.8860 | takeoff.cushions_m3=    4.8860 | 差   -0.00% | 垫层单件, 应相等
   ROOF_BUILDUP QtoGross=   89.2918 | takeoff.roof_buildups_m3=   89.2918 | 差   -0.00% | 屋面构造层单件, 应相等
-  FLOOR        QtoGross=   60.6713 | takeoff.floors_m3=   60.6713 | 差   -0.00% | 楼面底盘单件, 应相等
+  FLOOR        QtoGross=   59.2061 | takeoff.floors_m3=   59.2061 | 差   +0.00% | 楼面底盘单件, 应相等
   APRON        QtoGross=    8.1741 | takeoff.aprons_m3=    8.1741 | 差   +0.00% | 散水单件, 应相等
   PARAPET      QtoGross=   24.2729 | takeoff.parapets_m3=   24.2729 | 差   -0.00% | 女儿墙单件, 应相等
   POOL_WALL    QtoGross=    0.0000 | takeoff.pool_walls_m3=N/A
