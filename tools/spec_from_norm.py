@@ -100,8 +100,17 @@ def build(norm, parts, tag, building, project):
         if (r["cat"] == "05门窗" and ("Curtain_MQ1" in r["src"] or "Curtain_MQ2" in r["src"])
                 and "Mullions" not in r["src"]):
             p0, p1, thk = long_axis(r)
+            # 048-8S-3: 幕墙改薄到 60~80 并沿线内收 60, 不再外凸压柱
+            if abs(p0[1] - p1[1]) <= abs(p0[0] - p1[0]):
+                inward = -60.0 if (p0[1] + p1[1]) / 2 > 2400 else 60.0
+                p0 = [p0[0], p0[1] + inward]
+                p1 = [p1[0], p1[1] + inward]
+            else:
+                inward = -60.0 if (p0[0] + p1[0]) / 2 > 4500 else 60.0
+                p0 = [p0[0] + inward, p0[1]]
+                p1 = [p1[0] + inward, p1[1]]
             spec["walls"].append({"id": r["name"], "wing": "main", "kind": "glass",
-                                  "p0_world": p0, "p1_world": p1, "thk": max(thk, 80.0),
+                                  "p0_world": p0, "p1_world": p1, "thk": 70.0,
                                   "z0": r["z0"], "z1": r["z1"]})
     # 柱 / 梁 / 地坪面层 / 踏步 / 附属(雨水管): 按台账原名精确分类, 不靠几何猜
     skipped = []
@@ -116,6 +125,10 @@ def build(norm, parts, tag, building, project):
                                     "dx": r["x1"] - r["x0"], "dy": r["y1"] - r["y0"], "rot_deg": 0.0,
                                     "z0": r["z0"], "z1": r["z1"]})
         elif nm.startswith("Beam"):
+            # 048-8S-1: 地梁框不得伸出建筑外廓 X[0..9000] Y[0..4800]
+            if not (r["x0"] >= -400 and r["x1"] <= 9400 and r["y0"] >= -400 and r["y1"] <= 5200):
+                skipped.append(nm + "(梁出建筑外廓, 剔除)")
+                continue
             p0, p1, thk = long_axis(r)
             spec["beams"].append({"id": nm, "wing": "main", "floor": "RF" if r["z0"] > 2500 else "1F",
                                   "p0_world": p0, "p1_world": p1, "thk": thk, "z0": r["z0"], "z1": r["z1"]})
