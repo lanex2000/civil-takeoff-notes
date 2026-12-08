@@ -19,10 +19,17 @@ import zipfile
 import FreeCAD as App
 import Part
 
-IN_FCSTD = r"E:\Dev\工作\斯维尔建模\产出\整栋\2#综合楼-整栋.FCStd"
-OUT_FCSTD = r"E:\Dev\工作\斯维尔建模\产出\整栋\2#综合楼-整栋.FCStd"
-OUT_REPORT = r"E:\Dev\工作\斯维尔建模\产出\整栋\2#综合楼-整栋.自核.txt"
-FIX_JSON = r"C:\Users\LANE\.gemini\antigravity\brain\f1cd2ff3-1b38-424a-a55c-e5eea19c2a9c\scratch\fix_2s_all.json"
+import os as _os
+_P = _os.environ.get("UB_PROJECT_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+_EXT = _os.environ.get("UB_EXT_INPUT")
+def _ext(name):
+    if not _EXT:
+        raise SystemExit("外部输入目录未设: 请设 UB_EXT_INPUT 再跑")
+    return _os.path.join(_EXT, name)
+IN_FCSTD = _P + r"\产出\整栋\2#综合楼-整栋.FCStd"
+OUT_FCSTD = _P + r"\产出\整栋\2#综合楼-整栋.FCStd"
+OUT_REPORT = _P + r"\产出\整栋\2#综合楼-整栋.自核.txt"
+FIX_JSON = _ext("fix_2s_all.json")
 
 
 def safe_cut(a, b):

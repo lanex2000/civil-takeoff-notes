@@ -17,10 +17,12 @@ from collections import defaultdict
 import FreeCAD as App
 import Part
 
-SPEC_CSV = r"E:\Dev\工作\斯维尔建模\模型\data\ub1s-geom-spec.csv"
+import os as _os
+_P = _os.environ.get("UB_PROJECT_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+SPEC_CSV = _P + r"\模型\data\ub1s-geom-spec.csv"
 OUT_FCSTD = os.environ.get(
     "UB1S_OUT_FCSTD",
-    r"E:\Dev\工作\斯维尔建模\产出\整栋\1#厂房-结构骨架.FCStd",
+    _P + r"\产出\整栋\1#厂房-结构骨架.FCStd",
 )
 OUT_REPORT = os.path.splitext(OUT_FCSTD)[0] + ".自核.txt"
 

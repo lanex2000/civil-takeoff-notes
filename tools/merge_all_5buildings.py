@@ -12,16 +12,18 @@ import zipfile
 import FreeCAD as App
 import Part
 
+_P = os.environ.get("UB_PROJECT_ROOT") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 BUILDINGS = [
-    ("Bldg1S", "1#厂房", r"E:\Dev\工作\斯维尔建模\产出\整栋\1#厂房-整栋.FCStd", (0.0, 0.0, 0.0)),
-    ("Bldg2S", "2#综合楼", r"E:\Dev\工作\斯维尔建模\产出\整栋\2#综合楼-整栋.FCStd", (115000.0, 0.0, 0.0)),
-    ("Bldg3S", "3#门卫室及设备用房", r"E:\Dev\工作\斯维尔建模\产出\整栋\3#门卫室及设备用房-整栋.FCStd", (115000.0, 42000.0, 0.0)),
-    ("Bldg8S", "8#门卫室", r"E:\Dev\工作\斯维尔建模\产出\整栋\8#门卫室-整栋.FCStd", (115000.0, 72000.0, 0.0)),
-    ("Bldg9S", "9#门卫室", r"E:\Dev\工作\斯维尔建模\产出\整栋\9#门卫室-整栋.FCStd", (135000.0, 72000.0, 0.0)),
+    ("Bldg1S", "1#厂房", _P + r"\产出\整栋\1#厂房-整栋.FCStd", (0.0, 0.0, 0.0)),
+    ("Bldg2S", "2#综合楼", _P + r"\产出\整栋\2#综合楼-整栋.FCStd", (115000.0, 0.0, 0.0)),
+    ("Bldg3S", "3#门卫室及设备用房", _P + r"\产出\整栋\3#门卫室及设备用房-整栋.FCStd", (115000.0, 42000.0, 0.0)),
+    ("Bldg8S", "8#门卫室", _P + r"\产出\整栋\8#门卫室-整栋.FCStd", (115000.0, 72000.0, 0.0)),
+    ("Bldg9S", "9#门卫室", _P + r"\产出\整栋\9#门卫室-整栋.FCStd", (135000.0, 72000.0, 0.0)),
 ]
 
-OUT_FCSTD = r"E:\Dev\工作\斯维尔建模\产出\整栋\全厂五栋合一.FCStd"
-OUT_REPORT = r"E:\Dev\工作\斯维尔建模\产出\整栋\全厂五栋合一.自核.txt"
+OUT_FCSTD = _P + r"\产出\整栋\全厂五栋合一.FCStd"
+OUT_REPORT = _P + r"\产出\整栋\全厂五栋合一.自核.txt"
 
 
 def inject_gui_xml(fcstd_path, doc_objs):

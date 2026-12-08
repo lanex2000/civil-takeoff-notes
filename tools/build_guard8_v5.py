@@ -15,9 +15,11 @@ import zipfile
 import FreeCAD as App
 import Part
 
+_P = os.environ.get("UB_PROJECT_ROOT") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+
 TARGETS = [
-    ("8#", r"E:\Dev\工作\斯维尔建模\产出\整栋\8#门卫室-整栋.FCStd"),
-    ("9#", r"E:\Dev\工作\斯维尔建模\产出\整栋\9#门卫室-整栋.FCStd"),
+    ("8#", _P + r"\产出\整栋\8#门卫室-整栋.FCStd"),
+    ("9#", _P + r"\产出\整栋\9#门卫室-整栋.FCStd"),
 ]
 
 
