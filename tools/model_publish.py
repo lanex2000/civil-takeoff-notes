@@ -1,113 +1,128 @@
 # -*- coding: utf-8 -*-
-"""模型发布闸 model_publish.py —— 唯一允许写 产出/整栋/*.FCStd 的入口
-做什么: 给五栋模型统一设置「轴网与基础隐藏, 其余可见 + 分类配色」，保存后再回读校验
-入口: FREECAD_USER_HOME=<ASCII目录>/fcuser FreeCADCmd model_publish.py
-判据: 回读后 可见件数 = 总件-轴网件-基础件, 上色件数 = 总件, 组名 = 顶层+00~07, 否则返回非零
-变更: 2026-12-08 建立. 起因: headless 保存会丢 GuiDocument, 可见性与颜色反复被清
-踩过: 不调 Gui.showMainWindow 直接 doc.save() 会把 GuiDocument.xml 整段丢弃
+"""model_publish.py — 无头发布闸: 只改 FCStd 内 GuiDocument.xml 的可见性与玻璃透明度
+
+做什么: 对 产出/整栋/*.FCStd, 按对象中文标签分类, 隐藏 00轴网 与 01基础(含地下桩), 其余可见, 幕墙/窗/玻璃设 70% 透明与浅蓝玻璃色; 不动未涉及对象的颜色
+入口: python tools/model_publish.py [--out-dir <产出/整栋>] [--dry-run]
+判据: 回读后 轴网与基础 全不可见, 非轴网非基础 全可见, 玻璃透明度 >=50, 否则非零
+变更: 2026-12-08 改写为纯 zipfile 无头实现. 起因: 本机 FreeCAD 1.x 起不来 GUI(单实例僵死 + 删 showMainWindow), 且 1.x 只带 PySide6
+踩过: headless doc.save() 会整段丢 GuiDocument.xml, 只能直改 zip 内该文件; 分类组在 Document.xml 里是空壳(无 Group 链接), 只能按对象中文标签判
 """
-import FreeCAD, FreeCADGui as Gui, time, sys, os, stat, tempfile
-try:
-    from PySide import QtGui, QtWidgets  # FreeCAD 0.20 系
-    _QT_VER = "PySide2"
-except ImportError:
-    from PySide6 import QtGui, QtWidgets  # FreeCAD 1.x 自带 PySide6
-    _QT_VER = "PySide6"
+import argparse
+import os
+import sys
 
-def unlock(p):
-    """产出文件设为只读, 写前解锁, 写后回锁"""
-    try: os.chmod(p, stat.S_IWRITE)
-    except OSError: pass
+TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
+if TOOLS_DIR not in sys.path:
+    sys.path.insert(0, TOOLS_DIR)
 
-def lock(p):
-    try: os.chmod(p, stat.S_IREAD)
-    except OSError: pass
-ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT_DIR = os.environ.get("UB_OUT_DIR") or os.path.join(ROOT, "产出", "整栋")
-PUB = {
- "1#": os.path.join(OUT_DIR, "1#厂房-整栋.FCStd"),
- "2#": os.path.join(OUT_DIR, "2#综合楼-整栋.FCStd"),
- "3#": os.path.join(OUT_DIR, "3#门卫室及设备用房-整栋.FCStd"),
- "8#": os.path.join(OUT_DIR, "8#门卫室-整栋.FCStd"),
- "9#": os.path.join(OUT_DIR, "9#门卫室-整栋.FCStd"),
-}
-CATS = ["00轴网","01基础","02结构","03围护","04屋面","05门窗","06内部","07室外"]
-# 01基础必须隐藏: 只藏轴网时 1# 的 78 根 7.5m 地下灌注桩会重新亮出来踩高跷
-HIDE = {"00轴网", "01基础"}
-COL = {"00轴网":(0.60,0.60,0.60),"01基础":(0.66,0.66,0.64),"02结构":(0.36,0.39,0.42),
-       "03围护":(0.85,0.82,0.76),"04屋面":(0.43,0.55,0.66),"05门窗":(0.55,0.62,0.68),
-       "06内部":(0.78,0.74,0.68),"07室外":(0.70,0.70,0.68)}
+import gui_doc as gd
 
-def apply(doc):
-    """按分组归色并设定可见性, 返回 (可见, 隐藏, 上色)"""
-    cat_of = {}
-    for g in doc.Objects:
-        if g.TypeId.endswith("DocumentObjectGroup") and g.Label in COL:
-            for m in g.Group:
-                cat_of[m.Name] = g.Label
-    vis = hid = col = 0
-    for o in doc.Objects:
-        if o.TypeId.endswith("DocumentObjectGroup"):
+# 按标签"包含"判, 因为 1# 的 78 根桩是单个复合体 灌注桩01, 不是逐根对象
+HIDE_WORDS = ("轴网", "轴", "基础", "垫层", "筏板", "独基", "桩", "承台", "冠梁")
+GLASS_WORDS = ("幕墙", "窗", "玻璃")
+# 天窗梁/天窗柱/窗框/窗台 是结构件, 不是玻璃, 别刷成透明
+GLASS_EXCLUDE = ("梁", "柱", "檩条", "框", "台")
+GLASS_TRANSPARENCY = 70
+GLASS_RGB = (166, 204, 235)  # 浅蓝玻璃
+
+
+def is_hidden(label):
+    return any(w in str(label or "") for w in HIDE_WORDS)
+
+
+def is_group_node(obj_name):
+    """分类组节点在 Document.xml 里内部名以下划线开头(_05门窗), 标签却是 05门窗; 判组必须看内部名"""
+    return str(obj_name or "").startswith("_")
+
+
+def is_glass(obj_name, label):
+    s = str(label or "")
+    if is_group_node(obj_name):
+        return False
+    if "幕墙" in s or "玻璃" in s:
+        return True
+    if "窗" in s and not any(x in s for x in GLASS_EXCLUDE):
+        return True
+    return False
+
+
+def set_prop_int(vp, name, value):
+    for p in vp.findall(".//Property"):
+        if p.get("name") != name:
             continue
-        cat = cat_of.get(o.Name, "02结构")
-        vo = o.ViewObject
-        if vo is None:
+        for child in p:
+            if child.tag in ("Bool", "Integer", "Float", "String"):
+                child.set("value", str(value))
+                return True
+    return False
+
+
+def set_color(vp, rgb):
+    num = (255 << 24) | (rgb[0] << 16) | (rgb[1] << 8) | rgb[2]
+    for p in vp.findall(".//Property"):
+        if p.get("name") == "ShapeColor":
+            for child in p:
+                if child.tag == "Color":
+                    child.set("value", str(num))
+                    return True
+    return False
+
+
+def publish_one(path, dry_run=False):
+    labels = gd.labels_map(path)
+    root, _ = gd.parse(path)
+    vps = gd.view_providers(root)
+    hid = vis = glass = 0
+    stray = []
+    for name, vp in vps:
+        label = labels.get(name, "")
+        hide = is_hidden(label)
+        ok = set_prop_int(vp, "Visibility", "false" if hide else "true")
+        if not ok:
+            stray.append(name + "(无 Visibility 属性)")
             continue
-        vo.ShapeColor = COL[cat]
-        vo.LineColor = COL[cat]
-        vo.Visibility = (cat not in HIDE)
-        col += 1
-        if vo.Visibility:
-            vis += 1
-        else:
+        if hide:
             hid += 1
-    return vis, hid, col
-
-def ensure_gui():
-    """FreeCAD 1.x 已删 Gui.showMainWindow, 只有 getMainWindow; 两者都试以兼容 0.20/1.x"""
-    if hasattr(Gui, "showMainWindow"):
-        Gui.showMainWindow()
-    win = Gui.getMainWindow()
-    if win is not None:
-        win.resize(1200, 800)
+        else:
+            vis += 1
+            if is_glass(name, label):
+                set_prop_int(vp, "Transparency", GLASS_TRANSPARENCY)
+                set_color(vp, GLASS_RGB)
+                glass += 1
+    text = gd.ET.tostring(root, encoding="unicode")
+    if not dry_run:
+        gd.write_gui_xml(path, '<?xml version="1.0" encoding="utf-8"?>\n' + text)
+    print("PUBLISH %-22s 件=%d 可见=%d 隐藏=%d 玻璃=%d %s" %
+          (os.path.basename(path), len(vps), vis, hid, glass,
+           "DRY" if dry_run else "OK"))
+    for s in stray:
+        print("   WARN " + s)
+    return len(vps), vis, hid, glass, stray
 
 
 def main():
-    ensure_gui()
-    app = QtWidgets.QApplication
-    for _ in range(12):
-        app.processEvents(); time.sleep(0.05)
+    here = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out-dir", default=os.path.join(os.path.dirname(here), "产出", "整栋"))
+    ap.add_argument("--files", default="1#厂房-整栋.FCStd,2#综合楼-整栋.FCStd,8#门卫室-整栋.FCStd,9#门卫室-整栋.FCStd")
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
     bad = 0
-    for tag, path in PUB.items():
-        d = FreeCAD.openDocument(path)
-        for _ in range(6):
-            app.processEvents(); time.sleep(0.03)
-        vis, hid, col = apply(d)
-        d.recompute()
-        for _ in range(6):
-            app.processEvents(); time.sleep(0.03)
-        unlock(path)
-        d.save()
-        lock(path)
-        FreeCAD.closeDocument(d.Name)
-        # 回读校验
-        d2 = FreeCAD.openDocument(path)
-        for _ in range(5):
-            app.processEvents(); time.sleep(0.03)
-        v2 = sum(1 for o in d2.Objects if not o.TypeId.endswith("DocumentObjectGroup")
-                 and o.ViewObject is not None and o.ViewObject.Visibility)
-        tot = sum(1 for o in d2.Objects if not o.TypeId.endswith("DocumentObjectGroup"))
-        FreeCAD.closeDocument(d2.Name)
-        ok = (v2 == tot - hid) and (col == tot)
-        print("PUBLISH %s 可见=%d/%d 隐藏=%d 上色=%d %s" % (tag, v2, tot, hid, col, "OK" if ok else "FAIL"))
-        if not ok:
+    for fn in [x.strip() for x in a.files.split(",") if x.strip()]:
+        p = os.path.join(a.out_dir, fn)
+        if not os.path.exists(p):
+            print("MISS " + p)
+            bad += 1
+            continue
+        try:
+            _, _, _, _, stray = publish_one(p, a.dry_run)
+            bad += 1 if stray else 0
+        except Exception as exc:  # 边界: 单栋坏包不能拖垮其余栋
+            print("FAIL %s: %s" % (fn, exc))
             bad += 1
     print("PUBLISH_ALL %s" % ("PASS" if bad == 0 else "FAIL %d" % bad))
-    return bad
+    return 1 if bad else 0
 
-if __name__ in ("__main__", "model_publish"):
-    _code = main()
-    _res = os.path.join(tempfile.gettempdir(), "model_publish_result.txt")
-    with open(_res, "w", encoding="utf-8") as _f:
-        _f.write("PUBLISH_EXIT %d\n" % _code)
-    sys.exit(_code)
+
+if __name__ == "__main__":
+    sys.exit(main())

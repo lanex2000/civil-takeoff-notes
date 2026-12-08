@@ -98,11 +98,13 @@ def build(spec_path, out_path):
     openings = resolved.get("openings", []) or []
     groups = {}
     for op in openings:
-        kind = str(op.get("kind") or op.get("type") or op.get("host_type") or "未标注")
-        key = "05门窗-窗" if "window" in kind.lower() or "窗" in kind else (
-            "05门窗-门" if "door" in kind.lower() or "门" in kind else "05门窗-未分类")
-        poly = op.get("poly")
-        a = area_m2(poly) if poly is not None else 0.0
+        # 互斥分类: 门联窗单列, 不再被"门""窗"子串双计
+        kind = str(op.get("type") or op.get("kind") or "未标注").strip()
+        key = {"门": "05门窗-门", "窗": "05门窗-窗", "门联窗": "05门窗-门联窗"}.get(kind, "05门窗-未分类")
+        # 面积按洞口净宽×净高(mm→m2); poly 是墙厚方向的过洞截面, 拿它算面积会少一个数量级
+        w = float(op.get("w") or 0.0)
+        hh = float(op.get("h") or 0.0)
+        a = (w * hh) / 1e6 if w and hh else 0.0
         g = groups.setdefault(key, {"count": 0, "area": 0.0, "ids": []})
         g["count"] += 1
         g["area"] += a

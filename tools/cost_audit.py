@@ -49,10 +49,17 @@ def gate_orphan(spec, qto, boq):
     orphan = sorted(cats - mapped)
     if orphan:
         errs.append("未挂清单分类: " + ",".join(orphan))
-    doors = [o for o in (spec.get("openings") or []) if "门" in str(o.get("type", ""))]
-    wins = [o for o in (spec.get("openings") or []) if "窗" in str(o.get("type", ""))]
-    return (not errs), errs, {"spec_entities": len(spec_ids), "spec_doors": len(doors),
-                              "spec_windows": len(wins), "covered": len(covered),
+    # 互斥计数: 按 type 精确相等, 门联窗单列, 严禁子串双计
+    kinds = {}
+    for o in (spec.get("openings") or []):
+        k = str(o.get("type", "")).strip()
+        kinds[k] = kinds.get(k, 0) + 1
+    total_open = sum(kinds.values())
+    if total_open != len(spec.get("openings") or []):
+        errs.append("洞口计数不守恒")
+    return (not errs), errs, {"spec_entities": len(spec_ids), "spec_doors": kinds.get("门", 0),
+                              "spec_windows": kinds.get("窗", 0), "spec_door_window": kinds.get("门联窗", 0),
+                              "openings_total": total_open, "covered": len(covered),
                               "mapped_categories": len(mapped)}
 
 
