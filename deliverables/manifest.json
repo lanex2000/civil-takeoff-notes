@@ -236,26 +236,26 @@
   },
   {
    "path": "deliverables/ifc/2#综合楼-整栋.ifc",
-   "bytes": 2277043,
+   "bytes": 2394013,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "ef6078eea40a4e1c29a7361fcb90c9ff3b64a4c12b4891232f564d87145e612e",
+   "sha256": "c052c610d17ac5bc7812984c113132cd29f39ce18f053994009715169c72dd96",
    "desc": "2#综合楼-整栋.ifc"
   },
   {
    "path": "deliverables/ifc/2#综合楼-整栋.自核.txt",
-   "bytes": 5181,
+   "bytes": 5293,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "ed699f60d93726ee8cc04029c71ba0e09eecfdc5b08426f36528d00fe8eb67c8",
+   "sha256": "574979d7cf925a053ca577e1b7b9c2569c4c2d3121fcb80f76de199e138cead9",
    "desc": "2#综合楼-整栋.自核.txt"
   },
   {
    "path": "deliverables/glb/2#综合楼-整栋.glb",
-   "bytes": 1007000,
+   "bytes": 1053760,
    "format": "glTF-Binary",
    "read_with": "任意 glTF 查看器",
-   "sha256": "7c64c40568efc90777443129c099310c120795b24634ccc624b36c93d105a4f0",
+   "sha256": "909b0bd4aaf6a503d2a24d8d05a8373c94453fa032a2d03c90acc2863c277782",
    "desc": "2#综合楼-整栋.glb"
   },
   {
@@ -284,18 +284,18 @@
   },
   {
    "path": "deliverables/qa_png/ub2s_04_axon3d.png",
-   "bytes": 266265,
+   "bytes": 288528,
    "format": "PNG",
    "read_with": "任意看图工具",
-   "sha256": "48de4bef07847d79f6d8e96ab258bdf51f55405edc29fe3b85e972b898d634b1",
+   "sha256": "dc3645a4eb24f8a4eb8c7f562ff8b523a4beef54c75e2ae8e21da07a45b3412e",
    "desc": "ub2s_04_axon3d.png"
   },
   {
    "path": "deliverables/qa_png/ub2s_05_axon_full.png",
-   "bytes": 596486,
+   "bytes": 609907,
    "format": "PNG",
    "read_with": "任意看图工具",
-   "sha256": "7ae26b3b663474a7e550679e0ba39505e42c0367c185bf99f29839e96768044e",
+   "sha256": "23beeba8d4f265c73157698dfd94bafc1b87e53a0c1f9c0c96ee748be2ef3c78",
    "desc": "ub2s_05_axon_full.png"
   }
  ],
