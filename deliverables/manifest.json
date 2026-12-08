@@ -449,6 +449,46 @@
    "read_with": "任意看图工具",
    "sha256": "783e8dd3d1bbbb1a08c5534c7b411324cb23afd3adb70469217f6d76915373b4",
    "desc": "9s-axon.png"
+  },
+  {
+   "path": "deliverables/ifc/1#厂房-Neon标杆版.ifc",
+   "bytes": 1324903,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "4a0a8ed5009f434e39f1821e1bc3f4b23569e314715839c4dd9e4a1606173bb5",
+   "desc": "1#厂房-Neon标杆版.ifc"
+  },
+  {
+   "path": "deliverables/ifc/2#综合楼-Neon标杆版.ifc",
+   "bytes": 1417894,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "a58fefa536dc9033d6ecfb3b8df48dab62a7170627a3f4cf09366c73a23424fb",
+   "desc": "2#综合楼-Neon标杆版.ifc"
+  },
+  {
+   "path": "deliverables/ifc/3#门卫室及设备用房-Neon标杆版.ifc",
+   "bytes": 238042,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "c1d701f09836523592f7963de46cde1464f804fe08e04f3f5c58de2557c95d8c",
+   "desc": "3#门卫室及设备用房-Neon标杆版.ifc"
+  },
+  {
+   "path": "deliverables/ifc/8#门卫室-Neon标杆版.ifc",
+   "bytes": 102433,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "21405336e360c1c64bbf8081794e7fcec6f36ae4c47005035aa956fff2ceafa9",
+   "desc": "8#门卫室-Neon标杆版.ifc"
+  },
+  {
+   "path": "deliverables/ifc/9#门卫室-Neon标杆版.ifc",
+   "bytes": 102433,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "1364851cb2ca31d08d0c1287fc4b2bbb800140d4fec047a41511d322b5369e07",
+   "desc": "9#门卫室-Neon标杆版.ifc"
   }
  ],
  "decoded_tables": {

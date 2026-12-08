@@ -108,9 +108,10 @@ python tools/export_glb.py     --ifc "deliverables/ifc/$N-整栋.ifc" --out "del
 
 ## 八、产物索引
 
-- 模型: deliverables/ifc/(IFC4) 与 deliverables/glb/(双击即看)
-- 自核: deliverables/ifc/*.自核.txt
-- 图: deliverables/qa_png/
+- **模型(现役)**: deliverables/ifc/*-Neon标杆版.ifc 五件(2026-12-09 起以 Neon 064 终审版为准)
+- 模型(已清): 本仓自建 *-整栋.ifc / glb / qa_png 五栋全部清出(回收站留底), git 历史可追
+- **算量(现役)**: 参考资料/PJ-AB五栋IFC4精确算量汇总表.csv(91 行, 按 IFC 类×材质解析真实截面)
+- 造价台账: data/{qto,boq,priced}-ledger-*.json 与 deliverables/cost/*.xlsx 仍在, 属旧口径(自建模型量), 待按 Neon IFC4 量重算
 - 造价: deliverables/cost/*.xlsx(分部分项/汇总/对账, 全原生公式)
 - 台账: data/qto-ledger-* -> boq-ledger-* -> priced-ledger-*
 
@@ -171,6 +172,7 @@ python tools/export_glb.py     --ifc "deliverables/ifc/$N-整栋.ifc" --out "del
 | 12 | N5 剩余四项一次修完: 屋面构造层 Z 重叠 / 3# 池顶梁碰撞 / 1# 承台模板 / 占位费率 | 屋面 ROOF z1 由 4140 改 roof_top 4010(8#/9# 15.64→9.66 m3); 3# BM_RF_06/07 底抬到 pool_roof_bot 2750(消 250mm 硬碰); 1# 承台/短柱模板改用 2# 同类含模量类比(678.7/119.6 m2); 费率换 DE_SC25 官方 zh_fl(生效 2026-09-01) | 总价措施 3.30% 占位 → 6.35% 官方(安全3.0/文明0.86/环保0.21/临设1.58/夜间0.09/二次0.04/冬雨0.07/数字化0.50); 五栋 6,518,558.89 |
 | 13 | N8 060 模型返工 任务1(1#) | 外廓由 X=54.1m 扩到 99.41m 全跨; 94 根基地钢柱下建两阶基础(承台 1.5x1.5x1.107 + 短柱 0.4x0.4x0.974, z_top=-300 正托柱脚), 垫层由 footings.cushion_ext 派生; 地坪/散水改 derived floor_layer/apron; 探针 FLOAT 加「只查落地柱」 | 1# 混凝土 3,478.18 m3(承台+短柱 248.78 / 桩 235.24 / 垫层 978.34 / 地坪 1938.99 / 散水 76.83), 含税 4,201,474.96 (437.57) |
 | 14 | 060 五栋 3D 返工(三女仆并行) | 1# 基础/地坪/散水落几何并扩全跨; 2# 22 片 glass→shear_wall、楼梯间顶板 CAP_STAIR_01、20 根 IfcPile、1F 补墙、RF 围墙去重 3 段; 3# 删填缝片 S3-RF-07、踏步 2→4 件、独基四对间隙 0.0mm 不补、池壁不设地梁; 8#/9# 梁按柱心重建 8 根、幕墙拆 12 格补 12 窗、女儿墙闭合 2.76 m3、台阶带 id | 五栋合计 6,910,329.26; 2# 探针 ALL_PASS、幕墙 823.64→88.67 m2 |
+| 15 | 064 定稿包: 以 Neon 标杆版为准 | 解包 5 件 Neon IFC 进 deliverables/ifc/, 本仓自建 *-整栋.ifc 与 glb/qa_png 全部清出(回收站); 算量汇总 CSV 归档参考资料/ | Neon IFC4 混凝土 3,842.92 m3 / 砌体 741.53 m3(五栋); 我们的旧台账 4,985.84 含 954.7 m3 地坪垫层 |
 顺带关掉: OI-40(RC 灌注桩子目缺) —— 2025 库实有 AC0078 成孔与 AC0189 水下混凝土灌注, 已挂清单, 桩 23.20 万入账.
 内隔墙 278.76 m3 未直录: 模型 partitions 已出 1,323.72 m3, 直录会重复计.
 
