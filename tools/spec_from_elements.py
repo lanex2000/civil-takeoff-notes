@@ -135,7 +135,7 @@ def build(data_dir, out_path):
             spec["walls"].append(w)
             floor_walls.setdefault(fl, []).append(w)
 
-    def host_for(fl, cx, cy, width, horiz):
+    def host_for(fl, cx, cy, width, horiz, lim=300.0):
         """沿墙轴求宿主: 优先能整段容纳, 否则补洞口围护墙; 与柱相撞先沿轴让位"""
         cands = []
         for w in floor_walls.get(fl, []):
@@ -149,10 +149,8 @@ def build(data_dir, out_path):
             px, py = ax + t * dx, ay + t * dy
             d = ((cx - px) ** 2 + (cy - py) ** 2) ** 0.5
             w_horiz = abs(dy) <= abs(dx)
-            if w_horiz != horiz or d > 600.0:
-                # 方向/偏差放宽一档: 原图洞口与墙线偶有 0.6~2m 出入, 先挂真墙再谈微调
-                if d > 2000.0 or (w_horiz != horiz and d > 600.0):
-                    continue
+            if w_horiz != horiz or d > lim:
+                continue
             L = L2 ** 0.5
             along = t * L
             fits = along - width / 2 >= -1 and along + width / 2 <= L + 1
@@ -199,7 +197,7 @@ def build(data_dir, out_path):
                 notes.append("%s-%d 屋面层内门(与屋面梁净空冲突, 不落)" % (tag, i))
                 continue
             horiz = orient.startswith("H")
-            w, along = host_for(fl, cx, cy, width, horiz)
+            w, along = host_for(fl, cx, cy, width, horiz, 300.0)
             if w is None:
                 notes.append("%s-%d 无真实宿主墙(不补假墙)" % (tag, i))
                 continue
