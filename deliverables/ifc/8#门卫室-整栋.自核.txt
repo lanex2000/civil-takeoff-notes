@@ -17,7 +17,7 @@
   pool_walls_m3       : 0.0
   beams_net_m3        : 5.156
   slabs_net_m3        : 5.76
-  walls_net_m3        : 13.7995
+  walls_net_m3        : 13.6059
   roof_buildups_m3    : 15.64
   parapets_m3         : 0.46
   floors_m3           : 4.252
@@ -25,13 +25,13 @@
   steps_m3            : 0.0
   openings_count      : 2
 === 构造层派生读数 (054 第七节) ===
-  stone_area_m2       : 57.67
-  mullion_count       : 12
+  stone_area_m2       : 1.64
+  mullion_count       : 13
   transom_count       : 8
   wc_room_m2          : 3.61
-  eave_m2             : 5.52
+  eave_m2             : 10.0
 === IFC4 实体统计 ===
-  IfcBeam=9, IfcColumn=6, IfcCovering=7, IfcDoor=2, IfcFooting=12, IfcMember=20, IfcOpeningElement=2, IfcSlab=6, IfcWall=11 | TOTAL=75
+  IfcBeam=9, IfcColumn=6, IfcCovering=10, IfcCurtainWall=2, IfcDoor=2, IfcFooting=12, IfcMember=21, IfcOpeningElement=2, IfcSlab=6, IfcWall=9 | TOTAL=79
 === 自动出图自检 PNG ===
   ub8s_01_foundation.png
   ub8s_02_plan_openings.png

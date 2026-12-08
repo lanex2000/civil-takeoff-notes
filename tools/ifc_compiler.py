@@ -169,6 +169,8 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
             el = f.createIfcStair(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, "STRAIGHT_RUN_STAIR")
         elif ifc_cls == "IfcCovering":
             el = f.createIfcCovering(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, predefined or "CLADDING")
+        elif ifc_cls == "IfcCurtainWall":
+            el = f.createIfcCurtainWall(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, "USERDEFINED")
         elif ifc_cls == "IfcMember":
             el = f.createIfcMember(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, predefined or "MULLION")
         else:
@@ -204,8 +206,11 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
     # 4. Walls + Native IFC4 IfcOpeningElement Voids + IfcDoor / IfcWindow Fills!
     ifc_wall_by_id = {}
     for it in resolved["walls"]:
-        w_style = styles["window"] if it.get("kind") == "glass" else styles["wall"]
-        w_el = add_element("IfcWall", "1F", it["id"], f"墙_{it['id']}", make_extruded_items(f, it["poly"], it["z0"], it["z1"], w_style), "PARTITIONING" if it["kind"] == "inner" else "SOLIDWALL")
+        is_glass = it.get("kind") == "glass"
+        w_style = styles["window"] if is_glass else styles["wall"]
+        w_cls = "IfcCurtainWall" if is_glass else "IfcWall"
+        w_pd = "USERDEFINED" if is_glass else ("PARTITIONING" if it["kind"] == "inner" else "SOLIDWALL")
+        w_el = add_element(w_cls, "1F", it["id"], f"墙_{it['id']}", make_extruded_items(f, it["poly"], it["z0"], it["z1"], w_style), w_pd)
         if w_el:
             ifc_wall_by_id[it["id"]] = (w_el, it)
 
