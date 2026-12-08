@@ -81,7 +81,15 @@ def main():
                     'section': r['section'], 'note': r['note'][:40],
                 })
 
-    walls = []
+    # 外墙围护: 054 第3批要求"勒脚+挡墙+压型钢板"三段复合. 本版先按整面墙建(一樘门要穿过三段,
+    # 拆段会让门窗标高越界), 分段构造留给 stacked_walls 二版
+    FX0, FX1, FY0, FY1 = -310.0, 54100.0, -180.0, 102100.0
+    walls = [
+        {'id': 'FAC_S', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX0, FY0], 'p1_world': [FX1, FY0], 'thk': 240.0, 'z0': -150.0, 'z1': 12000.0},
+        {'id': 'FAC_N', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX0, FY1], 'p1_world': [FX1, FY1], 'thk': 240.0, 'z0': -150.0, 'z1': 12000.0},
+        {'id': 'FAC_W', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX0, FY0], 'p1_world': [FX0, FY1], 'thk': 240.0, 'z0': -150.0, 'z1': 12000.0},
+        {'id': 'FAC_E', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX1, FY0], 'p1_world': [FX1, FY1], 'thk': 240.0, 'z0': -150.0, 'z1': 12000.0},
+    ]
     with io.open(PART, encoding='utf-8-sig') as fh:
         for i, r in enumerate(csv.DictReader(fh), 1):
             walls.append({
@@ -90,32 +98,48 @@ def main():
                 'thk': float(r['thk']), 'z0': -150.0, 'z1': 12000.0,
             })
 
-    def nearest_wall(x, y):
-        best = None
+    def nearest_wall(x, y, need_len=0.0, z0=None, z1=None):
+        """挑宿主墙: 距离优先, 但必须容得下洞口长度与标高, 否则换下一面"""
+        cands = []
         for w in walls:
             ax, ay = w['p0_world']; bx, by = w['p1_world']
             L = math.hypot(bx - ax, by - ay)
             if L < 1:
                 continue
+            if need_len and need_len > L:
+                continue
+            if z0 is not None and (z0 < w['z0'] - 1 or z1 > w['z1'] + 1):
+                continue
             t = max(0.0, min(1.0, ((x - ax) * (bx - ax) + (y - ay) * (by - ay)) / (L * L)))
             px, py = ax + t * (bx - ax), ay + t * (by - ay)
             d = math.hypot(px - x, py - y)
-            if best is None or d < best[0]:
-                best = (d, w, t * L)
-        return best
+            cands.append((d, w, t * L))
+        cands.sort(key=lambda c: c[0])
+        return cands[0] if cands else None
 
     openings = []
     with io.open(OPEN, encoding='utf-8-sig') as fh:
         for r in csv.DictReader(fh):
             x, y = float(r['x_mm']), float(r['y_mm'])
-            hit = nearest_wall(x, y)
-            if hit is None or hit[0] > 800.0:
+            wmm = float(r['w_mm'])
+            zb = float(r['z_bot_mm'])
+            hh = float(r.get('h_mm') or 2000.0)
+            hit = nearest_wall(x, y, need_len=wmm, z0=zb, z1=zb + hh)
+            if hit is None or hit[0] > 1500.0:
                 continue
+            hw = hit[1]
+            d = hit[2] - wmm / 2.0
+            L = math.hypot(hw['p1_world'][0] - hw['p0_world'][0], hw['p1_world'][1] - hw['p0_world'][1])
+            d = max(0.0, min(d, L - wmm))
+            ux = (hw['p1_world'][0] - hw['p0_world'][0]) / L
+            uy = (hw['p1_world'][1] - hw['p0_world'][1]) / L
+            cxp = hw['p0_world'][0] + ux * (d + wmm / 2.0)
+            cyp = hw['p0_world'][1] + uy * (d + wmm / 2.0)
             openings.append({
                 'id': r['id'], 'code': r['code'], 'type': '门' if r['kind'] == 'door' else '窗',
-                'wall_id': hit[1]['id'], 'dist': round(max(0.0, hit[2] - float(r['w_mm']) / 2.0), 1),
-                'sill_z': float(r['z_bot_mm']), 'w': float(r['w_mm']), 'h': float(r.get('h_mm') or 2000.0),
-                'ref_cx': round(x, 1), 'ref_cy': round(y, 1),
+                'wall_id': hw['id'], 'dist': round(d, 1),
+                'sill_z': zb, 'w': wmm, 'h': hh,
+                'ref_cx': round(cxp, 1), 'ref_cy': round(cyp, 1),
             })
 
     spec = {

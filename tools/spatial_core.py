@@ -230,31 +230,6 @@ def resolve_geometry(spec: dict) -> dict:
         res["walls"].append(rec)
         wall_map[item["id"]] = rec
 
-    # 墙顶自动裁切: 取墙正上方最近的梁底/板底, 禁止按整层高满算(2# 砌体曾虚高 234 m3)
-    # 洞口 z 是楼层相对值, 要比墙顶得先加所在墙的层底标高
-    ops_top_by_wall = {}
-    for op in res.get("openings", []):
-        wid = op.get("wall_id")
-        host = wall_map.get(wid)
-        if wid and host is not None:
-            abs_top = float(host["z0"]) + float(op["z1"])
-            ops_top_by_wall[wid] = max(ops_top_by_wall.get(wid, 0.0), abs_top)
-    for rec in res["walls"]:
-        if rec.get("kind") == "glass":
-            continue
-        cap = rec["z1"]
-        for it in res.get("beams", []) + res.get("slabs", []):
-            if str(it.get("id", "")).startswith("LINTEL"):
-                continue  # 过梁在墙身里, 拿它当墙顶会把墙压到门窗顶以下(HEIGHT 红)
-            if it["z0"] <= rec["z0"] + 50.0 or it["z0"] >= cap:
-                continue
-            if it["poly"].intersects(rec["poly"]) and it["poly"].intersection(rec["poly"]).area > 10000.0:
-                cap = min(cap, it["z0"])
-        # 不能把墙压到门窗顶以下, 否则洞口标高越界
-        cap = max(cap, ops_top_by_wall.get(rec["id"], 0.0))
-        if cap < rec["z1"] - 10.0:
-            rec["z1"] = cap
-
     # 8. Host-Attached Openings: strictly derived from host wall (wall_id, dist, sill_z, w, h)
     for item in spec.get("openings", []):
         wid = item["wall_id"]
@@ -341,6 +316,29 @@ def resolve_geometry(spec: dict) -> dict:
     # 只有 spec 显式声明 baseline_exempt.reason 才降级 WARN(3#/8#/9# 无独立板台账, 见各自 spec)
     res["baseline"] = spec.get("baseline") or {}
     res["baseline_exempt"] = spec.get("baseline_exempt") or {}
+
+    # 墙顶自动裁切: 必须放在洞口解析之后, 否则拿不到本墙最高洞口顶, 会把墙压到门窗以下
+    ops_top_by_wall = {}
+    for op in res.get("openings", []):
+        wid = op.get("wall_id")
+        host = wall_map.get(wid)
+        if wid and host is not None:
+            abs_top = float(host["z0"]) + (float(op["z1"]) - float(host["z0"]))
+            ops_top_by_wall[wid] = max(ops_top_by_wall.get(wid, 0.0), float(op["z1"]))
+    for rec in res["walls"]:
+        if rec.get("kind") == "glass":
+            continue
+        cap = rec["z1"]
+        for it in res.get("beams", []) + res.get("slabs", []):
+            if str(it.get("id", "")).startswith("LINTEL"):
+                continue  # 过梁在墙身里, 拿它当墙顶会把墙压到门窗顶以下(HEIGHT 红)
+            if it["z0"] <= rec["z0"] + 50.0 or it["z0"] >= cap:
+                continue
+            if it["poly"].intersects(rec["poly"]) and it["poly"].intersection(rec["poly"]).area > 10000.0:
+                cap = min(cap, it["z0"])
+        cap = max(cap, ops_top_by_wall.get(rec["id"], 0.0))
+        if cap < rec["z1"] - 10.0:
+            rec["z1"] = cap
 
     return res
 
