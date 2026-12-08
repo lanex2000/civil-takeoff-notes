@@ -44,10 +44,10 @@
   },
   {
    "path": "deliverables/ifc/8#门卫室-整栋.ifc",
-   "bytes": 91481,
+   "bytes": 95560,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "e241d10f43a767668b6c5979f3e4bb8b45f8cdae99c76d1ff049d45a85aff281",
+   "sha256": "27392c0531b1b159d3eb3be82b27840d18a1ffcad7537a98fda1723cfbcbfcd4",
    "desc": "8#门卫室-整栋.ifc"
   },
   {
@@ -108,10 +108,10 @@
   },
   {
    "path": "deliverables/ifc/9#门卫室-整栋.ifc",
-   "bytes": 91481,
+   "bytes": 95560,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "13900f9ac357128a9829062c203f3d9c12cc23445e695ad0caae125f18e210c7",
+   "sha256": "d6fee8492f46c28e91b921b005a9f0c2ecec0aa1d64f6526f6ac434c6003af16",
    "desc": "9#门卫室-整栋.ifc"
   },
   {
@@ -332,18 +332,18 @@
   },
   {
    "path": "deliverables/cost/1#厂房-清单组价.xlsx",
-   "bytes": 9397,
+   "bytes": 9718,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "9f2cd5b4a63b2a6936eb2a0ec915a6c5aca2806e9e2a1136ce5c4eee00998e3f",
+   "sha256": "a14c010a6056119e1605ab8722183f5c35b6afb6bf8f621eb2ca6fed0f36b2aa",
    "desc": "1#厂房-清单组价.xlsx"
   },
   {
    "path": "deliverables/cost/2#综合楼-清单组价.xlsx",
-   "bytes": 10679,
+   "bytes": 10867,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "97f978e14ecf83d5456dfe34a766dd12a70f1ece8719c0aece9dfb2e1df71bd1",
+   "sha256": "830c8eece86cb4cdaef97231f10a6228b9046e6843a7214b0f5452b6d2d42724",
    "desc": "2#综合楼-清单组价.xlsx"
   },
   {
@@ -372,42 +372,42 @@
   },
   {
    "path": "deliverables/glb/8#门卫室.glb",
-   "bytes": 48948,
+   "bytes": 50984,
    "format": "glTF-Binary",
    "read_with": "任意 glTF 查看器",
-   "sha256": "60660be6ecac2969f59d9eee9a4f848e5140d5e5acd52ef51554f75647c6e202",
+   "sha256": "28e4431b7648e7ea88c7b445898b09473d0fe89ef0f444a74c7de8c38e9203ac",
    "desc": "8#门卫室.glb"
   },
   {
    "path": "deliverables/glb/9#门卫室.glb",
-   "bytes": 48948,
+   "bytes": 50984,
    "format": "glTF-Binary",
    "read_with": "任意 glTF 查看器",
-   "sha256": "60660be6ecac2969f59d9eee9a4f848e5140d5e5acd52ef51554f75647c6e202",
+   "sha256": "28e4431b7648e7ea88c7b445898b09473d0fe89ef0f444a74c7de8c38e9203ac",
    "desc": "9#门卫室.glb"
   },
   {
    "path": "deliverables/cost/3#门卫室及设备用房-清单组价.xlsx",
-   "bytes": 10883,
+   "bytes": 10880,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "162a266b5588510cbdfa3a8d9733e608b465913245d110f31873f5fc1ccfe817",
+   "sha256": "46fa5f321f982110b7444b4ee1ed7fc47f299b7d24189da250fcbc823ec9478b",
    "desc": "3#门卫室及设备用房-清单组价.xlsx"
   },
   {
    "path": "deliverables/cost/8#门卫室-清单组价.xlsx",
-   "bytes": 10009,
+   "bytes": 10134,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "e4735d7075f9d7f310c7580fa66b7845d8da61e5b6c83e7c0fca3367ad5ee5c2",
+   "sha256": "feedd882c01c23f1a274d4672d98141da708d9f3acfd4c00c40ba9ed2f8a18cc",
    "desc": "8#门卫室-清单组价.xlsx"
   },
   {
    "path": "deliverables/cost/9#门卫室-清单组价.xlsx",
-   "bytes": 10009,
+   "bytes": 10134,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "962aef28a68eb2189cfacdd8b8cbfecdb8f4cd4431c5c4d5ca6e4a7569efc9a4",
+   "sha256": "defc641174c306b3445bb888c5e2a9d164d3e6bd7ec3b1e5d5063acc0d61db3d",
    "desc": "9#门卫室-清单组价.xlsx"
   },
   {
@@ -436,18 +436,18 @@
   },
   {
    "path": "deliverables/qa_png/8s-axon.png",
-   "bytes": 329114,
+   "bytes": 336063,
    "format": "PNG",
    "read_with": "任意看图工具",
-   "sha256": "9c374d45aeec5d6ee3c3c6f12e6e862ad3ddec1b7f874491a96c0e1b696f8dd6",
+   "sha256": "0b266a7808979388657b6953ca0a82004bc4004c3e17d2ad2c36d40f616ee1b5",
    "desc": "8s-axon.png"
   },
   {
    "path": "deliverables/qa_png/9s-axon.png",
-   "bytes": 329114,
+   "bytes": 336063,
    "format": "PNG",
    "read_with": "任意看图工具",
-   "sha256": "9c374d45aeec5d6ee3c3c6f12e6e862ad3ddec1b7f874491a96c0e1b696f8dd6",
+   "sha256": "0b266a7808979388657b6953ca0a82004bc4004c3e17d2ad2c36d40f616ee1b5",
    "desc": "9s-axon.png"
   }
  ],
