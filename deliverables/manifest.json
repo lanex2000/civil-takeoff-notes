@@ -47,15 +47,15 @@
    "bytes": 72338,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "3c21cdd7c34e82209de914d92dbbceb18fe3264796eecf0cd74e9a327e1d9772",
+   "sha256": "a786f68074f68ee95acd0d71e9f808b94e021dbcfb3b8ade22c854c66475509e",
    "desc": "8#门卫室-整栋.ifc"
   },
   {
    "path": "deliverables/ifc/8#门卫室-整栋.自核.txt",
-   "bytes": 1803,
+   "bytes": 1804,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "44f416d000e8aa3b04bd1012f1e1f531c8cd1969ad813924f5b118a62a4e8694",
+   "sha256": "2f833d71dcff794dd9e9f62fd5472eca9c1006355170665d9bbf8fb2f969df8d",
    "desc": "8#门卫室-整栋.自核.txt"
   },
   {

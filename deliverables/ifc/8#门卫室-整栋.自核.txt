@@ -25,7 +25,7 @@
   steps_m3            : 0.0
   openings_count      : 2
 === 构造层派生读数 (054 第七节) ===
-  stone_area_m2       : 1.64
+  stone_area_m2       : 54.79
   mullion_count       : 13
   transom_count       : 8
   wc_room_m2          : 3.61
