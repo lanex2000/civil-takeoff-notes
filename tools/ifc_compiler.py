@@ -81,9 +81,15 @@ def make_style(f, name: str, rgb, transparency: float = 0.0):
     return f.createIfcSurfaceStyle(name, "BOTH", [shading])
 
 
-# 同源体积登记表: make_extruded_items 造 solid 时把体积记下来, Qto 直接取这份数,
-# 不再另算一套几何口径(否则 Qto 与探针 takeoff 会各说一套)
-_VOL_BY_SOLID = {}
+def _solid_volume(item) -> float:
+    """从 IfcExtrudedAreaSolid 自身反算体积(轮廓多边形面积 × 挤出高), 不另算一套几何"""
+    prof = item.SweptArea
+    ext = [(float(p.Coordinates[0]), float(p.Coordinates[1])) for p in prof.OuterCurve.Points]
+    holes = []
+    if prof.is_a("IfcArbitraryProfileDefWithVoids"):
+        for pl in prof.InnerCurves:
+            holes.append([(float(p.Coordinates[0]), float(p.Coordinates[1])) for p in pl.Points])
+    return Polygon(ext, holes).area * float(item.Depth) / 1e9
 
 
 def make_extruded_items(f, poly, z0: float, z1: float, style=None):
@@ -114,7 +120,6 @@ def make_extruded_items(f, poly, z0: float, z1: float, style=None):
         else:
             prof = f.createIfcArbitraryClosedProfileDef("AREA", None, outer_curve)
         solid = f.createIfcExtrudedAreaSolid(prof, pos, dir_z, float(dz))
-        _VOL_BY_SOLID[id(solid)] = p.area * float(dz) / 1e9
         if style is not None:
             f.createIfcStyledItem(solid, [style], None)
         items.append(solid)
@@ -122,21 +127,25 @@ def make_extruded_items(f, poly, z0: float, z1: float, style=None):
 
 
 def _items_volume(items) -> float:
-    """逐件体积求和, 取 make_extruded_items 登记的同源体积"""
-    return sum(_VOL_BY_SOLID.get(id(it), 0.0) for it in items)
+    """逐件体积求和: 每件从其自身 SweptArea×Depth 反算(旧版用 id(solid) 登记, 有 GC 地址复用风险, 已废)"""
+    return sum(_solid_volume(it) for it in items if it.is_a("IfcExtrudedAreaSolid"))
 
 
 # 门窗族(2026-12-08 令): 四类样板几何按矩形拼装, 面数 ≈ 6 × 件数
 # 判族: 门联窗 > 百叶 > 防火门 > 普门; 窗不进族, 保持单片玻璃
-def opening_family(op) -> str:
+def opening_family(op):
+    """判族: 先按门/窗分流 —— 窗不进族(返回 None 走单片默认); 门只在命中族名时返回, 否则 None
+    默认回退『普门』会把普通窗归错, 故一律返回 None 交给调用方走原单片几何"""
+    if op.get("type") == "窗" or op.get("type") is None:
+        return None
     tag = (str(op.get("code", "")) + str(op.get("id", ""))).upper()
     if op.get("type") == "门联窗" or "MLC" in tag:
         return "门联窗"
-    if "百叶" in tag or "BY" in tag:
+    if "百叶" in tag or tag.startswith("BY"):
         return "百叶"
     if "FM" in tag or "防火" in str(op.get("code", "")):
         return "防火门"
-    return "普门"
+    return None
 
 
 def _bar_poly(cx, cy, ang, u0, u1, thk):
@@ -410,7 +419,8 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
         # Fill opening with Door or Window entity
         is_door = "门" in op["type"]
         fill_thk = 50.0 if is_door else 36.0
-        _fam = SAMPLE_FAMILY.get(op["id"])
+        # 只做样板: 命中样板表才换族几何; 族名优先由 opening_family() 判, 判不出再用表里的目标族
+        _fam = (opening_family(op) or SAMPLE_FAMILY[op["id"]]) if op["id"] in SAMPLE_FAMILY else None
         if _fam:
             # 样板件走族模板(件数决定面数); 其余门窗保持原单片几何不动
             fill_items = make_fill_items(f, _fam, op["cx"], op["cy"], op["angle_deg"],

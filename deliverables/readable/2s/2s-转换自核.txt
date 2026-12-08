@@ -1,4 +1,4 @@
-IFC 源: E:\Dev\Cache\dsh-scratch\view2s\2s.ifc
+IFC 源: deliverables/ifc/2#综合楼-整栋.ifc
 出几何构件数: 1819 | 三角面数: 32272
 材质分组件数: C30=1454, Glass70=84, 砌块=281
 材质来源: IfcMaterial 命中 1619 件

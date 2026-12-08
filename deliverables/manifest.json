@@ -1,6 +1,11 @@
 {
  "generated": "2026-12-08",
  "note": "图纸为 DWG→DXF 转换件, 模型为 IFC4; 均可用开源工具直接读取, 无需 AutoCAD/FreeCAD 也可解析. IFC 的 sha256 随编译 GUID 变化, 只作当次存档校验, 不能跨版本比内容",
+ "ifc_semantics": {
+  "note": "2026-12-08 重编: 四栋均由当期 ifc_compiler.py 出图, 带 IfcBuildingStorey/IfcMaterial/IfcElementQuantity(GrossVolume)",
+  "criteria": "判据按「产品总数(含洞口)」; 「构件实体(不含洞口)」= 产品总数 - IfcOpeningElement",
+  "baseline_status": "2#=ok(接真台账) | 3#/8#/9#=exempt(未接台账, 判 WARN_BASELINE_ABSENT, 可发包不可签收)"
+ },
  "items": [
   {
    "path": "deliverables/dxf/a_bldg_t3.dxf",
@@ -44,35 +49,35 @@
   },
   {
    "path": "deliverables/ifc/2#综合楼-整栋.ifc",
-   "bytes": 1693655,
+   "bytes": 2205650,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "73c4669d9cb7fe1f69123c1b68aaa83a765a436f8481a6bb338cbd58b2d6944a",
-   "desc": "2# 整栋, 1819 构件实体(含过梁 186), ALL_PASS"
+   "sha256": "edce37f8c0fc3d22058aa6501e1574d1ae7701451fb568c69e99a9ac677a403c",
+   "desc": "2# 整栋: 产品 1819(构件 1619 + 洞口 200), storeys 7, Qto 1619, Material 3, ALL_PASS"
   },
   {
    "path": "deliverables/ifc/3#门卫室及设备用房-整栋.ifc",
-   "bytes": 140000,
+   "bytes": 176816,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "ccd2b5724185aec1cc703aaae29bc444083999cf32a3a8fe75d4d4d2edc10f0c",
-   "desc": "3# 整栋, 130 构件实体, ALL_PASS"
+   "sha256": "75fd8976a8e55f941197fb5915dee48328d75761eb74d8a81609515fdb015ffb",
+   "desc": "3# 整栋: 产品 130(构件 118 + 洞口 12), storeys 3, Qto 118, Material 3, WARN_BASELINE_ABSENT"
   },
   {
    "path": "deliverables/ifc/8#门卫室-整栋.ifc",
-   "bytes": 43417,
+   "bytes": 56023,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "8635280cbfe410bde484bd8b43e09cce0d17137575125ee5e11aa3ea843f1512",
-   "desc": "8# 整栋, 45 构件实体, ALL_PASS"
+   "sha256": "184d03463f8ee0586c54a2f6262335533be326711cfc33a5767076f296ee8d01",
+   "desc": "8# 整栋: 产品 45(构件 43 + 洞口 2), storeys 2, Qto 43, Material 3, WARN_BASELINE_ABSENT"
   },
   {
    "path": "deliverables/ifc/9#门卫室-整栋.ifc",
-   "bytes": 43417,
+   "bytes": 56023,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "929df00df01b85871ae7b054c5f48611527476c6a9448fed541394898c433fb6",
-   "desc": "9# 整栋, 45 构件实体, ALL_PASS"
+   "sha256": "19c1979a77a9e58b7bff90076ff4a6465dde6a222d763d178fb7686dca1e4713",
+   "desc": "9# 整栋: 产品 45(构件 43 + 洞口 2), storeys 2, Qto 43, Material 3, WARN_BASELINE_ABSENT"
   }
  ],
  "decoded_tables": {
