@@ -6,7 +6,7 @@
   "unit": "mm",
   "slab_free": true,
   "gross_floor_area_m2": 9601.75,
-  "steel_tonnage_t": 1083.3,
+  "steel_tonnage_t": 361.1,
   "source": "ub1s-geom-spec + partitions + openings-3d",
   "opening_ledger": {
    "count": 136,

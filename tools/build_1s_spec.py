@@ -72,6 +72,23 @@ def xyz(s):
     return float(a), float(b), float(c)
 
 
+def steel_tonnage_from_ledger():
+    """台账只取明细行: SIX_SUMMARY(六大类小计) 与 TOTAL_AUDIT(总表) 是汇总层, 一起加会三倍计"""
+    total = 0.0
+    with io.open(REPO + '/data/steel-tonnage-1s.csv', encoding='utf-8-sig') as fh:
+        for r in csv.DictReader(fh):
+            if r['group'] in ('SIX_SUMMARY', 'TOTAL_AUDIT'):
+                continue
+            try:
+                total += float(r['weight_t'])
+            except (TypeError, ValueError):
+                continue
+    return round(total, 2)
+
+
+STEEL_T = steel_tonnage_from_ledger()
+
+
 def main():
     members, columns, beams = [], [], []
     with io.open(GEO, encoding='utf-8-sig') as fh:
@@ -201,7 +218,7 @@ def main():
         'meta': {'project': 'PJ-A_1S_Declarative', 'building': '1#厂房', 'tag': '1s', 'unit': 'mm',
                  'slab_free': True,
                  'gross_floor_area_m2': 9601.75,  # 厂房总建筑面积, 单方造价分母(056 P0)
-                 'steel_tonnage_t': 1083.3,       # 钢构台账 steel-tonnage-1s.csv 合计(29 组), 几何法只作校核
+                 'steel_tonnage_t': STEEL_T,       # 钢构台账明细行合计(排除 SIX_SUMMARY / TOTAL_AUDIT 汇总层), 几何法只作校核
                  'source': 'ub1s-geom-spec + partitions + openings-3d',
                  # 造价对账口径: 门窗面积按图纸门窗表, 不按模型里落得下的樘数
                  'opening_ledger': {'count': 136, 'area_m2': 1283.20,
