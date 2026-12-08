@@ -23,14 +23,37 @@ def load(p):
         return json.load(f)
 
 
-def gate_orphan(boq, qto):
+SPEC_KEYS = ("raft", "footings", "cushions", "columns", "beams", "slabs", "walls",
+             "roof_buildups", "parapets", "floors", "aprons", "steps", "openings")
+
+
+def gate_orphan(spec, qto, boq):
+    """G1 源头核对: 从 spec.json 原始实体逐件回核, 不只看 qto 自己的分类"""
     errs = list(boq.get("errors") or [])
+    spec_ids = set()
+    spec_counts = {}
+    for key in SPEC_KEYS:
+        items = spec.get(key) or []
+        spec_counts[key] = len(items)
+        for it in items:
+            spec_ids.add("%s/%s" % (key, it.get("id", "?")))
+    covered = {r["element_id"] for r in qto["rows"]}
+    for r in qto["rows"]:
+        for eid in r.get("element_ids") or []:
+            covered.add(eid)
+    missing = sorted(spec_ids - covered)
+    if missing:
+        errs.append("spec 实体未进算量: %d 件 %s" % (len(missing), ",".join(missing[:6])))
     mapped = {i["qto_category"] for i in boq["items"]}
     cats = {r["category"] for r in qto["rows"]}
     orphan = sorted(cats - mapped)
     if orphan:
         errs.append("未挂清单分类: " + ",".join(orphan))
-    return (not errs), errs, {"mapped_categories": len(mapped), "qto_categories": len(cats)}
+    doors = [o for o in (spec.get("openings") or []) if "门" in str(o.get("type", ""))]
+    wins = [o for o in (spec.get("openings") or []) if "窗" in str(o.get("type", ""))]
+    return (not errs), errs, {"spec_entities": len(spec_ids), "spec_doors": len(doors),
+                              "spec_windows": len(wins), "covered": len(covered),
+                              "mapped_categories": len(mapped)}
 
 
 def gate_unit(boq, qto):
@@ -130,6 +153,7 @@ def main():
     ap.add_argument("--priced", default=os.path.join(here, "data", "priced-ledger-3s.json"))
     ap.add_argument("--qto", default=os.path.join(here, "data", "qto-ledger-3s.json"))
     ap.add_argument("--boq", default=os.path.join(here, "data", "boq-ledger-3s.json"))
+    ap.add_argument("--spec", default=os.path.join(here, "data", "ub3s-spec.json"))
     ap.add_argument("--baseline", default=os.path.join(here, "data", "ub3s-cost-baseline.json"))
     ap.add_argument("--out-xlsx", default=os.path.join(os.path.dirname(here), "产出", "交付", "3#造价编译管线.xlsx"))
     ap.add_argument("--out-json", default=os.path.join(here, "data", "cost-audit-3s.json"))
@@ -151,7 +175,7 @@ def main():
          "reason": "全口径: 本管线含围护/屋面/女儿墙/地坪/保温, 定稿 base 不含"},
     ]
     gates = []
-    ok1, msg1, d1 = gate_orphan(boq, qto)
+    ok1, msg1, d1 = gate_orphan(load(a.spec), qto, boq)
     gates.append(("G1 零孤儿构件", ok1, msg1, d1))
     ok2, msg2, d2 = gate_unit(boq, qto)
     gates.append(("G2 量纲守恒<=1%", ok2, msg2, d2))

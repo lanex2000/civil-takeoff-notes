@@ -1,8 +1,9 @@
 {
  "meta": {
-  "note": "3# 首版规则表: 混凝土/模板/门/保温 按 2025 定额现拌口径; 新增异形项确认一次即写回本表",
+  "note": "3# 首版规则表: 混凝土/模板/门窗/保温 按 2025 定额; 新构件确认一次即写回本表, 禁临场编定额号",
   "year": "2025",
-  "created": "2026-12-08"
+  "created": "2026-12-08",
+  "revision": "2026-12-08 09:40 按 Neon 039 修 4 处: 窗类补清单, 围护墙改砌体 AD0085, 筏板模板改侧周长, 钢筋剔素砼垫层"
  },
  "rules": [
   {
@@ -11,7 +12,7 @@
    "boq_name": "C15垫层",
    "boq_unit": "m3",
    "sub_code": "AE0001",
-   "feature": "基础垫层 现拌混凝土"
+   "feature": "基础垫层 现拌混凝土(素砼, 无筋)"
   },
   {
    "qto_category": "01基础-独基",
@@ -63,11 +64,11 @@
   },
   {
    "qto_category": "03围护-墙",
-   "boq_code": "010504003",
-   "boq_name": "直形墙(围护)",
+   "boq_code": "010402001",
+   "boq_name": "砌块墙(围护)",
    "boq_unit": "m3",
-   "sub_code": "AE0048",
-   "feature": "现拌混凝土 C25"
+   "sub_code": "AD0085",
+   "feature": "加气混凝土砌块 现拌混合砂浆(砌体, 非现浇墙)"
   },
   {
    "qto_category": "04屋面-女儿墙",
@@ -110,12 +111,20 @@
    "feature": "炉渣混凝土 assumed"
   },
   {
-   "qto_category": "05门窗-洞口",
+   "qto_category": "05门窗-门",
    "boq_code": "010801001",
    "boq_name": "木质门(复合板门扇)",
    "boq_unit": "m2",
    "sub_code": "AH0014",
    "feature": "复合板装饰门扇 assumed"
+  },
+  {
+   "qto_category": "05门窗-窗",
+   "boq_code": "010807001",
+   "boq_name": "塑钢窗(推拉)",
+   "boq_unit": "m2",
+   "sub_code": "AH0145",
+   "feature": "塑钢推拉窗 assumed, 待门窗表定材质"
   },
   {
    "qto_category": "01基础-独基",
@@ -133,7 +142,7 @@
    "boq_name": "满堂基础模板",
    "boq_unit": "m2",
    "sub_code": "AE0146",
-   "feature": "复合模板"
+   "feature": "复合模板; 只计外侧周长×厚"
   },
   {
    "qto_category": "02结构-柱",
