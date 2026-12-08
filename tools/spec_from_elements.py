@@ -214,8 +214,20 @@ def build(data_dir, out_path):
             horiz = orient.startswith("H")
             w, along = host_for(fl, cx, cy, width, horiz, 300.0)
             if w is None:
-                notes.append("%s-%d 无真实宿主墙(不补假墙)" % (tag, i))
-                continue
+                if is_inner:
+                    notes.append("%s-%d 内门无宿主墙" % (tag, i))
+                    continue
+                # 062: 外门窗无砌体宿主时, 按南立面玻璃幕墙做法补一段 kind=glass(70mm) 并挂洞
+                seq_g = len([x for x in spec["walls"] if x["kind"] == "glass"])
+                half = width / 2.0 + 300.0
+                z0 = FLOOR_Z.get(fl, (0.0, 4450.0))[0]
+                z1 = FLOOR_Z.get(fl, (0.0, 4450.0))[1]
+                p0, p1 = ([cx - half, cy], [cx + half, cy]) if horiz else ([cx, cy - half], [cx, cy + half])
+                w = {"id": "GLASS_%03d" % (seq_g + 1), "wing": "main", "kind": "glass",
+                     "p0_world": p0, "p1_world": p1, "thk": 70.0, "z0": z0, "z1": z1, "floor": fl}
+                spec["walls"].append(w)
+                floor_walls.setdefault(fl, []).append(w)
+                along = half
             thk = w["thk"]
             # 与柱相撞: 沿墙轴让位, 让不开再收窄, 最后剔除
             ax, ay = w["p0_world"]
