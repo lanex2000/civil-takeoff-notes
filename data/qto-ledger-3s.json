@@ -96,8 +96,8 @@
    "category": "02结构-柱",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.7189,
-   "formwork_m2": 6.39,
+   "net_qty": 1.0935,
+   "formwork_m2": 9.72,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -105,8 +105,8 @@
    "category": "02结构-柱",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.7189,
-   "formwork_m2": 6.39,
+   "net_qty": 1.0935,
+   "formwork_m2": 9.72,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -114,8 +114,8 @@
    "category": "02结构-柱",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.7189,
-   "formwork_m2": 6.39,
+   "net_qty": 1.0935,
+   "formwork_m2": 9.72,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -123,8 +123,8 @@
    "category": "02结构-柱",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.7189,
-   "formwork_m2": 6.39,
+   "net_qty": 1.0935,
+   "formwork_m2": 9.72,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -132,8 +132,8 @@
    "category": "02结构-柱",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.568,
-   "formwork_m2": 5.68,
+   "net_qty": 0.864,
+   "formwork_m2": 8.64,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -141,8 +141,8 @@
    "category": "02结构-柱",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.568,
-   "formwork_m2": 5.68,
+   "net_qty": 0.864,
+   "formwork_m2": 8.64,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -150,8 +150,8 @@
    "category": "02结构-柱",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.568,
-   "formwork_m2": 5.68,
+   "net_qty": 0.864,
+   "formwork_m2": 8.64,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -159,8 +159,8 @@
    "category": "02结构-柱",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.568,
-   "formwork_m2": 5.68,
+   "net_qty": 0.864,
+   "formwork_m2": 8.64,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -168,8 +168,8 @@
    "category": "02结构-柱",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.8171,
-   "formwork_m2": 6.9257,
+   "net_qty": 1.243,
+   "formwork_m2": 10.5348,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -177,8 +177,8 @@
    "category": "02结构-柱",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.8171,
-   "formwork_m2": 6.9257,
+   "net_qty": 1.243,
+   "formwork_m2": 10.5349,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -186,8 +186,8 @@
    "category": "02结构-池墙",
    "material_grade": "C25",
    "unit": "m3",
-   "net_qty": 5.6821,
-   "formwork_m2": 40.011,
+   "net_qty": 8.2431,
+   "formwork_m2": 58.0441,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -195,8 +195,8 @@
    "category": "02结构-池墙",
    "material_grade": "C25",
    "unit": "m3",
-   "net_qty": 9.3066,
-   "formwork_m2": 64.1743,
+   "net_qty": 13.5011,
+   "formwork_m2": 93.0979,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -204,8 +204,8 @@
    "category": "02结构-池墙",
    "material_grade": "C25",
    "unit": "m3",
-   "net_qty": 8.4439,
-   "formwork_m2": 58.4225,
+   "net_qty": 12.2496,
+   "formwork_m2": 84.7537,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -213,8 +213,26 @@
    "category": "02结构-池墙",
    "material_grade": "C25",
    "unit": "m3",
-   "net_qty": 5.4315,
-   "formwork_m2": 38.34,
+   "net_qty": 7.8795,
+   "formwork_m2": 55.62,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "pool_walls/SCQ1_5",
+   "category": "02结构-池墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 3.4197,
+   "formwork_m2": 25.8882,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "pool_walls/SCQ1_6",
+   "category": "02结构-池墙",
+   "material_grade": "C25",
+   "unit": "m3",
+   "net_qty": 6.489,
+   "formwork_m2": 46.35,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -510,8 +528,8 @@
    "category": "02结构-梁",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.375,
-   "formwork_m2": 3.25,
+   "net_qty": 0.4125,
+   "formwork_m2": 3.55,
    "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
   },
   {
@@ -546,8 +564,8 @@
    "category": "02结构-梁",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.375,
-   "formwork_m2": 3.25,
+   "net_qty": 0.4125,
+   "formwork_m2": 3.55,
    "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
   },
   {
@@ -600,8 +618,8 @@
    "category": "02结构-梁",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.525,
-   "formwork_m2": 4.45,
+   "net_qty": 0.5374,
+   "formwork_m2": 4.5495,
    "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
   },
   {
@@ -609,8 +627,8 @@
    "category": "02结构-梁",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.4437,
-   "formwork_m2": 3.8,
+   "net_qty": 0.4563,
+   "formwork_m2": 3.9004,
    "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
   },
   {
@@ -636,7 +654,7 @@
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 3.6701,
+   "net_qty": 1.9084,
    "formwork_m2": 14.6803,
    "formula_trace": "结构板: 面积×厚; 模板按底面积"
   },
@@ -704,6 +722,24 @@
    "formula_trace": "结构板: 面积×厚; 模板按底面积"
   },
   {
+   "element_id": "slabs/S3-RF-11",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 1.824,
+   "formwork_m2": 15.2,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+  },
+  {
+   "element_id": "slabs/S3-RF-12",
+   "category": "02结构-板",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 4.7777,
+   "formwork_m2": 19.1108,
+   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+  },
+  {
    "element_id": "walls/W_N_North",
    "category": "03围护-墙",
    "material_grade": "砌体",
@@ -744,8 +780,8 @@
    "category": "03围护-墙",
    "material_grade": "砌体",
    "unit": "m3",
-   "net_qty": 1.2672,
-   "formwork_m2": 13.824,
+   "net_qty": 1.1,
+   "formwork_m2": 12.0,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -753,8 +789,8 @@
    "category": "03围护-墙",
    "material_grade": "砌体",
    "unit": "m3",
-   "net_qty": 1.9584,
-   "formwork_m2": 20.736,
+   "net_qty": 1.7,
+   "formwork_m2": 18.0,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -807,8 +843,8 @@
    "category": "03围护-墙",
    "material_grade": "砌体",
    "unit": "m3",
-   "net_qty": 1.152,
-   "formwork_m2": 12.672,
+   "net_qty": 1.0,
+   "formwork_m2": 11.0,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -816,44 +852,116 @@
    "category": "03围护-墙",
    "material_grade": "砌体",
    "unit": "m3",
-   "net_qty": 1.0944,
-   "formwork_m2": 12.096,
+   "net_qty": 0.8,
+   "formwork_m2": 9.0,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
-   "element_id": "roof_buildups/Roof_North",
+   "element_id": "walls/WCSV_W0002",
+   "category": "03围护-墙",
+   "material_grade": "砌体",
+   "unit": "m3",
+   "net_qty": 1.0022,
+   "formwork_m2": 11.1744,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/WCSV_W0003",
+   "category": "03围护-墙",
+   "material_grade": "砌体",
+   "unit": "m3",
+   "net_qty": 0.4608,
+   "formwork_m2": 5.76,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/WCSV_W0005",
+   "category": "03围护-墙",
+   "material_grade": "砌体",
+   "unit": "m3",
+   "net_qty": 1.7,
+   "formwork_m2": 18.0,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/WCSV_W0006",
+   "category": "03围护-墙",
+   "material_grade": "砌体",
+   "unit": "m3",
+   "net_qty": 0.8,
+   "formwork_m2": 9.0,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/WCSV_W0007",
+   "category": "03围护-墙",
+   "material_grade": "砌体",
+   "unit": "m3",
+   "net_qty": 0.3168,
+   "formwork_m2": 4.32,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/WCSV_W0012",
+   "category": "03围护-墙",
+   "material_grade": "砌体",
+   "unit": "m3",
+   "net_qty": 0.15,
+   "formwork_m2": 2.5001,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/WCSV_W0016",
+   "category": "03围护-墙",
+   "material_grade": "砌体",
+   "unit": "m3",
+   "net_qty": 0.6,
+   "formwork_m2": 7.0,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/WCSV_W0019",
+   "category": "03围护-墙",
+   "material_grade": "砌体",
+   "unit": "m3",
+   "net_qty": 0.1728,
+   "formwork_m2": 2.8801,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/WCSV_W0020",
+   "category": "03围护-墙",
+   "material_grade": "砌体",
+   "unit": "m3",
+   "net_qty": 1.75,
+   "formwork_m2": 18.5,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "walls/WCSV_W0021",
+   "category": "03围护-墙",
+   "material_grade": "砌体",
+   "unit": "m3",
+   "net_qty": 0.7,
+   "formwork_m2": 8.0001,
+   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
+  },
+  {
+   "element_id": "roof_buildups/Roof_Whole",
    "category": "04屋面-构造",
    "material_grade": "C20",
    "unit": "m3",
-   "net_qty": 7.5,
+   "net_qty": 32.1175,
    "formwork_m2": 0.0,
    "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
   },
   {
-   "element_id": "roof_buildups/Roof_South",
-   "category": "04屋面-构造",
-   "material_grade": "C20",
-   "unit": "m3",
-   "net_qty": 10.266,
-   "formwork_m2": 0.0,
-   "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
-  },
-  {
-   "element_id": "parapets/Parapet_North",
+   "element_id": "parapets/Parapet_Whole",
    "category": "04屋面-女儿墙",
    "material_grade": "C25",
    "unit": "m3",
-   "net_qty": 2.904,
-   "formwork_m2": 29.04,
-   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
-  },
-  {
-   "element_id": "parapets/Parapet_South",
-   "category": "04屋面-女儿墙",
-   "material_grade": "C25",
-   "unit": "m3",
-   "net_qty": 3.408,
-   "formwork_m2": 34.08,
+   "net_qty": 8.1697,
+   "formwork_m2": 81.6969,
    "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
   },
   {
@@ -861,7 +969,7 @@
    "category": "06内部-地坪",
    "material_grade": "C20",
    "unit": "m3",
-   "net_qty": 3.0845,
+   "net_qty": 2.9585,
    "formwork_m2": 0.0,
    "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
   },
@@ -870,7 +978,7 @@
    "category": "06内部-地坪",
    "material_grade": "C20",
    "unit": "m3",
-   "net_qty": 4.6268,
+   "net_qty": 4.4378,
    "formwork_m2": 0.0,
    "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
   },
@@ -879,7 +987,7 @@
    "category": "06内部-地坪",
    "material_grade": "C20",
    "unit": "m3",
-   "net_qty": 1.8388,
+   "net_qty": 1.7758,
    "formwork_m2": 0.0,
    "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
   },
@@ -911,29 +1019,29 @@
    "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
   },
   {
-   "element_id": "aprons/Apron_North",
+   "element_id": "aprons/Apron_Whole",
    "category": "07室外-散水",
    "material_grade": "C15",
    "unit": "m3",
-   "net_qty": 1.368,
+   "net_qty": 3.0304,
    "formwork_m2": 0.0,
    "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
   },
   {
-   "element_id": "aprons/Apron_South",
-   "category": "07室外-散水",
-   "material_grade": "C15",
-   "unit": "m3",
-   "net_qty": 1.6631,
-   "formwork_m2": 0.0,
-   "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
-  },
-  {
-   "element_id": "steps/Steps_North_Entry",
+   "element_id": "steps/Steps_OP3-08_M1522",
    "category": "07室外-踏步",
    "material_grade": "C20",
    "unit": "m3",
-   "net_qty": 0.162,
+   "net_qty": 0.378,
+   "formwork_m2": 0.0,
+   "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
+  },
+  {
+   "element_id": "steps/Steps_OP3-09_M1522",
+   "category": "07室外-踏步",
+   "material_grade": "C20",
+   "unit": "m3",
+   "net_qty": 0.378,
    "formwork_m2": 0.0,
    "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
   },
@@ -960,17 +1068,20 @@
    "category": "05门窗-门",
    "material_grade": "",
    "unit": "m2",
-   "net_qty": 12.68,
+   "net_qty": 18.35,
    "formwork_m2": 0.0,
-   "piece_count": 5,
+   "piece_count": 8,
    "element_ids": [
     "openings/OP3-01",
     "openings/OP3-03",
     "openings/OP3-08",
     "openings/OP3-09",
-    "openings/OP3-12"
+    "openings/OP3-12",
+    "openings/DIN_1",
+    "openings/DIN_2",
+    "openings/DIN_3"
    ],
-   "formula_trace": "5 樘: OP3-01,OP3-03,OP3-08,OP3-09,OP3-12"
+   "formula_trace": "8 樘: OP3-01,OP3-03,OP3-08,OP3-09,OP3-12,DIN_1,DIN_2,DIN_3"
   },
   {
    "element_id": "05门窗-门联窗/all",
@@ -990,36 +1101,37 @@
   "01基础-筏板": 48.5137,
   "01基础-独基": 11.646,
   "01基础-垫层": 13.4972,
-  "02结构-柱": 6.7818,
-  "02结构-池墙": 28.8641,
-  "02结构-梁": 14.3793,
-  "02结构-板": 21.7625,
-  "03围护-墙": 34.622,
-  "04屋面-构造": 17.766,
-  "04屋面-女儿墙": 6.312,
-  "06内部-地坪": 22.6836,
-  "07室外-散水": 3.0311,
-  "07室外-踏步": 0.162
+  "02结构-柱": 10.316,
+  "02结构-池墙": 51.782,
+  "02结构-梁": 14.4793,
+  "02结构-板": 26.6025,
+  "03围护-墙": 41.4026,
+  "04屋面-构造": 32.1175,
+  "04屋面-女儿墙": 8.1697,
+  "06内部-地坪": 22.3057,
+  "07室外-散水": 3.0304,
+  "07室外-踏步": 0.756
  },
- "concrete_total_m3": 195.3993,
- "masonry_total_m3": 34.622,
- "openings": 12,
- "opening_area_m2": 44.195,
+ "concrete_total_m3": 243.216,
+ "masonry_total_m3": 41.4026,
+ "openings": 15,
+ "opening_area_m2": 49.865,
  "probe_takeoff": {
   "raft_m3": 48.5137,
   "footings_m3": 11.646,
   "cushions_m3": 13.4972,
-  "columns_m3": 6.7818,
-  "pool_walls_m3": 28.864,
-  "beams_net_m3": 14.377,
-  "slabs_net_m3": 19.2202,
-  "walls_net_m3": 21.0347,
-  "roof_buildups_m3": 17.766,
-  "parapets_m3": 6.312,
-  "floors_m3": 22.6837,
-  "aprons_m3": 3.0311,
-  "steps_m3": 0.162,
-  "openings_count": 12
+  "columns_m3": 10.3159,
+  "pool_walls_m3": 51.7819,
+  "beams_net_m3": 14.427,
+  "slabs_net_m3": 23.6637,
+  "walls_net_m3": 23.9563,
+  "curtain_glass_m3": 0.0,
+  "roof_buildups_m3": 32.1175,
+  "parapets_m3": 8.1697,
+  "floors_m3": 22.3057,
+  "aprons_m3": 3.0304,
+  "steps_m3": 0.756,
+  "openings_count": 15
  },
- "probe_verdict": "PASS"
+ "probe_verdict": "WARN"
 }
