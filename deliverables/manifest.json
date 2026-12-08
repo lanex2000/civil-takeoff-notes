@@ -239,15 +239,15 @@
    "bytes": 2312250,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "cfcde09d57edaf9b78f858e21cf7e77cd6e698ae5d9896411bef9f640016222f",
+   "sha256": "5c1e175f1d871e489429f88f1629967dadaaf17afc1960b0686e74f5c9ef9020",
    "desc": "2#综合楼-整栋.ifc"
   },
   {
    "path": "deliverables/ifc/2#综合楼-整栋.自核.txt",
-   "bytes": 5291,
+   "bytes": 5156,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "0309f7f23c0384c2a6486ca32e478b36d44a1b56c0da415686c9c7b1749ebe82",
+   "sha256": "cba3cab074e5042146d097bd62cf4ab4db12cca6d744ab443a957e4aaef90be0",
    "desc": "2#综合楼-整栋.自核.txt"
   },
   {
@@ -292,10 +292,10 @@
   },
   {
    "path": "deliverables/qa_png/ub2s_05_axon_full.png",
-   "bytes": 606094,
+   "bytes": 604924,
    "format": "PNG",
    "read_with": "任意看图工具",
-   "sha256": "48d36bf8a6ffeb2878694e836f27e8bc7103962ce341d5f4a4b041eecc6bdce6",
+   "sha256": "6a18c943eccf483c64bc628dd24a73a345932488a059b56f27dac4eebef0b6d0",
    "desc": "ub2s_05_axon_full.png"
   },
   {
@@ -303,7 +303,7 @@
    "bytes": 1494461,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "0e3ad0c8f03eb92e077160590abf37985812b084f55c3f386b3f31e3f086deae",
+   "sha256": "b5172159bf2d05b629d1d362a73551eee6d93213761cdfbf592b8ea792ed3091",
    "desc": "1#厂房-整栋.ifc"
   },
   {

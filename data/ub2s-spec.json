@@ -98,7 +98,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW004",
@@ -115,7 +117,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW005",
@@ -132,7 +136,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW006",
@@ -149,7 +155,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW007",
@@ -183,7 +191,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW009",
@@ -200,7 +210,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW010",
@@ -217,7 +229,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW011",
@@ -251,7 +265,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW013",
@@ -268,7 +284,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW014",
@@ -319,7 +337,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW017",
@@ -336,7 +356,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW018",
@@ -353,7 +375,9 @@
    "thk": 200.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW019",
@@ -421,7 +445,9 @@
    "thk": 200.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW023",
@@ -438,7 +464,9 @@
    "thk": 200.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW024",
@@ -455,7 +483,9 @@
    "thk": 200.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW025",
@@ -472,7 +502,9 @@
    "thk": 200.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW026",
@@ -523,7 +555,9 @@
    "thk": 200.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW029",
@@ -608,7 +642,9 @@
    "thk": 100.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW034",
@@ -625,7 +661,9 @@
    "thk": 200.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW035",
@@ -676,7 +714,9 @@
    "thk": 200.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW038",
@@ -693,7 +733,9 @@
    "thk": 200.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW039",
@@ -761,7 +803,9 @@
    "thk": 200.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW043",
@@ -778,7 +822,9 @@
    "thk": 200.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW044",
@@ -795,7 +841,9 @@
    "thk": 200.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW045",
@@ -812,7 +860,9 @@
    "thk": 200.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW046",
@@ -880,7 +930,9 @@
    "thk": 200.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW050",
@@ -897,7 +949,9 @@
    "thk": 200.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW051",
@@ -982,7 +1036,9 @@
    "thk": 100.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW056",
@@ -999,7 +1055,9 @@
    "thk": 200.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW057",
@@ -1050,7 +1108,9 @@
    "thk": 200.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW060",
@@ -1067,7 +1127,9 @@
    "thk": 200.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW061",
@@ -1135,7 +1197,9 @@
    "thk": 200.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW065",
@@ -1152,7 +1216,9 @@
    "thk": 200.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW066",
@@ -1169,7 +1235,9 @@
    "thk": 200.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW067",
@@ -1186,7 +1254,9 @@
    "thk": 200.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW068",
@@ -1390,7 +1460,9 @@
    "thk": 200.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW080",
@@ -1407,7 +1479,9 @@
    "thk": 200.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW081",
@@ -1424,7 +1498,9 @@
    "thk": 200.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW082",
@@ -1509,7 +1585,9 @@
    "thk": 100.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW087",
@@ -1526,7 +1604,9 @@
    "thk": 200.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW088",
@@ -1543,7 +1623,9 @@
    "thk": 200.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW089",
@@ -1560,7 +1642,9 @@
    "thk": 200.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW090",
@@ -1628,7 +1712,9 @@
    "thk": 200.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW094",
@@ -1645,7 +1731,9 @@
    "thk": 200.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW095",
@@ -1662,7 +1750,9 @@
    "thk": 200.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW096",
@@ -1679,7 +1769,9 @@
    "thk": 200.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW097",
@@ -1883,7 +1975,9 @@
    "thk": 200.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW109",
@@ -1900,7 +1994,9 @@
    "thk": 200.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW110",
@@ -1917,7 +2013,9 @@
    "thk": 200.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW111",
@@ -2002,7 +2100,9 @@
    "thk": 100.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW116",
@@ -2019,7 +2119,9 @@
    "thk": 200.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW117",
@@ -2036,7 +2138,9 @@
    "thk": 200.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW118",
@@ -2053,7 +2157,9 @@
    "thk": 200.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW119",
@@ -2087,7 +2193,9 @@
    "thk": 200.0,
    "z0": 18850.0,
    "z1": 22150.0,
-   "floor": "RF"
+   "floor": "RF",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW121",
@@ -2121,7 +2229,9 @@
    "thk": 200.0,
    "z0": 18850.0,
    "z1": 22150.0,
-   "floor": "RF"
+   "floor": "RF",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "MW123",
@@ -2172,7 +2282,9 @@
    "thk": 70.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_003",
@@ -2189,7 +2301,9 @@
    "thk": 70.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_004",
@@ -2206,7 +2320,9 @@
    "thk": 70.0,
    "z0": 0.0,
    "z1": 4450.0,
-   "floor": "1F"
+   "floor": "1F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_005",
@@ -2223,7 +2339,9 @@
    "thk": 70.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_006",
@@ -2240,7 +2358,9 @@
    "thk": 70.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_007",
@@ -2257,7 +2377,9 @@
    "thk": 70.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_008",
@@ -2274,7 +2396,9 @@
    "thk": 70.0,
    "z0": 4450.0,
    "z1": 8050.0,
-   "floor": "2F"
+   "floor": "2F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_009",
@@ -2291,7 +2415,9 @@
    "thk": 70.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_010",
@@ -2308,7 +2434,9 @@
    "thk": 70.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_011",
@@ -2325,7 +2453,9 @@
    "thk": 70.0,
    "z0": 8050.0,
    "z1": 11650.0,
-   "floor": "3F"
+   "floor": "3F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_012",
@@ -2342,7 +2472,9 @@
    "thk": 70.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_013",
@@ -2393,7 +2525,9 @@
    "thk": 70.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_016",
@@ -2461,7 +2595,9 @@
    "thk": 70.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_020",
@@ -2478,7 +2614,9 @@
    "thk": 70.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_021",
@@ -2495,7 +2633,9 @@
    "thk": 70.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_022",
@@ -2512,7 +2652,9 @@
    "thk": 70.0,
    "z0": 11650.0,
    "z1": 15250.0,
-   "floor": "4F"
+   "floor": "4F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_023",
@@ -2529,7 +2671,9 @@
    "thk": 70.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_024",
@@ -2580,7 +2724,9 @@
    "thk": 70.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_027",
@@ -2597,7 +2743,9 @@
    "thk": 70.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_028",
@@ -2665,7 +2813,9 @@
    "thk": 70.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_032",
@@ -2682,7 +2832,9 @@
    "thk": 70.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_033",
@@ -2699,7 +2851,9 @@
    "thk": 70.0,
    "z0": 15250.0,
    "z1": 18850.0,
-   "floor": "5F"
+   "floor": "5F",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "LIFT_W1",
@@ -2716,7 +2870,9 @@
    "thk": 200.0,
    "z0": 18850.0,
    "z1": 19800.0,
-   "floor": "RF"
+   "floor": "RF",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "LIFT_W2",
@@ -2733,7 +2889,9 @@
    "thk": 200.0,
    "z0": 18850.0,
    "z1": 19800.0,
-   "floor": "RF"
+   "floor": "RF",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "LIFT_W3",
@@ -2750,7 +2908,9 @@
    "thk": 200.0,
    "z0": 18850.0,
    "z1": 19800.0,
-   "floor": "RF"
+   "floor": "RF",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "LIFT_W4",
@@ -2767,7 +2927,9 @@
    "thk": 200.0,
    "z0": 18850.0,
    "z1": 19800.0,
-   "floor": "RF"
+   "floor": "RF",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "STAIRH_W1",
@@ -2784,7 +2946,9 @@
    "thk": 200.0,
    "z0": 18850.0,
    "z1": 22030.0,
-   "floor": "RF"
+   "floor": "RF",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "STAIRH_W2",
@@ -2835,7 +2999,9 @@
    "thk": 200.0,
    "z0": 18850.0,
    "z1": 22030.0,
-   "floor": "RF"
+   "floor": "RF",
+   "material": "concrete",
+   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   }
  ],
  "openings": [

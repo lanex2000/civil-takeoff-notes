@@ -172,7 +172,10 @@ def main():
     spec = {
         'meta': {'project': 'PJ-A_1S_Declarative', 'building': '1#厂房', 'tag': '1s', 'unit': 'mm',
                  'slab_free': True,
-                 'source': 'ub1s-geom-spec + partitions + openings-3d'},
+                 'source': 'ub1s-geom-spec + partitions + openings-3d',
+                 # 造价对账口径: 门窗面积按图纸门窗表, 不按模型里落得下的樘数
+                 'opening_ledger': {'count': 136, 'area_m2': 1283.20,
+                                    'note': '图纸门窗表口径; 模型只落 57 樘(宿主墙与去重所致), 组价按本台账'}},
         'levels': LEVELS,
         'baseline_exempt': {'reason': '1# 为钢结构厂房, 无板台账基准; 量以钢构吨位台账 steel-tonnage-1s.csv 对照'},
         'wings': {'world': {'origin': [0.0, 0.0], 'rot_deg': 0.0}},
