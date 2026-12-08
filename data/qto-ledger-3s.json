@@ -942,26 +942,25 @@
    "category": "05门窗-窗",
    "material_grade": "",
    "unit": "m2",
-   "net_qty": 3.234,
+   "net_qty": 21.515,
    "formwork_m2": 0.0,
-   "piece_count": 7,
+   "piece_count": 6,
    "element_ids": [
     "openings/OP3-02",
-    "openings/OP3-04",
     "openings/OP3-05",
     "openings/OP3-06",
     "openings/OP3-07",
     "openings/OP3-10",
     "openings/OP3-11"
    ],
-   "formula_trace": "7 樘: OP3-02,OP3-04,OP3-05,OP3-06,OP3-07,OP3-10,OP3-11"
+   "formula_trace": "6 樘: OP3-02,OP3-05,OP3-06,OP3-07,OP3-10,OP3-11"
   },
   {
    "element_id": "05门窗-门/all",
    "category": "05门窗-门",
    "material_grade": "",
    "unit": "m2",
-   "net_qty": 1.276,
+   "net_qty": 12.68,
    "formwork_m2": 0.0,
    "piece_count": 5,
    "element_ids": [
@@ -972,6 +971,19 @@
     "openings/OP3-12"
    ],
    "formula_trace": "5 樘: OP3-01,OP3-03,OP3-08,OP3-09,OP3-12"
+  },
+  {
+   "element_id": "05门窗-门联窗/all",
+   "category": "05门窗-门联窗",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 10.0,
+   "formwork_m2": 0.0,
+   "piece_count": 1,
+   "element_ids": [
+    "openings/OP3-04"
+   ],
+   "formula_trace": "1 樘: OP3-04"
   }
  ],
  "summary_m3": {
@@ -992,7 +1004,7 @@
  "concrete_total_m3": 195.3993,
  "masonry_total_m3": 34.622,
  "openings": 12,
- "opening_area_m2": 4.51,
+ "opening_area_m2": 44.195,
  "probe_takeoff": {
   "raft_m3": 48.5137,
   "footings_m3": 11.646,

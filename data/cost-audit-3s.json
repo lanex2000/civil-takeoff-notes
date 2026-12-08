@@ -6,10 +6,12 @@
    "messages": [],
    "data": {
     "spec_entities": 94,
-    "spec_doors": 6,
-    "spec_windows": 7,
-    "covered": 118,
-    "mapped_categories": 15
+    "spec_doors": 5,
+    "spec_windows": 6,
+    "spec_door_window": 1,
+    "openings_total": 12,
+    "covered": 119,
+    "mapped_categories": 16
    }
   },
   {
@@ -17,7 +19,7 @@
    "ok": true,
    "messages": [],
    "data": {
-    "checked": 22,
+    "checked": 23,
     "worst_gap_pct": 0.0
    }
   },
@@ -28,9 +30,9 @@
     "假定/缺价项 5 类: 钢筋,屋面保温,木质门,主材信息价调差,通用措施费(脚手架/垂运/超高)"
    ],
    "data": {
-    "per_m2": 1746.67,
+    "per_m2": 1832.3,
     "baseline_per_m2": 1458.52,
-    "drift_pct": 19.76
+    "drift_pct": 25.63
    }
   },
   {
@@ -67,11 +69,11 @@
   },
   {
    "name": "含税合计",
-   "pipeline": 272096.68,
+   "pipeline": 285435.93,
    "baseline": 227208.98,
    "reason": "全口径: 本管线含围护/屋面/女儿墙/地坪/保温, 定稿 base 不含"
   }
  ],
- "total_incl_tax": 272096.68,
+ "total_incl_tax": 285435.93,
  "xlsx": "E:\\Dev\\工作\\斯维尔建模\\产出\\交付\\3#造价编译管线.xlsx"
 }
