@@ -27,13 +27,17 @@ CATS = [
     ("pool_walls", "02结构-池墙", "C25", True),
     ("beams", "02结构-梁", "C30", False),
     ("slabs", "02结构-板", "C30", False),
-    ("walls", "03围护-墙", "C25", True),
+    ("walls", "03围护-墙", "砌体", True),
     ("roof_buildups", "04屋面-构造", "C20", False),
     ("parapets", "04屋面-女儿墙", "C25", True),
     ("floors", "06内部-地坪", "C20", False),
     ("aprons", "07室外-散水", "C15", False),
     ("steps", "07室外-踏步", "C20", False),
 ]
+
+
+# 砌体不属混凝土, 单独汇总; 定稿-3 的「混凝土+砌体」合并列也据此拆得开
+MASONRY_CATS = ("03围护-墙",)
 
 
 def area_m2(poly):
@@ -58,8 +62,12 @@ def element_qty(cat, item):
     h = height_m(item)
     if cat == "cushions":
         return area_m2(item["poly"]) * h, 0.0, "垫层: 面积×厚, 模板随基础外扩已含"
-    if cat in ("raft", "slabs", "floors", "roof_buildups", "aprons", "steps"):
-        return area_m2(item["poly"]) * h, area_m2(item["poly"]), "板类: 面积×厚; 模板按底面积"
+    if cat == "raft":
+        return area_m2(item["poly"]) * h, poly_perimeter_m(item["poly"]) * h, "筏板: 面积×厚; 模板=外侧周长×厚"
+    if cat == "slabs":
+        return area_m2(item["poly"]) * h, area_m2(item["poly"]), "结构板: 面积×厚; 模板按底面积"
+    if cat in ("floors", "roof_buildups", "aprons", "steps"):
+        return area_m2(item["poly"]) * h, 0.0, "面层/垫层类: 面积×厚; 不计模板"
     if cat in ("footings",):
         vol = 0.0
         for st in item.get("steps", []):
@@ -88,19 +96,29 @@ def build(spec_path, out_path):
                          "formula_trace": basis})
             sums[cat] = round(sums.get(cat, 0.0) + vol, 4)
     openings = resolved.get("openings", []) or []
-    o_area = 0.0
+    groups = {}
     for op in openings:
+        kind = str(op.get("kind") or op.get("type") or op.get("host_type") or "未标注")
+        key = "05门窗-窗" if "window" in kind.lower() or "窗" in kind else (
+            "05门窗-门" if "door" in kind.lower() or "门" in kind else "05门窗-未分类")
         poly = op.get("poly")
-        if poly is not None:
-            o_area += area_m2(poly)
-    if openings:
-        rows.append({"element_id": "openings/all", "category": "05门窗-洞口", "material_grade": "",
-                     "unit": "m2", "net_qty": round(o_area, 4), "formwork_m2": 0.0,
-                     "formula_trace": "%d 樘, 洞口面积合计" % len(openings)})
-    total_conc = round(sum(sums.values()), 4)
+        a = area_m2(poly) if poly is not None else 0.0
+        g = groups.setdefault(key, {"count": 0, "area": 0.0, "ids": []})
+        g["count"] += 1
+        g["area"] += a
+        g["ids"].append(op.get("id", "?"))
+    for key, g in sorted(groups.items()):
+        rows.append({"element_id": key + "/all", "category": key, "material_grade": "",
+                     "unit": "m2", "net_qty": round(g["area"], 4), "formwork_m2": 0.0,
+                     "piece_count": g["count"],
+                     "element_ids": ["openings/" + i for i in g["ids"]],
+                     "formula_trace": "%d 樘: %s" % (g["count"], ",".join(g["ids"][:14]))})
+    o_area = sum(g["area"] for g in groups.values())
+    masonry_total = round(sum(v for k, v in sums.items() if k in MASONRY_CATS), 4)
+    total_conc = round(sum(v for k, v in sums.items() if k not in MASONRY_CATS), 4)
     takeoff = probe.get("takeoff", {}) or {}
     ledger = {"spec": os.path.basename(spec_path), "rows": rows,
-              "summary_m3": sums, "concrete_total_m3": total_conc,
+              "summary_m3": sums, "concrete_total_m3": total_conc, "masonry_total_m3": masonry_total,
               "openings": len(openings), "opening_area_m2": round(o_area, 4),
               "probe_takeoff": takeoff, "probe_verdict": probe.get("verdict")}
     os.makedirs(os.path.dirname(os.path.abspath(out_path)), exist_ok=True)
@@ -109,8 +127,8 @@ def build(spec_path, out_path):
     bad = 0
     for k, v in sorted(sums.items()):
         print("QTO %-24s %10.4f m3" % (k, v))
-    print("QTO 混凝土合计 %.4f m3 | 洞口 %d 樘 %.2f m2 | 探针 %s" %
-          (total_conc, len(openings), o_area, probe.get("verdict")))
+    print("QTO 混凝土合计 %.4f m3 | 砌体 %.4f m3 | 洞口 %d 樘 %.2f m2 | 探针 %s" %
+          (total_conc, masonry_total, len(openings), o_area, probe.get("verdict")))
     ref = takeoff.get("raft_m3")
     if ref:
         got = sums.get("01基础-筏板", 0.0)
@@ -126,7 +144,16 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--spec", default=os.path.join(here, "data", "ub3s-spec.json"))
     ap.add_argument("--out", default=os.path.join(here, "data", "qto-ledger-3s.json"))
+    ap.add_argument("--probe", action="store_true")
     a = ap.parse_args()
+    if a.probe:
+        spec = sc.load_spec(a.spec)
+        resolved = sc.resolve_geometry(spec)
+        ops = resolved.get("openings", []) or []
+        print("openings=%d" % len(ops))
+        for op in ops[:3]:
+            print({k: v for k, v in op.items() if k != "poly"})
+        return 0
     return 1 if build(a.spec, a.out) else 0
 
 

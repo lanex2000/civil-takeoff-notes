@@ -21,6 +21,7 @@ import boq_mapper as bm
 REGULATORY_RATE = 0.23     # 规费 = 定额人工费 × 23% (assumed, 见 fee-rates.csv)
 TAX_RATE = 0.09            # 增值税 9% (实测)
 REBAR_KG_PER_M3 = 120.0    # 钢筋含钢量系数 assumed, 待平法解析替换
+REBAR_EXCLUDE_CATS = ("01基础-垫层",)  # 素混凝土垫层无筋, 不得计入含钢量基数
 REBAR_SUB_CODE = "AE0240"  # 现浇构件钢筋 带肋 φ12~16
 # 钢筋口径与定稿-3 对齐: 只对骨架混凝土(基础/柱/梁/板/池壁)计, 围护与女儿墙未计筋
 SKELETON_CATS = ("01基础-筏板", "01基础-独基", "01基础-垫层", "02结构-柱",
@@ -70,7 +71,8 @@ def main():
     items = price_items(boq["items"], a.quota, a.year)
     concrete_total = 0.0
     for it in boq["items"]:
-        if it["qto_category"] in SKELETON_CATS and it.get("source_field", "net_qty") == "net_qty":
+        if (it["qto_category"] in SKELETON_CATS and it["qto_category"] not in REBAR_EXCLUDE_CATS
+                and it.get("source_field", "net_qty") == "net_qty"):
             concrete_total += it["boq_qty"]
     rebar_t = concrete_total * REBAR_KG_PER_M3 / 1000.0
     name, unit, base, labor, mgmt, profit = sub_item(a.quota, a.year, REBAR_SUB_CODE)
