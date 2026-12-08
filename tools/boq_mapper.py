@@ -89,17 +89,20 @@ def build(qto_path, rules_path, db, year, out_path):
                       "sub_unit": sub[2], "sub_qty": round(sub_qty, 6),
                       "base_price": sub[3], "labor": sub[4], "qto_category": cat,
                       "source_field": field})
-    # 钢构不套土建定额: 按吨单列并亮缺价(054-056 P0)
+    # 钢构与非结构装饰量: 有量无定额子目(或需市场询价), 单列并亮缺价
+    MATERIAL_ONLY_PREFIX = ("08钢构-", "05装饰-", "04屋面-防水", "06内部-地坪面层")
     for cat in list(by_cat):
-        if cat in used or not cat.startswith("08钢构-"):
+        if cat in used or not cat.startswith(MATERIAL_ONLY_PREFIX):
             continue
         qty = sum(float(r.get("net_qty") or 0.0) for r in by_cat[cat])
         if qty <= 0:
             continue
         used.add(cat)
-        items.append({"boq_code": "01B001", "boq_name": cat, "feature": "钢结构 %s, 按吨位询价" % cat,
-                      "boq_unit": "t", "boq_qty": round(qty, 4), "sub_code": "STEEL",
-                      "sub_name": "钢构材料与安装(待询价)", "sub_unit": "t", "sub_qty": round(qty, 4),
+        unit = by_cat[cat][0].get("unit", "t")
+        items.append({"boq_code": "01B001", "boq_name": cat, "feature": "%s, 按市场价询价" % cat,
+                      "boq_unit": unit, "boq_qty": round(qty, 4), "sub_code": "STEEL" if unit == "t" else "MARKET",
+                      "sub_name": "钢构材料与安装(待询价)" if unit == "t" else "市场价项(待询价)",
+                      "sub_unit": unit, "sub_qty": round(qty, 4),
                       "base_price": 0.0, "labor": 0.0, "qto_category": cat,
                       "source_field": "net_qty", "material_only": True})
 

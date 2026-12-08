@@ -263,78 +263,6 @@
    "formula_trace": "结构板: 面积×厚; 模板按底面积"
   },
   {
-   "element_id": "walls/W0001",
-   "category": "03围护-墙",
-   "material_grade": "砌体",
-   "unit": "m3",
-   "net_qty": 3.264,
-   "formwork_m2": 34.0,
-   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
-  },
-  {
-   "element_id": "walls/W0002",
-   "category": "03围护-墙",
-   "material_grade": "砌体",
-   "unit": "m3",
-   "net_qty": 5.138,
-   "formwork_m2": 52.848,
-   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
-  },
-  {
-   "element_id": "walls/W0003",
-   "category": "03围护-墙",
-   "material_grade": "砌体",
-   "unit": "m3",
-   "net_qty": 0.576,
-   "formwork_m2": 7.2,
-   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
-  },
-  {
-   "element_id": "walls/W0004",
-   "category": "03围护-墙",
-   "material_grade": "砌体",
-   "unit": "m3",
-   "net_qty": 0.6992,
-   "formwork_m2": 14.72,
-   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
-  },
-  {
-   "element_id": "walls/W0005",
-   "category": "03围护-墙",
-   "material_grade": "砌体",
-   "unit": "m3",
-   "net_qty": 0.6624,
-   "formwork_m2": 13.984,
-   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
-  },
-  {
-   "element_id": "walls/W0006",
-   "category": "03围护-墙",
-   "material_grade": "砌体",
-   "unit": "m3",
-   "net_qty": 0.8808,
-   "formwork_m2": 10.276,
-   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
-  },
-  {
-   "element_id": "walls/幕墙01",
-   "category": "03围护-墙",
-   "material_grade": "砌体",
-   "unit": "m3",
-   "net_qty": 2.5991,
-   "formwork_m2": 74.813,
-   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
-  },
-  {
-   "element_id": "walls/幕墙02",
-   "category": "03围护-墙",
-   "material_grade": "砌体",
-   "unit": "m3",
-   "net_qty": 1.2719,
-   "formwork_m2": 36.893,
-   "formula_trace": "竖向构件: 截面面积×高; 模板=周长×高"
-  },
-  {
    "element_id": "roof_buildups/ROOF",
    "category": "04屋面-构造",
    "material_grade": "C20",
@@ -371,6 +299,15 @@
    "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
   },
   {
+   "element_id": "walls/all",
+   "category": "03围护-墙",
+   "material_grade": "砌体",
+   "unit": "m3",
+   "net_qty": 9.3607,
+   "formwork_m2": 0.0,
+   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 9.3607 m3 (逐段毛量 15.0914 会重复计重叠段)"
+  },
+  {
    "element_id": "05门窗-门/all",
    "category": "05门窗-门",
    "material_grade": "",
@@ -383,22 +320,59 @@
     "openings/D2"
    ],
    "formula_trace": "2 樘: D1,D2"
+  },
+  {
+   "element_id": "finish/stone",
+   "category": "05装饰-石材",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 54.79,
+   "formwork_m2": 0.0,
+   "formula_trace": "干挂石材外皮: 墙面扣除洞口后面积合计"
+  },
+  {
+   "element_id": "finish/curtain",
+   "category": "05装饰-幕墙",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 55.3,
+   "formwork_m2": 0.0,
+   "formula_trace": "玻璃幕墙: 2 段, 周长×高"
+  },
+  {
+   "element_id": "finish/roof_wp",
+   "category": "04屋面-防水",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 46.0,
+   "formwork_m2": 0.0,
+   "formula_trace": "屋面构造层水平投影面积(防水按此计)"
+  },
+  {
+   "element_id": "finish/floor_fin",
+   "category": "06内部-地坪面层",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 42.52,
+   "formwork_m2": 0.0,
+   "formula_trace": "楼面底盘投影面积"
   }
  ],
+ "steel_total_t": 0,
  "summary_m3": {
   "01基础-独基": 8.658,
   "01基础-垫层": 2.611,
   "02结构-柱": 4.224,
   "02结构-梁": 5.5704,
   "02结构-板": 6.72,
-  "03围护-墙": 15.0914,
+  "03围护-墙": 9.3607,
   "04屋面-构造": 15.64,
   "04屋面-女儿墙": 0.46,
   "06内部-地坪": 4.252,
   "07室外-散水": 1.848
  },
  "concrete_total_m3": 49.9834,
- "masonry_total_m3": 15.0914,
+ "masonry_total_m3": 9.3607,
  "openings": 2,
  "opening_area_m2": 4.3388,
  "probe_takeoff": {

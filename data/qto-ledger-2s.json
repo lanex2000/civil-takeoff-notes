@@ -8076,6 +8076,33 @@
     "openings/OP008"
    ],
    "formula_trace": "1 樘: OP008"
+  },
+  {
+   "element_id": "finish/curtain",
+   "category": "05装饰-幕墙",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 823.635,
+   "formwork_m2": 0.0,
+   "formula_trace": "玻璃幕墙: 33 段, 周长×高"
+  },
+  {
+   "element_id": "finish/roof_wp",
+   "category": "04屋面-防水",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 446.4589,
+   "formwork_m2": 0.0,
+   "formula_trace": "屋面构造层水平投影面积(防水按此计)"
+  },
+  {
+   "element_id": "finish/floor_fin",
+   "category": "06内部-地坪面层",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 394.7074,
+   "formwork_m2": 0.0,
+   "formula_trace": "楼面底盘投影面积"
   }
  ],
  "steel_total_t": 0,
