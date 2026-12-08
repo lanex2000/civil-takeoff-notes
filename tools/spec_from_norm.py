@@ -126,7 +126,9 @@ def build(norm, parts, tag, building, project):
                                     "z0": r["z0"], "z1": r["z1"]})
         elif nm.startswith("Beam"):
             # 048-8S-1: 地梁框不得伸出建筑外廓 X[0..9000] Y[0..4800]
-            if not (r["x0"] >= -400 and r["x1"] <= 9400 and r["y0"] >= -400 and r["y1"] <= 5200):
+            # 只删伸出散水外圈的地梁框(1F 的 KL2 那对); 屋面梁 WKL2 东挑到 11100 是真实悬挑, 必须留
+            x1_lim = 11200.0 if nm.startswith("BeamRF") else 9400.0
+            if not (r["x0"] >= -400 and r["x1"] <= x1_lim and r["y0"] >= -400 and r["y1"] <= 5200):
                 skipped.append(nm + "(梁出建筑外廓, 剔除)")
                 continue
             p0, p1, thk = long_axis(r)
