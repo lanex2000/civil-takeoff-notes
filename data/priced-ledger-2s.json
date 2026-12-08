@@ -571,7 +571,7 @@
   {
    "boq_code": "011701001",
    "boq_name": "综合脚手架",
-   "feature": "按建筑面积 2246.23 m2 × 22.55 元/m2 (占位单价 OI-33)",
+   "feature": "按建筑面积 2246.23 m2 × 29.21 元/m2 (多层檐高≤24m, AR0009)",
    "boq_unit": "m2",
    "boq_qty": 2246.23,
    "sub_code": "MEASURE_UNIT",
@@ -583,16 +583,16 @@
    "qto_category": "11措施-单价措施",
    "source_field": "area_rate",
    "fee_only": true,
-   "unit_price": 22.55,
-   "money": 50652.49,
+   "unit_price": 29.21,
+   "money": 65612.38,
    "labor_per_unit": 0.0,
    "labor_money": 0.0,
-   "verified": "单价措施费率占位(OI-33)"
+   "verified": "四川2025 措施库单价(AR0009)"
   },
   {
    "boq_code": "011703001",
    "boq_name": "垂直运输",
-   "feature": "按建筑面积 2246.23 m2 × 17.26 元/m2 (占位单价 OI-33)",
+   "feature": "按建筑面积 2246.23 m2 × 17.80 元/m2 (统一单价, AR0027)",
    "boq_unit": "m2",
    "boq_qty": 2246.23,
    "sub_code": "MEASURE_UNIT",
@@ -604,21 +604,21 @@
    "qto_category": "11措施-单价措施",
    "source_field": "area_rate",
    "fee_only": true,
-   "unit_price": 17.26,
-   "money": 38769.93,
+   "unit_price": 17.8,
+   "money": 39982.89,
    "labor_per_unit": 0.0,
    "labor_money": 0.0,
-   "verified": "单价措施费率占位(OI-33)"
+   "verified": "四川2025 措施库单价(AR0027)"
   }
  ],
  "gross_floor_area_m2": 2246.23,
  "eave_height_m": 18.85,
  "ultra_high_money": 0.0,
- "subtotal": 1790366.68,
+ "subtotal": 1806539.53,
  "labor_total": 508085.49,
  "regulatory_fee": 116859.66,
- "tax": 171650.37,
- "total_incl_tax": 2078876.71,
+ "tax": 173105.93,
+ "total_incl_tax": 2096505.12,
  "regulatory_rate": 0.23,
  "tax_rate": 0.09,
  "missing_prices": [
@@ -639,8 +639,12 @@
    "reason": "market_prices.csv 未建, 全部按定额基价"
   },
   {
-   "item": "单价措施单价(脚手架/垂直运输)",
-   "reason": "按外部反解占位 22.55/17.26 元/m2 计价, OI-33: 须换四川 2025 定额按檐高与结构类型取值"
+   "item": "支模超高",
+   "reason": "模板支撑超 3.6m 部分(2# 首层 4.45m)需逐层模板面积分组, 现计 0"
+  },
+  {
+   "item": "抹灰与内门",
+   "reason": "1# 内墙抹灰 2787.60 m2 与内门 4 樘缺装饰册子目(仅有土建 2025 库)"
   }
  ],
  "price_basis": "2025 定额基价 + 管理费 + 利润 (商品/现拌按子目原文), 未做信息价调差"

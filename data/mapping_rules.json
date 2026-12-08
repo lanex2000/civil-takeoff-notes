@@ -7,6 +7,46 @@
  },
  "rules": [
   {
+   "qto_category": "01基础-承台",
+   "boq_code": "010501003",
+   "boq_name": "独立基础(承台/独基)",
+   "boq_unit": "m3",
+   "sub_code": "AE0010",
+   "feature": "现拌混凝土 C30; 与定稿-3 同子目(boq-priced.csv 1# 行)"
+  },
+  {
+   "qto_category": "01基础-短柱",
+   "boq_code": "010502001",
+   "boq_name": "短柱(柱脚)",
+   "boq_unit": "m3",
+   "sub_code": "AE0024",
+   "feature": "现拌混凝土 C30"
+  },
+  {
+   "qto_category": "01基础-灌注桩",
+   "boq_code": "010302001",
+   "boq_name": "泥浆护壁成孔灌注桩(混凝土灌注)",
+   "boq_unit": "m3",
+   "sub_code": "AC0189",
+   "feature": "水下混凝土灌注 回旋钻孔 商品混凝土; 2025 库已有, OI-40 可关"
+  },
+  {
+   "qto_category": "01基础-桩成孔",
+   "boq_code": "010302001",
+   "boq_name": "泥浆护壁成孔灌注桩(成孔)",
+   "boq_unit": "m",
+   "sub_code": "AC0078",
+   "feature": "回旋钻机钻孔 一、二类土 桩径≤800mm"
+  },
+  {
+   "qto_category": "03围护-内隔墙",
+   "boq_code": "010402001",
+   "boq_name": "砌块墙(内隔墙)",
+   "boq_unit": "m3",
+   "sub_code": "AD0085",
+   "feature": "加气混凝土砌块 现拌混合砂浆; 高 4.0 m"
+  },
+  {
    "qto_category": "01基础-垫层",
    "boq_code": "010501001",
    "boq_name": "C15垫层",

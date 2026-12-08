@@ -145,10 +145,19 @@ def main():
     _eave = eave_height_m(_spec)
     unit_items = []
     for m in _meas.get("unit_priced", []):
-        _rate = float(m["rate"])
+        _rate = float(m.get("rate") or 0.0)
+        _sub = m.get("sub", "AR_RATE")
+        _desc = "统一单价"
+        if m.get("tiers"):
+            # 脚手架按檐高分档: 取第一个够用的档, 全不中取最高档
+            _tiers = sorted(m["tiers"], key=lambda x: float(x["max_eave_m"]))
+            _hit = [t for t in _tiers if _eave <= float(t["max_eave_m"])] or _tiers[-1:]
+            _rate = float(_hit[0]["rate"])
+            _sub = _hit[0].get("sub", _sub)
+            _desc = _hit[0].get("desc", "")
         _amt = round(_area * _rate, 2)
         unit_items.append({"boq_code": m["code"], "boq_name": m["name"],
-                           "feature": "按建筑面积 %.2f m2 × %.2f 元/m2 (占位单价 OI-33)" % (_area, _rate),
+                           "feature": "按建筑面积 %.2f m2 × %.2f 元/m2 (%s, %s)" % (_area, _rate, _desc, _sub),
                            "boq_unit": m.get("unit", "m2"), "boq_qty": _area,
                            "sub_code": "MEASURE_UNIT", "sub_name": m["name"],
                            "sub_unit": m.get("unit", "m2"), "sub_qty": _area,
@@ -156,22 +165,11 @@ def main():
                            "source_field": "area_rate", "fee_only": True,
                            "unit_price": _rate, "money": _amt,
                            "labor_per_unit": 0.0, "labor_money": 0.0,
-                           "verified": "单价措施费率占位(OI-33)"})
+                           "verified": "四川2025 措施库单价(%s)" % _sub})
+    # 支模超高(模板支撑高度超 3.6m 的部分)要逐层模板面积才成立, 本管线没有楼层剖分, 一律计 0 并亮灯
+    # 严禁用建筑面积 x 4.97 充数: 那是 PJ-C 里柱支模超高 1m 的模板单价, 乘总建面会凭空多出十几万
     _uh = _meas.get("ultra_high") or {}
     _uh_amt = 0.0
-    if _uh and _eave > float(_uh.get("threshold_eave_m", 20.0)):
-        # 无楼层剖分时按全建筑面积上限计, 属高估; 现状五栋均未达阈值, 此分支不触发
-        _uh_amt = round(_area * float(_uh["rate"]), 2)
-        unit_items.append({"boq_code": _uh["code"], "boq_name": _uh["name"],
-                           "feature": "檐高 %.2f m > %.2f m, 按全建筑面积上限计" % (_eave, float(_uh["threshold_eave_m"])),
-                           "boq_unit": "m2", "boq_qty": _area,
-                           "sub_code": "MEASURE_UNIT", "sub_name": _uh["name"],
-                           "sub_unit": "m2", "sub_qty": _area,
-                           "base_price": 0.0, "labor": 0.0, "qto_category": UNIT_MEASURE_CAT,
-                           "source_field": "eave_rule", "fee_only": True,
-                           "unit_price": float(_uh["rate"]), "money": _uh_amt,
-                           "labor_per_unit": 0.0, "labor_money": 0.0,
-                           "verified": "超高檐高规则(上限估)"})
     items.extend(unit_items)
     subtotal = round(sum(i["money"] for i in items), 2)
     labor_total = round(sum(i["labor_money"] for i in items), 2)
@@ -183,7 +181,8 @@ def main():
         {"item": "屋面保温", "reason": "按炉渣混凝土子目假定, 材料牌号未定"},
         {"item": "木质门", "reason": "按复合板门扇假定, 门表规格未逐樘核"},
         {"item": "主材信息价调差", "reason": "market_prices.csv 未建, 全部按定额基价"},
-        {"item": "单价措施单价(脚手架/垂直运输)", "reason": "按外部反解占位 22.55/17.26 元/m2 计价, OI-33: 须换四川 2025 定额按檐高与结构类型取值"},
+        {"item": "支模超高", "reason": "模板支撑超 3.6m 部分(2# 首层 4.45m)需逐层模板面积分组, 现计 0"},
+        {"item": "抹灰与内门", "reason": "1# 内墙抹灰 2787.60 m2 与内门 4 樘缺装饰册子目(仅有土建 2025 库)"},
     ]
     out = {"spec": boq.get("spec"), "year": str(a.year), "items": items,
            "gross_floor_area_m2": _area, "eave_height_m": _eave, "ultra_high_money": _uh_amt,

@@ -27,6 +27,27 @@ LEVELS = {
 # 竖向构件(与水平面夹角大)判为柱, 其余按梁/檩/支撑处理
 VERTICAL = {'KF', 'DP', 'WP'}
 
+# 直录量: 有实测/图纸台账但无几何实体的部位(基础/桩/重型地坪/内隔墙)
+# 出处 data/boq-quantity.csv 与 16-PJ-A交付说明.md 7.1, 一律带来源, 不许凭空写数
+DIRECT_QUANTITIES = [
+    {'category': '01基础-承台', 'unit': 'm3', 'qty': 234.0800,
+     'source': 'boq-quantity.csv 1#/基础承台与独基', 'note': '承台与独基合并量(94 个)'},
+    {'category': '01基础-短柱', 'unit': 'm3', 'qty': 14.6441,
+     'source': 'boq-quantity.csv 1#/基础短柱', 'note': '柱脚短柱'},
+    {'category': '01基础-灌注桩', 'unit': 'm3', 'qty': 235.2425,
+     'source': 'boq-quantity.csv 1#/灌注桩 78 根 D800x6m', 'note': '水下混凝土灌注体积'},
+    {'category': '01基础-桩成孔', 'unit': 'm', 'qty': 468.0,
+     'source': '78 根 x 6 m 折算', 'note': '成孔长度, 供 AC0078 按 10m 计'},
+    {'category': '01基础-垫层', 'unit': 'm3', 'qty': 951.1723,
+     'source': '9511.72 m2 x 100 mm', 'note': '重型地坪 C15 垫层'},
+    {'category': '06内部-地坪', 'unit': 'm3', 'qty': 1902.3446,
+     'source': '9511.72 m2 x 200 mm', 'note': '重型地坪 C30 面层'},
+    {'category': '07室外-散水', 'unit': 'm3', 'qty': 47.5656,
+     'source': '396.38 m2 x 120 mm', 'note': '室外散水'},
+    # 内隔墙不在此直录: 模型 partitions 已出 03围护-墙 1323.72 m3(inner 200 厚 153 段),
+    # Neon 的 278.76 m3 是"原造价未含"的增量, 直录会与模型重复计
+]
+
 
 def parse_section(sec):
     """截面串 -> (高 mm, 宽 mm); 解析不出给 (200,200)"""
@@ -231,6 +252,7 @@ def main():
         'columns': columns, 'beams': beams, 'walls': walls, 'openings': openings,
         'slabs': [], 'footings': [], 'raft': [], 'rafts': [], 'cushions': [], 'pool_walls': [],
         'derived_from_footprint': [], 'steps': [],
+        'direct_quantities': DIRECT_QUANTITIES,
     }
     json.dump(spec, io.open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('柱 %d | 梁/檩/支撑 %d | 墙 %d | 门窗 %d' % (len(columns), len(beams), len(walls), len(openings)))
