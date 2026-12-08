@@ -1,0 +1,11 @@
+{
+ "note": "定稿-3 2# base",
+ "building": "2#综合楼",
+ "area_m2": 468.53,
+ "total_incl_tax": 1623769.92,
+ "per_m2": 3465.71,
+ "source": [
+  "data/cost-summary-4buildings.csv (定稿-3)"
+ ],
+ "split_available": false
+}
