@@ -399,6 +399,10 @@ def run_spatial_probe(resolved: dict) -> dict:
     supports_base = resolved["raft"] + resolved["footings"]
     unsupported_cols = []
     for col in resolved["columns"]:
+        # 只查落地柱: 同一柱位在钢结构厂房里常分上/下段建模, 上段柱(z0>0)靠梁柱连接,
+        # 不靠基础承托; 若一并比对, 会因"下方基础顶在同 xy"而误报悬空(1# 曾 56 条假 FAIL)
+        if float(col["z0"]) > 0.0:
+            continue
         best_gap = None
         for sup in supports_base:
             if col["poly"].buffer(50.0).intersects(sup["poly"]):

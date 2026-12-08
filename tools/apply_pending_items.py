@@ -141,6 +141,18 @@ for tag in ('8s', '9s'):
     json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('%s 梁按几何补 %d 根 (总 %d 根)' % (tag, added, len(s['beams'])))
 
+# 8#/9# 台阶字段(060 任务3): 原来写成 _steps/_floors_explicit 下划线私有键, 编译器直接跳过
+for tag in ('8s', '9s'):
+    p, s = _load(tag)
+    moved = 0
+    if s.get('_steps'):
+        s['steps'] = s.pop('_steps')
+        moved = len(s['steps'])
+    if s.get('_floors_explicit'):
+        s['floors'] = s.pop('_floors_explicit')
+    json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('%s 台阶转正 %d 件' % (tag, moved))
+
 # 8#/9# 屋面构造层(059 P1-2): 派生件 ROOF 原为 3800..4140(340mm), 把结构板 3680..3800 之外多算了 120mm
 for tag in ('8s', '9s'):
     p, s = _load(tag)
