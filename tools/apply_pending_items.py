@@ -96,6 +96,13 @@ s['meta']['opening_ledger'] = {'count': 140, 'area_m2': 895.17,
 json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('2# 墙分账(砌体 325) + 门窗台账 140 樘/895.17 m2')
 
+# 2# 板: 台账 3D 净方 226.3645 m3(2D 逐片毛方 264.67 是计算量, 扣梁重叠 38.31 后才是造价口径)
+p, s = _load('2s')
+s.setdefault('meta', {})['slab_net_m3'] = 226.3645
+s['meta']['slab_net_source'] = '16-PJ-A交付说明 二: 3D 布尔扣梁净方 226.3645'
+json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('2# 板净方覆盖 226.3645 m3')
+
 # 3# 板: 台账 3D 净方 19.3569 m3(含池顶板 10.9828), 管线毛方 26.60 未扣梁
 p, s = _load('3s')
 s.setdefault('meta', {})['slab_net_m3'] = 19.3569

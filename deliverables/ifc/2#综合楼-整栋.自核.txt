@@ -1,5 +1,5 @@
 2#综合楼 声明式 IFC4 编译与空间探针自核报告 (spatial_core + ifc_compiler)
-规格真源: ub2s-spec.json | IFC 输出: 2#综合楼-整栋.ifc | 探针判定: FAIL | baseline_status: ok
+规格真源: ub2s-spec.json | IFC 输出: 2#综合楼-整栋.ifc | 探针判定: PASS | baseline_status: ok
 baseline_status 语义: ok=已接台账(体积+面积两键<=2%) | exempt=spec 显式豁免未接基准 | absent=无基准无豁免(必 FAIL)
 标高真源 (mm): {'f1_floor': 0.0, 'l2': 4450.0, 'l3': 8050.0, 'l4': 11650.0, 'l5': 15250.0, 'rf_top': 18850.0, 'stair_cap': 22150.0, 'lift_cap': 19920.0, 'foot_bot': -1200.0}
 FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1_beam_bot, 不是基础底)
@@ -10,32 +10,12 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   2) 门窗中心最大偏心: 0.0 mm (<=5.0 PASS)
   3) 门窗中心相对DXF实测最大误差: 0.0 mm
   4) 碰撞对数 (clash_pairs): 0 (==0 PASS)
-  5) 失败红线 (FAIL): 20 | 待图提示 (WARN): 0
-    [FAIL][FLOAT] 柱 PILE_F01 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F02 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F03 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F04 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F05 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F06 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F07 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F08 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F09 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F10 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F11 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F12 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F13 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F14 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F15 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F16 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F17 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F18 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F19 距下方基础顶间隙 800.0 mm > 2 mm
-    [FAIL][FLOAT] 柱 PILE_F20 距下方基础顶间隙 800.0 mm > 2 mm
+  5) 失败红线 (FAIL): 0 | 待图提示 (WARN): 0
 === Shapely 2.5D 精确算量汇总 (与 IFC 单一真源同出) ===
   raft_m3             : 0.0
   footings_m3         : 33.534
   cushions_m3         : 4.886
-  columns_m3          : 90.0225
+  columns_m3          : 88.7425
   pool_walls_m3       : 0.0
   beams_net_m3        : 279.4465
   slabs_net_m3        : 227.2136
@@ -48,10 +28,10 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   steps_m3            : 32.5976
   openings_count      : 156
 === IFC4 实体统计 ===
-  IfcBeam=670, IfcColumn=40, IfcCovering=2, IfcCurtainWall=33, IfcDoor=105, IfcFooting=40, IfcMember=624, IfcOpeningElement=156, IfcSlab=36, IfcStair=88, IfcWall=132, IfcWindow=51 | TOTAL=1977
-  构件实体(不含洞口)=1821 | 产品总数(含洞口)=1977 | IfcOpeningElement=156
+  IfcBeam=670, IfcColumn=20, IfcCovering=2, IfcCurtainWall=33, IfcDoor=105, IfcFooting=40, IfcMember=624, IfcOpeningElement=156, IfcSlab=36, IfcStair=88, IfcWall=132, IfcWindow=51 | TOTAL=1957
+  构件实体(不含洞口)=1801 | 产品总数(含洞口)=1957 | IfcOpeningElement=156
 === 楼层树与归层件数(spec levels 派生) ===
-  FOUND  elev=  -1200.0 mm  归层件数=311
+  FOUND  elev=  -1200.0 mm  归层件数=291
   1F     elev=      0.0 mm  归层件数=232
   2F     elev=   4450.0 mm  归层件数=284
   3F     elev=   8050.0 mm  归层件数=248
@@ -68,13 +48,13 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   OP008/MLC8038B   门联窗  件数=3 折合棱柱面=18 三角面=36 | 左 0.6w 门扇到顶 + 右 0.4w 上窗(sill 0.4h) + 下槛(3 件)
   门窗几何口径: 单实体 151 件, 多实体 5 件(即样板件), 其余保持原单片几何
 === 材质与 Qto(件级 GrossVolume; 类毛量 vs takeoff 类净量 两套口径) ===
-  IfcMaterial: 3 条 | 材质关联件数: C30混凝土=935, Glass70钢化玻璃=84, 砌块=176
-  IfcElementQuantity: 1821 条 | 实体件 1821 件 | NotCounted 剔除 0 件(几何保留, 不进类合计)
+  IfcMaterial: 3 条 | 材质关联件数: C30混凝土=915, Glass70钢化玻璃=84, 砌块=176
+  IfcElementQuantity: 1801 条 | 实体件 1801 件 | NotCounted 剔除 0 件(几何保留, 不进类合计)
   口径: 件级=几何毛方 GrossVolume; takeoff=聚合净量(union 去重叠 + 扣柱/池墙/洞口/梁)
   IfcBeam      QtoGross=  288.3324 | takeoff.beams_net_m3=  279.4465 | 差   +3.18% | 交叉梁 union 去重 + 扣柱/池墙
   IfcSlab      QtoGross=  264.6661 | takeoff.slabs_net_m3=  227.2136 | 差  +16.48% | 板 union 去重 + 扣梁柱 + 构造板已剔
   IfcWall      QtoGross=  639.0035 | takeoff.walls_net_m3=  542.3318 | 差  +17.83% | 分段墙 union 去重 + 扣柱/池墙/洞口
-  IfcColumn    QtoGross=   90.0225 | takeoff.columns_m3=   90.0225 | 差   -0.00% | 无重叠, 应逐件相等
+  IfcColumn    QtoGross=   88.7425 | takeoff.columns_m3=   88.7425 | 差   +0.00% | 无重叠, 应逐件相等
   RAFT         QtoGross=    0.0000 | takeoff.raft_m3=N/A
   FOOTING      QtoGross=   33.5340 | takeoff.footings_m3=   33.5340 | 差   -0.00% | 独基台阶累加, 应相等
   CUSHION      QtoGross=    4.8860 | takeoff.cushions_m3=    4.8860 | 差   -0.00% | 垫层单件, 应相等
@@ -84,4 +64,4 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   PARAPET      QtoGross=   24.2729 | takeoff.parapets_m3=   24.2729 | 差   -0.00% | 女儿墙单件, 应相等
   POOL_WALL    QtoGross=    0.0000 | takeoff.pool_walls_m3=N/A
   STEP         QtoGross=   32.5976 | takeoff.steps_m3=   32.5976 | 差   +0.00% | 踏步单件, 应相等
-FINAL_VERDICT: FAILED
+FINAL_VERDICT: ALL_PASS
