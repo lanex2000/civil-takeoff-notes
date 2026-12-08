@@ -22,7 +22,7 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   slabs_net_m3        : 5.76
   walls_net_m3        : 9.3607
   curtain_glass_m3    : 3.645
-  roof_buildups_m3    : 15.64
+  roof_buildups_m3    : 9.66
   parapets_m3         : 0.46
   floors_m3           : 4.012
   aprons_m3           : 1.848
@@ -49,7 +49,7 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   RAFT         QtoGross=    0.0000 | takeoff.raft_m3=N/A
   FOOTING      QtoGross=    8.6580 | takeoff.footings_m3=    8.6580 | 差   +0.00% | 独基台阶累加, 应相等
   CUSHION      QtoGross=    2.6110 | takeoff.cushions_m3=    2.6110 | 差   -0.00% | 垫层单件, 应相等
-  ROOF_BUILDUP QtoGross=   15.6400 | takeoff.roof_buildups_m3=   15.6400 | 差   +0.00% | 屋面构造层单件, 应相等
+  ROOF_BUILDUP QtoGross=    9.6600 | takeoff.roof_buildups_m3=    9.6600 | 差   +0.00% | 屋面构造层单件, 应相等
   FLOOR        QtoGross=    4.0120 | takeoff.floors_m3=    4.0120 | 差   +0.00% | 楼面底盘单件, 应相等
   APRON        QtoGross=    1.8480 | takeoff.aprons_m3=    1.8480 | 差   +0.00% | 散水单件, 应相等
   PARAPET      QtoGross=    0.4600 | takeoff.parapets_m3=    0.4600 | 差   +0.00% | 女儿墙单件, 应相等

@@ -21,7 +21,7 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   cushions_m3         : 13.4972
   columns_m3          : 10.3159
   pool_walls_m3       : 51.7819
-  beams_net_m3        : 14.427
+  beams_net_m3        : 13.8971
   slabs_net_m3        : 23.6637
   walls_net_m3        : 23.9563
   curtain_glass_m3    : 0.0
@@ -45,7 +45,7 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   IfcMaterial: 3 条 | 材质关联件数: C30混凝土=92, Glass70钢化玻璃=6, 砌块=35
   IfcElementQuantity: 137 条 | 实体件 137 件 | NotCounted 剔除 0 件(几何保留, 不进类合计)
   口径: 件级=几何毛方 GrossVolume; takeoff=聚合净量(union 去重叠 + 扣柱/池墙/洞口/梁)
-  IfcBeam      QtoGross=   14.4794 | takeoff.beams_net_m3=   14.4270 | 差   +0.36% | 交叉梁 union 去重 + 扣柱/池墙
+  IfcBeam      QtoGross=   13.9494 | takeoff.beams_net_m3=   13.8971 | 差   +0.38% | 交叉梁 union 去重 + 扣柱/池墙
   IfcSlab      QtoGross=   26.6026 | takeoff.slabs_net_m3=   23.6637 | 差  +12.42% | 板 union 去重 + 扣梁柱 + 构造板已剔
   IfcWall      QtoGross=   41.4027 | takeoff.walls_net_m3=   23.9563 | 差  +72.83% | 分段墙 union 去重 + 扣柱/池墙/洞口
   IfcColumn    QtoGross=   10.3159 | takeoff.columns_m3=   10.3159 | 差   +0.00% | 无重叠, 应逐件相等

@@ -16,8 +16,8 @@
    "material_grade": "",
    "unit": "m3",
    "net_qty": 234.08,
-   "formwork_m2": 474.0,
-   "formula_trace": "直录: boq-quantity.csv 1#/基础承台与独基 | 承台与独基合并量(94 个); 模板 474 m2 assumed"
+   "formwork_m2": 678.7,
+   "formula_trace": "直录: boq-quantity.csv 1#/基础承台与独基 | 承台与独基合并量(94 个); 模板按 2# 独基含模量 2.899 m2/m3 类比"
   },
   {
    "element_id": "direct/01",
@@ -25,8 +25,8 @@
    "material_grade": "",
    "unit": "m3",
    "net_qty": 14.6441,
-   "formwork_m2": 146.0,
-   "formula_trace": "直录: boq-quantity.csv 1#/基础短柱 | 柱脚短柱; 模板 146 m2 assumed"
+   "formwork_m2": 119.6,
+   "formula_trace": "直录: boq-quantity.csv 1#/基础短柱 | 柱脚短柱; 模板按 2# 矩形柱含模量 8.169 m2/m3 类比"
   },
   {
    "element_id": "direct/02",

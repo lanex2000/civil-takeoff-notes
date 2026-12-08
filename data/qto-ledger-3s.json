@@ -501,8 +501,8 @@
    "category": "02结构-梁",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.53,
-   "formwork_m2": 5.5,
+   "net_qty": 0.265,
+   "formwork_m2": 2.75,
    "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
   },
   {
@@ -510,8 +510,8 @@
    "category": "02结构-梁",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.53,
-   "formwork_m2": 5.5,
+   "net_qty": 0.265,
+   "formwork_m2": 2.75,
    "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
   },
   {
@@ -924,7 +924,7 @@
   "01基础-垫层": 13.4972,
   "02结构-柱": 10.316,
   "02结构-池墙": 51.782,
-  "02结构-梁": 14.4793,
+  "02结构-梁": 13.9493,
   "02结构-板": 19.3569,
   "03围护-墙": 23.9563,
   "04屋面-构造": 32.1175,
@@ -933,7 +933,7 @@
   "07室外-散水": 3.0304,
   "07室外-踏步": 0.756
  },
- "concrete_total_m3": 235.9704,
+ "concrete_total_m3": 235.4404,
  "masonry_total_m3": 23.9563,
  "openings": 15,
  "opening_area_m2": 49.865,
@@ -943,7 +943,7 @@
   "cushions_m3": 13.4972,
   "columns_m3": 10.3159,
   "pool_walls_m3": 51.7819,
-  "beams_net_m3": 14.427,
+  "beams_net_m3": 13.8971,
   "slabs_net_m3": 23.6637,
   "walls_net_m3": 23.9563,
   "curtain_glass_m3": 0.0,

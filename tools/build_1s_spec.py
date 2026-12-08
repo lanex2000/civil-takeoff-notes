@@ -32,10 +32,11 @@ VERTICAL = {'KF', 'DP', 'WP'}
 DIRECT_QUANTITIES = [
     # 模板(059 P0-2): 承台/短柱无几何, 模板按 94 个构件估 —— 承台 4 侧 x 1.4 x 0.9, 短柱 4x0.4x0.97
     # 属 assumed, 待基础详图核; 挡墙模板由墙几何自动算(不进直录)
-    {'category': '01基础-承台', 'unit': 'm3', 'qty': 234.0800, 'formwork_m2': 474.0,
-     'source': 'boq-quantity.csv 1#/基础承台与独基', 'note': '承台与独基合并量(94 个); 模板 474 m2 assumed'},
-    {'category': '01基础-短柱', 'unit': 'm3', 'qty': 14.6441, 'formwork_m2': 146.0,
-     'source': 'boq-quantity.csv 1#/基础短柱', 'note': '柱脚短柱; 模板 146 m2 assumed'},
+    # 模板不靠拍脑袋: 用 2# 同类构件的实测含模量类比(2# 独基 97.20/33.534=2.899, 柱 735.35/90.02=8.169)
+    {'category': '01基础-承台', 'unit': 'm3', 'qty': 234.0800, 'formwork_m2': 678.7,
+     'source': 'boq-quantity.csv 1#/基础承台与独基', 'note': '承台与独基合并量(94 个); 模板按 2# 独基含模量 2.899 m2/m3 类比'},
+    {'category': '01基础-短柱', 'unit': 'm3', 'qty': 14.6441, 'formwork_m2': 119.6,
+     'source': 'boq-quantity.csv 1#/基础短柱', 'note': '柱脚短柱; 模板按 2# 矩形柱含模量 8.169 m2/m3 类比'},
     {'category': '01基础-灌注桩', 'unit': 'm3', 'qty': 235.2425,
      'source': 'boq-quantity.csv 1#/灌注桩 78 根 D800x6m', 'note': '水下混凝土灌注体积'},
     {'category': '01基础-桩成孔', 'unit': 'm', 'qty': 468.0,
