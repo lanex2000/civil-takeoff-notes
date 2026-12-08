@@ -71,8 +71,13 @@ def _rect_along(center, ux, uy, length, n, depth):
 
 def _wall_world(w, wings):
     """墙端点: 优先 p0_world; 否则按翼区 origin/rot 把局部坐标转世界(3# 斜翼就是这种)"""
-    p0 = w.get("p0_world") or w.get("p0") or w.get("p0_local")
-    p1 = w.get("p1_world") or w.get("p1") or w.get("p1_local")
+    # 已是世界坐标的直接返回, 只有局部坐标才做翼区变换(双重变换会把南翼甩到 28m 外)
+    if w.get("p0_world") or w.get("p0"):
+        a = w.get("p0_world") or w.get("p0")
+        b = w.get("p1_world") or w.get("p1")
+        return (float(a[0]), float(a[1])), (float(b[0]), float(b[1]))
+    p0 = w.get("p0_local")
+    p1 = w.get("p1_local")
     wg = wings.get(w.get("wing", ""), {})
     ox, oy = wg.get("origin", [0.0, 0.0])
     rot = math.radians(float(wg.get("rot_deg", 0.0)))
@@ -218,6 +223,28 @@ def build_finishes(spec):
             if not poly.is_empty:
                 out["upstand"].append({"id": "UP_" + w["id"], "poly": poly, "z0": 0.0, "z1": 200.0,
                                        "cls": "IfcWall", "name": "止水反坎_" + w["id"]})
+
+    # spec 显式声明的反坎(3# 水泵房/卫生间等): 沿宿主墙中线贴根, 门洞处断开
+    for up in (spec.get("upstands") or []):
+        w = next((x for x in walls if x["id"] == up.get("wall_id")), None)
+        if w is None:
+            continue
+        p0, p1 = _wall_world(w, wings)
+        wg = wings.get(w.get("wing", ""), {})
+        cx = float(wg.get("origin", [0.0, 0.0])[0])
+        cy = float(wg.get("origin", [0.0, 0.0])[1])
+        n = _outward(p0, p1, (cx, cy))
+        poly = _strip(p0, p1, n, -float(w["thk"]) / 2.0, float(w["thk"]), extend=float(w["thk"]) / 2.0)
+        for o in openings:
+            if o.get("wall_id") != w["id"]:
+                continue
+            poly = poly.difference(_along_rect(p0, p1, n, float(o.get("dist", 0.0)),
+                                              float(o.get("dist", 0.0)) + float(o.get("w", 0.0)),
+                                              float(w["thk"]) / 2.0 + 10.0))
+        if not poly.is_empty:
+            out["upstand"].append({"id": up.get("id", "UP_" + w["id"]), "poly": poly,
+                                   "z0": float(up.get("z0", 0.0)), "z1": float(up.get("z1", 200.0)),
+                                   "cls": "IfcWall", "name": "止水反坎_" + w["id"]})
 
     return out
 
