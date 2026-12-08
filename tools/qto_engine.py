@@ -161,6 +161,36 @@ def build(spec_path, out_path):
                      "element_ids": ["openings/" + i for i in g["ids"]],
                      "formula_trace": "%d 樘: %s" % (g["count"], ",".join(g["ids"][:14]))})
     o_area = sum(g["area"] for g in groups.values())
+    # 台账覆盖(058 对账后): 有 3D 布尔净方的栋, 板量按净方缩放, 不许拿毛方(面积x厚)直接套价
+    _slab_net = (spec.get("meta") or {}).get("slab_net_m3")
+    if _slab_net:
+        _rows = [r for r in rows if r.get("category") == "02结构-板"]
+        _gross = sum(float(r["net_qty"]) for r in _rows)
+        if _gross > 0:
+            _k = float(_slab_net) / _gross
+            for r in _rows:
+                r["net_qty"] = round(float(r["net_qty"]) * _k, 4)
+                r["formula_trace"] += " | 按台账净方 %.4f/%.4f 缩放 x%.4f" % (float(_slab_net), _gross, _k)
+            sums["02结构-板"] = round(float(_slab_net), 4)
+
+    # 墙分账(058): 核心筒砼墙与砌体墙必须分开计价, 按台账比例拆; 无台账的栋不拆
+    _wsplit = (spec.get("meta") or {}).get("wall_split")
+    if _wsplit:
+        _wr = [r for r in rows if r.get("category") == "03围护-墙"]
+        _wsum = sum(float(r["net_qty"]) for r in _wr)
+        _mas = float(_wsplit["masonry"])
+        if _wsum > 0 and _mas < _wsum:
+            _kr = _mas / _wsum
+            for r in _wr:
+                _v = float(r["net_qty"])
+                r["net_qty"] = round(_v * _kr, 4)
+                r["formula_trace"] += " | 砌体部分 x%.4f (台账 砌体 %.2f / 全墙 %.2f)" % (_kr, _mas, _wsum)
+            rows.append({"element_id": "walls/core", "category": "02结构-核心筒墙", "material_grade": "C30",
+                         "unit": "m3", "net_qty": round(_wsum - _mas, 4), "formwork_m2": 0.0,
+                         "formula_trace": "核心筒砼墙 = 全墙 %.2f - 台账砌体 %.2f (058 分账)" % (_wsum, _mas)})
+            sums["03围护-墙"] = round(_mas, 4)
+            sums["02结构-核心筒墙"] = round(_wsum - _mas, 4)
+
     # 支模超高: 只看水平构件(板/梁)的支撑高度 = 构件底标高 - 其下最近楼面标高
     # 竖向构件(柱/墙)在模型里是通高的(z1 直接到屋面), 按通高算会把整根柱的模板都算成超高, 故排除
     # 定额: 每超过 1m 一档增加费, 面积取该构件模板面积, 档数按 ceil(超高/1m)

@@ -322,6 +322,15 @@
    "formula_trace": "2 樘: D1,D2"
   },
   {
+   "element_id": "direct/00",
+   "category": "02结构-梁",
+   "material_grade": "",
+   "unit": "m3",
+   "net_qty": 1.92,
+   "formwork_m2": 0.0,
+   "formula_trace": "直录: data/guard8-beams.csv 缺的 3 根净方 | KL2_A 0.776 + KL2_B 0.776 + L1_W 0.368"
+  },
+  {
    "element_id": "finish/stone",
    "category": "05装饰-石材",
    "material_grade": "",
@@ -363,7 +372,7 @@
   "01基础-独基": 8.658,
   "01基础-垫层": 2.611,
   "02结构-柱": 4.224,
-  "02结构-梁": 5.5704,
+  "02结构-梁": 7.4904,
   "02结构-板": 6.72,
   "03围护-墙": 9.3607,
   "04屋面-构造": 15.64,
@@ -371,7 +380,7 @@
   "06内部-地坪": 4.252,
   "07室外-散水": 1.848
  },
- "concrete_total_m3": 49.9834,
+ "concrete_total_m3": 51.9034,
  "masonry_total_m3": 9.3607,
  "openings": 2,
  "opening_area_m2": 4.3388,

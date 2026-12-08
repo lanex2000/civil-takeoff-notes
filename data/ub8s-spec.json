@@ -717,5 +717,14 @@
    "z0": -150.0,
    "z1": 0.0
   }
+ ],
+ "direct_quantities": [
+  {
+   "category": "02结构-梁",
+   "unit": "m3",
+   "qty": 1.92,
+   "source": "data/guard8-beams.csv 缺的 3 根净方",
+   "note": "KL2_A 0.776 + KL2_B 0.776 + L1_W 0.368"
+  }
  ]
 }

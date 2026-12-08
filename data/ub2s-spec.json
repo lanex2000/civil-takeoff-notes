@@ -6,7 +6,16 @@
   "source": "foundation/partitions/openings/innerdoors/beam-volume/centerline",
   "gross_floor_area_m2": 2246.23,
   "rebar_t": 64.6,
-  "rebar_source": "data/ub2s-rebar-all.csv 五类合计"
+  "rebar_source": "data/ub2s-rebar-all.csv 五类合计",
+  "wall_split": {
+   "masonry": 325.0,
+   "source": "058 N4: 剔除核心筒后砌体约 325 m3"
+  },
+  "opening_ledger": {
+   "count": 140,
+   "area_m2": 895.17,
+   "note": "openings.csv 图纸外门窗; 幕墙 823.64 m2 已单列, 不重复计门窗"
+  }
  },
  "levels": {
   "f1_floor": 0.0,
@@ -23800,20 +23809,6 @@
   }
  ],
  "direct_quantities": [
-  {
-   "category": "01基础-灌注桩",
-   "unit": "m3",
-   "qty": 107.7252,
-   "source": "data/ub2s-rebar-all.csv 桩行",
-   "note": "20 根 D800 桩身混凝土(90 kg每m3 配筋)"
-  },
-  {
-   "category": "01基础-灌注桩",
-   "unit": "m3",
-   "qty": 107.7252,
-   "source": "data/ub2s-rebar-all.csv 桩行",
-   "note": "20 根 D800 桩身混凝土(90 kg每m3 配筋)"
-  },
   {
    "category": "01基础-灌注桩",
    "unit": "m3",
