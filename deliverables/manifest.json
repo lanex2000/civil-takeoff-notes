@@ -233,6 +233,70 @@
    "read_with": "任意看图工具",
    "sha256": "f932006233832afef954763196988d5a0239aa3576e8aaeb1baa80074b51ae6c",
    "desc": "ub3s_05_axon_full.png"
+  },
+  {
+   "path": "deliverables/ifc/2#综合楼-整栋.ifc",
+   "bytes": 2277043,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "ef6078eea40a4e1c29a7361fcb90c9ff3b64a4c12b4891232f564d87145e612e",
+   "desc": "2#综合楼-整栋.ifc"
+  },
+  {
+   "path": "deliverables/ifc/2#综合楼-整栋.自核.txt",
+   "bytes": 5181,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "ed699f60d93726ee8cc04029c71ba0e09eecfdc5b08426f36528d00fe8eb67c8",
+   "desc": "2#综合楼-整栋.自核.txt"
+  },
+  {
+   "path": "deliverables/glb/2#综合楼-整栋.glb",
+   "bytes": 1007000,
+   "format": "glTF-Binary",
+   "read_with": "任意 glTF 查看器",
+   "sha256": "7c64c40568efc90777443129c099310c120795b24634ccc624b36c93d105a4f0",
+   "desc": "2#综合楼-整栋.glb"
+  },
+  {
+   "path": "deliverables/qa_png/ub2s_01_foundation.png",
+   "bytes": 77103,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "d50ab9a0040a0a6accea379bf8618689ad249d7e33a1b3dbaf9187333708b209",
+   "desc": "ub2s_01_foundation.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub2s_02_plan_openings.png",
+   "bytes": 134419,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "f70aba2adde22fe6f2063b6b47e5234d5aa8a6fb1447e044969abdd4559f63cc",
+   "desc": "ub2s_02_plan_openings.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub2s_03_roof_apron.png",
+   "bytes": 56932,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "f6492c5826268a825d95c317de3b3a10b3182f2da53fc2bd9a9d2105dd926c1f",
+   "desc": "ub2s_03_roof_apron.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub2s_04_axon3d.png",
+   "bytes": 266265,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "48de4bef07847d79f6d8e96ab258bdf51f55405edc29fe3b85e972b898d634b1",
+   "desc": "ub2s_04_axon3d.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub2s_05_axon_full.png",
+   "bytes": 596486,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "7ae26b3b663474a7e550679e0ba39505e42c0367c185bf99f29839e96768044e",
+   "desc": "ub2s_05_axon_full.png"
   }
  ],
  "decoded_tables": {
