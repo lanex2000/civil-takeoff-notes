@@ -141,6 +141,49 @@ for tag in ('8s', '9s'):
     json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('%s 梁按几何补 %d 根 (总 %d 根)' % (tag, added, len(s['beams'])))
 
+# 8#/9# 屋面构造层(059 P1-2): 派生件 ROOF 原为 3800..4140(340mm), 把结构板 3680..3800 之外多算了 120mm
+for tag in ('8s', '9s'):
+    p, s = _load(tag)
+    _rt = float((s.get('levels') or {}).get('roof_top') or 0.0)
+    for d in (s.get('derived_from_footprint') or []):
+        if d.get('kind') == 'roof_buildup' and _rt and float(d['z1']) > _rt:
+            d['z1'] = _rt
+    json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+    print('%s 屋面构造层止于 roof_top %.0f' % (tag, _rt))
+
+# 3# 池顶梁(059 P1-3): BM_RF_06/07 底原为 rf_top-500=2500, 与池壁(-2400..2750)硬交 250mm
+# 梁应坐在池顶板上, 底标高取 pool_roof_bot
+p, s = _load('3s')
+_lv3 = s['levels']
+
+
+def _resolve_z(v, lv):
+    """spec 里的标高可以是 'rf_top-500' 这种式子, 解析成 mm 数值"""
+    if isinstance(v, (int, float)):
+        return float(v)
+    t = str(v).strip()
+    if t in lv and isinstance(lv[t], (int, float)):
+        return float(lv[t])
+    for name in sorted(lv, key=len, reverse=True):
+        if isinstance(lv[name], (int, float)) and t.startswith(name):
+            rest = t[len(name):].strip()
+            return float(lv[name]) + (float(rest) if rest else 0.0)
+    return None
+
+
+_pool_top = _lv3.get('pool_roof_bot')
+_fixed = 0
+if isinstance(_pool_top, (int, float)):
+    for b in (s.get('beams') or []):
+        if b['id'] not in ('BM_RF_06', 'BM_RF_07'):
+            continue
+        z0 = _resolve_z(b.get('z0'), _lv3)
+        if z0 is not None and z0 < float(_pool_top):
+            b['z0'] = float(_pool_top)
+            _fixed += 1
+json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('3# 池顶梁抬底 %d 根 -> %.0f' % (_fixed, float(_pool_top or 0)))
+
 # ---- 待补清单(需要图纸坐标, 不编造) ----
 lines = [
     '# 待补件清单(054 收口)',

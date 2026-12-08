@@ -21851,17 +21851,17 @@
    "category": "01基础-承台",
    "unit": "m3",
    "qty": 234.08,
-   "formwork_m2": 474.0,
+   "formwork_m2": 678.7,
    "source": "boq-quantity.csv 1#/基础承台与独基",
-   "note": "承台与独基合并量(94 个); 模板 474 m2 assumed"
+   "note": "承台与独基合并量(94 个); 模板按 2# 独基含模量 2.899 m2/m3 类比"
   },
   {
    "category": "01基础-短柱",
    "unit": "m3",
    "qty": 14.6441,
-   "formwork_m2": 146.0,
+   "formwork_m2": 119.6,
    "source": "boq-quantity.csv 1#/基础短柱",
-   "note": "柱脚短柱; 模板 146 m2 assumed"
+   "note": "柱脚短柱; 模板按 2# 矩形柱含模量 8.169 m2/m3 类比"
   },
   {
    "category": "01基础-灌注桩",
