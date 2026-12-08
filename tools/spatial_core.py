@@ -627,11 +627,29 @@ def render_qa_plots(resolved: dict, probe: dict, out_dir: str, prefix: str = "qa
     for it in resolved["openings"]:
         fc = "#e76f51" if "门" in it["type"] else "#00b4d8"
         add_prism_3d(it["poly"], it["z0"], it["z1"], fc, "#000000", 0.9)
+    for it in resolved["slabs"]: add_prism_3d(it["poly"], it["z0"], it["z1"], "#adb5bd", "#495057", 0.55)
+    for it in resolved["steps"]: add_prism_3d(it["poly"], it["z0"], it["z1"], "#dda15e", "#6c584c", 0.85)
     for it in resolved["roof_buildups"]: add_prism_3d(it["poly"], it["z0"], it["z1"], "#4895ef", "#1d3557", 0.65)
     for it in resolved["parapets"]: add_prism_3d(it["poly"], it["z0"], it["z1"], "#f4a261", "#9b2226", 0.9)
 
-    ax3.set_xlim(-2500, 18000); ax3.set_ylim(-18000, 12000); ax3.set_zlim(-2000, 6000)
-    ax3.set_box_aspect((20.5, 30.0, 8.0))
+    xs_all, ys_all, zs_all = [], [], []
+    for key in ("aprons", "raft", "pool_walls", "walls", "columns", "slabs", "steps", "roof_buildups", "parapets"):
+        for it in resolved.get(key, []):
+            p = it.get("poly")
+            if p is not None and not p.is_empty:
+                x0, y0, x1, y1 = p.bounds
+                xs_all.extend([x0, x1]); ys_all.extend([y0, y1])
+            zs_all.extend([it.get("z0", 0.0), it.get("z1", 0.0)])
+    if xs_all:
+        pad_xy = max(1500.0, 0.08 * max(max(xs_all) - min(xs_all), max(ys_all) - min(ys_all)))
+        x_lo, x_hi = min(xs_all) - pad_xy, max(xs_all) + pad_xy
+        y_lo, y_hi = min(ys_all) - pad_xy, max(ys_all) + pad_xy
+        z_lo, z_hi = min(zs_all) - 800.0, max(zs_all) + 1500.0
+        ax3.set_xlim(x_lo, x_hi); ax3.set_ylim(y_lo, y_hi); ax3.set_zlim(z_lo, z_hi)
+        ax3.set_box_aspect((max(1.0, x_hi - x_lo), max(1.0, y_hi - y_lo), max(1.0, z_hi - z_lo)))
+    else:
+        ax3.set_xlim(-2500, 18000); ax3.set_ylim(-18000, 12000); ax3.set_zlim(-2000, 6000)
+        ax3.set_box_aspect((20.5, 30.0, 8.0))
     ax3.view_init(elev=28, azim=-52)
     ax3.set_title(f"{title_bldg} 自检图4: 3D 轴测全貌 (声明式局部系直出, 零歪方帽)")
     ax3.set_xlabel("X"); ax3.set_ylabel("Y"); ax3.set_zlabel("Z")
