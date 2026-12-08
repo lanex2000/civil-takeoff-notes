@@ -173,6 +173,7 @@ def main():
         cx, cy = c['center_world']
         col_polys.append((c['id'], cx - c['dx'] / 2.0, cy - c['dy'] / 2.0, cx + c['dx'] / 2.0, cy + c['dy'] / 2.0))
     shifted = 0
+    snapped = 0
     for o in openings:
         hw = next(w for w in walls if w['id'] == o['wall_id'])
         L = math.hypot(hw['p1_world'][0] - hw['p0_world'][0], hw['p1_world'][1] - hw['p0_world'][1])
@@ -201,10 +202,29 @@ def main():
                 break
             o['dist'] = round(new_d, 1)
             shifted += 1
+            # 仍撞柱: 改按柱距跨中定位(5m 大门对 8m 柱距, 只能落在跨中)
+            if hit:
+                proj = []
+                for c in columns:
+                    cx, cy = c['center_world']
+                    nx, ny = -uy, ux
+                    off = abs((cx - hw['p0_world'][0]) * nx + (cy - hw['p0_world'][1]) * ny)
+                    if off > hw['thk'] / 2.0 + max(c['dx'], c['dy']) / 2.0 + 50.0:
+                        continue
+                    t = (cx - hw['p0_world'][0]) * ux + (cy - hw['p0_world'][1]) * uy
+                    proj.append(t)
+                proj.sort()
+                center = o['dist'] + o['w'] / 2.0
+                for i in range(len(proj) - 1):
+                    if proj[i] <= center <= proj[i + 1] and proj[i + 1] - proj[i] > o['w'] + 200.0:
+                        mid = (proj[i] + proj[i + 1]) / 2.0
+                        o['dist'] = round(max(0.0, min(mid - o['w'] / 2.0, L - o['w'])), 1)
+                        snapped += 1
+                        break
         d = o['dist']
         o['ref_cx'] = round(hw['p0_world'][0] + ux * (d + o['w'] / 2.0), 1)
         o['ref_cy'] = round(hw['p0_world'][1] + uy * (d + o['w'] / 2.0), 1)
-    print('门窗避柱平移', shifted, '次')
+    print('门窗避柱平移', shifted, '次 | 跨中定位', snapped, '樘')
 
     spec = {
         'meta': {'project': 'PJ-A_1S_Declarative', 'building': '1#厂房', 'tag': '1s', 'unit': 'mm',
