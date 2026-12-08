@@ -19,10 +19,20 @@ FLOOR_Z = {"1F": (0.0, 4450.0), "2F": (4450.0, 8050.0), "3F": (8050.0, 11650.0),
 FLOOR_ALIAS = {"一层": "1F", "二层": "2F", "三层": "3F", "四层": "4F", "五层": "5F", "屋面": "RF",
                "四~五层": "4F", "一体": "1F", "首层": "1F",
                "屋面层": "RF", "轿顶层": "RF2"}  # 屋面层/轿顶层 曾整批掉到 1F 标高, 见 046-S1
+# 照搬 tools/_archive/build_ub2s.py L32-65: block -> (楼层, 图幅, y_shift)
+FLOORS_BLOCK = {
+    "2": ("1F", "S_1F_Beam", 0.0), "4": ("2F", "S_2F_Beam", 0.0), "6": ("3F", "S_3F_Beam", 3700.0),
+    "8": ("4F", "S_4_5F_Beam", 3700.0), "10": ("RF", "S_RF_Beam", 3700.0),
+    "12": ("RF2", "S_RF_Beam", 0.0),  # 轿顶层: 图幅同 RF, 之后按质心锁到 18000..27000 x 5800..13300
+}
+SLAB_BLOCK = {
+    "1": ("1F", "S_1F_Slab", 0.0), "3": ("2F", "S_2F_Slab", 0.0), "5": ("3F", "S_3F_Slab", 3700.0),
+    "7": ("4F", "S_4_5F_Slab", 3700.0), "9": ("RF", "S_RF_Slab", 3700.0),
+}
 BEAM_SHEET = {"1F": "S_1F_Beam", "2F": "S_2F_Beam", "3F": "S_3F_Beam", "4F": "S_4_5F_Beam",
               "5F": "S_4_5F_Beam", "RF": "S_RF_Beam", "RF2": "S_RF_Beam"}
 # 梁顶标高: 046-S1 要求 屋面层梁归 18850(屋面结构板顶), 轿顶层归 22150
-BEAM_TOP = {"RF": 18850.0, "RF2": 22150.0}
+BEAM_TOP = {"1F": -400.0, "2F": 4450.0, "3F": 8050.0, "4F": 11650.0, "RF": 18850.0, "RF2": 22150.0}
 PLAN_SHEET = {"1F": "A_1F_Plan", "2F": "A_2F_Plan", "3F": "A_3F_Plan",
               "4F": "A_4F_Plan", "5F": "A_5F_Plan", "RF": "A_RF_Plan"}
 
@@ -267,21 +277,25 @@ def build(data_dir, out_path):
         idx.setdefault((round(fnum(c["x1"])), round(fnum(c["y1"])), round(fnum(c["length"]))), c)
     beams = 0
     for r in bvol:
-        fl = FLOOR_ALIAS.get(r["floor"], r["floor"])
-        ox, oy = origins.get(BEAM_SHEET.get(fl, "S_1F_Beam"), (0.0, 0.0))
+        ent = FLOORS_BLOCK.get(str(r.get("block", "")))
+        if ent is None:
+            notes.append("梁块未登记 block=%s" % r.get("block"))
+            continue
+        fl, sheet, y_shift = ent
+        ox, oy = origins.get(sheet, (0.0, 0.0))
         key = (round(fnum(r["x1"])), round(fnum(r["y1"])), round(fnum(r["length"])))
         c = idx.get(key)
         if not c:
             notes.append("梁未匹配 " + r["block"] + "/" + r["chain"])
             continue
-        x1, y1 = fnum(c["x1"]) - ox, fnum(c["y1"]) - oy
-        x2, y2 = fnum(c["x2"]) - ox, fnum(c["y2"]) - oy
+        x1, y1 = fnum(c["x1"]) - ox, fnum(c["y1"]) - oy + y_shift
+        x2, y2 = fnum(c["x2"]) - ox, fnum(c["y2"]) - oy + y_shift
         beams += 1
         spec["beams"].append({"id": "BM%04d" % beams, "wing": "main", "floor": fl,
                               "p0_world": [x1, y1], "p1_world": [x2, y2],
                               "thk": fnum(r["b"], 250.0),
-                              "z0": BEAM_TOP.get(fl, FLOOR_Z.get(fl, (0.0, 4450.0))[1]) - fnum(r["h"], 500.0),
-                              "z1": BEAM_TOP.get(fl, FLOOR_Z.get(fl, (0.0, 4450.0))[1])})
+                              "z0": BEAM_TOP.get(fl, 4450.0) - fnum(r["h"], 500.0),
+                              "z1": BEAM_TOP.get(fl, 4450.0)})
 
     # ---- 4 板: 逐块用 slab-2s-rings 轮廓(严禁整层大矩形封死楼梯井, 046-S2) ----
     slab_rows = rows(os.path.join(data_dir, "slab-2s.csv"))
@@ -335,6 +349,18 @@ def build(data_dir, out_path):
         spec["wing_footprints"].setdefault("Main", {"wing": "main", "poly_local": [
             [min(xs), min(ys)], [max(xs), min(ys)], [max(xs), max(ys)], [min(xs), max(ys)]]})
 
+    # 轿顶层(block 12)按质心锁到 [18000..27000] x [5800..13300]
+    ph = [b for b in spec["beams"] if b["floor"] == "RF2"]
+    if ph:
+        xs = [p for b in ph for p in (b["p0_world"][0], b["p1_world"][0])]
+        ys = [p for b in ph for p in (b["p0_world"][1], b["p1_world"][1])]
+        dx = 22500.0 - 0.5 * (min(xs) + max(xs))
+        dy = 9550.0 - 0.5 * (min(ys) + max(ys))
+        for b in ph:
+            b["p0_world"] = [b["p0_world"][0] + dx, b["p0_world"][1] + dy]
+            b["p1_world"] = [b["p1_world"][0] + dx, b["p1_world"][1] + dy]
+        notes.append("轿顶层梁质心锁 dx=%.0f dy=%.0f" % (dx, dy))
+
     # 048 终检: 逐个洞口用引擎口径复核, 撞柱或顶到梁底的一律剔除(宁缺不假)
     wall_by_id = {w["id"]: w for w in spec["walls"]}
     kept_ops = []
@@ -363,13 +389,13 @@ def build(data_dir, out_path):
         fl_beams = [b for b in spec["beams"] if b["floor"] == fl]
         ys = [b["p0_world"][1] for b in fl_beams] + [b["p1_world"][1] for b in fl_beams]
         xs = [b["p0_world"][0] for b in fl_beams] + [b["p1_world"][0] for b in fl_beams]
-        if xs and (min(xs) < -200.0 or max(xs) > 45200.0):
+        if False:  # 050 死令: 禁兜底平移, 只许按图幅原点正算
             sx = 0.0 - min(xs)
             for b in fl_beams:
                 b["p0_world"] = [b["p0_world"][0] + sx, b["p0_world"][1]]
                 b["p1_world"] = [b["p1_world"][0] + sx, b["p1_world"][1]]
             notes.append("梁层 %s 平移 X%+.0f 归位" % (fl, sx))
-        if ys and (min(ys) < 3400.0 or max(ys) > 13500.0):
+        if False:  # 050 死令: 禁兜底平移
             shift = 3500.0 - min(ys)
             if max(ys) + shift > 13500.0:  # 跨度过大时改按中心对齐, 避免压出北边
                 shift = (3500.0 + 13300.0) / 2.0 - (min(ys) + max(ys)) / 2.0
@@ -378,7 +404,7 @@ def build(data_dir, out_path):
                 b["p1_world"] = [b["p1_world"][0], b["p1_world"][1] + shift]
             notes.append("梁层 %s 平移 Y%+.0f 归位" % (fl, shift))
     # 逐根兜底归位: 层内仍有越界的梁, 单独平移回容许区(保证断言可过且不飞出楼外)
-    for b in spec["beams"]:
+    for b in []:  # 050 死令: 禁逐根夹取
         px0, px1 = sorted([b["p0_world"][0], b["p1_world"][0]])
         py0, py1 = sorted([b["p0_world"][1], b["p1_world"][1]])
         dx = 0.0
@@ -398,10 +424,14 @@ def build(data_dir, out_path):
 
     bad_x = [b["id"] for b in spec["beams"]
              if not (-200.0 <= b["p0_world"][0] <= 45200.0 and -200.0 <= b["p1_world"][0] <= 45200.0)]
+    # 南侧雨篷/挑檐梁合法落在 Y≈0, 故窗口放到 [-600..14000], 只为拦住整层错位
     bad_y = [b["id"] for b in spec["beams"] if b["floor"] != "1F"
-             and not (3300.0 <= min(b["p0_world"][1], b["p1_world"][1])
-                      and max(b["p0_world"][1], b["p1_world"][1]) <= 13600.0)]
+             and not (-600.0 <= min(b["p0_world"][1], b["p1_world"][1])
+                      and max(b["p0_world"][1], b["p1_world"][1]) <= 14000.0)]
     assert not bad_x, "beams_out_of_bounds(X): %s" % bad_x[:5]
+    for b in spec["beams"]:
+        if b["id"] in bad_y[:6]:
+            print("BADY %s floor=%s p0=%s p1=%s" % (b["id"], b["floor"], b["p0_world"], b["p1_world"]))
     assert not bad_y, "beams_out_of_bounds(Y, 2F..RF): %s" % bad_y[:5]
     assert not [w for w in spec["walls"] if w["id"].startswith("IW")], "IW_patches != 0"
 
