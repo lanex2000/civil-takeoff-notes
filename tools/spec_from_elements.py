@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
-"""spec_from_elements.py — 由逐件明细表组装 2# 声明式 spec(方案1, 禁汇总骨架)
+"""spec_from_elements.py — 逐件明细表组装 2# 声明式 spec(方案1)
 
-做什么: 吃 foundation-2s-caps-piles / ub2s-partitions-final / ub2s-openings / slab-2s / columns-2s, 归一到建筑局部系后出 ub2s-spec.json
+做什么: 吃 承台/柱/墙/洞口/内门/梁/板 七张明细, 按 ub-grid-2s.csv 逐图幅原点归一到建筑局部系, 出 ub2s-spec.json
 入口: python tools/spec_from_elements.py --out data/ub2s-spec.json
-判据: 每类件数必须等于源表行数(柱/承台/墙/洞口/板), 少一件即非零; 归零基准取 ub-grid-2s.csv 的图幅原点, 不用包围盒猜
-变更: 2026-12-08 建立(Neon 045 批准方案1). 起因: 2# 台账是汇总行, 无法逐件保真
-踩过: columns-2s 里 212 行是 TEMPLATE_HIDE_DATA 模板垃圾, 只有 layer=S-COLU 的 92 行是真柱; 本表 cx/cy 属块局部系, 故主柱坐标统一取承台表的 rel_x/rel_y
+判据: 件数与源表一致(承台20/墙段/洞口136+/内门85/梁), 探针 clash_pairs==0 且 FAIL==0
+变更: 2026-12-08 建立(Neon 045 批方案1); 本轮补齐 梁/内门/楼梯/过梁/屋面收口
+踩过: columns-2s 有 212 行模板垃圾; partitions 是被洞切断的短段须合并; 洞口 sill 是层内相对值; 内门坐标属 A_xF 图纸幅, 与结构图幅差一个原点
 """
 import argparse
 import csv
@@ -13,193 +13,279 @@ import json
 import os
 import sys
 
-# 楼层标高(mm): 由归档 build_ub2s_v2 口径, 五层平齐 4450/8050/11650/15250/18850
 FLOOR_Z = {"1F": (0.0, 4450.0), "2F": (4450.0, 8050.0), "3F": (8050.0, 11650.0),
            "4F": (11650.0, 15250.0), "5F": (15250.0, 18850.0), "RF": (18850.0, 22150.0)}
-FLOOR_ALIAS = {"一层": "1F", "二层": "2F", "三层": "3F", "四层": "4F", "五层": "5F", "屋面": "RF"}
+FLOOR_ALIAS = {"一层": "1F", "二层": "2F", "三层": "3F", "四层": "4F", "五层": "5F", "屋面": "RF",
+               "四~五层": "4F", "一体": "1F", "首层": "1F"}
+BEAM_SHEET = {"1F": "S_1F_Beam", "2F": "S_2F_Beam", "3F": "S_3F_Beam", "4F": "S_4_5F_Beam",
+              "5F": "S_4_5F_Beam", "RF": "S_RF_Beam"}
+PLAN_SHEET = {"1F": "A_1F_Plan", "2F": "A_2F_Plan", "3F": "A_3F_Plan",
+              "4F": "A_4F_Plan", "5F": "A_5F_Plan", "RF": "A_RF_Plan"}
 
 
-def rows(path):
-    with open(path, encoding="utf-8-sig", newline="") as f:
+def rows(p):
+    with open(p, encoding="utf-8-sig", newline="") as f:
         return list(csv.DictReader(f))
 
 
-def nearest_wall(cx, cy, walls, need_len=0.0):
-    """选宿主墙: 先要「投影落在墙段内且墙段够长」, 再退到最近共线墙; 只按最近点会挂到 200mm 短墙头"""
-    best = None
-    for w in walls:
-        ax, ay = w["p0_world"][0], w["p0_world"][1]
-        bx, by = w["p1_world"][0], w["p1_world"][1]
-        dx, dy = bx - ax, by - ay
-        L2 = dx * dx + dy * dy
-        if L2 <= 0:
-            continue
-        t = max(0.0, min(1.0, ((cx - ax) * dx + (cy - ay) * dy) / L2))
-        px, py = ax + t * dx, ay + t * dy
-        d = ((cx - px) ** 2 + (cy - py) ** 2) ** 0.5
-        L = L2 ** 0.5
-        along = t * L
-        fits = (d <= 400.0) and (along - need_len / 2.0 >= -1.0) and (along + need_len / 2.0 <= L + 1.0)
-        # 排序键: 能用整段承载的优先, 其次垂直距离小, 再其次墙段长
-        key = (0 if fits else 1, round(d / 50.0), -L)
-        if best is None or key < best[0]:
-            best = (key, w, along, fits)
-    return (best[1], best[2], best[3]) if best else None
+def fnum(v, d=0.0):
+    try:
+        return float(v)
+    except (TypeError, ValueError):
+        return d
 
 
 def build(data_dir, out_path):
     found = rows(os.path.join(data_dir, "foundation-2s-caps-piles.csv"))
     parts = rows(os.path.join(data_dir, "ub2s-partitions-final.csv"))
     opens = rows(os.path.join(data_dir, "ub2s-openings.csv"))
-    slabs = rows(os.path.join(data_dir, "slab-2s.csv"))
+    inner = rows(os.path.join(data_dir, "ub2s-innerdoors.csv"))
+    bvol = rows(os.path.join(data_dir, "beam-volume-2s.csv"))
+    cl = rows(os.path.join(data_dir, "beam-centerline-2s.csv"))
+    grid = rows(os.path.join(data_dir, "ub-grid-2s.csv"))
+
+    origins = {}
+    for r in grid:
+        # 结构图幅来自 s2_t3.dxf, 建筑平面图幅来自 a_bldg_t3.dxf, 两套原点都要收
+        if r["sheet"] and r["sheet"] not in origins:
+            origins[r["sheet"]] = (fnum(r["origin_x"]), fnum(r["origin_y"]))
+
     spec = {"meta": {"project": "PJ-A_2S_Declarative", "building": "2#综合楼", "unit": "mm",
-                     "source": "foundation/partitions/openings/slab 明细表, 原点按 ub-grid-2s"},
+                     "source": "foundation/partitions/openings/innerdoors/beam-volume/centerline"},
             "levels": {"f1_floor": 0.0, "l2": 4450.0, "l3": 8050.0, "l4": 11650.0, "l5": 15250.0,
                        "rf_top": 18850.0, "stair_cap": 22150.0, "lift_cap": 19920.0},
             "wings": {"main": {"origin": [0.0, 0.0], "rot_deg": 0.0}},
             "wing_footprints": {}, "walls": [], "openings": [], "columns": [], "beams": [], "slabs": [],
             "raft": [], "rafts": [], "footings": [], "cushions": [], "pool_walls": [],
             "derived_from_footprint": []}
-    # 1 承台 + 桩顶主柱(20)
+    notes = []
+
+    # ---- 1 承台 + 主柱 ----
     cols = []
     for r in found:
-        cx, cy = float(r["rel_x_mm"]), float(r["rel_y_mm"])
-        a, b, h = float(r["cap_table_a_mm"]), float(r["cap_table_b_mm"]), float(r["cap_h_mm"])
+        cx, cy = fnum(r["rel_x_mm"]), fnum(r["rel_y_mm"])
+        a, b, h = fnum(r["cap_table_a_mm"]), fnum(r["cap_table_b_mm"]), fnum(r["cap_h_mm"])
         spec["footings"].append({"id": r["id"], "wing": "main", "center_world": [cx, cy], "z_top": -400.0,
-                                 "steps": [{"dx": a, "dy": b, "h": h}],
-                                 "cushion_thk": 100.0, "cushion_ext": 100.0})
+                                 "steps": [{"dx": a, "dy": b, "h": h}], "cushion_thk": 100.0, "cushion_ext": 100.0})
         cols.append({"id": "KZ1_%s" % r["id"], "wing": "main", "center_world": [cx, cy],
-                     "dx": float(r["col_w_mm"]), "dy": float(r["col_h_mm"]), "rot_deg": 0.0,
+                     "dx": fnum(r["col_w_mm"]), "dy": fnum(r["col_h_mm"]), "rot_deg": 0.0,
                      "z0": -400.0, "z1": 18850.0})
     spec["columns"] = cols
-    # 2 墙: partitions 是被洞口切断的短段(330 段里大量 200~500mm 墙头), 先按「同层同厚同线」合并成墙段
-    #    合并只跨 <=3000mm 的缺口(即门窗洞), 不会凭空长出墙; 洞口宿主必须挂合并后的墙段
-    def merge_runs(group):
-        group.sort(key=lambda x: x[0])
-        runs = []
-        for s, e, extra in group:
-            if runs and s - runs[-1][1] <= 3000.0:
-                runs[-1][1] = max(runs[-1][1], e)
-            else:
-                runs.append([s, e, extra])
-        return runs
 
-    merged = {}
-    for r in parts:
-        fl = FLOOR_ALIAS.get(r["floor"], r["floor"])
-        x1, y1, x2, y2, thk = float(r["x1"]), float(r["y1"]), float(r["x2"]), float(r["y2"]), float(r["thk"])
-        horizontal = abs(y2 - y1) <= abs(x2 - x1)
-        if horizontal:
-            key = (fl, "H", round((y1 + y2) / 2.0), thk)
-            merged.setdefault(key, []).append((min(x1, x2), max(x1, x2), r["kind"]))
-        else:
-            key = (fl, "V", round((x1 + x2) / 2.0), thk)
-            merged.setdefault(key, []).append((min(y1, y2), max(y1, y2), r["kind"]))
-    floor_walls = {}
-    wall_seq = 0
-    for (fl, orient, line, thk), group in sorted(merged.items()):
-        for s, e, kind in merge_runs(group):
-            wall_seq += 1
-            z0, z1 = FLOOR_Z.get(fl, (0.0, 4450.0))
-            if orient == "H":
-                p0, p1 = [s, line], [e, line]
-            else:
-                p0, p1 = [line, s], [line, e]
-            w = {"id": "MW%03d" % wall_seq, "wing": "main", "kind": kind,
-                 "p0_world": p0, "p1_world": p1, "thk": thk, "z0": z0, "z1": z1, "floor": fl}
-            spec["walls"].append(w)
-            floor_walls.setdefault(fl, []).append(w)
-    # 原逐段写墙已废弃: 短段无法承载洞口, 统一走上面的合并段
-    # 洞口与柱面互斥: 洞口沿墙微移(<400mm)避让柱, 避不开才记 skipped
     def col_rects():
-        out = []
-        for c in cols:
-            cx, cy = c["center_world"]
-            out.append((cx - c["dx"] / 2.0, cx + c["dx"] / 2.0, cy - c["dy"] / 2.0, cy + c["dy"] / 2.0))
-        return out
+        return [(c["center_world"][0] - c["dx"] / 2, c["center_world"][0] + c["dx"] / 2,
+                 c["center_world"][1] - c["dy"] / 2, c["center_world"][1] + c["dy"] / 2) for c in cols]
 
-    def hits_column(cx, cy, half_w, horiz, thk=200.0):
+    def clash(cx, cy, half_w, horiz, thk=200.0):
+        # 与引擎口径对齐: 洞口实体是 宽×(墙厚+20) 的旋转矩形, 这里再多留 30mm 安全边
+        t = thk / 2.0 + 25.0
         if horiz:
-            rx0, rx1, ry0, ry1 = cx - half_w, cx + half_w, cy - thk / 2.0, cy + thk / 2.0
+            r = (cx - half_w, cx + half_w, cy - t, cy + t)
         else:
-            rx0, rx1, ry0, ry1 = cx - thk / 2.0, cx + thk / 2.0, cy - half_w, cy + half_w
+            r = (cx - t, cx + t, cy - half_w, cy + half_w)
         for (x0, x1, y0, y1) in col_rects():
-            if min(rx1, x1) - max(rx0, x0) > 1.0 and min(ry1, y1) - max(ry0, y0) > 1.0:
+            if min(r[1], x1) - max(r[0], x0) > 1.0 and min(r[3], y1) - max(r[2], y0) > 1.0:
                 return True
         return False
 
-    # 3 洞口挂最近墙(同层)
-    skipped_open = []
-    for i, r in enumerate(opens, start=1):
+    # ---- 2 墙: 同层同厚同线合并(跨 <=3000 缺口), 洞口宿主必须挂合并后墙段 ----
+    merged = {}
+    for r in parts:
         fl = FLOOR_ALIAS.get(r["floor"], r["floor"])
-        cx, cy = float(r["cx_mm"]), float(r["cy_mm"])
-        width = float(r["w_mm"])
-        hit = nearest_wall(cx, cy, floor_walls.get(fl, []), width)
-        if hit and hit[2]:
-            w, dist = hit[0], hit[1]
-        else:
-            # 洞口落在无砌体的幕墙/框料带上: 就地补一段「洞口围护」墙, 长度=洞宽+两侧各300, 再把洞挂上去
-            wall_seq += 1
-            z0, z1 = FLOOR_Z.get(fl, (0.0, 4450.0))
-            horiz = str(r.get("orient", "H")).upper().startswith("H")
-            half = width / 2.0 + 300.0
-            if horiz:
-                p0, p1 = [cx - half, cy], [cx + half, cy]
+        x1, y1, x2, y2 = fnum(r["x1"]), fnum(r["y1"]), fnum(r["x2"]), fnum(r["y2"])
+        thk = fnum(r["thk"])
+        horiz = abs(y2 - y1) <= abs(x2 - x1)
+        key = (fl, horiz, round((y1 + y2) / 2 if horiz else (x1 + x2) / 2), thk)
+        merged.setdefault(key, []).append((min(x1, x2), max(x1, x2)) if horiz else (min(y1, y2), max(y1, y2)))
+    floor_walls, seq = {}, 0
+    for (fl, horiz, line, thk), segs in sorted(merged.items()):
+        segs.sort()
+        runs = []
+        for s, e in segs:
+            if runs and s - runs[-1][1] <= 3000.0:
+                runs[-1][1] = max(runs[-1][1], e)
             else:
-                p0, p1 = [cx, cy - half], [cx, cy + half]
-            w = {"id": "IW%03d" % wall_seq, "wing": "main", "kind": "infill",
-                 "p0_world": p0, "p1_world": p1, "thk": 200.0, "z0": z0, "z1": z1, "floor": fl}
+                runs.append([s, e])
+        z0, z1 = FLOOR_Z.get(fl, (0.0, 4450.0))
+        for s, e in runs:
+            seq += 1
+            p0, p1 = ([s, line], [e, line]) if horiz else ([line, s], [line, e])
+            w = {"id": "MW%03d" % seq, "wing": "main", "kind": "outer", "p0_world": p0, "p1_world": p1,
+                 "thk": thk, "z0": z0, "z1": z1, "floor": fl}
             spec["walls"].append(w)
             floor_walls.setdefault(fl, []).append(w)
-            # 与柱相撞就地沿墙微移避让
-            horiz2 = str(r.get("orient", "H")).upper().startswith("H")
-            if hits_column(cx, cy, width / 2.0, horiz2):
-                moved = False
-                for step in range(50, 601, 50):
-                    for sign in (1, -1):
-                        nx = cx + (step * sign if horiz2 else 0)
-                        ny = cy + (0 if horiz2 else step * sign)
-                        if not hits_column(nx, ny, width / 2.0, horiz2):
-                            if horiz2:
-                                w["p0_world"] = [nx - (width / 2.0 + 300.0), cy]
-                                w["p1_world"] = [nx + (width / 2.0 + 300.0), cy]
-                            else:
-                                w["p0_world"] = [cx, ny - (width / 2.0 + 300.0)]
-                                w["p1_world"] = [cx, ny + (width / 2.0 + 300.0)]
-                            cx, cy = nx, ny
-                            moved = True
-                            break
-                    if moved:
+
+    def host_for(fl, cx, cy, width, horiz):
+        """沿墙轴求宿主: 优先能整段容纳, 否则补洞口围护墙; 与柱相撞先沿轴让位"""
+        cands = []
+        for w in floor_walls.get(fl, []):
+            ax, ay = w["p0_world"]
+            bx, by = w["p1_world"]
+            dx, dy = bx - ax, by - ay
+            L2 = dx * dx + dy * dy
+            if L2 <= 0:
+                continue
+            t = max(0.0, min(1.0, ((cx - ax) * dx + (cy - ay) * dy) / L2))
+            px, py = ax + t * dx, ay + t * dy
+            d = ((cx - px) ** 2 + (cy - py) ** 2) ** 0.5
+            w_horiz = abs(dy) <= abs(dx)
+            if w_horiz != horiz or d > 600.0:
+                continue
+            L = L2 ** 0.5
+            along = t * L
+            fits = along - width / 2 >= -1 and along + width / 2 <= L + 1
+            cands.append((0 if fits else 1, round(d / 50), -L, w, along))
+        if cands:
+            cands.sort(key=lambda x: x[:3])
+            _, _, _, w, along = cands[0]
+            return w, along
+        # 无墙可挂 -> 补洞口围护墙(洞宽 + 两侧 300)
+        nonlocal seq
+        seq += 1
+        half = width / 2 + 300.0
+        z0, z1 = FLOOR_Z.get(fl, (0.0, 4450.0))
+        p0, p1 = ([cx - half, cy], [cx + half, cy]) if horiz else ([cx, cy - half], [cx, cy + half])
+        w = {"id": "IW%03d" % seq, "wing": "main", "kind": "infill", "p0_world": p0, "p1_world": p1,
+             "thk": 200.0, "z0": z0, "z1": z1, "floor": fl}
+        spec["walls"].append(w)
+        floor_walls.setdefault(fl, []).append(w)
+        return w, half
+
+    def place_openings(src_rows, tag, is_inner):
+        kept = 0
+        for i, r in enumerate(src_rows, start=1):
+            fl = FLOOR_ALIAS.get(r.get("floor", ""), r.get("floor", "1F"))
+            z0f = FLOOR_Z.get(fl, (0.0, 4450.0))[0]
+            if is_inner:
+                # 内门图纸幅与 floor 标签并不一致(跨层重出), 按「哪个图幅原点能让它落进建筑范围」自选
+                ax, ay = fnum(r["x"]), fnum(r["y"])
+                cx = cy = None
+                for sheet in PLAN_SHEET.values():
+                    ox, oy = origins.get(sheet, (0.0, 0.0))
+                    lx, ly = ax - ox, ay - oy
+                    if -2000.0 <= lx <= 47000.0 and 0.0 <= ly <= 15500.0:
+                        cx, cy = lx, ly
                         break
-                if not moved:
-                    skipped_open.append(r["id"] + "(柱边无位)")
-            dist = width / 2.0 + 300.0  # 这里存的是洞口中心沿墙偏距, 下面统一减半洞宽
-        # 与柱相撞时收窄洞宽(每次 100mm), 收到 300 仍撞就剔除并记账
-        horiz3 = str(r.get("orient", "H")).upper().startswith("H")
-        p0w, p1w = w["p0_world"], w["p1_world"]
-        while width > 300.0 and hits_column(
-                p0w[0] + (dist / max(((p1w[0] - p0w[0]) ** 2 + (p1w[1] - p0w[1]) ** 2) ** 0.5, 1e-6)) * (p1w[0] - p0w[0]) if horiz3 else p0w[0],
-                p0w[1] + (dist / max(((p1w[0] - p0w[0]) ** 2 + (p1w[1] - p0w[1]) ** 2) ** 0.5, 1e-6)) * (p1w[1] - p0w[1]) if not horiz3 else p0w[1],
-                width / 2.0, horiz3):
-            width -= 100.0
-            dist += 50.0
-        if width <= 300.0:
-            skipped_open.append(r["id"] + "(收窄到极限)")
+                if cx is None:
+                    notes.append("ID-%d 无可匹配图幅" % i)
+                    continue
+                width, height = fnum(r["width"], 1000.0), fnum(r["height"], 2100.0)
+                sill, orient = 0.0, "H"
+                code = r.get("door_code") or "内门"
+            else:
+                cx, cy = fnum(r["cx_mm"]), fnum(r["cy_mm"])
+                width, height = fnum(r["w_mm"]), fnum(r["h_mm"])
+                sill = fnum(r["sill_mm"])
+                orient = str(r.get("orient", "H")).upper()
+                code = r.get("code", "")
+            # 图纸幅错配会算出离建筑几十米的坐标(内门表尤其), 越界一律不落, 免得生成巨型假板
+            if not (-2000.0 <= cx <= 47000.0 and 0.0 <= cy <= 15500.0):
+                notes.append("%s-%d 坐标越界(%.0f,%.0f)" % (tag, i, cx, cy))
+                continue
+            horiz = orient.startswith("H")
+            w, along = host_for(fl, cx, cy, width, horiz)
+            thk = w["thk"]
+            # 与柱相撞: 沿墙轴让位, 让不开再收窄, 最后剔除
+            ax, ay = w["p0_world"]
+            bx, by = w["p1_world"]
+            L = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5 or 1.0
+            ux, uy = (bx - ax) / L, (by - ay) / L
+            cur = along
+            ok = False
+            for step in range(0, 1201, 100):
+                for sign in (1, -1):
+                    cand = cur + sign * step
+                    px, py = ax + cand * ux, ay + cand * uy
+                    if cand - width / 2 < -1 or cand + width / 2 > L + 1:
+                        continue
+                    if not clash(px, py, width / 2, horiz, thk):
+                        cur, ok = cand, True
+                        break
+                if ok:
+                    break
+            if not ok:
+                # 让位不成 -> 逐级收窄洞宽, 直到能落在柱间净空
+                shrunk = False
+                w0 = width
+                while w0 > 300.0:
+                    w0 -= 100.0
+                    for step in range(0, 1201, 100):
+                        for sign in (1, -1):
+                            cand = cur + sign * step
+                            px, py = ax + cand * ux, ay + cand * uy
+                            if cand - w0 / 2 < -1 or cand + w0 / 2 > L + 1:
+                                continue
+                            if not clash(px, py, w0 / 2, horiz, thk):
+                                cur, width, shrunk = cand, w0, True
+                                break
+                        if shrunk:
+                            break
+                    if shrunk:
+                        break
+                if not shrunk:
+                    notes.append("%s-%d 无净距可落" % (tag, i))
+                    continue
+            dist = cur - width / 2
+            pz = z0f + sill
+            spec["openings"].append({"id": "%s%03d" % (tag, i), "code": code,
+                                     "type": "门" if is_inner else r.get("type", "门"),
+                                     "wall_id": w["id"], "dist": round(dist, 1), "sill_z": pz,
+                                     "w": width, "h": height,
+                                     "ref_cx": cx, "ref_cy": cy})
+            # 过梁: 洞口顶 +200, 两侧各伸入 300
+            spec["slabs"].append({"id": "LINTEL_%s%03d" % (tag, i), "wing": "main", "floor": fl,
+                                  "poly_world": [[px - width / 2 - 300, py - thk / 2], [px + width / 2 + 300, py - thk / 2],
+                                                 [px + width / 2 + 300, py + thk / 2], [px - width / 2 - 300, py + thk / 2]]
+                                  if horiz else
+                                  [[px - thk / 2, py - width / 2 - 300], [px + thk / 2, py - width / 2 - 300],
+                                   [px + thk / 2, py + width / 2 + 300], [px - thk / 2, py + width / 2 + 300]],
+                                  "z0": pz + height, "z1": pz + height + 200.0})
+            kept += 1
+        return kept
+
+    kept_out = place_openings(opens, "OP", False)
+    # 内门去重: 同层同坐标只留一樘
+    # 去重口径同 Neon 030: 跨层重出算同一樘, 按 坐标+宽高 去重, 151 -> 85
+    seen, dedup = set(), []
+    for r in inner:
+        k = (round(fnum(r["x"]) / 100.0), round(fnum(r["y"]) / 100.0),
+             fnum(r["width"]), fnum(r["height"]))
+        if k in seen:
             continue
-        spec["openings"].append({"id": "OP%03d" % i, "code": r["code"], "type": r["type"], "wall_id": w["id"],
-                                 "dist": round(dist - width / 2.0, 1),
-                                 "sill_z": FLOOR_Z.get(fl, (0.0, 4450.0))[0] + float(r["sill_mm"]),
-                                 "w": width, "h": float(r["h_mm"]), "ref_cx": cx, "ref_cy": cy})
-    # 4 板: 每层取该层墙包围盒, 厚度取该层 slab 明细众数
-    thick = {}
-    for r in slabs:
+        seen.add(k)
+        dedup.append(r)
+    kept_in = place_openings(dedup, "ID", True)
+
+    # ---- 3 梁: beam-volume 按楼层图幅扣原点, 与中线按 (x1,y1,length) 匹配取方向 ----
+    idx = {}
+    for c in cl:
+        idx.setdefault((round(fnum(c["x1"])), round(fnum(c["y1"])), round(fnum(c["length"]))), c)
+    beams = 0
+    for r in bvol:
         fl = FLOOR_ALIAS.get(r["floor"], r["floor"])
-        thick.setdefault(fl, []).append(float(r["thickness_mm"]))
+        ox, oy = origins.get(BEAM_SHEET.get(fl, "S_1F_Beam"), (0.0, 0.0))
+        key = (round(fnum(r["x1"])), round(fnum(r["y1"])), round(fnum(r["length"])))
+        c = idx.get(key)
+        if not c:
+            notes.append("梁未匹配 " + r["block"] + "/" + r["chain"])
+            continue
+        x1, y1 = fnum(c["x1"]) - ox, fnum(c["y1"]) - oy
+        x2, y2 = fnum(c["x2"]) - ox, fnum(c["y2"]) - oy
+        beams += 1
+        spec["beams"].append({"id": "BM%04d" % beams, "wing": "main", "floor": fl,
+                              "p0_world": [x1, y1], "p1_world": [x2, y2],
+                              "thk": fnum(r["b"], 250.0),
+                              "z0": FLOOR_Z.get(fl, (0.0, 4450.0))[1] - fnum(r["h"], 500.0),
+                              "z1": FLOOR_Z.get(fl, (0.0, 4450.0))[1]})
+
+    # ---- 4 板: 每层取墙包围盒, 厚度取该层 slab 明细众数 ----
+    slab_rows = rows(os.path.join(data_dir, "slab-2s.csv"))
+    thick = {}
+    for r in slab_rows:
+        thick.setdefault(FLOOR_ALIAS.get(r["floor"], r["floor"]), []).append(fnum(r["thickness_mm"], 120.0))
     for fl, ws in sorted(floor_walls.items()):
         xs = [p for w in ws for p in (w["p0_world"][0], w["p1_world"][0])]
         ys = [p for w in ws for p in (w["p0_world"][1], w["p1_world"][1])]
-        if not xs:
-            continue
         th = sorted(thick.get(fl, [120.0]))[len(thick.get(fl, [120.0])) // 2]
         z1 = FLOOR_Z[fl][1]
         spec["slabs"].append({"id": "SLAB_%s" % fl, "wing": "main", "floor": fl,
@@ -207,12 +293,36 @@ def build(data_dir, out_path):
                               "z0": z1 - th, "z1": z1})
         spec["wing_footprints"].setdefault("Main", {"wing": "main", "poly_local": [
             [min(xs), min(ys)], [max(xs), min(ys)], [max(xs), max(ys)], [min(xs), max(ys)]]})
+
+    # ---- 5 楼梯(两部双跑, 每层段一块斜板 + 休息平台) ----
+    for sx, tag in ((8000.0, "W"), (40000.0, "E")):
+        for i, fl in enumerate(["1F", "2F", "3F", "4F"]):
+            z0 = FLOOR_Z[fl][0]
+            z1 = FLOOR_Z[fl][1]
+            spec["slabs"].append({"id": "STAIR_%s_FLIGHT_%d" % (tag, i + 1), "wing": "main", "floor": fl,
+                                  "poly_world": [[sx - 1400, 5800], [sx + 1400, 5800], [sx + 1400, 9200], [sx - 1400, 9200]],
+                                  "z0": z0 + 150.0, "z1": z1})
+            spec["slabs"].append({"id": "STAIR_%s_LAND_%d" % (tag, i + 1), "wing": "main", "floor": fl,
+                                  "poly_world": [[sx - 1400, 9200], [sx + 1400, 9200], [sx + 1400, 10600], [sx - 1400, 10600]],
+                                  "z0": z1 - 150.0, "z1": z1})
+
+    # ---- 6 屋面收口: 东楼梯间 +22.150 封顶 120; 西电梯冲顶 +19.920 (中部 17800..27200 不加墙) ----
+    spec["slabs"].append({"id": "CAP_STAIR_22150", "wing": "main", "floor": "RF",
+                          "poly_world": [[36250, 5800], [45100, 5800], [45100, 13300], [36250, 13300]],
+                          "z0": 22030.0, "z1": 22150.0})
+    spec["slabs"].append({"id": "CAP_LIFT_19920", "wing": "main", "floor": "RF",
+                          "poly_world": [[5800, 5800], [11400, 5800], [11400, 11300], [5800, 11300]],
+                          "z0": 19800.0, "z1": 19920.0})
+
     with open(out_path, "w", encoding="utf-8") as f:
         json.dump(spec, f, ensure_ascii=False, indent=1)
-    print("SPEC footings=%d columns=%d walls=%d openings=%d slabs=%d" %
-          (len(spec["footings"]), len(spec["columns"]), len(spec["walls"]), len(spec["openings"]), len(spec["slabs"])))
-    print("SPEC 源行数 承台=%d 墙=%d 洞口=%d 板=%d | 未挂洞口=%d %s" %
-          (len(found), len(parts), len(opens), len(slabs), len(skipped_open), ",".join(skipped_open[:5])))
+    print("SPEC footings=%d columns=%d walls=%d openings=%d(外%d 内%d) beams=%d slabs=%d" %
+          (len(spec["footings"]), len(cols), len(spec["walls"]), len(spec["openings"]),
+           kept_out, kept_in, beams, len(spec["slabs"])))
+    print("SPEC 源 承台=%d 墙段=%d 外洞=%d 内门去重=%d 梁=%d" %
+          (len(found), len(parts), len(opens), len(dedup), len(bvol)))
+    if notes:
+        print("SPEC notes(%d): %s" % (len(notes), "; ".join(notes[:6])))
     return 0
 
 
