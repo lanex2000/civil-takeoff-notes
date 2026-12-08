@@ -17,6 +17,7 @@ import uuid
 
 import ifcopenshell
 from shapely.geometry import MultiPolygon, Polygon
+from shapely.geometry.polygon import orient
 
 TOOLS_DIR = os.path.dirname(os.path.abspath(__file__))
 if TOOLS_DIR not in sys.path:
@@ -70,7 +71,10 @@ def create_ifc_base(project_name: str, building_name: str):
 
 def make_style(f, name: str, rgb, transparency: float = 0.0):
     col = f.createIfcColourRgb(None, float(rgb[0]), float(rgb[1]), float(rgb[2]))
-    shading = f.createIfcSurfaceStyleShading(col, float(transparency))
+    # IFC4 standard: opaque materials leave Transparency unset (None/$);
+    # FreeCAD 1.1.4 NativeIFC misinterprets explicit 0.0 as alpha=0 -> 100% transparent wireframe!
+    tr = None if transparency <= 0.0 else float(transparency)
+    shading = f.createIfcSurfaceStyleShading(col, tr)
     return f.createIfcSurfaceStyle(name, "BOTH", [shading])
 
 
@@ -87,6 +91,7 @@ def make_extruded_items(f, poly, z0: float, z1: float, style=None):
     for p in polys:
         if p.area < 10.0:
             continue
+        p = orient(p, sign=1.0)
         ext_pts = [(float(x), float(y)) for x, y in list(p.exterior.coords)[:-1]]
         if len(ext_pts) < 3:
             continue
@@ -194,7 +199,8 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
     # 4. Walls + Native IFC4 IfcOpeningElement Voids + IfcDoor / IfcWindow Fills!
     ifc_wall_by_id = {}
     for it in resolved["walls"]:
-        w_el = add_element("IfcWall", "1F", it["id"], f"墙_{it['id']}", make_extruded_items(f, it["poly"], it["z0"], it["z1"], styles["wall"]), "PARTITIONING" if it["kind"] == "inner" else "SOLIDWALL")
+        w_style = styles["window"] if it.get("kind") == "glass" else styles["wall"]
+        w_el = add_element("IfcWall", "1F", it["id"], f"墙_{it['id']}", make_extruded_items(f, it["poly"], it["z0"], it["z1"], w_style), "PARTITIONING" if it["kind"] == "inner" else "SOLIDWALL")
         if w_el:
             ifc_wall_by_id[it["id"]] = (w_el, it)
 

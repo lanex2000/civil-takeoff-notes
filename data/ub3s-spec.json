@@ -78,6 +78,59 @@
           8600.0
         ]
       ]
+    },
+    "Whole_3S": {
+      "wing": "world",
+      "poly_local": [
+        [
+          -99.84,
+          -3238.68
+        ],
+        [
+          -99.83,
+          9961.83
+        ],
+        [
+          4899.83,
+          9961.83
+        ],
+        [
+          4900.0,
+          38.9
+        ],
+        [
+          10400.0,
+          -5954.98
+        ],
+        [
+          10422.69,
+          -6006.08
+        ],
+        [
+          10472.97,
+          -6033.76
+        ],
+        [
+          16352.53,
+          -12441.08
+        ],
+        [
+          12005.74,
+          -16429.99
+        ],
+        [
+          6125.93,
+          -10022.9
+        ],
+        [
+          6103.27,
+          -9971.85
+        ],
+        [
+          6053.05,
+          -9944.21
+        ]
+      ]
     }
   },
   "rafts": [
@@ -504,6 +557,62 @@
         [
           10108.13,
           -6227.79
+        ]
+      ],
+      "z0": "raft_top",
+      "z1": "rf_top"
+    },
+    {
+      "id": "SCQ1_5",
+      "wing": "world",
+      "poly_world": [
+        [
+          4600.0,
+          248.58
+        ],
+        [
+          4900.0,
+          248.58
+        ],
+        [
+          4900.0,
+          2462.0
+        ],
+        [
+          4600.0,
+          2462.0
+        ],
+        [
+          4600.0,
+          248.58
+        ]
+      ],
+      "z0": "raft_top",
+      "z1": "rf_top"
+    },
+    {
+      "id": "SCQ1_6",
+      "wing": "world",
+      "poly_world": [
+        [
+          300.0,
+          2462.0
+        ],
+        [
+          4500.0,
+          2462.0
+        ],
+        [
+          4500.0,
+          2762.0
+        ],
+        [
+          300.0,
+          2762.0
+        ],
+        [
+          300.0,
+          2462.0
         ]
       ],
       "z0": "raft_top",
@@ -1566,6 +1675,64 @@
       ],
       "z0": "rf_slab_bot",
       "z1": "rf_top"
+    },
+    {
+      "id": "S3-RF-11",
+      "wing": "world",
+      "floor": "RF",
+      "poly_world": [
+        [
+          25.0,
+          2762.0
+        ],
+        [
+          4775.0,
+          2762.0
+        ],
+        [
+          4775.0,
+          5962.0
+        ],
+        [
+          25.0,
+          5962.0
+        ],
+        [
+          25.0,
+          2762.0
+        ]
+      ],
+      "z0": "rf_slab_bot",
+      "z1": "rf_top"
+    },
+    {
+      "id": "S3-RF-12",
+      "wing": "world",
+      "floor": "RF",
+      "poly_world": [
+        [
+          50.0,
+          2462.0
+        ],
+        [
+          4757.9,
+          2462.0
+        ],
+        [
+          4757.9,
+          -28.1
+        ],
+        [
+          50.0,
+          -3166.5
+        ],
+        [
+          50.0,
+          2462.0
+        ]
+      ],
+      "z0": "pool_roof_bot",
+      "z1": "rf_top"
     }
   ],
   "walls": [
@@ -1926,32 +2093,16 @@
   ],
   "derived_from_footprint": [
     {
-      "id": "Roof_North",
-      "footprint_id": "North_Wing",
+      "id": "Roof_Whole",
+      "footprint_id": "Whole_3S",
       "kind": "roof_buildup",
       "offset_mm": 0.0,
       "z0": "rf_top",
       "z1": "roof_buildup_top"
     },
     {
-      "id": "Roof_South",
-      "footprint_id": "South_Wing",
-      "kind": "roof_buildup",
-      "offset_mm": 0.0,
-      "z0": "rf_top",
-      "z1": "roof_buildup_top"
-    },
-    {
-      "id": "Parapet_North",
-      "footprint_id": "North_Wing",
-      "kind": "parapet",
-      "thk": 200.0,
-      "z0": "rf_top",
-      "z1": "parapet_top"
-    },
-    {
-      "id": "Parapet_South",
-      "footprint_id": "South_Wing",
+      "id": "Parapet_Whole",
+      "footprint_id": "Whole_3S",
       "kind": "parapet",
       "thk": 200.0,
       "z0": "rf_top",
@@ -2006,16 +2157,8 @@
       "z1": 0.0
     },
     {
-      "id": "Apron_North",
-      "footprint_id": "North_Wing",
-      "kind": "apron",
-      "width_mm": 600.0,
-      "z0": -270.0,
-      "z1": -150.0
-    },
-    {
-      "id": "Apron_South",
-      "footprint_id": "South_Wing",
+      "id": "Apron_Whole",
+      "footprint_id": "Whole_3S",
       "kind": "apron",
       "width_mm": 600.0,
       "z0": -270.0,
