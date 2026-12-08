@@ -75,3 +75,19 @@
 - 池深 `data/ub3s-pool-closure.csv`
 - 梁中线 `data/beam-centerline-2s.csv`、`data/beam-centerline-3s.csv`
 - 门窗 `data/openings.csv`
+
+## 八 造价四段式编译管线
+
+链路: `quota_db.py` -> `qto_engine.py` -> `boq_mapper.py` -> `pricing_engine.py` -> `cost_audit.py` + 原生公式 Excel
+
+```
+python tools/quota_db.py --out data/quota.db          # 定额 CSV -> SQLite(生成件, 不入库)
+python tools/qto_engine.py --spec data/ub3s-spec.json --out data/qto-ledger-3s.json
+python tools/boq_mapper.py                            # 规则表 data/mapping_rules.json
+python tools/pricing_engine.py                        # 基价+管理费+利润, 规费23%, 税9%
+python tools/cost_audit.py                            # 四闸 + 对账 + xlsx
+```
+
+- 规则表 `data/mapping_rules.json`:新构件确认一次即写回, 禁临场编定额号
+- 对账基准 `data/ub3s-cost-baseline.json`:定稿-3 = 227,208.98 元(207,435.02 + 增量 19,773.96)
+- 3# 现读数: 含税 283,461.84 元, 单方 1,819.63 元/m2; 四闸 PASS, 差额根因见 `data/cost-audit-3s.json`

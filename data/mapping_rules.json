@@ -1,0 +1,184 @@
+{
+ "meta": {
+  "note": "3# 首版规则表: 混凝土/模板/门/保温 按 2025 定额现拌口径; 新增异形项确认一次即写回本表",
+  "year": "2025",
+  "created": "2026-12-08"
+ },
+ "rules": [
+  {
+   "qto_category": "01基础-垫层",
+   "boq_code": "010501001",
+   "boq_name": "C15垫层",
+   "boq_unit": "m3",
+   "sub_code": "AE0001",
+   "feature": "基础垫层 现拌混凝土"
+  },
+  {
+   "qto_category": "01基础-独基",
+   "boq_code": "010501003",
+   "boq_name": "独立基础",
+   "boq_unit": "m3",
+   "sub_code": "AE0010",
+   "feature": "现拌混凝土 C30"
+  },
+  {
+   "qto_category": "01基础-筏板",
+   "boq_code": "010501004",
+   "boq_name": "满堂基础(筏板)",
+   "boq_unit": "m3",
+   "sub_code": "AE0014",
+   "feature": "现拌混凝土 C30"
+  },
+  {
+   "qto_category": "02结构-柱",
+   "boq_code": "010502001",
+   "boq_name": "矩形柱",
+   "boq_unit": "m3",
+   "sub_code": "AE0024",
+   "feature": "现拌混凝土 C30"
+  },
+  {
+   "qto_category": "02结构-梁",
+   "boq_code": "010503002",
+   "boq_name": "矩形梁",
+   "boq_unit": "m3",
+   "sub_code": "AE0036",
+   "feature": "现拌混凝土 C30"
+  },
+  {
+   "qto_category": "02结构-板",
+   "boq_code": "010505001",
+   "boq_name": "平板",
+   "boq_unit": "m3",
+   "sub_code": "AE0066",
+   "feature": "现拌混凝土 C30"
+  },
+  {
+   "qto_category": "02结构-池墙",
+   "boq_code": "010504001",
+   "boq_name": "直形墙(池壁)",
+   "boq_unit": "m3",
+   "sub_code": "AE0048",
+   "feature": "现拌混凝土 C25 抗渗"
+  },
+  {
+   "qto_category": "03围护-墙",
+   "boq_code": "010504003",
+   "boq_name": "直形墙(围护)",
+   "boq_unit": "m3",
+   "sub_code": "AE0048",
+   "feature": "现拌混凝土 C25"
+  },
+  {
+   "qto_category": "04屋面-女儿墙",
+   "boq_code": "010504004",
+   "boq_name": "女儿墙",
+   "boq_unit": "m3",
+   "sub_code": "AE0048",
+   "feature": "现拌混凝土 C25"
+  },
+  {
+   "qto_category": "06内部-地坪",
+   "boq_code": "010501002",
+   "boq_name": "楼地面垫层",
+   "boq_unit": "m3",
+   "sub_code": "AE0002",
+   "feature": "现拌混凝土"
+  },
+  {
+   "qto_category": "07室外-散水",
+   "boq_code": "010507004",
+   "boq_name": "散水",
+   "boq_unit": "m3",
+   "sub_code": "AE0098",
+   "feature": "现拌混凝土 120mm"
+  },
+  {
+   "qto_category": "07室外-踏步",
+   "boq_code": "010505004",
+   "boq_name": "台阶",
+   "boq_unit": "m3",
+   "sub_code": "AE0106",
+   "feature": "现拌混凝土"
+  },
+  {
+   "qto_category": "04屋面-构造",
+   "boq_code": "011001001",
+   "boq_name": "屋面保温(构造层)",
+   "boq_unit": "m3",
+   "sub_code": "AK0008",
+   "feature": "炉渣混凝土 assumed"
+  },
+  {
+   "qto_category": "05门窗-洞口",
+   "boq_code": "010801001",
+   "boq_name": "木质门(复合板门扇)",
+   "boq_unit": "m2",
+   "sub_code": "AH0014",
+   "feature": "复合板装饰门扇 assumed"
+  },
+  {
+   "qto_category": "01基础-独基",
+   "qto_field": "formwork_m2",
+   "boq_code": "011702001",
+   "boq_name": "独立基础模板",
+   "boq_unit": "m2",
+   "sub_code": "AE0144",
+   "feature": "复合模板"
+  },
+  {
+   "qto_category": "01基础-筏板",
+   "qto_field": "formwork_m2",
+   "boq_code": "011702001",
+   "boq_name": "满堂基础模板",
+   "boq_unit": "m2",
+   "sub_code": "AE0146",
+   "feature": "复合模板"
+  },
+  {
+   "qto_category": "02结构-柱",
+   "qto_field": "formwork_m2",
+   "boq_code": "011702002",
+   "boq_name": "矩形柱模板",
+   "boq_unit": "m2",
+   "sub_code": "AE0155",
+   "feature": "复合模板"
+  },
+  {
+   "qto_category": "02结构-梁",
+   "qto_field": "formwork_m2",
+   "boq_code": "011702005",
+   "boq_name": "矩形梁模板",
+   "boq_unit": "m2",
+   "sub_code": "AE0159",
+   "feature": "复合模板"
+  },
+  {
+   "qto_category": "02结构-板",
+   "qto_field": "formwork_m2",
+   "boq_code": "011702006",
+   "boq_name": "平板模板",
+   "boq_unit": "m2",
+   "sub_code": "AE0179",
+   "feature": "复合模板"
+  },
+  {
+   "qto_category": "02结构-池墙",
+   "qto_field": "formwork_m2",
+   "boq_code": "011702011",
+   "boq_name": "池壁模板",
+   "boq_unit": "m2",
+   "sub_code": "AE0171",
+   "feature": "复合模板"
+  },
+  {
+   "qto_category": "04屋面-女儿墙",
+   "qto_field": "formwork_m2",
+   "boq_code": "011702011",
+   "boq_name": "女儿墙模板",
+   "boq_unit": "m2",
+   "sub_code": "AE0171",
+   "feature": "复合模板"
+  }
+ ]
+}
