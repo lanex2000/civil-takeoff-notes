@@ -90,4 +90,4 @@ python tools/cost_audit.py                            # 四闸 + 对账 + xlsx
 
 - 规则表 `data/mapping_rules.json`:新构件确认一次即写回, 禁临场编定额号
 - 对账基准 `data/ub3s-cost-baseline.json`:定稿-3 = 227,208.98 元(207,435.02 + 增量 19,773.96)
-- 3# 现读数: 含税 283,461.84 元, 单方 1,819.63 元/m2; 四闸 PASS, 差额根因见 `data/cost-audit-3s.json`
+- 3# 现读数: 混凝土 195.3993 m3 加砌体 34.6220 m3, 门窗 12 樘(6 门 1.276 m2 加 6 窗 3.234 m2); 含税 272,096.68 元, 单方 1,746.67 元/m2; 四闸 PASS, 差额根因见 `data/cost-audit-3s.json`
