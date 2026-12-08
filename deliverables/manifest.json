@@ -83,14 +83,6 @@
    "desc": "zd_struct.dxf"
   },
   {
-   "path": "deliverables/cost/PJ-AB-五栋清单组价.xlsx",
-   "bytes": 17356,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "12e6bfe512ebef2662d680a273ad8382f309646d0d1f72a8110843e394c96d98",
-   "desc": "PJ-AB-五栋清单组价.xlsx"
-  },
-  {
    "path": "deliverables/cost/PJ-AB-五栋造价汇总-Neon新口径.xlsx",
    "bytes": 10994,
    "format": "BIN",

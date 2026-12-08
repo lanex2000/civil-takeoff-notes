@@ -57,10 +57,20 @@ def main():
             items.append(rec)
             added += 1
 
+    # 只登记磁盘现存的件: 之前只追加不清理, 删了文件会在 manifest 里留死链, 校验直接报错
+    # (2026-12-09 连出两次: 51 条旧模型件 + 1 条旧组价, 故在此一次性收口)
+    keep, pruned = [], []
+    for it in items:
+        (keep if os.path.exists(it["path"]) else pruned).append(it)
+    man["items"] = keep
+
     with open(a.manifest, "w", encoding="utf-8") as fh:
         json.dump(man, fh, ensure_ascii=False, indent=1)
         fh.write("\n")
-    print("登记 %d 件, 更新 %d 件, manifest 共 %d 项" % (added, updated, len(items)))
+    print("登记 %d 件, 更新 %d 件, 清理死链 %d 条, manifest 共 %d 项" %
+          (added, updated, len(pruned), len(keep)))
+    for it in pruned:
+        print("  PRUNE " + it["path"])
 
 
 if __name__ == "__main__":
