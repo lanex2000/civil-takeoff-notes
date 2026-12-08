@@ -115,7 +115,7 @@ def build_finishes(spec):
             out["stone"].append({
                 "id": "STONE_%s_%d" % (w["id"], i + 1), "poly": pp, "z0": za, "z1": zb,
                 "cls": "IfcCovering", "name": "干挂石材外皮_%s" % w["id"],
-                "area_m2": pp.area * (zb - za) / 1e9,
+                "area_m2": pp.area * (zb - za) / 3.0e7,  # 条带宽 30mm: mm2 * mm / (30 * 1e6) = m2
             })
 
     # 2. 幕墙明框龙骨: 立柱间距 <=1500, 横梁间距 <=1600
