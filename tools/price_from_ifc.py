@@ -65,9 +65,11 @@ def build_rows(csv_path, rules, m):
             steel = float(r["折算钢材重量(t,按7.85t/m3)"] or 0) if r["折算钢材重量(t,按7.85t/m3)"] else 0.0
             rule = rules.get(key)
             if rule is None:
+                # 065 更正: CSV 末列是 实体体积x7.85 的粗折算, 与第 9 条铁律相悖(檩条虚胖近 20 倍)
+                # 钢构吨位一律不用它, 改由 map.steel_override 按台账/线重给
                 mm = "钢材" if steel else ("面积" if area and not vol else "体积")
                 missing.append({"building": bld, "key": key, "kind": mm,
-                                "steel_t": steel, "vol": vol, "area": area})
+                                "steel_t": 0.0, "vol": vol, "area": area})
                 continue
             qty = vol if rule["field"] == "vol" else area
             out.append({"building": bld, "key": key, "rule": rule, "qty": qty, "steel_t": steel})
@@ -94,10 +96,17 @@ def price(rows, missing, con, year, m):
                       "qty": round(it["qty"], 4), "sub_code": code, "sub_name": name,
                       "unit_price": round(full / sc, 4), "money": round(sub_qty * full, 2),
                       "labor_money": round(sub_qty * (labor or 0), 2), "verified": "定额基价实测"})
-    # 钢材类缺价项按吨单列(钢构/檩条/幕墙骨架等, 库内无成品价)
+    # 钢构吨位: 有 steel_override 的栋一律按台账/线重(单一真源), 其余栋才回落到 CSV 折算列
+    for bld, rows_ in (m.get("steel_override") or {}).items():
+        for r in rows_:
+            items.append({"building": bld, "boq_code": "01B001", "boq_name": "钢材(%s)" % r["name"].split("(")[0],
+                          "feature": "缺价待询: " + r["name"], "unit": "t",
+                          "qty": round(float(r["t"]), 4), "sub_code": "STEEL",
+                          "sub_name": "钢材制作安装(待询价)", "unit_price": 0.0, "money": 0.0,
+                          "labor_money": 0.0, "verified": "缺价(台账口径)"})
     by_steel = {}
     for x in missing:
-        if x["steel_t"] > 0:
+        if x["steel_t"] > 0 and x["building"] not in (m.get("steel_override") or {}):
             b = by_steel.setdefault(x["building"], [0.0, []])
             b[0] += x["steel_t"]
             b[1].append(x["key"].split("|")[1])
@@ -116,6 +125,17 @@ def price(rows, missing, con, year, m):
                       "feature": "缺价待询: %s" % x["key"], "unit": unit,
                       "qty": round(qty, 4), "sub_code": "MARKET", "sub_name": "市场价项(待询价)",
                       "unit_price": 0.0, "money": 0.0, "labor_money": 0.0, "verified": "缺价"})
+    # 补录项: CSV 未建但台账/图纸明确的量(1# 地坪垫层、桩成孔)
+    for s in (m.get("supplements") or []):
+        code, name, unit, base, labor, mgmt, profit = sub_row(con, year, s["sub_code"])
+        full = (base or 0) + (mgmt or 0) + (profit or 0)
+        sc = unit_scale(unit)
+        sub_qty = float(s["qty"]) / sc
+        items.append({"building": s["building"], "boq_code": s["boq_code"], "boq_name": s["boq_name"],
+                      "feature": s.get("note", "台账补录"), "unit": s["unit"], "qty": round(float(s["qty"]), 4),
+                      "sub_code": code, "sub_name": name, "unit_price": round(full / sc, 4),
+                      "money": round(sub_qty * full, 2), "labor_money": round(sub_qty * (labor or 0), 2),
+                      "verified": "台账补录"})
     return items
 
 

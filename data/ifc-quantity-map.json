@@ -2,7 +2,7 @@
  "meta": {
   "note": "IFC 类×材质 → 清单+定额 映射; 供 tools/price_from_ifc.py 用",
   "source": "参考资料/PJ-AB五栋IFC4精确算量汇总表.csv",
-  "revision": "2026-12-09 建立"
+  "revision": "2026-12-09 修 065 两条: 钢构吨位不用 CSV 实体盒列(改台账+线重); 补 1# 地坪垫层与桩成孔"
  },
  "rules": [
   {
@@ -115,8 +115,7 @@
    "boq_name": "屋面保温(构造层)",
    "unit": "m2",
    "field": "area",
-   "sub_code": "AK0033",
-   "note": "只套保温子目; 防水层未从构造层拆出"
+   "sub_code": "AK0033"
   },
   {
    "key": "IFCDOOR|木质/钢质门扇",
@@ -158,14 +157,6 @@
    "unit": "m2",
    "field": "area",
    "material_only": true
-  },
-  {
-   "key": "IFCROOF|屋面保温防水构造层#防水",
-   "boq_code": "-",
-   "boq_name": "-",
-   "unit": "-",
-   "field": "-",
-   "skip": true
   }
  ],
  "material_only_keywords": [
@@ -176,6 +167,40 @@
   "岩棉夹芯",
   "石材",
   "中空钢化玻璃"
+ ],
+ "steel_override": {
+  "1#厂房": [
+   {
+    "name": "钢构(主刚架/吊车梁, 台账 steel-tonnage-1s.csv)",
+    "t": 361.1
+   },
+   {
+    "name": "檩条(21 道 Z 型冷弯, 2013.5 m × 7.2 kg/m 线重)",
+    "t": 14.5
+   }
+  ]
+ },
+ "supplements": [
+  {
+   "building": "1#厂房",
+   "boq_code": "010501001",
+   "boq_name": "室内地坪下 C15 垫层(100mm)",
+   "unit": "m3",
+   "qty": 954.7,
+   "field": "vol",
+   "sub_code": "AE0001",
+   "note": "CSV 未建这块, 按 9546.95 m2 × 100mm 补录"
+  },
+  {
+   "building": "1#厂房",
+   "boq_code": "010302001",
+   "boq_name": "灌注桩成孔(78 根)",
+   "unit": "m",
+   "qty": 468,
+   "field": "len",
+   "sub_code": "AC0078",
+   "note": "78 根 × 6 m, CSV 只给桩身混凝土"
+  }
  ],
  "buildings": {
   "1#厂房": {
