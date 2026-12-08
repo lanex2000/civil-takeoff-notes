@@ -186,13 +186,58 @@
    "labor_per_unit": 0.0,
    "labor_money": 0.0,
    "verified": "总价措施费率(外部口径)"
+  },
+  {
+   "boq_code": "011701001",
+   "boq_name": "综合脚手架",
+   "feature": "按建筑面积 9601.75 m2 × 22.55 元/m2 (占位单价 OI-33)",
+   "boq_unit": "m2",
+   "boq_qty": 9601.75,
+   "sub_code": "MEASURE_UNIT",
+   "sub_name": "综合脚手架",
+   "sub_unit": "m2",
+   "sub_qty": 9601.75,
+   "base_price": 0.0,
+   "labor": 0.0,
+   "qto_category": "11措施-单价措施",
+   "source_field": "area_rate",
+   "fee_only": true,
+   "unit_price": 22.55,
+   "money": 216519.46,
+   "labor_per_unit": 0.0,
+   "labor_money": 0.0,
+   "verified": "单价措施费率占位(OI-33)"
+  },
+  {
+   "boq_code": "011703001",
+   "boq_name": "垂直运输",
+   "feature": "按建筑面积 9601.75 m2 × 17.26 元/m2 (占位单价 OI-33)",
+   "boq_unit": "m2",
+   "boq_qty": 9601.75,
+   "sub_code": "MEASURE_UNIT",
+   "sub_name": "垂直运输",
+   "sub_unit": "m2",
+   "sub_qty": 9601.75,
+   "base_price": 0.0,
+   "labor": 0.0,
+   "qto_category": "11措施-单价措施",
+   "source_field": "area_rate",
+   "fee_only": true,
+   "unit_price": 17.26,
+   "money": 165726.21,
+   "labor_per_unit": 0.0,
+   "labor_money": 0.0,
+   "verified": "单价措施费率占位(OI-33)"
   }
  ],
- "subtotal": 756011.62,
+ "gross_floor_area_m2": 9601.75,
+ "eave_height_m": 12.0,
+ "ultra_high_money": 0.0,
+ "subtotal": 1138257.29,
  "labor_total": 291689.12,
  "regulatory_fee": 67088.5,
- "tax": 74079.01,
- "total_incl_tax": 897179.13,
+ "tax": 108481.12,
+ "total_incl_tax": 1313826.91,
  "regulatory_rate": 0.23,
  "tax_rate": 0.09,
  "missing_prices": [
@@ -213,8 +258,8 @@
    "reason": "market_prices.csv 未建, 全部按定额基价"
   },
   {
-   "item": "通用措施费(脚手架/垂运/超高)",
-   "reason": "土建子目无措施项, 费用模板费率未取"
+   "item": "单价措施单价(脚手架/垂直运输)",
+   "reason": "按外部反解占位 22.55/17.26 元/m2 计价, OI-33: 须换四川 2025 定额按檐高与结构类型取值"
   }
  ],
  "price_basis": "2025 定额基价 + 管理费 + 利润 (商品/现拌按子目原文), 未做信息价调差"

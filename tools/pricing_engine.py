@@ -4,8 +4,10 @@
 做什么: 读 boq_ledger.json, 到 quota.db 取子目 基价+管理费+利润+人工费, 算 单价/合价/规费/税金, 出 priced_ledger.json
 入口: python tools/pricing_engine.py --boq data/boq-ledger-3s.json --quota data/quota.db --year 2025 --out data/priced-ledger-3s.json
 判据: 每项都有 单价/合价/人工费; 合计 = 分部分项+规费+税金; 缺价或假定项必须在 missing_prices 里亮灯
-变更: 2026-12-08 建立. 起因: 报表手抄数会与定额口径脱节
+变更: 2026-12-08 建立; 2026-12-09 单价措施(脚手架/垂直运输/超高)由交付脚本的硬编码估算改为按 measure-rates.json 计入本台账
 踩过: 定额基价不含管理费与利润(实测 AE0001 3832.98=人工1041.35+材2763.91+机27.72), 组价必须加回两项
+踩过: 超高施工增加原在 make_deliverable_xlsx 里按"2# 一律加 4.97 元/m2"硬判, 2# 檐高实为 18.85m 未达 20m 阈值, 属多计; 现改由檐高规则判定
+踩过: 单价措施金额必须进 subtotal 才会被 9% 税金覆盖, 挂在 Excel 侧只加 money*1.09 是重复近似
 """
 import argparse
 import json
@@ -27,6 +29,23 @@ REBAR_SUB_CODE = "AE0240"  # 现浇构件钢筋 带肋 φ12~16
 SKELETON_CATS = ("01基础-筏板", "01基础-独基", "01基础-垫层", "02结构-柱",
                  "02结构-梁", "02结构-板", "02结构-池墙")
 REBAR_BOQ = ("010515001", "现浇构件钢筋", "t")
+UNIT_MEASURE_CAT = "11措施-单价措施"
+GENERAL_MEASURE_CAT = "11措施-总价措施"
+
+
+def eave_height_m(spec):
+    """檐高(m): 取 levels 的 rf_top/eave/wall_top/roof_top(出屋面楼梯间不计檐高)
+    3# 实体的 z0/z1 存的是标高名而不是数值, 所以不能一律拿实体最高点当檐高
+    """
+    lv = spec.get("levels") or {}
+    if isinstance(lv, dict):
+        for k in ("rf_top", "eave", "wall_top", "roof_top"):
+            v = lv.get(k)
+            if isinstance(v, (int, float)):
+                return float(v) / 1000.0
+    tops = [e.get("z1") for k in ("walls", "slabs", "beams") for e in (spec.get(k) or [])
+            if isinstance(e.get("z1"), (int, float))]
+    return round(max(tops) / 1000.0, 3) if tops else 0.0
 
 
 def sub_item(db, year, code):
@@ -73,6 +92,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--boq", default=os.path.join(here, "data", "boq-ledger-3s.json"))
     ap.add_argument("--quota", default=os.path.join(here, "data", "quota.db"))
+    ap.add_argument("--spec", default=os.path.join(here, "data", "ub3s-spec.json"))
     ap.add_argument("--year", default="2025")
     ap.add_argument("--out", default=os.path.join(here, "data", "priced-ledger-3s.json"))
     a = ap.parse_args()
@@ -116,6 +136,43 @@ def main():
                                   "labor_per_unit": 0.0, "labor_money": 0.0,
                                   "verified": "总价措施费率(外部口径)"})
     items.extend(measure_items)
+
+    # 单价措施: 脚手架/垂直运输按建筑面积计取, 超高按檐高阈值判定
+    # 单价一律来自 measure-rates.json 的 unit_priced(外部反解占位), 不在脚本里硬编码
+    with open(a.spec, encoding="utf-8") as _f:
+        _spec = json.load(_f)
+    _area = float((_spec.get("meta") or {})["gross_floor_area_m2"])
+    _eave = eave_height_m(_spec)
+    unit_items = []
+    for m in _meas.get("unit_priced", []):
+        _rate = float(m["rate"])
+        _amt = round(_area * _rate, 2)
+        unit_items.append({"boq_code": m["code"], "boq_name": m["name"],
+                           "feature": "按建筑面积 %.2f m2 × %.2f 元/m2 (占位单价 OI-33)" % (_area, _rate),
+                           "boq_unit": m.get("unit", "m2"), "boq_qty": _area,
+                           "sub_code": "MEASURE_UNIT", "sub_name": m["name"],
+                           "sub_unit": m.get("unit", "m2"), "sub_qty": _area,
+                           "base_price": 0.0, "labor": 0.0, "qto_category": UNIT_MEASURE_CAT,
+                           "source_field": "area_rate", "fee_only": True,
+                           "unit_price": _rate, "money": _amt,
+                           "labor_per_unit": 0.0, "labor_money": 0.0,
+                           "verified": "单价措施费率占位(OI-33)"})
+    _uh = _meas.get("ultra_high") or {}
+    _uh_amt = 0.0
+    if _uh and _eave > float(_uh.get("threshold_eave_m", 20.0)):
+        # 无楼层剖分时按全建筑面积上限计, 属高估; 现状五栋均未达阈值, 此分支不触发
+        _uh_amt = round(_area * float(_uh["rate"]), 2)
+        unit_items.append({"boq_code": _uh["code"], "boq_name": _uh["name"],
+                           "feature": "檐高 %.2f m > %.2f m, 按全建筑面积上限计" % (_eave, float(_uh["threshold_eave_m"])),
+                           "boq_unit": "m2", "boq_qty": _area,
+                           "sub_code": "MEASURE_UNIT", "sub_name": _uh["name"],
+                           "sub_unit": "m2", "sub_qty": _area,
+                           "base_price": 0.0, "labor": 0.0, "qto_category": UNIT_MEASURE_CAT,
+                           "source_field": "eave_rule", "fee_only": True,
+                           "unit_price": float(_uh["rate"]), "money": _uh_amt,
+                           "labor_per_unit": 0.0, "labor_money": 0.0,
+                           "verified": "超高檐高规则(上限估)"})
+    items.extend(unit_items)
     subtotal = round(sum(i["money"] for i in items), 2)
     labor_total = round(sum(i["labor_money"] for i in items), 2)
     fee = round(labor_total * REGULATORY_RATE, 2)
@@ -126,9 +183,10 @@ def main():
         {"item": "屋面保温", "reason": "按炉渣混凝土子目假定, 材料牌号未定"},
         {"item": "木质门", "reason": "按复合板门扇假定, 门表规格未逐樘核"},
         {"item": "主材信息价调差", "reason": "market_prices.csv 未建, 全部按定额基价"},
-        {"item": "通用措施费(脚手架/垂运/超高)", "reason": "土建子目无措施项, 费用模板费率未取"},
+        {"item": "单价措施单价(脚手架/垂直运输)", "reason": "按外部反解占位 22.55/17.26 元/m2 计价, OI-33: 须换四川 2025 定额按檐高与结构类型取值"},
     ]
     out = {"spec": boq.get("spec"), "year": str(a.year), "items": items,
+           "gross_floor_area_m2": _area, "eave_height_m": _eave, "ultra_high_money": _uh_amt,
            "subtotal": subtotal, "labor_total": labor_total, "regulatory_fee": fee,
            "tax": tax, "total_incl_tax": total, "regulatory_rate": REGULATORY_RATE,
            "tax_rate": TAX_RATE, "missing_prices": missing,
