@@ -7,7 +7,12 @@
 踩过: 不调 Gui.showMainWindow 直接 doc.save() 会把 GuiDocument.xml 整段丢弃
 """
 import FreeCAD, FreeCADGui as Gui, time, sys, os, stat, tempfile
-from PySide import QtGui
+try:
+    from PySide import QtGui, QtWidgets  # FreeCAD 0.20 系
+    _QT_VER = "PySide2"
+except ImportError:
+    from PySide6 import QtGui, QtWidgets  # FreeCAD 1.x 自带 PySide6
+    _QT_VER = "PySide6"
 
 def unlock(p):
     """产出文件设为只读, 写前解锁, 写后回锁"""
@@ -61,7 +66,7 @@ def apply(doc):
 def main():
     Gui.showMainWindow()
     Gui.getMainWindow().resize(1200, 800)
-    app = QtGui.QApplication
+    app = QtWidgets.QApplication
     for _ in range(12):
         app.processEvents(); time.sleep(0.05)
     bad = 0
