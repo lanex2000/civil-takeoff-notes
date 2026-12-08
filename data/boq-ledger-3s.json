@@ -3,6 +3,21 @@
  "year": "2025",
  "items": [
   {
+   "boq_code": "011101003",
+   "boq_name": "砂浆楼地面面层",
+   "feature": "现拌砂浆 厚 25mm; 1# 重型地坪金刚砂可换 AL0009",
+   "boq_unit": "m2",
+   "boq_qty": 229.5542,
+   "sub_code": "AL0001",
+   "sub_name": "砂浆楼地面 现拌砂浆 厚25mm",
+   "sub_unit": "100m2",
+   "sub_qty": 2.295542,
+   "base_price": 2744.1,
+   "labor": 1674.8,
+   "qto_category": "06内部-地坪面层",
+   "source_field": "net_qty"
+  },
+  {
    "boq_code": "010501001",
    "boq_name": "C15垫层",
    "feature": "基础垫层 现拌混凝土(素砼, 无筋)",
@@ -360,22 +375,6 @@
    "base_price": 0.0,
    "labor": 0.0,
    "qto_category": "04屋面-防水",
-   "source_field": "net_qty",
-   "material_only": true
-  },
-  {
-   "boq_code": "01B001",
-   "boq_name": "06内部-地坪面层",
-   "feature": "06内部-地坪面层, 按市场价询价",
-   "boq_unit": "m2",
-   "boq_qty": 229.5542,
-   "sub_code": "MARKET",
-   "sub_name": "市场价项(待询价)",
-   "sub_unit": "m2",
-   "sub_qty": 229.5542,
-   "base_price": 0.0,
-   "labor": 0.0,
-   "qto_category": "06内部-地坪面层",
    "source_field": "net_qty",
    "material_only": true
   }

@@ -10,8 +10,8 @@
     "spec_windows": 51,
     "spec_door_window": 1,
     "openings_total": 156,
-    "covered": 1202,
-    "mapped_categories": 17
+    "covered": 1204,
+    "mapped_categories": 19
    }
   },
   {
@@ -19,7 +19,7 @@
    "ok": true,
    "messages": [],
    "data": {
-    "checked": 22,
+    "checked": 24,
     "worst_gap_pct": 0.0
    }
   },
@@ -27,12 +27,13 @@
    "name": "G3 指标护栏",
    "ok": true,
    "messages": [
+    "单方造价 943.16 元/m2 对定稿 722.89 偏差 30.5% (>30%)",
     "假定/缺价项 6 类: 钢筋,屋面保温,木质门,主材信息价调差,支模超高,抹灰与内门"
    ],
    "data": {
-    "per_m2": 933.34,
+    "per_m2": 943.16,
     "baseline_per_m2": 722.89,
-    "drift_pct": 29.11
+    "drift_pct": 30.47
    }
   },
   {
@@ -51,11 +52,11 @@
  "reconcile": [
   {
    "name": "含税合计",
-   "pipeline": 2096505.12,
+   "pipeline": 2118560.8,
    "baseline": 1623769.92,
    "reason": "定稿-3 仅有总额, 分项未拆; 本管线全口径含围护/屋面/地坪/保温"
   }
  ],
- "total_incl_tax": 2096505.12,
+ "total_incl_tax": 2118560.8,
  "xlsx": "deliverables/cost/2#综合楼-清单组价.xlsx"
 }

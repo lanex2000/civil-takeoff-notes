@@ -161,6 +161,45 @@ def build(spec_path, out_path):
                      "element_ids": ["openings/" + i for i in g["ids"]],
                      "formula_trace": "%d 樘: %s" % (g["count"], ",".join(g["ids"][:14]))})
     o_area = sum(g["area"] for g in groups.values())
+    # 支模超高: 只看水平构件(板/梁)的支撑高度 = 构件底标高 - 其下最近楼面标高
+    # 竖向构件(柱/墙)在模型里是通高的(z1 直接到屋面), 按通高算会把整根柱的模板都算成超高, 故排除
+    # 定额: 每超过 1m 一档增加费, 面积取该构件模板面积, 档数按 ceil(超高/1m)
+    _lvls = sorted(float(v) for v in (spec.get("levels") or {}).values() if isinstance(v, (int, float)))
+
+    def _floor_under(z):
+        c = [x for x in _lvls if x <= float(z) + 1.0]
+        return max(c) if c else 0.0
+
+    _ultra = {}
+    for _r in rows:
+        _cat = str(_r.get("category") or "")
+        if _cat not in ("02结构-板", "02结构-梁") or not _r.get("formwork_m2"):
+            continue
+        _eid = str(_r.get("element_id") or "").split("/")[-1]
+        _el = None
+        for _k in ("slabs", "beams"):
+            for _e in (spec.get(_k) or []):
+                if _e.get("id") == _eid:
+                    _el = _e
+                    break
+            if _el:
+                break
+        if not _el or not isinstance(_el.get("z0"), (int, float)):
+            continue
+        _h = float(_el["z0"]) - _floor_under(_el["z0"])
+        if _h <= 3600.0:
+            continue
+        _tiers = math.ceil((_h - 3600.0) / 1000.0)
+        _k2 = "板" if _cat.endswith("板") else "梁"
+        _acc = _ultra.setdefault(_k2, {"area": 0.0, "tiers": _tiers, "h": _h})
+        _acc["area"] += float(_r["formwork_m2"])
+    for _k2, _v in _ultra.items():
+        rows.append({"element_id": "measure/ultra_%s" % _k2, "category": "11措施-支模超高·%s" % _k2,
+                     "material_grade": "", "unit": "m2",
+                     "net_qty": round(_v["area"] * _v["tiers"], 4), "formwork_m2": 0.0,
+                     "formula_trace": "支撑高度 %.0fmm 超 3.6m, 取 %d 档; 模板面积 %.2f m2" %
+                                      (_v["h"], _v["tiers"], _v["area"])})
+
     # 直录量: spec 里声明的实测部位(无几何实体), 必须进 sums 才被清单与探针看见
     for _i, _dq in enumerate(spec.get("direct_quantities") or []):
         _qty = round(float(_dq["qty"]), 4)
