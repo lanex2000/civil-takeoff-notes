@@ -171,16 +171,23 @@ def main():
     formwork_sk = round(sum(i["money"] for i in priced["items"] if "模板" in i["sub_name"]), 2)
     rebar = round(sum(i["money"] for i in priced["items"] if i["sub_code"].startswith("AE023") or i["sub_code"].startswith("AE024")), 2)
     baseline = load(a.baseline)
-    baseline["reconcile"] = [
-        {"name": "骨架混凝土(定稿含砌体)", "pipeline": concrete_sk, "baseline": baseline["concrete_masonry"],
-         "reason": "本管线按几何净量口径, 定稿含砌体且按台账量"},
-        {"name": "模板", "pipeline": formwork_sk, "baseline": baseline["formwork"],
-         "reason": "模板面积由周长×高几何直出, 定稿为台账扣梁头后值"},
-        {"name": "钢筋", "pipeline": rebar, "baseline": baseline["rebar"],
-         "reason": "本管线按骨架 120 kg/m3 系数假定, 定稿为平法实测"},
-        {"name": "含税合计", "pipeline": priced["total_incl_tax"], "baseline": baseline["total_incl_tax"],
-         "reason": "全口径: 本管线含围护/屋面/女儿墙/地坪/保温, 定稿 base 不含"},
-    ]
+    # 定稿只有总额时(baseline.split_available=False)不做分项对账, 免得拿编造的分项去凑数
+    if baseline.get("split_available") is False:
+        baseline["reconcile"] = [
+            {"name": "含税合计", "pipeline": priced["total_incl_tax"], "baseline": baseline["total_incl_tax"],
+             "reason": "定稿-3 仅有总额, 分项未拆; 本管线全口径含围护/屋面/地坪/保温"},
+        ]
+    else:
+        baseline["reconcile"] = [
+            {"name": "骨架混凝土(定稿含砌体)", "pipeline": concrete_sk, "baseline": baseline["concrete_masonry"],
+             "reason": "本管线按几何净量口径, 定稿含砌体且按台账量"},
+            {"name": "模板", "pipeline": formwork_sk, "baseline": baseline["formwork"],
+             "reason": "模板面积由周长×高几何直出, 定稿为台账扣梁头后值"},
+            {"name": "钢筋", "pipeline": rebar, "baseline": baseline["rebar"],
+             "reason": "本管线按骨架 120 kg/m3 系数假定, 定稿为平法实测"},
+            {"name": "含税合计", "pipeline": priced["total_incl_tax"], "baseline": baseline["total_incl_tax"],
+             "reason": "全口径: 本管线含围护/屋面/女儿墙/地坪/保温, 定稿 base 不含"},
+        ]
     gates = []
     ok1, msg1, d1 = gate_orphan(load(a.spec), qto, boq)
     gates.append(("G1 零孤儿构件", ok1, msg1, d1))

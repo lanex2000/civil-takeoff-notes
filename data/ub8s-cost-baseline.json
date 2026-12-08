@@ -1,0 +1,11 @@
+{
+ "note": "定稿-3 8#/9# 同额",
+ "building": "8#门卫室",
+ "area_m2": 46.0,
+ "total_incl_tax": 70090.71,
+ "per_m2": 1523.71,
+ "source": [
+  "data/cost-summary-4buildings.csv (定稿-3)"
+ ],
+ "split_available": false
+}

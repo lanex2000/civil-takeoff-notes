@@ -1,0 +1,11 @@
+{
+ "note": "定稿-3 土建增量(钢构 306.37t 单列未并)",
+ "building": "1#厂房",
+ "area_m2": 5565.05,
+ "total_incl_tax": 1751155.03,
+ "per_m2": 314.67,
+ "source": [
+  "data/cost-summary-4buildings.csv (定稿-3)"
+ ],
+ "split_available": false
+}
