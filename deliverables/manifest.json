@@ -1,0 +1,99 @@
+{
+ "generated": "2026-12-08",
+ "note": "图纸为 DWG→DXF 转换件, 模型为 IFC4; 均可用开源工具直接读取, 无需 AutoCAD/FreeCAD 也可解析",
+ "items": [
+  {
+   "path": "deliverables/dxf/a_bldg_t3.dxf",
+   "bytes": 31130000,
+   "format": "DXF",
+   "read_with": "ezdxf / LibreCAD / AutoCAD",
+   "sha256": "9be2a7820acfb91ce295454caed0c4c2eee5fb7e2a4d354c57e3d08b02422404",
+   "desc": "优邦单体建施(平立剖)"
+  },
+  {
+   "path": "deliverables/dxf/s2_t3.dxf",
+   "bytes": 7549747,
+   "format": "DXF",
+   "read_with": "ezdxf / LibreCAD",
+   "sha256": "0777f0af6c4f5c0578697366bc665e4dbf76e43dee20710cc488dd29fa624207",
+   "desc": "2# 综合楼结构"
+  },
+  {
+   "path": "deliverables/dxf/s3_t3.dxf",
+   "bytes": 2936013,
+   "format": "DXF",
+   "read_with": "ezdxf / LibreCAD",
+   "sha256": "a63b7d5a78abb818086261fe22fdef80d42506c7d16f96d5ac37d51feaea6bd1",
+   "desc": "3# 门卫设备房结构"
+  },
+  {
+   "path": "deliverables/dxf/g8_exp.dxf",
+   "bytes": 3244032,
+   "format": "DXF",
+   "read_with": "ezdxf / LibreCAD",
+   "sha256": "00e42e6cfccb2b13e6dd151bb7522da5a49197eb7e598bba29d9eb55fb83c586",
+   "desc": "8#/9# 门卫室结构"
+  },
+  {
+   "path": "deliverables/dxf/zd_struct.dxf",
+   "bytes": 2516582,
+   "format": "DXF",
+   "read_with": "ezdxf / LibreCAD",
+   "sha256": "b33b80aae1b65e90fe5a6c780728f1394625af9054dcffbee201975f9c767bc9",
+   "desc": "卓达结构(板厚 130mm 依据)"
+  },
+  {
+   "path": "deliverables/ifc/2#综合楼-整栋.ifc",
+   "bytes": 1258291,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "f8500d4f7b5fed01a86960b5899e96791418d3acf9570973b60fd3675db0da71",
+   "desc": "2# 整栋, 1403 实体, ALL_PASS"
+  },
+  {
+   "path": "deliverables/ifc/3#门卫室及设备用房-整栋.ifc",
+   "bytes": 140000,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "ccd2b5724185aec1cc703aaae29bc444083999cf32a3a8fe75d4d4d2edc10f0c",
+   "desc": "3# 整栋, 131 实体, ALL_PASS"
+  },
+  {
+   "path": "deliverables/ifc/8#门卫室-整栋.ifc",
+   "bytes": 43417,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "8635280cbfe410bde484bd8b43e09cce0d17137575125ee5e11aa3ea843f1512",
+   "desc": "8# 整栋, 49 实体, ALL_PASS"
+  },
+  {
+   "path": "deliverables/ifc/9#门卫室-整栋.ifc",
+   "bytes": 43417,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "929df00df01b85871ae7b054c5f48611527476c6a9448fed541394898c433fb6",
+   "desc": "9# 整栋, 49 实体, ALL_PASS"
+  }
+ ],
+ "decoded_tables": {
+  "path": "data/decode/",
+  "count": 23,
+  "format": "CSV",
+  "read_with": "Excel / pandas / 任意文本工具",
+  "note": "定额2021/2025 子目·人材机·换算·附注, 计算规则, 平法参数"
+ },
+ "excluded": [
+  {
+   "what": "原始 DWG 图纸",
+   "why": "客户原图, 不入公开仓"
+  },
+  {
+   "what": "data/quota.db",
+   "why": "由 data/decode 一条命令生成, 生成件不入库"
+  },
+  {
+   "what": "*.FCStd（1# 模型）",
+   "why": "FreeCAD 专用二进制, 非通用格式; 需要时单独提供"
+  }
+ ]
+}
