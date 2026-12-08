@@ -164,6 +164,35 @@ def build(spec_path, out_path):
     masonry_total = round(sum(v for k, v in sums.items() if k in MASONRY_CATS), 4)
     total_conc = round(sum(v for k, v in sums.items() if k not in MASONRY_CATS), 4)
     takeoff = probe.get("takeoff", {}) or {}
+    # 非结构量: 模型已算得出的一律进台账, 不许漏在 qto 之外(056 第5条)
+    try:
+        import finish_core as fc
+        fin = fc.build_finishes(spec)
+        stone_a = round(sum(x["area_m2"] for x in fin["stone"]), 4)
+        if stone_a > 0:
+            rows.append({"element_id": "finish/stone", "category": "05装饰-石材", "material_grade": "",
+                         "unit": "m2", "net_qty": stone_a, "formwork_m2": 0.0,
+                         "formula_trace": "干挂石材外皮: 墙面扣除洞口后面积合计"})
+    except Exception as exc:  # 没声明 finishes 的栋没有石材, 不算错
+        print("[skip] 非结构量(石材): %s" % exc)
+    glass = [w for w in resolved.get("walls", []) if w.get("kind") == "glass"]
+    if glass:
+        # 用墙中心线长度, 不能用 poly.length(那是包围矩形周长, 会把面积放大约一倍)
+        ga = round(sum(float(w.get("length") or 0.0) / 1000.0 * height_m(w) for w in glass), 4)
+        rows.append({"element_id": "finish/curtain", "category": "05装饰-幕墙", "material_grade": "",
+                     "unit": "m2", "net_qty": ga, "formwork_m2": 0.0,
+                     "formula_trace": "玻璃幕墙: %d 段, 周长×高" % len(glass)})
+    if resolved.get("roof_buildups"):
+        ra = round(sum(area_m2(x["poly"]) for x in resolved["roof_buildups"]), 4)
+        rows.append({"element_id": "finish/roof_wp", "category": "04屋面-防水", "material_grade": "",
+                     "unit": "m2", "net_qty": ra, "formwork_m2": 0.0,
+                     "formula_trace": "屋面构造层水平投影面积(防水按此计)"})
+    if resolved.get("floors"):
+        fa = round(sum(area_m2(x["poly"]) for x in resolved["floors"]), 4)
+        rows.append({"element_id": "finish/floor_fin", "category": "06内部-地坪面层", "material_grade": "",
+                     "unit": "m2", "net_qty": fa, "formwork_m2": 0.0,
+                     "formula_trace": "楼面底盘投影面积"})
+
     _t_ledger = (spec.get("meta") or {}).get("steel_tonnage_t")
     if _t_ledger:
         t = float(_t_ledger)

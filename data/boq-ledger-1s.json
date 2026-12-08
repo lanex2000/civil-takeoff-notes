@@ -50,7 +50,7 @@
   {
    "boq_code": "01B001",
    "boq_name": "08钢构-全厂",
-   "feature": "钢结构 08钢构-全厂, 按吨位询价",
+   "feature": "08钢构-全厂, 按市场价询价",
    "boq_unit": "t",
    "boq_qty": 361.1,
    "sub_code": "STEEL",
