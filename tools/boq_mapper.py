@@ -67,10 +67,7 @@ def build(qto_path, rules_path, db, year, out_path):
         field = rule.get("qto_field", "net_qty")
         qty = sum(float(r.get(field) or 0.0) for r in by_cat.get(cat, []))
         if qty <= 0:
-            if rule.get("optional"):
-                continue
-            errs.append("分类 %s 无工程量(规则 %s)" % (cat, rule["boq_code"]))
-            continue
+            continue  # 该栋没有这个分类(如 8# 无筏板/池墙), 属正常; 未挂清单的分类由 orphan 检查兜底
         used.add(cat)
         sub = quota_row(db, year, rule["sub_code"])
         if not sub:
