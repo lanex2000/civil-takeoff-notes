@@ -1,8 +1,8 @@
 2#综合楼 声明式 IFC4 编译与空间探针自核报告 (spatial_core + ifc_compiler)
 规格真源: ub2s-spec.json | IFC 输出: 2#综合楼-整栋.ifc | 探针判定: PASS | baseline_status: ok
 baseline_status 语义: ok=已接台账(体积+面积两键<=2%) | exempt=spec 显式豁免未接基准 | absent=无基准无豁免(必 FAIL)
-标高真源 (mm): {'f1_floor': 0.0, 'l2': 4450.0, 'l3': 8050.0, 'l4': 11650.0, 'l5': 15250.0, 'rf_top': 18850.0, 'stair_cap': 22150.0, 'lift_cap': 19920.0}
-楼层树: 无 FOUND 层(本 spec 未声明 raft_bot/foot_bot)
+标高真源 (mm): {'f1_floor': 0.0, 'l2': 4450.0, 'l3': 8050.0, 'l4': 11650.0, 'l5': 15250.0, 'rf_top': 18850.0, 'stair_cap': 22150.0, 'lift_cap': 19920.0, 'foot_bot': -1200.0}
+FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1_beam_bot, 不是基础底)
 === 翼区局部坐标系与派生外廓 (严禁 AABB) ===
   Main          : origin=(0.0, 0.0), rot=0.0 deg, area=468.53 m2, world_ext=[X:-100..45100, Y:3034..13400]
 === 五项空间探针读数 (Spatial Probe) ===
@@ -17,9 +17,9 @@ baseline_status 语义: ok=已接台账(体积+面积两键<=2%) | exempt=spec �
   cushions_m3         : 4.886
   columns_m3          : 88.7425
   pool_walls_m3       : 0.0
-  beams_net_m3        : 234.4255
-  slabs_net_m3        : 234.3747
-  walls_net_m3        : 663.7973
+  beams_net_m3        : 281.6531
+  slabs_net_m3        : 227.2046
+  walls_net_m3        : 542.3318
   curtain_glass_m3    : 47.1488
   roof_buildups_m3    : 89.2918
   parapets_m3         : 24.2729
@@ -28,14 +28,15 @@ baseline_status 语义: ok=已接台账(体积+面积两键<=2%) | exempt=spec �
   steps_m3            : 32.5976
   openings_count      : 156
 === IFC4 实体统计 ===
-  IfcBeam=646, IfcColumn=20, IfcCovering=2, IfcCurtainWall=33, IfcDoor=105, IfcFooting=40, IfcMember=624, IfcOpeningElement=156, IfcSlab=36, IfcStair=88, IfcWall=132, IfcWindow=51 | TOTAL=1933
-  构件实体(不含洞口)=1777 | 产品总数(含洞口)=1933 | IfcOpeningElement=156
+  IfcBeam=739, IfcColumn=20, IfcCovering=2, IfcCurtainWall=33, IfcDoor=105, IfcFooting=40, IfcMember=624, IfcOpeningElement=156, IfcSlab=36, IfcStair=88, IfcWall=132, IfcWindow=51 | TOTAL=2026
+  构件实体(不含洞口)=1870 | 产品总数(含洞口)=2026 | IfcOpeningElement=156
 === 楼层树与归层件数(spec levels 派生) ===
-  1F     elev=      0.0 mm  归层件数=535
+  FOUND  elev=  -1200.0 mm  归层件数=291
+  1F     elev=      0.0 mm  归层件数=244
   2F     elev=   4450.0 mm  归层件数=295
   3F     elev=   8050.0 mm  归层件数=262
   4F     elev=  11650.0 mm  归层件数=316
-  5F     elev=  15250.0 mm  归层件数=235
+  5F     elev=  15250.0 mm  归层件数=328
   RF     elev=  18850.0 mm  归层件数=106
   RF2    elev=  22150.0 mm  归层件数=28
 === 门窗族样板(step3 只做样板; 面数口径=IfcExtrudedAreaSolid 件数×6 棱柱面, 三角面数=件数×12) ===
@@ -47,12 +48,12 @@ baseline_status 语义: ok=已接台账(体积+面积两键<=2%) | exempt=spec �
   OP008/MLC8038B   门联窗  件数=3 折合棱柱面=18 三角面=36 | 左 0.6w 门扇到顶 + 右 0.4w 上窗(sill 0.4h) + 下槛(3 件)
   门窗几何口径: 单实体 151 件, 多实体 5 件(即样板件), 其余保持原单片几何
 === 材质与 Qto(件级 GrossVolume; 类毛量 vs takeoff 类净量 两套口径) ===
-  IfcMaterial: 3 条 | 材质关联件数: C30混凝土=830, Glass70钢化玻璃=84, 砌块=237
-  IfcElementQuantity: 1777 条 | 实体件 1777 件 | NotCounted 剔除 0 件(几何保留, 不进类合计)
+  IfcMaterial: 3 条 | 材质关联件数: C30混凝土=923, Glass70钢化玻璃=84, 砌块=237
+  IfcElementQuantity: 1870 条 | 实体件 1870 件 | NotCounted 剔除 0 件(几何保留, 不进类合计)
   口径: 件级=几何毛方 GrossVolume; takeoff=聚合净量(union 去重叠 + 扣柱/池墙/洞口/梁)
-  IfcBeam      QtoGross=  241.0308 | takeoff.beams_net_m3=  234.4255 | 差   +2.82% | 交叉梁 union 去重 + 扣柱/池墙
-  IfcSlab      QtoGross=  264.6661 | takeoff.slabs_net_m3=  234.3747 | 差  +12.92% | 板 union 去重 + 扣梁柱 + 构造板已剔
-  IfcWall      QtoGross=  766.0367 | takeoff.walls_net_m3=  663.7973 | 差  +15.40% | 分段墙 union 去重 + 扣柱/池墙/洞口
+  IfcBeam      QtoGross=  288.2587 | takeoff.beams_net_m3=  281.6531 | 差   +2.35% | 交叉梁 union 去重 + 扣柱/池墙
+  IfcSlab      QtoGross=  264.6661 | takeoff.slabs_net_m3=  227.2046 | 差  +16.49% | 板 union 去重 + 扣梁柱 + 构造板已剔
+  IfcWall      QtoGross=  639.0035 | takeoff.walls_net_m3=  542.3318 | 差  +17.83% | 分段墙 union 去重 + 扣柱/池墙/洞口
   IfcColumn    QtoGross=   88.7425 | takeoff.columns_m3=   88.7425 | 差   +0.00% | 无重叠, 应逐件相等
   RAFT         QtoGross=    0.0000 | takeoff.raft_m3=N/A
   FOOTING      QtoGross=   33.5340 | takeoff.footings_m3=   33.5340 | 差   -0.00% | 独基台阶累加, 应相等
