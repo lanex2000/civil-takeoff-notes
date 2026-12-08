@@ -15,7 +15,9 @@
    "count": 140,
    "area_m2": 895.17,
    "note": "openings.csv 图纸外门窗; 幕墙 823.64 m2 已单列, 不重复计门窗"
-  }
+  },
+  "slab_net_m3": 226.3645,
+  "slab_net_source": "16-PJ-A交付说明 二: 3D 布尔扣梁净方 226.3645"
  },
  "levels": {
   "f1_floor": 0.0,
