@@ -78,16 +78,26 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--out-dir", default=os.path.join(os.path.dirname(here), "产出", "整栋"))
     ap.add_argument("--files", default="1#厂房-整栋.FCStd,2#综合楼-整栋.FCStd,8#门卫室-整栋.FCStd,9#门卫室-整栋.FCStd")
+    ap.add_argument("--report", default=None, help="自核报告落盘路径")
     a = ap.parse_args()
     bad = 0
+    lines = ["# 无头验盘自核(model_check.py)｜2026-12-08 单线封版", ""]
     for fn in [x.strip() for x in a.files.split(",") if x.strip()]:
         p = os.path.join(a.out_dir, fn)
         if not os.path.exists(p):
             print("MISS " + p)
             bad += 1
             continue
-        bad += 1 if check_one(p) else 0
-    print("CHECK_ALL %s" % ("PASS" if bad == 0 else "FAIL %d" % bad))
+        errs = check_one(p)
+        lines.append("%s: %s" % (fn, "OK" if not errs else "FAIL " + "; ".join(errs)))
+        bad += 1 if errs else 0
+    verdict = "CHECK_ALL %s" % ("PASS" if bad == 0 else "FAIL %d" % bad)
+    print(verdict)
+    lines.append(verdict)
+    if a.report:
+        with open(a.report, "w", encoding="utf-8") as f:
+            f.write(chr(10).join(lines) + chr(10))
+        print("REPORT " + a.report)
     return 1 if bad else 0
 
 
