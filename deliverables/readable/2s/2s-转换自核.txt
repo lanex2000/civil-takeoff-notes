@@ -1,0 +1,8 @@
+IFC 源: E:\Dev\Cache\dsh-scratch\view2s\2s.ifc
+出几何构件数: 1819 | 三角面数: 32272
+材质分组件数: C30=1454, Glass70=84, 砌块=281
+材质来源: IfcMaterial 命中 1619 件
+GLB: deliverables/readable/2s\2s.glb | meshes=1819 | materials=['C30', '砌块', 'Glass70'] | 3289652 B
+GLB 自校验: PASS (json=966040B, bin=2323584B)
+GLB 体积判据(<=60MB): PASS
+OBJ: 2s.obj | tris=32272 | 6110527 B | MTL 190 B

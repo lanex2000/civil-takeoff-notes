@@ -1,0 +1,8 @@
+IFC 源: deliverables/ifc/8#门卫室-整栋.ifc
+出几何构件数: 45 | 三角面数: 776
+材质分组件数: C30=36, Glass70=2, 砌块=7
+源 IFC 无 IfcMaterial, 材质按表现样式归组
+GLB: deliverables/readable/8s\8s.glb | meshes=45 | materials=['C30', '砌块', 'Glass70'] | 79976 B
+GLB 自校验: PASS (json=24076B, bin=55872B)
+GLB 体积判据(<=60MB): PASS
+OBJ: 8s.obj | tris=776 | 138945 B | MTL 190 B
