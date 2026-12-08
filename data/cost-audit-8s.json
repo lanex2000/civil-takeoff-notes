@@ -30,9 +30,9 @@
     "假定/缺价项 6 类: 钢筋,屋面保温,木质门,主材信息价调差,支模超高,抹灰与内门"
    ],
    "data": {
-    "per_m2": 1425.7,
+    "per_m2": 1785.37,
     "baseline_per_m2": 1433.93,
-    "drift_pct": -0.57
+    "drift_pct": 24.51
    }
   },
   {
@@ -51,11 +51,11 @@
  "reconcile": [
   {
    "name": "含税合计",
-   "pipeline": 69688.03,
+   "pipeline": 87269.02,
    "baseline": 70090.71,
    "reason": "定稿-3 仅有总额, 分项未拆; 本管线全口径含围护/屋面/地坪/保温"
   }
  ],
- "total_incl_tax": 69688.03,
+ "total_incl_tax": 87269.02,
  "xlsx": "deliverables/cost/8#门卫室-清单组价.xlsx"
 }

@@ -8078,6 +8078,24 @@
    "formula_trace": "1 樘: OP008"
   },
   {
+   "element_id": "measure/ultra_梁",
+   "category": "11措施-支模超高·梁",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 383.9885,
+   "formwork_m2": 0.0,
+   "formula_trace": "支撑高度 4050mm 超 3.6m, 取 1 档; 模板面积 383.99 m2"
+  },
+  {
+   "element_id": "measure/ultra_板",
+   "category": "11措施-支模超高·板",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 435.3875,
+   "formwork_m2": 0.0,
+   "formula_trace": "支撑高度 4330mm 超 3.6m, 取 1 档; 模板面积 435.39 m2"
+  },
+  {
    "element_id": "finish/curtain",
    "category": "05装饰-幕墙",
    "material_grade": "",

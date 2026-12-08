@@ -75,6 +75,15 @@
   },
   {
    "element_id": "direct/07",
+   "category": "05装饰-抹灰",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 2787.6,
+   "formwork_m2": 0.0,
+   "formula_trace": "直录: 内隔墙 348.78 m x 4.0 m x 2 面 | 双面抹灰, 与内隔墙同源"
+  },
+  {
+   "element_id": "direct/08",
    "category": "06内部-地坪钢筋网",
    "material_grade": "",
    "unit": "t",

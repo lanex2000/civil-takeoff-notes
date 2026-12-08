@@ -47,6 +47,46 @@
    "feature": "加气混凝土砌块 现拌混合砂浆; 高 4.0 m"
   },
   {
+   "qto_category": "11措施-支模超高·板",
+   "boq_code": "011702006",
+   "boq_name": "板模板超高增加费",
+   "boq_unit": "m2",
+   "sub_code": "AE0225",
+   "feature": "混凝土模板及支撑 板 每超过1m增加费"
+  },
+  {
+   "qto_category": "11措施-支模超高·梁",
+   "boq_code": "011702005",
+   "boq_name": "梁模板超高增加费",
+   "boq_unit": "m2",
+   "sub_code": "AE0224",
+   "feature": "混凝土模板及支撑 梁 每超过1m增加费"
+  },
+  {
+   "qto_category": "05装饰-石材",
+   "boq_code": "011206001",
+   "boq_name": "石材墙面(挂贴)",
+   "boq_unit": "m2",
+   "sub_code": "AM0191",
+   "feature": "石材墙面 现拌砂浆 挂贴; 子目取自 N10 装饰册"
+  },
+  {
+   "qto_category": "05装饰-抹灰",
+   "boq_code": "011201001",
+   "boq_name": "墙面一般抹灰",
+   "boq_unit": "m2",
+   "sub_code": "AM0004",
+   "feature": "混合砂浆 其他墙面; 子目取自 N10 装饰册"
+  },
+  {
+   "qto_category": "06内部-地坪面层",
+   "boq_code": "011101003",
+   "boq_name": "砂浆楼地面面层",
+   "boq_unit": "m2",
+   "sub_code": "AL0001",
+   "feature": "现拌砂浆 厚 25mm; 1# 重型地坪金刚砂可换 AL0009"
+  },
+  {
    "qto_category": "06内部-地坪钢筋网",
    "boq_code": "010515004",
    "boq_name": "地坪钢筋网片",

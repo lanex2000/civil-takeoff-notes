@@ -63,6 +63,21 @@
    "source_field": "net_qty"
   },
   {
+   "boq_code": "011201001",
+   "boq_name": "墙面一般抹灰",
+   "feature": "混合砂浆 其他墙面; 子目取自 N10 装饰册",
+   "boq_unit": "m2",
+   "boq_qty": 2787.6,
+   "sub_code": "AM0004",
+   "sub_name": "墙面一般抹灰 混合砂浆 其他墙面",
+   "sub_unit": "100m2",
+   "sub_qty": 27.876,
+   "base_price": 2360.35,
+   "labor": 1727.46,
+   "qto_category": "05装饰-抹灰",
+   "source_field": "net_qty"
+  },
+  {
    "boq_code": "010515004",
    "boq_name": "地坪钢筋网片",
    "feature": "Φ6@250 双向钢筋网片 制作安装",

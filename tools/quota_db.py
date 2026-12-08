@@ -5,6 +5,8 @@
 入口: python tools/quota_db.py --decode-dir <解码目录> --out <quota.db> [--years 2021,2025]
 判据: 每张表行数 == 源 CSV 数据行数(去表头), 同一子目编号在同一年份内唯一, 否则非零退出
 变更: 2026-12-08 建立. 起因: 造价端口径分散在多个 CSV, 临场查表易抄错定额号
+变更: 2026-12-09 加 --n10-db, 从清单计价专家N10 的 DE_SC25.DB3 补入土建+装饰两册(装饰册 CSV 本仓没有)
+踩过: N10 按同号覆盖 CSV 行, 判据不能比行数相等, 改判「code 唯一 + CSV 每条都能查到」
 踩过: 源文件带 BOM, 必须 utf-8-sig 读; 子目单价为"元/定额单位"(如 100m2 / 10m3), 折算留给 boq_mapper
 """
 import argparse
@@ -62,7 +64,30 @@ def read_rows(path, header, required):
             yield row
 
 
-def build(decode_dir, out_path, years):
+def import_n10(con, n10_db, year):
+    """从清单计价专家N10 的 DE_SC25.DB3 补入 土建(tj_de) 与 装饰(zs_de) 两册
+    起因: 本仓 decode 只解了土建册, 装饰册(石材/抹灰/楼地面/门)在软件库里; 一本 sqlite 直接可读
+    口径: INSERT OR REPLACE, 同号以 N10 为准(memo 标 N10:<册>); 不动 CSV 行数判据, 另记 meta
+    """
+    src = sqlite3.connect("file:%s?mode=ro" % n10_db.replace("\\", "/"), uri=True)
+    cols = ("debh", "xmmc", "dw", "jj", "rgf", "clf", "jxf", "glf", "lr",
+            "qtsm", "gcnr", "jsgz", "xmtz", "xmqp", "dwqp", "xmjp", "dwjp", "zjbh")
+    total = {}
+    for table, book in (("tj_de", "土建"), ("zs_de", "装饰")):
+        rows = src.execute("SELECT %s FROM %s" % (",".join(cols), table)).fetchall()
+        con.executemany(
+            "INSERT OR REPLACE INTO subitems VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
+            [(year, r[0], r[1], r[2], r[3], r[4], r[5], r[6], r[7], r[8],
+              "N10:%s|%s" % (book, r[9] or ""), r[10], r[11], r[12], r[17]) for r in rows])
+        total[book] = len(rows)
+    src.close()
+    for book, n in total.items():
+        con.execute("INSERT OR REPLACE INTO meta VALUES (?,?)", ("n10:%s:%s" % (year, book), str(n)))
+    print("QUOTA N10 补入 %s: 土建 %d / 装饰 %d" % (year, total.get("土建", 0), total.get("装饰", 0)))
+    return total
+
+
+def build(decode_dir, out_path, years, n10_db=None):
     if os.path.exists(out_path):
         os.remove(out_path)
     con = sqlite3.connect(out_path)
@@ -98,16 +123,24 @@ def build(decode_dir, out_path, years):
             with open(src, "rb") as f:
                 digest = hashlib.sha256(f.read()).hexdigest()[:16]
             con.execute("INSERT INTO meta VALUES (?,?)", ("sha256:" + key, digest))
+    if n10_db:
+        import_n10(con, n10_db, years[-1])
     con.commit()
     bad = 0
     for y in years:
         n_src = counts.get("%s:subitems" % y)
         if n_src is None:
             continue
+        # N10 补入会按同号覆盖 CSV 行, 所以不能比行数相等; 改判两条:
+        # ① 库内 code 唯一 ② CSV 里每个 code 都能在库里查到(不许丢源)
         n_db = con.execute("SELECT COUNT(*) FROM subitems WHERE year=?", (y,)).fetchone()[0]
         n_uniq = con.execute("SELECT COUNT(DISTINCT code) FROM subitems WHERE year=?", (y,)).fetchone()[0]
-        ok = (n_src == n_db == n_uniq)
-        print("QUOTA %s 子目 源=%d 库=%d 唯一=%d %s" % (y, n_src, n_db, n_uniq, "OK" if ok else "FAIL"))
+        missing = [r[0] for r in con.execute(
+            "SELECT code FROM subitems WHERE year=? AND (memo IS NULL OR memo NOT LIKE 'N10:%') "
+            "EXCEPT SELECT code FROM subitems WHERE year=?", (y, y))]
+        ok = (n_db == n_uniq and not missing)
+        print("QUOTA %s 子目 源=%d 库=%d 唯一=%d 源缺号=%d %s" %
+              (y, n_src, n_db, n_uniq, len(missing), "OK" if ok else "FAIL"))
         if not ok:
             bad += 1
     for key in sorted(counts):
@@ -124,8 +157,10 @@ def main():
     ap.add_argument("--decode-dir", default=os.path.join(os.path.dirname(here), "数据", "_解码"))
     ap.add_argument("--out", default=os.path.join(here, "data", "quota.db"))
     ap.add_argument("--years", default="2021,2025")
+    ap.add_argument("--n10-db", default=None,
+                    help="清单计价专家N10 的 DE_SC2x.DB3; 给了就补入土建+装饰两册")
     a = ap.parse_args()
-    return build(a.decode_dir, a.out, [x.strip() for x in a.years.split(",") if x.strip()])
+    return build(a.decode_dir, a.out, [x.strip() for x in a.years.split(",") if x.strip()], a.n10_db)
 
 
 if __name__ == "__main__":
