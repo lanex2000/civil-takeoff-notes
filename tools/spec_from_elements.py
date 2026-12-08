@@ -276,6 +276,9 @@ def build(data_dir, out_path):
                                      "wall_id": w["id"], "dist": round(dist, 1), "sill_z": pz,
                                      "w": width, "h": height,
                                      "ref_cx": cx, "ref_cy": cy})
+            if w["kind"] == "glass":
+                kept += 1
+                continue  # 幕墙上不生成混凝土过梁(052-3)
             # 过梁: 洞口顶 +200, 两侧各伸入 300
             spec["slabs"].append({"id": "LINTEL_%s%03d" % (tag, i), "wing": "main", "floor": fl,
                                   "poly_world": [[px - width / 2 - 300, py - thk / 2], [px + width / 2 + 300, py - thk / 2],
@@ -384,17 +387,25 @@ def build(data_dir, out_path):
         spec["wing_footprints"].setdefault("Main", {"wing": "main", "poly_local": [
             [min(xs), min(ys)], [max(xs), min(ys)], [max(xs), max(ys)], [min(xs), max(ys)]]})
 
-    # 轿顶层(block 12)按质心锁到 [18000..27000] x [5800..13300]
+    # 轿顶层(block 12): 取消质心硬锁; 按 X 分两簇, 分别落东楼梯间(36250..45100@+22.150)与西电梯(5800..11400@+19.920)
     ph = [b for b in spec["beams"] if b["floor"] == "RF2"]
     if ph:
-        xs = [p for b in ph for p in (b["p0_world"][0], b["p1_world"][0])]
-        ys = [p for b in ph for p in (b["p0_world"][1], b["p1_world"][1])]
-        dx = 22500.0 - 0.5 * (min(xs) + max(xs))
-        dy = 9550.0 - 0.5 * (min(ys) + max(ys))
+        mids = sorted(0.5 * (b["p0_world"][0] + b["p1_world"][0]) for b in ph)
+        cut = mids[len(mids) // 2]
         for b in ph:
+            mid = 0.5 * (b["p0_world"][0] + b["p1_world"][0])
+            if mid < cut:  # 西簇 -> 西电梯冲顶
+                tgt_x, tgt_y, tgt_z = 8600.0, 8550.0, 19920.0
+            else:          # 东簇 -> 东楼梯间
+                tgt_x, tgt_y, tgt_z = 40675.0, 9550.0, 22150.0
+            cur_x = 0.5 * (b["p0_world"][0] + b["p1_world"][0])
+            cur_y = 0.5 * (b["p0_world"][1] + b["p1_world"][1])
+            dx, dy = tgt_x - cur_x, tgt_y - cur_y
             b["p0_world"] = [b["p0_world"][0] + dx, b["p0_world"][1] + dy]
             b["p1_world"] = [b["p1_world"][0] + dx, b["p1_world"][1] + dy]
-        notes.append("轿顶层梁质心锁 dx=%.0f dy=%.0f" % (dx, dy))
+            b["z1"] = tgt_z
+            b["z0"] = tgt_z - 500.0
+        notes.append("轿顶层梁按东西两簇落位: 西电梯@19920 / 东楼梯@22150")
 
     # 048 终检: 逐个洞口用引擎口径复核, 撞柱或顶到梁底的一律剔除(宁缺不假)
     wall_by_id = {w["id"]: w for w in spec["walls"]}
