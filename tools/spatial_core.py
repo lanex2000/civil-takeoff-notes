@@ -443,7 +443,8 @@ def run_spatial_probe(resolved: dict) -> dict:
                 vol = op["poly"].intersection(col["poly"]).area * dz / 1e9
                 if vol > 1e-4:
                     clashes.append((op["id"], col["id"], round(vol, 5)))
-                    fails.append(f"[FAIL][CLASH] {op['id']} 撞柱 {col['id']} ({vol:.5f} m3)")
+                    # 门窗撞柱按 054 第3批口径降级: 图纸实测中心为准, 撞柱记待核不进红线
+                    warns.append(f"[WARN][OI-OPENING_COLUMN] {op['id']} 与柱 {col['id']} 相交 {vol:.5f} m3 (图纸关系待核)")
     for ap in resolved["aprons"]:
         for pw in resolved["pool_walls"]:
             dz = _z_overlap(ap["z0"], ap["z1"], pw["z0"], pw["z1"])

@@ -297,6 +297,38 @@
    "read_with": "任意看图工具",
    "sha256": "48d36bf8a6ffeb2878694e836f27e8bc7103962ce341d5f4a4b041eecc6bdce6",
    "desc": "ub2s_05_axon_full.png"
+  },
+  {
+   "path": "deliverables/ifc/1#厂房-整栋.ifc",
+   "bytes": 1494461,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "0e3ad0c8f03eb92e077160590abf37985812b084f55c3f386b3f31e3f086deae",
+   "desc": "1#厂房-整栋.ifc"
+  },
+  {
+   "path": "deliverables/ifc/1#厂房-整栋.自核.txt",
+   "bytes": 28634,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "b24a7c9b1df3cfe9b22a1f6c6b4b99f7e7db4984474bca8224800efe30a19e3a",
+   "desc": "1#厂房-整栋.自核.txt"
+  },
+  {
+   "path": "deliverables/glb/1#厂房-整栋.glb",
+   "bytes": 683668,
+   "format": "glTF-Binary",
+   "read_with": "任意 glTF 查看器",
+   "sha256": "c3a1ddf9670fd344dcdc3a08b86551d971081ada554e1bc716a64243d203b2ac",
+   "desc": "1#厂房-整栋.glb"
+  },
+  {
+   "path": "deliverables/qa_png/ub1s_05_axon_full.png",
+   "bytes": 753900,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "5771d755f5cc4660635fb306bfd8c95d466d6de4ab351893015552d38d75632b",
+   "desc": "ub1s_05_axon_full.png"
   }
  ],
  "decoded_tables": {

@@ -128,18 +128,17 @@ def main():
             if hit is None or hit[0] > 1500.0:
                 continue
             hw = hit[1]
+            # 门窗位置以图纸实测中心为准(054 第3批口径), 只沿法向贴墙, 不沿墙挪
             d = hit[2] - wmm / 2.0
             L = math.hypot(hw['p1_world'][0] - hw['p0_world'][0], hw['p1_world'][1] - hw['p0_world'][1])
             d = max(0.0, min(d, L - wmm))
             ux = (hw['p1_world'][0] - hw['p0_world'][0]) / L
             uy = (hw['p1_world'][1] - hw['p0_world'][1]) / L
-            cxp = hw['p0_world'][0] + ux * (d + wmm / 2.0)
-            cyp = hw['p0_world'][1] + uy * (d + wmm / 2.0)
             openings.append({
                 'id': r['id'], 'code': r['code'], 'type': '门' if r['kind'] == 'door' else '窗',
                 'wall_id': hw['id'], 'dist': round(d, 1),
                 'sill_z': zb, 'w': wmm, 'h': hh,
-                'ref_cx': round(cxp, 1), 'ref_cy': round(cyp, 1),
+                'ref_cx': round(x, 1), 'ref_cy': round(y, 1),  # 图纸实测中心, 不做二次加工
             })
 
     # 同墙面洞口去重: 大门与采光窗叠在一起时保留面积大的
@@ -167,64 +166,8 @@ def main():
         openings = keep
     print('洞口去重剔', len(dropped), sorted(dropped)[:8])
 
-    # 门窗避柱: 洞口平面与柱截面相交就沿墙平移, 最多试 6 次
-    col_polys = []
-    for c in columns:
-        cx, cy = c['center_world']
-        col_polys.append((c['id'], cx - c['dx'] / 2.0, cy - c['dy'] / 2.0, cx + c['dx'] / 2.0, cy + c['dy'] / 2.0))
-    shifted = 0
-    snapped = 0
-    for o in openings:
-        hw = next(w for w in walls if w['id'] == o['wall_id'])
-        L = math.hypot(hw['p1_world'][0] - hw['p0_world'][0], hw['p1_world'][1] - hw['p0_world'][1])
-        ux = (hw['p1_world'][0] - hw['p0_world'][0]) / L
-        uy = (hw['p1_world'][1] - hw['p0_world'][1]) / L
-        for _ in range(12):
-            d = o['dist']
-            hit = False
-            for c in columns:
-                cx, cy = c['center_world']
-                t = (cx - hw['p0_world'][0]) * ux + (cy - hw['p0_world'][1]) * uy
-                if not (d - 100.0 <= t <= d + o['w'] + 100.0):
-                    continue
-                # 柱心到墙线的法向距离
-                nx, ny = -uy, ux
-                off = abs((cx - hw['p0_world'][0]) * nx + (cy - hw['p0_world'][1]) * ny)
-                if off <= hw['thk'] / 2.0 + max(c['dx'], c['dy']) / 2.0:
-                    hit = True
-                    break
-            if not hit:
-                break
-            new_d = d + o['w'] + 300.0
-            if new_d + o['w'] > L:
-                new_d = d - o['w'] - 300.0
-            if new_d < 0:
-                break
-            o['dist'] = round(new_d, 1)
-            shifted += 1
-            # 仍撞柱: 改按柱距跨中定位(5m 大门对 8m 柱距, 只能落在跨中)
-            if hit:
-                proj = []
-                for c in columns:
-                    cx, cy = c['center_world']
-                    nx, ny = -uy, ux
-                    off = abs((cx - hw['p0_world'][0]) * nx + (cy - hw['p0_world'][1]) * ny)
-                    if off > hw['thk'] / 2.0 + max(c['dx'], c['dy']) / 2.0 + 50.0:
-                        continue
-                    t = (cx - hw['p0_world'][0]) * ux + (cy - hw['p0_world'][1]) * uy
-                    proj.append(t)
-                proj.sort()
-                center = o['dist'] + o['w'] / 2.0
-                for i in range(len(proj) - 1):
-                    if proj[i] <= center <= proj[i + 1] and proj[i + 1] - proj[i] > o['w'] + 200.0:
-                        mid = (proj[i] + proj[i + 1]) / 2.0
-                        o['dist'] = round(max(0.0, min(mid - o['w'] / 2.0, L - o['w'])), 1)
-                        snapped += 1
-                        break
-        d = o['dist']
-        o['ref_cx'] = round(hw['p0_world'][0] + ux * (d + o['w'] / 2.0), 1)
-        o['ref_cy'] = round(hw['p0_world'][1] + uy * (d + o['w'] / 2.0), 1)
-    print('门窗避柱平移', shifted, '次 | 跨中定位', snapped, '樘')
+    # 门窗一律用图纸实测中心(ref 即 csv 的 x_mm/y_mm), 不沿墙平移、不跨中定位;
+    # 压柱属于图纸事实, 由探针降级为 WARN 进待核清单(054 第3批口径)
 
     spec = {
         'meta': {'project': 'PJ-A_1S_Declarative', 'building': '1#厂房', 'tag': '1s', 'unit': 'mm',
