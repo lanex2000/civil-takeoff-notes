@@ -47,12 +47,54 @@
    "feature": "加气混凝土砌块 现拌混合砂浆; 高 4.0 m"
   },
   {
+   "qto_category": "11措施-支模超高·柱",
+   "boq_code": "011702002",
+   "boq_name": "柱模板超高增加费",
+   "boq_unit": "m2",
+   "sub_code": "AE0226",
+   "feature": "混凝土模板及支撑 柱 每超过1m增加费"
+  },
+  {
+   "qto_category": "01基础-承台",
+   "boq_code": "011702001",
+   "boq_name": "桩承台模板",
+   "boq_unit": "m2",
+   "sub_code": "AE0147",
+   "feature": "混凝土模板及支撑 桩承台基础 复合模板",
+   "qto_field": "formwork_m2"
+  },
+  {
+   "qto_category": "06内部-重型地坪",
+   "boq_code": "010507001",
+   "boq_name": "C30 刚性地坪(200mm)",
+   "boq_unit": "m3",
+   "sub_code": "AE0066",
+   "feature": "现拌混凝土 C30; 059 P0-4 撤倒挂的楼地面垫层子目"
+  },
+  {
+   "qto_category": "06内部-金刚砂面层",
+   "boq_code": "011101005",
+   "boq_name": "金刚砂耐磨面层",
+   "boq_unit": "m2",
+   "sub_code": "AL0010",
+   "feature": "金刚砂耐磨楼地面; 单列面层工艺价差"
+  },
+  {
    "qto_category": "02结构-核心筒墙",
    "boq_code": "010504001",
    "boq_name": "直形墙(核心筒)",
    "boq_unit": "m3",
    "sub_code": "AE0048",
    "feature": "现拌混凝土 C30; 058 分账出核心筒砼墙"
+  },
+  {
+   "qto_category": "02结构-核心筒墙",
+   "boq_code": "011702011",
+   "boq_name": "核心筒墙模板",
+   "boq_unit": "m2",
+   "sub_code": "AE0171",
+   "feature": "混凝土模板及支撑 直形墙 复合模板(双面)",
+   "qto_field": "formwork_m2"
   },
   {
    "qto_category": "11措施-支模超高·板",

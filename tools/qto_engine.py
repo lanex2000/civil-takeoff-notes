@@ -161,6 +161,17 @@ def build(spec_path, out_path):
                      "element_ids": ["openings/" + i for i in g["ids"]],
                      "formula_trace": "%d 樘: %s" % (g["count"], ",".join(g["ids"][:14]))})
     o_area = sum(g["area"] for g in groups.values())
+    # 墙模板(059 P0-1): walls 聚合成一行后 formwork 是 0, 必须按 双面 x 面积 = 2 x 体积/墙厚 补回
+    _wall_rows = [r for r in rows if r.get("category") == "03围护-墙"]
+    if _wall_rows and spec.get("walls"):
+        # 双面模板 = 2 x 单面面积 = 2 x 体积/墙厚. 墙厚统一 200mm(2#/1# 实体墙均 200);
+        # 逐段 2xLxH 会把玻璃幕墙段也当模板算进去(2# 曾算到 3,743 m2)
+        _tot_v = sum(float(r["net_qty"]) for r in _wall_rows)
+        _wall_area = _tot_v / 0.2 * 2.0
+        for r in _wall_rows:
+            r["formwork_m2"] = round(_wall_area * float(r["net_qty"]) / _tot_v, 4)
+            r["formula_trace"] += " | 模板=双面 2xLxH 合计 %.2f m2 按体积分摊" % _wall_area
+
     # 台账覆盖(058 对账后): 有 3D 布尔净方的栋, 板量按净方缩放, 不许拿毛方(面积x厚)直接套价
     _slab_net = (spec.get("meta") or {}).get("slab_net_m3")
     if _slab_net:
@@ -170,6 +181,9 @@ def build(spec_path, out_path):
             _k = float(_slab_net) / _gross
             for r in _rows:
                 r["net_qty"] = round(float(r["net_qty"]) * _k, 4)
+                # 模板同比缩(059 P1-3): 板扣掉与梁重叠的那部分, 底模面积同比例减
+                if r.get("formwork_m2"):
+                    r["formwork_m2"] = round(float(r["formwork_m2"]) * _k, 4)
                 r["formula_trace"] += " | 按台账净方 %.4f/%.4f 缩放 x%.4f" % (float(_slab_net), _gross, _k)
             sums["02结构-板"] = round(float(_slab_net), 4)
 
@@ -185,8 +199,12 @@ def build(spec_path, out_path):
                 _v = float(r["net_qty"])
                 r["net_qty"] = round(_v * _kr, 4)
                 r["formula_trace"] += " | 砌体部分 x%.4f (台账 砌体 %.2f / 全墙 %.2f)" % (_kr, _mas, _wsum)
+            _core_v = _wsum - _mas
+            _core_t = 0.0
+            if _wr:
+                _core_t = round(sum(float(r.get("formwork_m2") or 0.0) for r in _wr) * (1.0 - _kr), 4)
             rows.append({"element_id": "walls/core", "category": "02结构-核心筒墙", "material_grade": "C30",
-                         "unit": "m3", "net_qty": round(_wsum - _mas, 4), "formwork_m2": 0.0,
+                         "unit": "m3", "net_qty": round(_core_v, 4), "formwork_m2": _core_t,
                          "formula_trace": "核心筒砼墙 = 全墙 %.2f - 台账砌体 %.2f (058 分账)" % (_wsum, _mas)})
             sums["03围护-墙"] = round(_mas, 4)
             sums["02结构-核心筒墙"] = round(_wsum - _mas, 4)
@@ -223,6 +241,17 @@ def build(spec_path, out_path):
         _k2 = "板" if _cat.endswith("板") else "梁"
         _acc = _ultra.setdefault(_k2, {"area": 0.0, "tiers": _tiers, "h": _h})
         _acc["area"] += float(_r["formwork_m2"])
+    # 柱支模超高: 柱在模型里是通高, 只按「首层层高」算一次超高(层高>3.6m 才计, 每 1m 一档)
+    _lv_pos = sorted(v for v in _lvls if v > 0)
+    _first_h = _lv_pos[0] if _lv_pos else 0.0
+    # 只算混凝土柱: 钢构柱(steel=True, 如 1# 厂房 196 根)没有模板, 混进来会把超高算成两万平
+    _cols = [c for c in (spec.get("columns") or [])
+             if not str(c.get("id", "")).startswith("PILE") and not c.get("steel")]
+    if _first_h > 3600.0 and _cols:
+        _per = sum(2.0 * (float(c.get("dx") or 0) + float(c.get("dy") or 0)) / 1000.0 for c in _cols)
+        _col_area = _per * (_first_h / 1000.0)
+        _acc = _ultra.setdefault("柱", {"area": 0.0, "tiers": math.ceil((_first_h - 3600.0) / 1000.0), "h": _first_h})
+        _acc["area"] += _col_area
     for _k2, _v in _ultra.items():
         rows.append({"element_id": "measure/ultra_%s" % _k2, "category": "11措施-支模超高·%s" % _k2,
                      "material_grade": "", "unit": "m2",
@@ -235,7 +264,7 @@ def build(spec_path, out_path):
         _qty = round(float(_dq["qty"]), 4)
         rows.append({"element_id": "direct/%02d" % _i, "category": _dq["category"],
                      "material_grade": _dq.get("material_grade", ""), "unit": _dq["unit"],
-                     "net_qty": _qty, "formwork_m2": 0.0,
+                     "net_qty": _qty, "formwork_m2": round(float(_dq.get("formwork_m2") or 0.0), 4),
                      "formula_trace": "直录: %s | %s" % (_dq.get("source", ""), _dq.get("note", ""))})
         if _dq["unit"] == "m3":
             sums[_dq["category"]] = round(sums.get(_dq["category"], 0.0) + _qty, 4)

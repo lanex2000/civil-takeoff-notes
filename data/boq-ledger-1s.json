@@ -63,6 +63,51 @@
    "source_field": "net_qty"
   },
   {
+   "boq_code": "011702001",
+   "boq_name": "桩承台模板",
+   "feature": "混凝土模板及支撑 桩承台基础 复合模板",
+   "boq_unit": "m2",
+   "boq_qty": 474.0,
+   "sub_code": "AE0147",
+   "sub_name": "混凝土模板及支撑 桩承台基础 复合模板",
+   "sub_unit": "100m2",
+   "sub_qty": 4.74,
+   "base_price": 5817.92,
+   "labor": 3314.2,
+   "qto_category": "01基础-承台",
+   "source_field": "formwork_m2"
+  },
+  {
+   "boq_code": "010507001",
+   "boq_name": "C30 刚性地坪(200mm)",
+   "feature": "现拌混凝土 C30; 059 P0-4 撤倒挂的楼地面垫层子目",
+   "boq_unit": "m3",
+   "boq_qty": 1902.3446,
+   "sub_code": "AE0066",
+   "sub_name": "平板 现拌混凝土",
+   "sub_unit": "10m3",
+   "sub_qty": 190.23446,
+   "base_price": 4200.71,
+   "labor": 1032.4,
+   "qto_category": "06内部-重型地坪",
+   "source_field": "net_qty"
+  },
+  {
+   "boq_code": "011101005",
+   "boq_name": "金刚砂耐磨面层",
+   "feature": "金刚砂耐磨楼地面; 单列面层工艺价差",
+   "boq_unit": "m2",
+   "boq_qty": 9511.72,
+   "sub_code": "AL0010",
+   "sub_name": "金刚砂耐磨楼地面",
+   "sub_unit": "100m2",
+   "sub_qty": 95.1172,
+   "base_price": 4186.81,
+   "labor": 1884.33,
+   "qto_category": "06内部-金刚砂面层",
+   "source_field": "net_qty"
+  },
+  {
    "boq_code": "011201001",
    "boq_name": "墙面一般抹灰",
    "feature": "混合砂浆 其他墙面; 子目取自 N10 装饰册",
@@ -120,21 +165,6 @@
    "base_price": 4742.33,
    "labor": 2111.28,
    "qto_category": "03围护-墙",
-   "source_field": "net_qty"
-  },
-  {
-   "boq_code": "010501002",
-   "boq_name": "楼地面垫层",
-   "feature": "现拌混凝土",
-   "boq_unit": "m3",
-   "boq_qty": 1902.3446,
-   "sub_code": "AE0002",
-   "sub_name": "楼地面垫层 现拌混凝土",
-   "sub_unit": "10m3",
-   "sub_qty": 190.23446,
-   "base_price": 3697.46,
-   "labor": 908.65,
-   "qto_category": "06内部-地坪",
    "source_field": "net_qty"
   },
   {

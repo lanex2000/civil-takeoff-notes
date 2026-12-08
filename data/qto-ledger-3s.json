@@ -637,7 +637,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 1.6071,
-   "formwork_m2": 18.4062,
+   "formwork_m2": 13.393,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -646,7 +646,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 0.7569,
-   "formwork_m2": 8.6687,
+   "formwork_m2": 6.3076,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -655,7 +655,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 1.3886,
-   "formwork_m2": 14.6803,
+   "formwork_m2": 10.6819,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -664,7 +664,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 1.961,
-   "formwork_m2": 22.4585,
+   "formwork_m2": 16.3416,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -673,7 +673,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 3.1069,
-   "formwork_m2": 17.0791,
+   "formwork_m2": 12.4273,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -682,7 +682,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 3.158,
-   "formwork_m2": 17.3603,
+   "formwork_m2": 12.632,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -691,7 +691,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 0.1728,
-   "formwork_m2": 1.9793,
+   "formwork_m2": 1.4402,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -700,7 +700,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 2.0719,
-   "formwork_m2": 23.7293,
+   "formwork_m2": 17.2663,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -709,7 +709,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 0.165,
-   "formwork_m2": 1.89,
+   "formwork_m2": 1.3752,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -718,7 +718,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 0.165,
-   "formwork_m2": 1.89,
+   "formwork_m2": 1.3752,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -727,7 +727,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 1.3272,
-   "formwork_m2": 15.2,
+   "formwork_m2": 11.06,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -736,7 +736,7 @@
    "material_grade": "C30",
    "unit": "m3",
    "net_qty": 3.4764,
-   "formwork_m2": 19.1108,
+   "formwork_m2": 13.9057,
    "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
@@ -844,8 +844,8 @@
    "material_grade": "砌体",
    "unit": "m3",
    "net_qty": 23.9563,
-   "formwork_m2": 0.0,
-   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 23.9563 m3 (逐段毛量 41.4026 会重复计重叠段)"
+   "formwork_m2": 239.563,
+   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 23.9563 m3 (逐段毛量 41.4026 会重复计重叠段) | 模板=双面 2xLxH 合计 239.56 m2 按体积分摊"
   },
   {
    "element_id": "05门窗-窗/all",

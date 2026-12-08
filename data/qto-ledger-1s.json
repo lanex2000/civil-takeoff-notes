@@ -7,8 +7,8 @@
    "material_grade": "砌体",
    "unit": "m3",
    "net_qty": 342.4711,
-   "formwork_m2": 0.0,
-   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 342.4711 m3 (逐段毛量 361.0082 会重复计重叠段)"
+   "formwork_m2": 3424.711,
+   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 342.4711 m3 (逐段毛量 361.0082 会重复计重叠段) | 模板=双面 2xLxH 合计 3424.71 m2 按体积分摊"
   },
   {
    "element_id": "direct/00",
@@ -16,8 +16,8 @@
    "material_grade": "",
    "unit": "m3",
    "net_qty": 234.08,
-   "formwork_m2": 0.0,
-   "formula_trace": "直录: boq-quantity.csv 1#/基础承台与独基 | 承台与独基合并量(94 个)"
+   "formwork_m2": 474.0,
+   "formula_trace": "直录: boq-quantity.csv 1#/基础承台与独基 | 承台与独基合并量(94 个); 模板 474 m2 assumed"
   },
   {
    "element_id": "direct/01",
@@ -25,8 +25,8 @@
    "material_grade": "",
    "unit": "m3",
    "net_qty": 14.6441,
-   "formwork_m2": 0.0,
-   "formula_trace": "直录: boq-quantity.csv 1#/基础短柱 | 柱脚短柱"
+   "formwork_m2": 146.0,
+   "formula_trace": "直录: boq-quantity.csv 1#/基础短柱 | 柱脚短柱; 模板 146 m2 assumed"
   },
   {
    "element_id": "direct/02",
@@ -57,15 +57,24 @@
   },
   {
    "element_id": "direct/05",
-   "category": "06内部-地坪",
+   "category": "06内部-重型地坪",
    "material_grade": "",
    "unit": "m3",
    "net_qty": 1902.3446,
    "formwork_m2": 0.0,
-   "formula_trace": "直录: 9511.72 m2 x 200 mm | 重型地坪 C30 面层"
+   "formula_trace": "直录: 9511.72 m2 x 200 mm | 重型地坪 C30 结构层"
   },
   {
    "element_id": "direct/06",
+   "category": "06内部-金刚砂面层",
+   "material_grade": "",
+   "unit": "m2",
+   "net_qty": 9511.72,
+   "formwork_m2": 0.0,
+   "formula_trace": "直录: 9511.72 m2 地坪面积 | 金刚砂耐磨面层单列(西南 18J812-7-1)"
+  },
+  {
+   "element_id": "direct/07",
    "category": "07室外-散水",
    "material_grade": "",
    "unit": "m3",
@@ -74,7 +83,7 @@
    "formula_trace": "直录: 396.38 m2 x 120 mm | 室外散水"
   },
   {
-   "element_id": "direct/07",
+   "element_id": "direct/08",
    "category": "05装饰-抹灰",
    "material_grade": "",
    "unit": "m2",
@@ -83,7 +92,7 @@
    "formula_trace": "直录: 内隔墙 348.78 m x 4.0 m x 2 面 | 双面抹灰, 与内隔墙同源"
   },
   {
-   "element_id": "direct/08",
+   "element_id": "direct/09",
    "category": "06内部-地坪钢筋网",
    "material_grade": "",
    "unit": "t",
@@ -118,7 +127,7 @@
   "01基础-短柱": 14.6441,
   "01基础-灌注桩": 235.2425,
   "01基础-垫层": 951.1723,
-  "06内部-地坪": 1902.3446,
+  "06内部-重型地坪": 1902.3446,
   "07室外-散水": 47.5656
  },
  "concrete_total_m3": 3385.0491,

@@ -10,8 +10,8 @@
     "spec_windows": 51,
     "spec_door_window": 1,
     "openings_total": 156,
-    "covered": 1185,
-    "mapped_categories": 20
+    "covered": 1186,
+    "mapped_categories": 21
    }
   },
   {
@@ -19,7 +19,7 @@
    "ok": true,
    "messages": [],
    "data": {
-    "checked": 25,
+    "checked": 27,
     "worst_gap_pct": 0.0
    }
   },
@@ -30,9 +30,9 @@
     "假定/缺价项 6 类: 钢筋,屋面保温,木质门,主材信息价调差,支模超高,木质内门"
    ],
    "data": {
-    "per_m2": 846.02,
+    "per_m2": 908.91,
     "baseline_per_m2": 722.89,
-    "drift_pct": 17.03
+    "drift_pct": 25.73
    }
   },
   {
@@ -51,11 +51,11 @@
  "reconcile": [
   {
    "name": "含税合计",
-   "pipeline": 1900364.12,
+   "pipeline": 2041619.81,
    "baseline": 1623769.92,
    "reason": "定稿-3 仅有总额, 分项未拆; 本管线全口径含围护/屋面/地坪/保温"
   }
  ],
- "total_incl_tax": 1900364.12,
+ "total_incl_tax": 2041619.81,
  "xlsx": "deliverables/cost/2#综合楼-清单组价.xlsx"
 }

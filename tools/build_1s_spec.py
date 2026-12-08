@@ -30,18 +30,23 @@ VERTICAL = {'KF', 'DP', 'WP'}
 # 直录量: 有实测/图纸台账但无几何实体的部位(基础/桩/重型地坪/内隔墙)
 # 出处 data/boq-quantity.csv 与 16-PJ-A交付说明.md 7.1, 一律带来源, 不许凭空写数
 DIRECT_QUANTITIES = [
-    {'category': '01基础-承台', 'unit': 'm3', 'qty': 234.0800,
-     'source': 'boq-quantity.csv 1#/基础承台与独基', 'note': '承台与独基合并量(94 个)'},
-    {'category': '01基础-短柱', 'unit': 'm3', 'qty': 14.6441,
-     'source': 'boq-quantity.csv 1#/基础短柱', 'note': '柱脚短柱'},
+    # 模板(059 P0-2): 承台/短柱无几何, 模板按 94 个构件估 —— 承台 4 侧 x 1.4 x 0.9, 短柱 4x0.4x0.97
+    # 属 assumed, 待基础详图核; 挡墙模板由墙几何自动算(不进直录)
+    {'category': '01基础-承台', 'unit': 'm3', 'qty': 234.0800, 'formwork_m2': 474.0,
+     'source': 'boq-quantity.csv 1#/基础承台与独基', 'note': '承台与独基合并量(94 个); 模板 474 m2 assumed'},
+    {'category': '01基础-短柱', 'unit': 'm3', 'qty': 14.6441, 'formwork_m2': 146.0,
+     'source': 'boq-quantity.csv 1#/基础短柱', 'note': '柱脚短柱; 模板 146 m2 assumed'},
     {'category': '01基础-灌注桩', 'unit': 'm3', 'qty': 235.2425,
      'source': 'boq-quantity.csv 1#/灌注桩 78 根 D800x6m', 'note': '水下混凝土灌注体积'},
     {'category': '01基础-桩成孔', 'unit': 'm', 'qty': 468.0,
      'source': '78 根 x 6 m 折算', 'note': '成孔长度, 供 AC0078 按 10m 计'},
     {'category': '01基础-垫层', 'unit': 'm3', 'qty': 951.1723,
      'source': '9511.72 m2 x 100 mm', 'note': '重型地坪 C15 垫层'},
-    {'category': '06内部-地坪', 'unit': 'm3', 'qty': 1902.3446,
-     'source': '9511.72 m2 x 200 mm', 'note': '重型地坪 C30 面层'},
+    # 059 P0-4: 重型地坪 200 厚 C30 走刚性地坪子目(AE0066), 不再套楼地面垫层(398.87 与 C15 垫层倒挂)
+    {'category': '06内部-重型地坪', 'unit': 'm3', 'qty': 1902.3446,
+     'source': '9511.72 m2 x 200 mm', 'note': '重型地坪 C30 结构层'},
+    {'category': '06内部-金刚砂面层', 'unit': 'm2', 'qty': 9511.72,
+     'source': '9511.72 m2 地坪面积', 'note': '金刚砂耐磨面层单列(西南 18J812-7-1)'},
     {'category': '07室外-散水', 'unit': 'm3', 'qty': 47.5656,
      'source': '396.38 m2 x 120 mm', 'note': '室外散水'},
     # 重型地坪 Φ6@250 双向钢筋网: 9511.72 m2 x 8 m/m2 x 0.222 kg/m = 16.8928 t

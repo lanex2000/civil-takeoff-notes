@@ -21851,15 +21851,17 @@
    "category": "01基础-承台",
    "unit": "m3",
    "qty": 234.08,
+   "formwork_m2": 474.0,
    "source": "boq-quantity.csv 1#/基础承台与独基",
-   "note": "承台与独基合并量(94 个)"
+   "note": "承台与独基合并量(94 个); 模板 474 m2 assumed"
   },
   {
    "category": "01基础-短柱",
    "unit": "m3",
    "qty": 14.6441,
+   "formwork_m2": 146.0,
    "source": "boq-quantity.csv 1#/基础短柱",
-   "note": "柱脚短柱"
+   "note": "柱脚短柱; 模板 146 m2 assumed"
   },
   {
    "category": "01基础-灌注桩",
@@ -21883,11 +21885,18 @@
    "note": "重型地坪 C15 垫层"
   },
   {
-   "category": "06内部-地坪",
+   "category": "06内部-重型地坪",
    "unit": "m3",
    "qty": 1902.3446,
    "source": "9511.72 m2 x 200 mm",
-   "note": "重型地坪 C30 面层"
+   "note": "重型地坪 C30 结构层"
+  },
+  {
+   "category": "06内部-金刚砂面层",
+   "unit": "m2",
+   "qty": 9511.72,
+   "source": "9511.72 m2 地坪面积",
+   "note": "金刚砂耐磨面层单列(西南 18J812-7-1)"
   },
   {
    "category": "07室外-散水",

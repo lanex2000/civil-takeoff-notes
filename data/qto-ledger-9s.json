@@ -245,6 +245,33 @@
    "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
   },
   {
+   "element_id": "beams/Beam1F_KL2_A",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.872,
+   "formwork_m2": 8.88,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/Beam1F_KL2_B",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.872,
+   "formwork_m2": 8.88,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
+   "element_id": "beams/Beam1F_L1_W",
+   "category": "02结构-梁",
+   "material_grade": "C30",
+   "unit": "m3",
+   "net_qty": 0.368,
+   "formwork_m2": 3.84,
+   "formula_trace": "梁: 截面面积×净长; 模板=周长×梁高"
+  },
+  {
    "element_id": "slabs/SLAB_ROOF_MAIN",
    "category": "02结构-板",
    "material_grade": "C30",
@@ -285,7 +312,7 @@
    "category": "06内部-地坪",
    "material_grade": "C20",
    "unit": "m3",
-   "net_qty": 4.252,
+   "net_qty": 4.012,
    "formwork_m2": 0.0,
    "formula_trace": "面层/垫层类: 面积×厚; 不计模板"
   },
@@ -304,8 +331,8 @@
    "material_grade": "砌体",
    "unit": "m3",
    "net_qty": 9.3607,
-   "formwork_m2": 0.0,
-   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 9.3607 m3 (逐段毛量 15.0914 会重复计重叠段)"
+   "formwork_m2": 93.607,
+   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 9.3607 m3 (逐段毛量 15.0914 会重复计重叠段) | 模板=双面 2xLxH 合计 93.61 m2 按体积分摊"
   },
   {
    "element_id": "05门窗-门/all",
@@ -322,13 +349,13 @@
    "formula_trace": "2 樘: D1,D2"
   },
   {
-   "element_id": "direct/00",
-   "category": "02结构-梁",
+   "element_id": "measure/ultra_柱",
+   "category": "11措施-支模超高·柱",
    "material_grade": "",
-   "unit": "m3",
-   "net_qty": 1.92,
+   "unit": "m2",
+   "net_qty": 35.232,
    "formwork_m2": 0.0,
-   "formula_trace": "直录: data/guard8-beams.csv 缺的 3 根净方 | KL2_A 0.776 + KL2_B 0.776 + L1_W 0.368"
+   "formula_trace": "支撑高度 3670mm 超 3.6m, 取 1 档; 模板面积 35.23 m2"
   },
   {
    "element_id": "finish/stone",
@@ -362,7 +389,7 @@
    "category": "06内部-地坪面层",
    "material_grade": "",
    "unit": "m2",
-   "net_qty": 42.52,
+   "net_qty": 40.12,
    "formwork_m2": 0.0,
    "formula_trace": "楼面底盘投影面积"
   }
@@ -372,15 +399,15 @@
   "01基础-独基": 8.658,
   "01基础-垫层": 2.611,
   "02结构-柱": 4.224,
-  "02结构-梁": 7.4904,
+  "02结构-梁": 7.6824,
   "02结构-板": 6.72,
   "03围护-墙": 9.3607,
   "04屋面-构造": 15.64,
   "04屋面-女儿墙": 0.46,
-  "06内部-地坪": 4.252,
+  "06内部-地坪": 4.012,
   "07室外-散水": 1.848
  },
- "concrete_total_m3": 51.9034,
+ "concrete_total_m3": 51.8554,
  "masonry_total_m3": 9.3607,
  "openings": 2,
  "opening_area_m2": 4.3388,
@@ -390,13 +417,13 @@
   "cushions_m3": 2.611,
   "columns_m3": 4.224,
   "pool_walls_m3": 0.0,
-  "beams_net_m3": 5.156,
+  "beams_net_m3": 7.12,
   "slabs_net_m3": 5.76,
   "walls_net_m3": 9.3607,
   "curtain_glass_m3": 3.645,
   "roof_buildups_m3": 15.64,
   "parapets_m3": 0.46,
-  "floors_m3": 4.252,
+  "floors_m3": 4.012,
   "aprons_m3": 1.848,
   "steps_m3": 0.0,
   "openings_count": 2

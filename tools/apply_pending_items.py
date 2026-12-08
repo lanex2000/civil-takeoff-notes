@@ -110,15 +110,36 @@ s['meta']['slab_net_source'] = 'data/ub3s-skeleton-summary.csv TOTAL slabrf_m3'
 json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('3# 板净方覆盖 19.3569 m3')
 
-# 8#/9# 梁: 台账 12 根 8.512, 管线 9 根 5.570, 缺 KL2_A/KL2_B/L1_W 三根净方 1.920
+# 8#/9# 梁(059 P1-1): 缺的 3 根必须进 beams 几何, 否则模板跟着漏算(direct 行 formwork=0)
+# 按 guard8-beams.csv 的 x0,y0,dx,dy,dz 还原: dx>=dy 判为沿 X, 否则沿 Y
+import csv as _csv
+
+_GB = REPO + '/data/guard8-beams.csv'
+with io.open(_GB, encoding='utf-8-sig') as _fh:
+    _rows = {r['name']: r for r in _csv.DictReader(_fh)}
+_MISS = {'Beam1F_KL2_A': 'KL2(2A)', 'Beam1F_KL2_B': 'KL2(2A)', 'Beam1F_L1_W': 'L1(1)_1F'}
 for tag in ('8s', '9s'):
     p, s = _load(tag)
-    dq = [x for x in (s.get('direct_quantities') or []) if x.get('category') != '02结构-梁']
-    dq.append({'category': '02结构-梁', 'unit': 'm3', 'qty': 1.920,
-               'source': 'data/guard8-beams.csv 缺的 3 根净方', 'note': 'KL2_A 0.776 + KL2_B 0.776 + L1_W 0.368'})
-    s['direct_quantities'] = dq
+    have = {b['id'] for b in s['beams']}
+    added = 0
+    for nm, code in _MISS.items():
+        if nm in have or nm not in _rows:
+            continue
+        r = _rows[nm]
+        x0, y0 = float(r['x0']), float(r['y0'])
+        dx, dy, dz = float(r['dx']), float(r['dy']), float(r['dz'])
+        z0 = float(r['z0'])
+        if dx >= dy:
+            p0, p1, thk = [x0, y0], [x0 + dx, y0], dy
+        else:
+            p0, p1, thk = [x0, y0], [x0, y0 + dy], dx
+        s['beams'].append({'id': nm, 'wing': 'main', 'floor': r['floor'],
+                           'p0_world': p0, 'p1_world': p1, 'thk': thk,
+                           'z0': z0, 'z1': z0 + dz})
+        added += 1
+    s['direct_quantities'] = [x for x in (s.get('direct_quantities') or []) if x.get('category') != '02结构-梁']
     json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('8#/9# 补梁 1.920 m3 x2')
+    print('%s 梁按几何补 %d 根 (总 %d 根)' % (tag, added, len(s['beams'])))
 
 # ---- 待补清单(需要图纸坐标, 不编造) ----
 lines = [
