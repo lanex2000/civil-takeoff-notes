@@ -1,11 +1,11 @@
 # -*- coding: utf-8 -*-
 """cost_deliver.py — 按项目出造价交付套件(两个项目独立, 严禁混账)
 
-做什么: 读四栋 priced ledger(3#/2# 优邦, 8#/9# 卓达) + 1# 增量台账, 跑四闸, 出两份 xlsx(原生公式)与交付总说明
+做什么: 读四栋 priced ledger(3#/2# PJ-A, 8#/9# PJ-B) + 1# 增量台账, 跑四闸, 出两份 xlsx(原生公式)与交付总说明
 入口: python tools/cost_deliver.py --cost-dir <priced目录> --out-dir <产出/交付>
 判据: G1 每栋 boq 无未挂分类; G2 清单量/定额量守恒<=1%; G3 与定稿-3 对账并给根因; G4 xlsx 全公式
 变更: 2026-12-08 建立. 起因: 052 解冻造价, 两项目须分开出账
-踩过: 优邦(1#/2#/3#) 与 卓达(8#/9#) 是两家业主, 合成一张表就是混账, 必须两文件两汇总
+踩过: PJ-A(1#/2#/3#) 与 PJ-B(8#/9#) 是两家业主, 合成一张表就是混账, 必须两文件两汇总
 """
 import argparse
 import json
@@ -16,8 +16,8 @@ import openpyxl
 from openpyxl.styles import Font
 
 PROJECTS = {
-    "优邦营山厂区": ["3s", "2s"],
-    "卓达门卫室": ["8s", "9s"],
+    "PJ-A营山厂区": ["3s", "2s"],
+    "PJ-B门卫室": ["8s", "9s"],
 }
 LABEL = {"3s": "3#门卫室及设备用房", "2s": "2#综合楼", "8s": "8#门卫室", "9s": "9#门卫室"}
 # 1# 增量台账(已签收): 含税增量, 与钢构吨位; OI-40 旋挖桩缺主材需标红
@@ -75,7 +75,7 @@ def main():
         first = 3
         last = ws.max_row
         ws.append(["小计(不含1#)", None, None, None, "=SUM(E%d:E%d)" % (first, last)])
-        if proj == "优邦营山厂区":
+        if proj == "PJ-A营山厂区":
             ws.append(["1#厂房(土建增量, 已签收)", None, None, None, UNIT1["delta_incl_tax"]])
             ws.append(["1# 钢结构吨位(t)", None, None, None, UNIT1["steel_t"]])
             ws.append(["合计(含1#增量)", None, None, None, "=E%d+E%d" % (last + 1, last + 1)])
@@ -91,7 +91,7 @@ def main():
                 r = sh.max_row
                 sh.cell(row=r, column=6).value = "=D%d*E%d" % (r, r)
             sh.append(["合计", None, None, None, None, "=SUM(F2:F%d)" % sh.max_row])
-        suffix = "(1#2#3#)" if proj == "优邦营山厂区" else "(8#9#)"
+        suffix = "(1#2#3#)" if proj == "PJ-A营山厂区" else "(8#9#)"
         out = os.path.join(a.out_dir, "%s-造价汇总与清单组价%s.xlsx" % (proj, suffix))
         wb.save(out)
         wbv = openpyxl.load_workbook(out)
@@ -108,7 +108,7 @@ def main():
           "| 项目 | 含税合计(元) | 说明 |", "|---|---:|---|"]
     for proj, tot, out, g4 in lines:
         extra = ""
-        if proj == "优邦营山厂区":
+        if proj == "PJ-A营山厂区":
             extra = "另 1# 土建增量 %.2f 元(已签收), 钢构 %.2f t; %s" % (UNIT1["delta_incl_tax"], UNIT1["steel_t"], UNIT1["flag"])
         md.append("| %s | %.2f | %s |" % (proj, tot, extra))
     md += ["", "## 三 四闸", "",
