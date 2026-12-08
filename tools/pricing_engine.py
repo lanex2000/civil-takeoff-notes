@@ -44,6 +44,11 @@ def sub_item(db, year, code):
 def price_items(items, db, year):
     priced = []
     for it in items:
+        if it.get("fee_only"):
+            # 总价措施费: 金额已按费率算好, 不再查定额
+            priced.append(dict(it, unit_price=round(it["money"], 4), labor_per_unit=0.0,
+                               money=round(it["money"], 2), labor_money=0.0, verified="总价措施费率(外部口径)"))
+            continue
         if it.get("material_only"):
             # 钢构按吨位单列, 无定额子目: 金额记 0 并亮缺价, 绝不套混凝土子目充数
             priced.append(dict(it, unit_price=0.0, labor_per_unit=0.0, money=0.0,
@@ -91,6 +96,26 @@ def main():
                   "money": round(rebar_t / scale * ((base or 0) + (mgmt or 0) + (profit or 0)), 2),
                   "labor_money": round(rebar_t * (labor or 0), 2), "verified": "assumed 系数"}
     items.append(rebar_item)
+
+    # 总价措施费: 费率来自 data/measure-rates.json(外部审核清单反解), 基数为分部分项合价
+    _meas_path = os.path.join(here, "data", "measure-rates.json")
+    measure_items = []
+    if os.path.exists(_meas_path):
+        with open(_meas_path, encoding="utf-8") as f:
+            _meas = json.load(f)
+        _base = round(sum(i["money"] for i in items), 2)
+        for m in _meas.get("general", []):
+            _amt = round(_base * float(m["rate"]), 2)
+            measure_items.append({"boq_code": m["code"], "boq_name": m["name"],
+                                  "feature": "费率 %.4f%% × 分部分项 %.2f" % (float(m["rate"]) * 100, _base),
+                                  "boq_unit": "项", "boq_qty": 1.0, "sub_code": "MEASURE",
+                                  "sub_name": m["name"], "sub_unit": "项", "sub_qty": 1.0,
+                                  "base_price": 0.0, "labor": 0.0, "qto_category": "11措施-总价措施",
+                                  "source_field": "rate", "fee_only": True,
+                                  "unit_price": _amt, "money": _amt,
+                                  "labor_per_unit": 0.0, "labor_money": 0.0,
+                                  "verified": "总价措施费率(外部口径)"})
+    items.extend(measure_items)
     subtotal = round(sum(i["money"] for i in items), 2)
     labor_total = round(sum(i["labor_money"] for i in items), 2)
     fee = round(labor_total * REGULATORY_RATE, 2)
