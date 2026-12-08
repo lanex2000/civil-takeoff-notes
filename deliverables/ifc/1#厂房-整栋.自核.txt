@@ -1,4 +1,0 @@
-# 无头验盘自核(model_check.py)｜2026-12-08 单线封版
-
-1#厂房-整栋.FCStd: OK
-CHECK_ALL PASS
