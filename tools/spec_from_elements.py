@@ -57,7 +57,17 @@ def build(data_dir, out_path):
     found = rows(os.path.join(data_dir, "foundation-2s-caps-piles.csv"))
     parts = rows(os.path.join(data_dir, "ub2s-partitions-final.csv"))
     opens = rows(os.path.join(data_dir, "ub2s-openings.csv"))
-    inner = rows(os.path.join(data_dir, "ub2s-innerdoors.csv"))
+    # 85 樘内门以 build_ub2s_v2 用过的 fix_2s_all.json 为准(已贴墙验证); 缺失才退回 CSV
+    inner = []
+    fix_path = os.path.join(data_dir, "fix_2s_all.json")
+    if os.path.exists(fix_path):
+        with open(fix_path, encoding="utf-8") as f:
+            for d in json.load(f)["doors"]:
+                inner.append({"floor": d["floor"], "x": d["snap_x"], "y": d["snap_y"],
+                              "width": d["w"], "height": d["h"], "axis": d.get("axis", "X"),
+                              "_fixed": True})
+    if not inner:
+        inner = rows(os.path.join(data_dir, "ub2s-innerdoors.csv"))
     bvol = rows(os.path.join(data_dir, "beam-volume-2s.csv"))
     cl = rows(os.path.join(data_dir, "beam-centerline-2s.csv"))
     grid = rows(os.path.join(data_dir, "ub-grid-2s.csv"))
@@ -167,7 +177,12 @@ def build(data_dir, out_path):
         for i, r in enumerate(src_rows, start=1):
             fl = FLOOR_ALIAS.get(r.get("floor", ""), r.get("floor", "1F"))
             z0f = FLOOR_Z.get(fl, (0.0, 4450.0))[0]
-            if is_inner:
+            if is_inner and r.get("_fixed"):
+                cx, cy = fnum(r["x"]), fnum(r["y"])
+                width, height = fnum(r["width"]), fnum(r["height"])
+                sill, orient = 0.0, ("H" if str(r.get("axis", "X")).upper() == "X" else "V")
+                code = "内门"
+            elif is_inner:
                 # 内门图纸幅与 floor 标签并不一致(跨层重出), 按「哪个图幅原点能让它落进建筑范围」自选
                 ax, ay = fnum(r["x"]), fnum(r["y"])
                 cx = cy = None
@@ -265,8 +280,10 @@ def build(data_dir, out_path):
     # 去重口径同 Neon 030: 跨层重出算同一樘, 按 坐标+宽高 去重, 151 -> 85
     seen, dedup = set(), []
     for r in inner:
-        k = (round(fnum(r["x"]) / 100.0), round(fnum(r["y"]) / 100.0),
-             fnum(r["width"]), fnum(r["height"]))
+        # 已验证数据里的门是各层独立实体, 去重键必须带楼层; CSV 那套才按跨层重出去重
+        k = (r.get("floor", ""), round(fnum(r["x"]) / 100.0), round(fnum(r["y"]) / 100.0),
+             fnum(r["width"]), fnum(r["height"])) if r.get("_fixed") else (
+            round(fnum(r["x"]) / 100.0), round(fnum(r["y"]) / 100.0), fnum(r["width"]), fnum(r["height"]))
         if k in seen:
             continue
         seen.add(k)
