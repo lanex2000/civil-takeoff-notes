@@ -29,18 +29,18 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   steps_m3            : 0.0
   openings_count      : 2
 === IFC4 实体统计 ===
-  IfcBeam=9, IfcColumn=6, IfcCovering=10, IfcCurtainWall=2, IfcDoor=2, IfcFooting=12, IfcMember=20, IfcOpeningElement=2, IfcSlab=6, IfcWall=9 | TOTAL=78
-  构件实体(不含洞口)=76 | 产品总数(含洞口)=78 | IfcOpeningElement=2
+  IfcBeam=9, IfcColumn=6, IfcCovering=8, IfcCurtainWall=2, IfcDoor=2, IfcFooting=12, IfcMember=20, IfcOpeningElement=2, IfcSlab=6, IfcWall=9 | TOTAL=76
+  构件实体(不含洞口)=74 | 产品总数(含洞口)=76 | IfcOpeningElement=2
 === 楼层树与归层件数(spec levels 派生) ===
-  FOUND  elev=  -1200.0 mm  归层件数=42
-  1F     elev=      0.0 mm  归层件数=26
+  FOUND  elev=  -1200.0 mm  归层件数=41
+  1F     elev=      0.0 mm  归层件数=25
   RF     elev=   4010.0 mm  归层件数=8
 === 门窗族样板(step3 只做样板; 面数口径=IfcExtrudedAreaSolid 件数×6 棱柱面, 三角面数=件数×12) ===
   样板件: 无
   门窗几何口径: 单实体 2 件, 多实体 0 件(即样板件), 其余保持原单片几何
 === 材质与 Qto(件级 GrossVolume; 类毛量 vs takeoff 类净量 两套口径) ===
   IfcMaterial: 3 条 | 材质关联件数: C30混凝土=33, Glass70钢化玻璃=2, 砌块=17
-  IfcElementQuantity: 76 条 | 实体件 76 件 | NotCounted 剔除 0 件(几何保留, 不进类合计)
+  IfcElementQuantity: 74 条 | 实体件 74 件 | NotCounted 剔除 0 件(几何保留, 不进类合计)
   口径: 件级=几何毛方 GrossVolume; takeoff=聚合净量(union 去重叠 + 扣柱/池墙/洞口/梁)
   IfcBeam      QtoGross=    5.5704 | takeoff.beams_net_m3=    5.1560 | 差   +8.04% | 交叉梁 union 去重 + 扣柱/池墙
   IfcSlab      QtoGross=    6.7200 | takeoff.slabs_net_m3=    5.7600 | 差  +16.67% | 板 union 去重 + 扣梁柱 + 构造板已剔
