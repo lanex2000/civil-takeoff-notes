@@ -283,6 +283,10 @@ def resolve_geometry(spec: dict) -> dict:
             thk = float(item.get("thk", 200.0))
             inner = fp_poly.buffer(-thk, join_style=2)
             p = fp_poly.difference(inner)
+            # 050-8S: 与同标高上翻梁交汇处扣减, 根治灰棕重影(构件关系图谱: 女儿墙让梁)
+            up_b = [b["poly"] for b in res["beams"] if _z_overlap(b["z0"], b["z1"], z0, z1) > 1.0]
+            if up_b:
+                p = p.difference(unary_union(up_b))
             res["parapets"].append({"id": item["id"], "wing": wing, "footprint_id": fp_id, "poly": p, "z0": z0, "z1": z1, "thk": thk, "raw": item})
         elif kind == "floor_layer":
             p = fp_poly.difference(col_u).difference(pw_u)
