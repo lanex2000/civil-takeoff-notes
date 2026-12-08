@@ -101,3 +101,45 @@ python tools/export_glb.py     --ifc "deliverables/ifc/$N-整栋.ifc" --out "del
 - 图: deliverables/qa_png/
 - 造价: deliverables/cost/*.xlsx(分部分项/汇总/对账, 全原生公式)
 - 台账: data/qto-ledger-* -> boq-ledger-* -> priced-ledger-*
+
+## 九、交接记录(2026-12-09 00:15 收口)
+
+### 9.1 这一轮做到哪
+
+- 五栋(1#/2#/3#/8#/9#)全部进入声明式管线: `spec.json` → `.ifc`/`.glb` + 自核 + 原生公式 Excel
+- 造价四段链跑通: `qto → boq → pricing → cost_audit`, 五栋 `COST_AUDIT PASS`
+- 总价措施费已接入(占位费率 3.30%), 单价措施(脚手架/垂直运输/超高)只在交付 Excel 里按量级估算, **未入 priced-ledger**
+- 外部审核件(GCFX)已解包抽清单, 形成 `参考资料/`: 抽取 CSV、标准编码对照、优邦 vs PJ-C 对照检查
+- 交付件: 桌面 `优邦-清单.xlsx`、`卓达-清单.xlsx`(汇总 + 逐栋四段式)
+
+### 9.2 恢复上下文先读这三份
+
+1. `PROGRESS.md` 第〇章「造价口径边界」——本表只覆盖土建毛坯主体, 别当全包价
+2. `data/pending-items.md`——需图纸坐标才能补的 10 项, 逐条写了原因
+3. `参考资料/对照-优邦1#vsPJ-C厂房.md`——三条真差口: 本仓混凝土 0 m3、单价措施未入价、安全文明费率口径不成立
+
+### 9.3 待办(按优先级)
+
+| # | 事项 | 现状 / 卡点 |
+| --- | --- | --- |
+1 | 官方费率替换 | `data/measure-rates.json` 的 3.30% 是从 PJ-C 反解的占位值, 对照后已证不成立; 进计价软件前必须换四川 2025 官方费率与计费基数(OI-33) |
+2 | 1# 基础与桩基建模 | 现在混凝土 0 m3, 对照 PJ-C 少 2,561 m3 砼 + 2,658 m 桩; geom-spec 未含基础 |
+3 | 单价措施入价 | 脚手架 22.55 / 垂直运输 17.26 元/m2 只在 Excel, 未进 `priced-ledger` |
+4 | 2# 缺件 | 卫生间降板与反坎、雨篷/空调板、检修口井壁与环梁、栏杆(需图纸坐标) |
+5 | 3# 缺件 | 设备房百叶、`OI-29` 300mm 门槛、`OI-42`、`OI-43` |
+6 | 钢筋平法解析 | 仍按 120 kg/m3 系数, 钢筋占主体造价大头 |
+7 | 1# 门窗套价 | 按图纸台账 136 樘 / 1283.20 m2 单列缺价, 待按门窗型套价 |
+
+### 9.4 工具与命令
+
+- 建模: `tools/build_1s_spec.py`(1# 由 CSV 生成 spec)、`tools/build_2s_slabs.py`(2# 整层大板)、`tools/apply_pending_items.py`(桩基/挡墙/待补清单)
+- 编译与出图: `tools/ifc_compiler.py`、`tools/export_glb.py`、`tools/render_ifc_axon.py`
+- 造价: `tools/quota_db.py` → `qto_engine.py` → `boq_mapper.py` → `pricing_engine.py` → `cost_audit.py`
+- 交付: `tools/make_deliverable_xlsx.py`(整份清单 Excel)、`tools/gcfx_extract.py`(外部 GCFX 抽取)、`tools/update_manifest.py`
+- 复跑命令见第七章
+
+### 9.5 环境提醒
+
+- 本仓 git 走代理: `http.proxy=http://127.0.0.1:7890`(github.com:443 直连不通, api.github.com 可达)
+- 内建 QA 出图在 1# 上会崩(font overflow), 1# 用 `render_ifc_axon.py` 出图
+
