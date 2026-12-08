@@ -331,8 +331,8 @@
    "material_grade": "砌体",
    "unit": "m3",
    "net_qty": 9.3607,
-   "formwork_m2": 93.607,
-   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 9.3607 m3 (逐段毛量 15.0914 会重复计重叠段) | 模板=双面 2xLxH 合计 93.61 m2 按体积分摊"
+   "formwork_m2": 0.0,
+   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 9.3607 m3 (逐段毛量 15.0914 会重复计重叠段) | 砌体墙不支模板, formwork 记 0"
   },
   {
    "element_id": "05门窗-门/all",

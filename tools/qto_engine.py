@@ -168,9 +168,11 @@ def build(spec_path, out_path):
         # 逐段 2xLxH 会把玻璃幕墙段也当模板算进去(2# 曾算到 3,743 m2)
         _tot_v = sum(float(r["net_qty"]) for r in _wall_rows)
         _wall_area = _tot_v / 0.2 * 2.0
+        # 砌体墙无模板: 只把面积记到池墙/核心筒这类混凝土墙上, 03围护-墙 行一律留 0(060 审计提的噪声)
         for r in _wall_rows:
-            r["formwork_m2"] = round(_wall_area * float(r["net_qty"]) / _tot_v, 4)
-            r["formula_trace"] += " | 模板=双面 2xLxH 合计 %.2f m2 按体积分摊" % _wall_area
+            r["formwork_m2"] = 0.0
+            r["formula_trace"] += " | 砌体墙不支模板, formwork 记 0"
+        _WALL_FORMWORK_TOTAL = _wall_area
 
     # 台账覆盖(058 对账后): 有 3D 布尔净方的栋, 板量按净方缩放, 不许拿毛方(面积x厚)直接套价
     _slab_net = (spec.get("meta") or {}).get("slab_net_m3")
@@ -202,7 +204,7 @@ def build(spec_path, out_path):
             _core_v = _wsum - _mas
             _core_t = 0.0
             if _wr:
-                _core_t = round(sum(float(r.get("formwork_m2") or 0.0) for r in _wr) * (1.0 - _kr), 4)
+                _core_t = round(_WALL_FORMWORK_TOTAL * (1.0 - _kr), 4)
             rows.append({"element_id": "walls/core", "category": "02结构-核心筒墙", "material_grade": "C30",
                          "unit": "m3", "net_qty": round(_core_v, 4), "formwork_m2": _core_t,
                          "formula_trace": "核心筒砼墙 = 全墙 %.2f - 台账砌体 %.2f (058 分账)" % (_wsum, _mas)})

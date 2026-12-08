@@ -78,6 +78,21 @@
    "source_field": "formwork_m2"
   },
   {
+   "boq_code": "011702002",
+   "boq_name": "短柱模板",
+   "feature": "混凝土模板及支撑 矩形柱 复合模板(短柱)",
+   "boq_unit": "m2",
+   "boq_qty": 119.6,
+   "sub_code": "AE0155",
+   "sub_name": "混凝土模板及支撑 矩形柱 复合模板",
+   "sub_unit": "100m2",
+   "sub_qty": 1.196,
+   "base_price": 5407.31,
+   "labor": 3326.0,
+   "qto_category": "01基础-短柱",
+   "source_field": "formwork_m2"
+  },
+  {
    "boq_code": "010507001",
    "boq_name": "C30 刚性地坪(200mm)",
    "feature": "现拌混凝土 C30; 059 P0-4 撤倒挂的楼地面垫层子目",
