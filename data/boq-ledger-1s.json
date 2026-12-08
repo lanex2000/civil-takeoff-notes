@@ -63,6 +63,21 @@
    "source_field": "net_qty"
   },
   {
+   "boq_code": "010515004",
+   "boq_name": "地坪钢筋网片",
+   "feature": "Φ6@250 双向钢筋网片 制作安装",
+   "boq_unit": "t",
+   "boq_qty": 16.8928,
+   "sub_code": "AE0249",
+   "sub_name": "钢筋网片 制作安装",
+   "sub_unit": "t",
+   "sub_qty": 16.8928,
+   "base_price": 5639.89,
+   "labor": 1346.18,
+   "qto_category": "06内部-地坪钢筋网",
+   "source_field": "net_qty"
+  },
+  {
    "boq_code": "010501001",
    "boq_name": "C15垫层",
    "feature": "基础垫层 现拌混凝土(素砼, 无筋)",
