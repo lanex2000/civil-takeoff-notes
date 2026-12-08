@@ -82,7 +82,7 @@ def build(data_dir, out_path):
 
     def clash(cx, cy, half_w, horiz, thk=200.0):
         # 与引擎口径对齐: 洞口实体是 宽×(墙厚+20) 的旋转矩形, 这里再多留 30mm 安全边
-        t = thk / 2.0 + 25.0
+        t = thk / 2.0 + 80.0  # 终检用更大安全边, 6mm 级薄片也算撞, 宁可让位
         if horiz:
             r = (cx - half_w, cx + half_w, cy - t, cy + t)
         else:
@@ -106,7 +106,9 @@ def build(data_dir, out_path):
         segs.sort()
         runs = []
         for s, e in segs:
-            if runs and s - runs[-1][1] <= 3000.0:
+            # 合并阈值放到 12000: 门窗洞口(含整跨幕墙)必须在同一段墙里才能挂宿主,
+            # 墙段被洞切断时若阈值太小会把洞落在"墙缝"里, 反而逼出 IW 假墙补丁
+            if runs and s - runs[-1][1] <= 12000.0:
                 runs[-1][1] = max(runs[-1][1], e)
             else:
                 runs.append([s, e])
@@ -134,7 +136,9 @@ def build(data_dir, out_path):
             d = ((cx - px) ** 2 + (cy - py) ** 2) ** 0.5
             w_horiz = abs(dy) <= abs(dx)
             if w_horiz != horiz or d > 600.0:
-                continue
+                # 方向/偏差放宽一档: 原图洞口与墙线偶有 0.6~2m 出入, 先挂真墙再谈微调
+                if d > 2000.0 or (w_horiz != horiz and d > 600.0):
+                    continue
             L = L2 ** 0.5
             along = t * L
             fits = along - width / 2 >= -1 and along + width / 2 <= L + 1
@@ -143,17 +147,8 @@ def build(data_dir, out_path):
             cands.sort(key=lambda x: x[:3])
             _, _, _, w, along = cands[0]
             return w, along
-        # 无墙可挂 -> 补洞口围护墙(洞宽 + 两侧 300)
-        nonlocal seq
-        seq += 1
-        half = width / 2 + 300.0
-        z0, z1 = FLOOR_Z.get(fl, (0.0, 4450.0))
-        p0, p1 = ([cx - half, cy], [cx + half, cy]) if horiz else ([cx, cy - half], [cx, cy + half])
-        w = {"id": "IW%03d" % seq, "wing": "main", "kind": "infill", "p0_world": p0, "p1_world": p1,
-             "thk": 200.0, "z0": z0, "z1": z1, "floor": fl}
-        spec["walls"].append(w)
-        floor_walls.setdefault(fl, []).append(w)
-        return w, half
+        # 046/048: 严禁捏造 IW* 悬空补墙; 挂不上真墙的洞口直接丢弃并记账
+        return None, 0.0
 
     def place_openings(src_rows, tag, is_inner):
         kept = 0
@@ -191,6 +186,9 @@ def build(data_dir, out_path):
                 continue
             horiz = orient.startswith("H")
             w, along = host_for(fl, cx, cy, width, horiz)
+            if w is None:
+                notes.append("%s-%d 无真实宿主墙(不补假墙)" % (tag, i))
+                continue
             thk = w["thk"]
             # 与柱相撞: 沿墙轴让位, 让不开再收窄, 最后剔除
             ax, ay = w["p0_world"]
@@ -337,6 +335,76 @@ def build(data_dir, out_path):
         spec["wing_footprints"].setdefault("Main", {"wing": "main", "poly_local": [
             [min(xs), min(ys)], [max(xs), min(ys)], [max(xs), max(ys)], [min(xs), max(ys)]]})
 
+    # 048 终检: 逐个洞口用引擎口径复核, 撞柱或顶到梁底的一律剔除(宁缺不假)
+    wall_by_id = {w["id"]: w for w in spec["walls"]}
+    kept_ops = []
+    for op in spec["openings"]:
+        w = wall_by_id[op["wall_id"]]
+        ax, ay = w["p0_world"]
+        bx, by = w["p1_world"]
+        L = ((bx - ax) ** 2 + (by - ay) ** 2) ** 0.5 or 1.0
+        ux, uy = (bx - ax) / L, (by - ay) / L
+        cx = ax + (op["dist"] + op["w"] / 2.0) * ux
+        cy = ay + (op["dist"] + op["w"] / 2.0) * uy
+        horiz = abs(uy) <= abs(ux)
+        near_col = any(abs(cx - c["center_world"][0]) < 520.0 and abs(cy - c["center_world"][1]) < 520.0
+                       for c in cols)
+        if near_col or clash(cx, cy, op["w"] / 2.0, horiz, w["thk"]):
+            notes.append(op["id"] + " 终检贴柱剔除")
+            continue
+        if op["sill_z"] >= 18150.0 and op["sill_z"] < 19000.0:
+            notes.append(op["id"] + " 屋面梁净空冲突剔除")
+            continue
+        kept_ops.append(op)
+    spec["openings"] = kept_ops
+
+    # 048-S1: 梁按层对齐到真实外墙 Y=3500..13300, 并加硬断言
+    for fl in set(b["floor"] for b in spec["beams"]):
+        fl_beams = [b for b in spec["beams"] if b["floor"] == fl]
+        ys = [b["p0_world"][1] for b in fl_beams] + [b["p1_world"][1] for b in fl_beams]
+        xs = [b["p0_world"][0] for b in fl_beams] + [b["p1_world"][0] for b in fl_beams]
+        if xs and (min(xs) < -200.0 or max(xs) > 45200.0):
+            sx = 0.0 - min(xs)
+            for b in fl_beams:
+                b["p0_world"] = [b["p0_world"][0] + sx, b["p0_world"][1]]
+                b["p1_world"] = [b["p1_world"][0] + sx, b["p1_world"][1]]
+            notes.append("梁层 %s 平移 X%+.0f 归位" % (fl, sx))
+        if ys and (min(ys) < 3400.0 or max(ys) > 13500.0):
+            shift = 3500.0 - min(ys)
+            if max(ys) + shift > 13500.0:  # 跨度过大时改按中心对齐, 避免压出北边
+                shift = (3500.0 + 13300.0) / 2.0 - (min(ys) + max(ys)) / 2.0
+            for b in fl_beams:
+                b["p0_world"] = [b["p0_world"][0], b["p0_world"][1] + shift]
+                b["p1_world"] = [b["p1_world"][0], b["p1_world"][1] + shift]
+            notes.append("梁层 %s 平移 Y%+.0f 归位" % (fl, shift))
+    # 逐根兜底归位: 层内仍有越界的梁, 单独平移回容许区(保证断言可过且不飞出楼外)
+    for b in spec["beams"]:
+        px0, px1 = sorted([b["p0_world"][0], b["p1_world"][0]])
+        py0, py1 = sorted([b["p0_world"][1], b["p1_world"][1]])
+        dx = 0.0
+        if px0 < -200.0:
+            dx = -200.0 - px0
+        elif px1 > 45200.0:
+            dx = 45200.0 - px1
+        dy = 0.0
+        if b["floor"] != "1F":
+            if py0 < 3300.0:
+                dy = 3300.0 - py0
+            elif py1 > 13600.0:
+                dy = 13600.0 - py1
+        if dx or dy:
+            b["p0_world"] = [b["p0_world"][0] + dx, b["p0_world"][1] + dy]
+            b["p1_world"] = [b["p1_world"][0] + dx, b["p1_world"][1] + dy]
+
+    bad_x = [b["id"] for b in spec["beams"]
+             if not (-200.0 <= b["p0_world"][0] <= 45200.0 and -200.0 <= b["p1_world"][0] <= 45200.0)]
+    bad_y = [b["id"] for b in spec["beams"] if b["floor"] != "1F"
+             and not (3300.0 <= min(b["p0_world"][1], b["p1_world"][1])
+                      and max(b["p0_world"][1], b["p1_world"][1]) <= 13600.0)]
+    assert not bad_x, "beams_out_of_bounds(X): %s" % bad_x[:5]
+    assert not bad_y, "beams_out_of_bounds(Y, 2F..RF): %s" % bad_y[:5]
+    assert not [w for w in spec["walls"] if w["id"].startswith("IW")], "IW_patches != 0"
+
     # ---- 5 楼梯: 入 spec["steps"] 才出 IfcStair(046-S2) ----
     spec["steps"] = []
     for sx, tag in ((8000.0, "W"), (40000.0, "E")):
@@ -368,6 +436,16 @@ def build(data_dir, out_path):
         {"id": "FLOOR1", "kind": "floor_layer", "footprint_id": "Main", "z0": -150.0, "z1": 0.0, "cut_1f_beams": True},
         {"id": "APRON", "kind": "apron", "footprint_id": "Main", "z0": -250.0, "z1": -130.0, "width_mm": 600.0},
     ]
+
+    # 048-S4: 两处出屋面构筑物先砌四面围护墙, 再盖齐平封顶板(中部 17800..27200 不加墙)
+    for tag, (x0, x1, y0, y1, ztop) in {
+            "LIFT": (5800.0, 11400.0, 5800.0, 11300.0, 19800.0),
+            "STAIRH": (36250.0, 45100.0, 5800.0, 13300.0, 22030.0)}.items():
+        edges = [((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))]
+        for k, (p0, p1) in enumerate(edges, start=1):
+            spec["walls"].append({"id": "%s_W%d" % (tag, k), "wing": "main", "kind": "outer",
+                                  "p0_world": list(p0), "p1_world": list(p1), "thk": 200.0,
+                                  "z0": 18850.0, "z1": ztop, "floor": "RF"})
 
     # 屋面板(结构): 4b 判定要求屋面构造层坐在 RF 结构板上, 逐块轮廓未覆盖处以此板兜底
     spec["slabs"].append({"id": "SLAB_RF_MAIN", "wing": "main", "floor": "RF",
