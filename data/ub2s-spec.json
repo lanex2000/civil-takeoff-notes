@@ -8,13 +8,13 @@
   "rebar_t": 64.6,
   "rebar_source": "data/ub2s-rebar-all.csv 五类合计",
   "wall_split": {
-   "masonry": 325.0,
-   "source": "058 N4: 剔除核心筒后砌体约 325 m3"
+   "masonry": 330.963,
+   "source": "058 N4: 剔除核心筒后砌体约 325 m3 + 060 补墙 5.9630 m3"
   },
   "opening_ledger": {
    "count": 140,
    "area_m2": 895.17,
-   "note": "openings.csv 图纸外门窗; 幕墙 823.64 m2 已单列, 不重复计门窗"
+   "note": "openings.csv 图纸外门窗; 幕墙按玻璃段单列(060 改类后约 88.67 m2), 不重复计门窗"
   },
   "slab_net_m3": 226.3645,
   "slab_net_source": "16-PJ-A交付说明 二: 3D 布尔扣梁净方 226.3645"
@@ -2212,59 +2212,6 @@
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
-   "id": "MW121",
-   "wing": "main",
-   "kind": "outer",
-   "p0_world": [
-    45000,
-    6200.0
-   ],
-   "p1_world": [
-    45000,
-    12900.0
-   ],
-   "thk": 200.0,
-   "z0": 18850.0,
-   "z1": 22150.0,
-   "floor": "RF"
-  },
-  {
-   "id": "MW122",
-   "wing": "main",
-   "kind": "outer",
-   "p0_world": [
-    42100.0,
-    5800
-   ],
-   "p1_world": [
-    44600.0,
-    5800
-   ],
-   "thk": 200.0,
-   "z0": 18850.0,
-   "z1": 22150.0,
-   "floor": "RF",
-   "material": "concrete",
-   "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
-  },
-  {
-   "id": "MW123",
-   "wing": "main",
-   "kind": "outer",
-   "p0_world": [
-    36250.0,
-    13300
-   ],
-   "p1_world": [
-    44600.0,
-    13300
-   ],
-   "thk": 200.0,
-   "z0": 18850.0,
-   "z1": 22150.0,
-   "floor": "RF"
-  },
-  {
    "id": "GLASS_001",
    "wing": "main",
    "kind": "glass",
@@ -2284,7 +2231,7 @@
   {
    "id": "GLASS_002",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     7200.0,
     7577.5
@@ -2297,13 +2244,12 @@
    "z0": 0.0,
    "z1": 4450.0,
    "floor": "1F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_003",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     7922.5,
     10900.0
@@ -2316,13 +2262,12 @@
    "z0": 0.0,
    "z1": 4450.0,
    "floor": "1F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_004",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     2668.2,
     6300.0
@@ -2335,13 +2280,12 @@
    "z0": 0.0,
    "z1": 4450.0,
    "floor": "1F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_005",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     600.0,
     3500.0
@@ -2354,13 +2298,12 @@
    "z0": 4450.0,
    "z1": 8050.0,
    "floor": "2F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_006",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     7200.0,
     7577.5
@@ -2373,13 +2316,12 @@
    "z0": 4450.0,
    "z1": 8050.0,
    "floor": "2F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_007",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     7922.5,
     10900.0
@@ -2392,13 +2334,12 @@
    "z0": 4450.0,
    "z1": 8050.0,
    "floor": "2F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_008",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     2668.2,
     5800.0
@@ -2411,13 +2352,12 @@
    "z0": 4450.0,
    "z1": 8050.0,
    "floor": "2F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_009",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     7200.0,
     7577.5
@@ -2430,13 +2370,12 @@
    "z0": 8050.0,
    "z1": 11650.0,
    "floor": "3F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_010",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     7922.5,
     10900.0
@@ -2449,13 +2388,12 @@
    "z0": 8050.0,
    "z1": 11650.0,
    "floor": "3F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_011",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     600.0,
     3500.0
@@ -2468,13 +2406,12 @@
    "z0": 8050.0,
    "z1": 11650.0,
    "floor": "3F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_012",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     7975.0,
     8200.0
@@ -2487,7 +2424,6 @@
    "z0": 11650.0,
    "z1": 15250.0,
    "floor": "4F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
@@ -2527,7 +2463,7 @@
   {
    "id": "GLASS_015",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     39500.0,
     10720.0
@@ -2540,7 +2476,6 @@
    "z0": 11650.0,
    "z1": 15250.0,
    "floor": "4F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
@@ -2597,7 +2532,7 @@
   {
    "id": "GLASS_019",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     11700.0,
     10720.0
@@ -2610,13 +2545,12 @@
    "z0": 11650.0,
    "z1": 15250.0,
    "floor": "4F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_020",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     5500.0,
     10720.0
@@ -2629,13 +2563,12 @@
    "z0": 11650.0,
    "z1": 15250.0,
    "floor": "4F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_021",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     600.0,
     3500.0
@@ -2648,13 +2581,12 @@
    "z0": 11650.0,
    "z1": 15250.0,
    "floor": "4F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_022",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     2668.2,
     5800.0
@@ -2667,13 +2599,12 @@
    "z0": 11650.0,
    "z1": 15250.0,
    "floor": "4F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_023",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     7975.0,
     8200.0
@@ -2686,7 +2617,6 @@
    "z0": 15250.0,
    "z1": 18850.0,
    "floor": "5F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
@@ -2726,7 +2656,7 @@
   {
    "id": "GLASS_026",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     39500.0,
     10720.0
@@ -2739,13 +2669,12 @@
    "z0": 15250.0,
    "z1": 18850.0,
    "floor": "5F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_027",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     600.0,
     3500.0
@@ -2758,7 +2687,6 @@
    "z0": 15250.0,
    "z1": 18850.0,
    "floor": "5F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
@@ -2815,7 +2743,7 @@
   {
    "id": "GLASS_031",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     11700.0,
     10720.0
@@ -2828,13 +2756,12 @@
    "z0": 15250.0,
    "z1": 18850.0,
    "floor": "5F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_032",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     5500.0,
     10720.0
@@ -2847,13 +2774,12 @@
    "z0": 15250.0,
    "z1": 18850.0,
    "floor": "5F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
    "id": "GLASS_033",
    "wing": "main",
-   "kind": "glass",
+   "kind": "shear_wall",
    "p0_world": [
     2668.2,
     5800.0
@@ -2866,7 +2792,6 @@
    "z0": 15250.0,
    "z1": 18850.0,
    "floor": "5F",
-   "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
   },
   {
@@ -3016,6 +2941,23 @@
    "floor": "RF",
    "material": "concrete",
    "material_note": "核心筒/楼梯间范围自动推断, 待 s2_t3.dxf 核"
+  },
+  {
+   "id": "MW_GAP1F_01",
+   "wing": "main",
+   "kind": "outer",
+   "thk": 200.0,
+   "z0": 0.0,
+   "z1": 4450.0,
+   "floor": "1F",
+   "p0_world": [
+    18000.0,
+    6200.0
+   ],
+   "p1_world": [
+    18000.0,
+    12900.0
+   ]
   }
  ],
  "openings": [
@@ -21128,6 +21070,31 @@
    ],
    "z0": 19800.0,
    "z1": 19920.0
+  },
+  {
+   "id": "CAP_STAIR_01",
+   "wing": "main",
+   "floor": "RF2",
+   "poly_world": [
+    [
+     36250.0,
+     5800.0
+    ],
+    [
+     45100.0,
+     5800.0
+    ],
+    [
+     45100.0,
+     13300.0
+    ],
+    [
+     36250.0,
+     13300.0
+    ]
+   ],
+   "z0": 22030.0,
+   "z1": 22150.0
   }
  ],
  "raft": [],
@@ -23655,7 +23622,10 @@
    "center_world": [
     17999.8,
     -0.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F02",
@@ -23663,7 +23633,10 @@
    "center_world": [
     26999.8,
     -0.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F03",
@@ -23671,7 +23644,10 @@
    "center_world": [
     149.8,
     3650.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F04",
@@ -23679,7 +23655,10 @@
    "center_world": [
     44849.8,
     3700.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F05",
@@ -23687,7 +23666,10 @@
    "center_world": [
     8999.8,
     3800.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F06",
@@ -23695,7 +23677,10 @@
    "center_world": [
     17999.8,
     3800.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F07",
@@ -23703,7 +23688,10 @@
    "center_world": [
     26999.8,
     3800.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F08",
@@ -23711,7 +23699,10 @@
    "center_world": [
     35999.8,
     3800.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F09",
@@ -23719,7 +23710,10 @@
    "center_world": [
     149.8,
     5950.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F10",
@@ -23727,7 +23721,10 @@
    "center_world": [
     8999.8,
     5950.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F11",
@@ -23735,7 +23732,10 @@
    "center_world": [
     17999.8,
     5950.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F12",
@@ -23743,7 +23743,10 @@
    "center_world": [
     26999.8,
     5950.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F13",
@@ -23751,7 +23754,10 @@
    "center_world": [
     35999.8,
     5950.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F14",
@@ -23759,7 +23765,10 @@
    "center_world": [
     44849.8,
     6000.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F15",
@@ -23767,7 +23776,10 @@
    "center_world": [
     149.8,
     13150.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F16",
@@ -23775,7 +23787,10 @@
    "center_world": [
     8999.8,
     13150.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F17",
@@ -23783,7 +23798,10 @@
    "center_world": [
     17999.8,
     13150.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F18",
@@ -23791,7 +23809,10 @@
    "center_world": [
     26999.8,
     13150.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F19",
@@ -23799,7 +23820,10 @@
    "center_world": [
     35999.8,
     13150.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   },
   {
    "id": "PILE_F20",
@@ -23807,7 +23831,10 @@
    "center_world": [
     44849.8,
     13100.0
-   ]
+   ],
+   "diameter_mm": 800.0,
+   "z1": -1200.0,
+   "z0": -11915.624
   }
  ],
  "direct_quantities": [
