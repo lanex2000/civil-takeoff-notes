@@ -63,9 +63,17 @@ def apply(doc):
             hid += 1
     return vis, hid, col
 
+def ensure_gui():
+    """FreeCAD 1.x 已删 Gui.showMainWindow, 只有 getMainWindow; 两者都试以兼容 0.20/1.x"""
+    if hasattr(Gui, "showMainWindow"):
+        Gui.showMainWindow()
+    win = Gui.getMainWindow()
+    if win is not None:
+        win.resize(1200, 800)
+
+
 def main():
-    Gui.showMainWindow()
-    Gui.getMainWindow().resize(1200, 800)
+    ensure_gui()
     app = QtWidgets.QApplication
     for _ in range(12):
         app.processEvents(); time.sleep(0.05)
