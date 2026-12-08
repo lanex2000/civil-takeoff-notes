@@ -24,6 +24,7 @@ if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 
 import spatial_core as sc
+import finish_core as fc
 
 
 def new_guid() -> str:
@@ -166,6 +167,10 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
             el = f.createIfcWall(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, predefined or "SOLIDWALL")
         elif ifc_cls == "IfcStair":
             el = f.createIfcStair(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, "STRAIGHT_RUN_STAIR")
+        elif ifc_cls == "IfcCovering":
+            el = f.createIfcCovering(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, predefined or "CLADDING")
+        elif ifc_cls == "IfcMember":
+            el = f.createIfcMember(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, predefined or "MULLION")
         else:
             el = f.createIfcBuildingElementProxy(new_guid(), None, name, elem_id, None, world_pl, pds, elem_id, None)
         contained[storey_key].append(el)
@@ -246,6 +251,24 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
     for it in resolved["steps"]:
         add_element("IfcStair", "1F", it["id"], f"踏步_{it['id']}", make_extruded_items(f, it["poly"], it["z0"], it["z1"], styles["apron"]))
 
+    # 5b. 构造层(054 第七节): 干挂石材外皮 / 幕墙明框龙骨 / 止水反坎 / 吊顶与地坪面层 / 挑檐收口
+    fin = fc.build_finishes(spec)
+    fin_read = fc.finish_readings(fin)
+    for kind, items in fin.items():
+        for it in items:
+            if kind == "stone":
+                st, sk, pd = styles["wall"], "1F", "CLADDING"
+            elif kind == "mullion":
+                st, sk, pd = styles["structure"], "1F", "MULLION"
+            elif kind == "upstand":
+                st, sk, pd = styles["wall"], "1F", "SOLIDWALL"
+            elif kind in ("ceiling", "floor_finish"):
+                st, sk, pd = styles["floor"], "1F", ("CEILING" if kind == "ceiling" else "FLOORING")
+            else:
+                st, sk, pd = styles["roof"], "RF", "ROOF"
+            add_element(it["cls"], sk, it["id"], it["name"],
+                        make_extruded_items(f, it["poly"], it["z0"], it["z1"], st), pd)
+
     # Bind spatial containment
     for key, elems in contained.items():
         if elems:
@@ -281,6 +304,9 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
         lines.append("    " + wn)
     lines.append("=== Shapely 2.5D 精确算量汇总 (与 IFC 单一真源同出) ===")
     for k, v in probe["takeoff"].items():
+        lines.append(f"  {k:20s}: {v}")
+    lines.append("=== 构造层派生读数 (054 第七节) ===")
+    for k, v in fin_read.items():
         lines.append(f"  {k:20s}: {v}")
     lines.append("=== IFC4 实体统计 ===")
     lines.append("  " + ", ".join(f"{k}={v}" for k, v in sorted(counts.items())) + f" | TOTAL={sum(counts.values())}")
