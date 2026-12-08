@@ -153,18 +153,32 @@ def main():
     # 外墙围护: 054 第3批要求"勒脚+挡墙+压型钢板"三段复合. 本版先按整面墙建(一樘门要穿过三段,
     # 拆段会让门窗标高越界), 分段构造留给 stacked_walls 二版
     FX0, FX1, FY0, FY1 = -310.0, 54100.0, -180.0, 102100.0
+    FAC_TOP = -150.0 + 1090.0  # 四面 1090 高 240 厚挡墙(054 第3批)
     walls = [
-        {'id': 'FAC_S', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX0, FY0], 'p1_world': [FX1, FY0], 'thk': 240.0, 'z0': -150.0, 'z1': 12000.0},
-        {'id': 'FAC_N', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX0, FY1], 'p1_world': [FX1, FY1], 'thk': 240.0, 'z0': -150.0, 'z1': 12000.0},
-        {'id': 'FAC_W', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX0, FY0], 'p1_world': [FX0, FY1], 'thk': 240.0, 'z0': -150.0, 'z1': 12000.0},
-        {'id': 'FAC_E', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX1, FY0], 'p1_world': [FX1, FY1], 'thk': 240.0, 'z0': -150.0, 'z1': 12000.0},
+        {'id': 'FAC_S', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX0, FY0], 'p1_world': [FX1, FY0], 'thk': 240.0, 'z0': -150.0, 'z1': FAC_TOP},
+        {'id': 'FAC_N', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX0, FY1], 'p1_world': [FX1, FY1], 'thk': 240.0, 'z0': -150.0, 'z1': FAC_TOP},
+        {'id': 'FAC_W', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX0, FY0], 'p1_world': [FX0, FY1], 'thk': 240.0, 'z0': -150.0, 'z1': FAC_TOP},
+        {'id': 'FAC_E', 'wing': 'world', 'kind': 'outer', 'p0_world': [FX1, FY0], 'p1_world': [FX1, FY1], 'thk': 240.0, 'z0': -150.0, 'z1': FAC_TOP},
     ]
+    walls_deferred = []
     with io.open(PART, encoding='utf-8-sig') as fh:
         for i, r in enumerate(csv.DictReader(fh), 1):
+            kind, thk = r['kind'], float(r['thk'])
+            p0 = [float(r['x1']), float(r['y1'])]
+            p1 = [float(r['x2']), float(r['y2'])]
+            if kind == 'outer' and thk <= 200.0:
+                # 外围护 200 厚段: 立面图未给砌体高度(可能只是压型钢板墙裙), 按 0 计并登记待图
+                # 若全额按 12m 檐高算会虚高约 18 万, 见 057 任务1
+                walls_deferred.append({'id': 'W1S_%03d' % i, 'length_m': round(math.hypot(p1[0] - p0[0], p1[1] - p0[1]) / 1000.0, 3),
+                                       'thk': thk, 'reason': '外围护 200 厚段砌体高度待立面图'})
+                continue
             walls.append({
-                'id': 'W1S_%03d' % i, 'wing': 'world', 'kind': r['kind'],
-                'p0_world': [float(r['x1']), float(r['y1'])], 'p1_world': [float(r['x2']), float(r['y2'])],
-                'thk': float(r['thk']), 'z0': -150.0, 'z1': 12000.0,
+                'id': 'W1S_%03d' % i, 'wing': 'world', 'kind': kind,
+                'p0_world': p0, 'p1_world': p1, 'thk': thk,
+                'z0': -150.0,
+                # 内隔墙 4.0 m: 17-PJ-A 与本文件 030 实测 278.76 m3 反算一致
+                # (348.78 m 长 x 4.0 m x 0.2 m = 279.03 m3); 挡墙按 1090 高
+                'z1': -150.0 + 4000.0 if kind == 'inner' else FAC_TOP,
             })
 
     def nearest_wall(x, y, need_len=0.0, z0=None, z1=None):
@@ -256,6 +270,7 @@ def main():
         'slabs': [], 'footings': [], 'raft': [], 'rafts': [], 'cushions': [], 'pool_walls': [],
         'derived_from_footprint': [], 'steps': [],
         'direct_quantities': DIRECT_QUANTITIES,
+        'walls_deferred': walls_deferred,
     }
     json.dump(spec, io.open(OUT, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
     print('柱 %d | 梁/檩/支撑 %d | 墙 %d | 门窗 %d' % (len(columns), len(beams), len(walls), len(openings)))
