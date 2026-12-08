@@ -49,6 +49,8 @@ def main():
     ap.add_argument("--ifc", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--title", default="")
+    ap.add_argument("--elev", type=float, default=28.0)
+    ap.add_argument("--azim", type=float, default=-58.0)
     a = ap.parse_args()
 
     f = ifcopenshell.open(a.ifc)
@@ -93,7 +95,7 @@ def main():
     ax.set_ylim(lo[1] - pad, hi[1] + pad)
     ax.set_zlim(lo[2] - pad, hi[2] + pad)
     ax.set_box_aspect((hi[0] - lo[0], hi[1] - lo[1], (hi[2] - lo[2]) * 1.6))
-    ax.view_init(elev=28, azim=-58)
+    ax.view_init(elev=a.elev, azim=a.azim)
     ax.set_xlabel("X (mm)")
     ax.set_ylabel("Y (mm)")
     ax.set_zlabel("Z (mm)")

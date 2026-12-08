@@ -169,6 +169,70 @@
    "read_with": "任意看图工具",
    "sha256": "d32ef57b9bb9dd0fdf2e5da4152c0e361a8935d2bcae04b4eb4783d711ebca71",
    "desc": "ub9s_05_axon_full.png"
+  },
+  {
+   "path": "deliverables/ifc/3#门卫室及设备用房-整栋.ifc",
+   "bytes": 203114,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "44f27da225b3d33e7c1c1853a256e733a29173761b8e08f744b2a6fe0a375246",
+   "desc": "3#门卫室及设备用房-整栋.ifc"
+  },
+  {
+   "path": "deliverables/ifc/3#门卫室及设备用房-整栋.自核.txt",
+   "bytes": 5101,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "34d4a7eaab7af4fc1062a31a7520d2d1daf43b15ea3df488950110d08fe3ceb4",
+   "desc": "3#门卫室及设备用房-整栋.自核.txt"
+  },
+  {
+   "path": "deliverables/glb/3#门卫室及设备用房-整栋.glb",
+   "bytes": 115104,
+   "format": "glTF-Binary",
+   "read_with": "任意 glTF 查看器",
+   "sha256": "625a5b92316c263a9e9cd78a3ad3ff0757093a76b3c2f4f18afd9d79172210cf",
+   "desc": "3#门卫室及设备用房-整栋.glb"
+  },
+  {
+   "path": "deliverables/qa_png/ub3s_01_foundation.png",
+   "bytes": 125226,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "b7128f4147a8a4bce6eaedabd1f444e875e4c15b8618c838339b81f4aa7f517c",
+   "desc": "ub3s_01_foundation.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub3s_02_plan_openings.png",
+   "bytes": 158349,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "84e5fbfd09f4209a068ec72e91dcde952d5885ff5c103bc489001bcd04110513",
+   "desc": "ub3s_02_plan_openings.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub3s_03_roof_apron.png",
+   "bytes": 159665,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "fad335d2dfe28650af97ab5d199ab20d61f56d121448350f1d802ab0004bf5db",
+   "desc": "ub3s_03_roof_apron.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub3s_04_axon3d.png",
+   "bytes": 217312,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "bce3b701989663aab7c51736fadd4a3ca3542a70d62249121444ebecc601bce3",
+   "desc": "ub3s_04_axon3d.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub3s_05_axon_full.png",
+   "bytes": 313685,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "f932006233832afef954763196988d5a0239aa3576e8aaeb1baa80074b51ae6c",
+   "desc": "ub3s_05_axon_full.png"
   }
  ],
  "decoded_tables": {
