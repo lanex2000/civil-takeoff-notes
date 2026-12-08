@@ -312,6 +312,11 @@ def resolve_geometry(spec: dict) -> dict:
         z0, z1 = resolve_z(item["z0"], levels), resolve_z(item["z1"], levels)
         res["steps"].append({"id": item["id"], "wing": item.get("wing", "world"), "poly": p, "z0": z0, "z1": z1, "raw": item})
 
+    # 基准台账读数(供守恒闸比对). 缺键不再静默跳过: run_spatial_probe 判 [FAIL][BASELINE_ABSENT]
+    # 只有 spec 显式声明 baseline_exempt.reason 才降级 WARN(3#/8#/9# 无独立板台账, 见各自 spec)
+    res["baseline"] = spec.get("baseline") or {}
+    res["baseline_exempt"] = spec.get("baseline_exempt") or {}
+
     return res
 
 
@@ -439,16 +444,28 @@ def run_spatial_probe(resolved: dict) -> dict:
 
     foot_vol = round(sum(st["poly"].area * st["h"] / 1e9 for ft in resolved["footings"] for st in ft["steps"]), 4)
     # Walls net volume after deducting columns & hosted openings
+    # 墙按 (厚度, 标高组) 先并再算: 逐段独立相加会把重叠段算两遍(旧版砌体虚高 +50%)
     wall_net_vol = 0.0
+    curtain_vol = 0.0
+    wall_groups = {}
     for w in resolved["walls"]:
-        wp = w["poly"].difference(vert_u)
-        gross = wp.area * (w["z1"] - w["z0"]) / 1e9
-        op_ded = sum(op["w"] * op["h"] * w["thk"] / 1e9 for op in resolved["openings"] if op["wall_id"] == w["id"])
-        wall_net_vol += max(0.0, gross - op_ded)
+        gk = (round(w["thk"], 1), round(w["z0"], 1), round(w["z1"], 1), w["raw"].get("kind", "masonry"))
+        wall_groups.setdefault(gk, []).append(w)
+    for (thk, wz0, wz1, wkind), ws in sorted(wall_groups.items()):
+        wu = unary_union([w["poly"] for w in ws]).difference(vert_u)
+        ids = {w["id"] for w in ws}
+        op_ded = sum(op["w"] * op["h"] * thk / 1e9 for op in resolved["openings"] if op["wall_id"] in ids)
+        net = max(0.0, wu.area * (wz1 - wz0) / 1e9 - op_ded)
+        # 幕墙(70mm 玻璃)单列, 严禁并进砌体量(类型纯度闸)
+        if wkind == "glass":
+            curtain_vol += net
+        else:
+            wall_net_vol += net
 
     # Beams net (deduct columns & pool walls)
     bm_vol = 0.0
-    for fl in ("1F", "RF"):
+    # 全楼层都算(旧版只算 1F/RF, 2F~5F 梁方被静默丢掉 71.5%)
+    for fl in sorted({b["floor"] for b in resolved["beams"]}):
         bms = [b for b in resolved["beams"] if b["floor"] == fl]
         if not bms:
             continue
@@ -462,9 +479,14 @@ def run_spatial_probe(resolved: dict) -> dict:
 
     # Slabs net (deduct columns, pool walls, and RF beams overlapping slab Z)
     slab_vol = 0.0
-    rf_bm_u = unary_union([b["poly"] for b in resolved["beams"] if b["floor"] == "RF"]) if resolved["beams"] else Polygon()
     for sl in resolved["slabs"]:
-        sp = sl["poly"].difference(vert_u).difference(rf_bm_u)
+        if sl["raw"].get("not_counted"):
+            continue  # 仅作支承面的构造板(如屋面大板)不计方量
+        # 只扣与该板 z 区间真重叠的梁(旧版拿全部 RF 梁一刀切, 与本层无关也照扣)
+        ov_b = [b["poly"] for b in resolved["beams"] if _z_overlap(b["z0"], b["z1"], sl["z0"], sl["z1"]) > 1.0]
+        sp = sl["poly"].difference(vert_u)
+        if ov_b:
+            sp = sp.difference(unary_union(ov_b))
         slab_vol += sp.area * (sl["z1"] - sl["z0"]) / 1e9
 
     takeoff = {
@@ -476,6 +498,7 @@ def run_spatial_probe(resolved: dict) -> dict:
         "beams_net_m3": round(bm_vol, 4),
         "slabs_net_m3": round(slab_vol, 4),
         "walls_net_m3": round(wall_net_vol, 4),
+        "curtain_glass_m3": round(curtain_vol, 4),
         "roof_buildups_m3": vol_list(resolved["roof_buildups"]),
         "parapets_m3": vol_list(resolved["parapets"]),
         "floors_m3": vol_list(resolved["floors"]),
@@ -484,8 +507,101 @@ def run_spatial_probe(resolved: dict) -> dict:
         "openings_count": len(resolved["openings"]),
     }
 
+    # ---- 守恒闸(064): 类型纯度 / 分层覆盖 / 基准总量, 治「构件该建没建也报 ALL_PASS」----
+    # 1F 只出地梁不出板, 故 "有梁无板" 只对 2F 以上成立; 切块边界毛刺(0.05~0.5 m2)是提取口径允许的, 不按面积砍
+    for sl in resolved["slabs"]:
+        th_mm = sl["z1"] - sl["z0"]
+        if sl["id"].upper().startswith("LINTEL") or "过梁" in sl["id"]:
+            fails.append(f"[FAIL][SLAB_PURITY] {sl['id']} 过梁混入 slabs(应归 beams)")
+        if th_mm < 60.0 or th_mm > 300.0:
+            fails.append(f"[FAIL][SLAB_THK] {sl['id']} 板厚 {th_mm:.0f} mm 越界(60~300)")
+    beam_floors = {b["floor"] for b in resolved["beams"]} - {"1F", "RF2"}
+    slab_floors = {s["floor"] for s in resolved["slabs"]}
+    missing_floor = sorted(beam_floors - slab_floors)
+    if missing_floor:
+        fails.append("[FAIL][FLOOR_COVERAGE] 有梁无板楼层: " + ",".join(missing_floor))
+    for w in resolved["walls"]:
+        if w["raw"].get("kind") == "glass" and curtain_vol <= 0.0:
+            fails.append("[FAIL][CURTAIN] 幕墙墙段存在但幕墙量恒为 0")
+    # ---- 052 硬闸①: 同墙洞口区间不可重叠(杜绝连体门), 间距<0 直接红 ----
+    by_wall = {}
+    for op in resolved["openings"]:
+        by_wall.setdefault(op["wall_id"], []).append((op["dist"], op["dist"] + op["w"], op["id"]))
+    min_open_gap = None
+    overlap_pairs = 0
+    for wid, lst in by_wall.items():
+        lst.sort()
+        for i in range(len(lst) - 1):
+            gap = lst[i + 1][0] - lst[i][1]
+            if min_open_gap is None or gap < min_open_gap:
+                min_open_gap = gap
+            if gap < 0.0:
+                overlap_pairs += 1
+                fails.append("[FAIL][OPENING_OVERLAP] 墙 %s: %s 与 %s 洞口重叠 %.0f mm"
+                             % (wid, lst[i][2], lst[i + 1][2], -gap))
+
+    # ---- 052 硬闸②: 楼梯按梯段合并统计(禁把楼梯当散踏步一件件数) ----
+    step_flights = 0
+    if resolved["steps"]:
+        used = set()
+        for i, a in enumerate(resolved["steps"]):
+            if i in used:
+                continue
+            used.add(i)
+            stack = [a]
+            ax0, ay0 = a["poly"].centroid.x, a["poly"].centroid.y
+            while stack:
+                cur = stack.pop()
+                cx, cy = cur["poly"].centroid.x, cur["poly"].centroid.y
+                for j, b in enumerate(resolved["steps"]):
+                    if j in used:
+                        continue
+                    bx, by = b["poly"].centroid.x, b["poly"].centroid.y
+                    dx, dy = abs(bx - cx), abs(by - cy)
+                    if (dx <= 800.0 and dy <= 800.0) and abs(b["z0"] - cur["z0"]) <= 1000.0:
+                        used.add(j)
+                        stack.append(b)
+            step_flights += 1
+        if step_flights == len(resolved["steps"]):
+            warns.append("[WARN][STAIR_SPLIT] 楼梯 %d 件全为散踏步, 未按梯段合并(几何待改, 052 只记口径)"
+                         % step_flights)
+    else:
+        step_flights = 0
+
+    # 基准闸(064-改): 接线状态三值 ok/exempt/absent 只描述接线, 超差红线由 fails 承载, 状态不表达越界
+    # 台账 slab-2s-summary.csv 的合计只含主楼板+悬挑, 不含机房顶板(CAP_*), 也不含支承板
+    base_line = resolved.get("baseline") or {}
+    exempt = resolved.get("baseline_exempt") or {}
+    gross = [sl for sl in resolved["slabs"]
+             if not sl["raw"].get("not_counted") and not sl["id"].startswith("CAP_")]
+    gross_slab = sum(sl["poly"].area * (sl["z1"] - sl["z0"]) / 1e9 for sl in gross)
+    gross_area = sum(sl["poly"].area / 1e6 for sl in gross)
+    has_base = base_line.get("slab_vol_m3") is not None and base_line.get("slab_area_m2") is not None
+    if has_base:
+        baseline_status = "ok"
+        dev_v = abs(gross_slab - base_line["slab_vol_m3"]) / base_line["slab_vol_m3"]
+        dev_a = abs(gross_area - base_line["slab_area_m2"]) / base_line["slab_area_m2"]
+        if dev_v > 0.02:
+            fails.append(f"[FAIL][SLAB_BASELINE] 板毛方 {gross_slab:.2f} vs 台账 {base_line['slab_vol_m3']:.2f} 偏差 {dev_v*100:.2f}% > 2%")
+        if dev_a > 0.02:
+            fails.append(f"[FAIL][SLAB_AREA_BASELINE] 板面积 {gross_area:.2f} vs 台账 {base_line['slab_area_m2']:.2f} 偏差 {dev_a*100:.2f}% > 2%")
+    elif exempt.get("reason"):
+        baseline_status = "exempt"
+        warns.append(f"[WARN][BASELINE_EXEMPT] 未接板台账, 显式豁免: {exempt['reason']}")
+    else:
+        baseline_status = "absent"
+        fails.append("[FAIL][BASELINE_ABSENT] spec 无 baseline(体积/面积两键)且无 baseline_exempt.reason")
+
+    if fails:
+        verdict = "FAIL"
+    elif baseline_status == "exempt":
+        verdict = "WARN"
+    else:
+        verdict = "PASS"
+
     return {
-        "verdict": "PASS" if len(fails) == 0 else "FAIL",
+        "verdict": verdict,
+        "baseline_status": baseline_status,
         "fails": fails,
         "warns": warns,
         "metrics": {
@@ -494,6 +610,10 @@ def run_spatial_probe(resolved: dict) -> dict:
             "max_opening_ref_err_mm": round(max_ref_err, 1),
             "unsupported_columns": unsupported_cols,
             "clash_pairs": len(clashes),
+            "min_opening_gap_mm": (round(min_open_gap, 1) if min_open_gap is not None else None),
+            "opening_overlap_pairs": overlap_pairs,
+            "step_pieces": len(resolved["steps"]),
+            "stair_flights": step_flights,
         },
         "takeoff": takeoff,
     }

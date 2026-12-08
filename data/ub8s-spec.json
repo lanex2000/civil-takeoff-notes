@@ -6,6 +6,9 @@
   "unit": "mm",
   "source": "model-norm + ub8s-partitions-final"
  },
+ "baseline_exempt": {
+  "reason": "8# 无独立板台账(与 9# 同构), 板净方以 9# 与定稿-3 造价对照代替, 见 054 第2批"
+ },
  "levels": {
   "f1_floor": 0.0,
   "wall_top": 3800.0,
