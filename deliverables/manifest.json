@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-08",
- "note": "图纸为 DWG→DXF 转换件, 模型为 IFC4; 均可用开源工具直接读取, 无需 AutoCAD/FreeCAD 也可解析",
+ "note": "图纸为 DWG→DXF 转换件; IFC 交付件(2026-12-08 前的四栋旧模型)已清出, 待按 053 方案由 spec.json 重出",
  "items": [
   {
    "path": "deliverables/dxf/a_bldg_t3.dxf",
@@ -41,38 +41,6 @@
    "read_with": "ezdxf / LibreCAD",
    "sha256": "b33b80aae1b65e90fe5a6c780728f1394625af9054dcffbee201975f9c767bc9",
    "desc": "卓达结构(板厚 130mm 依据)"
-  },
-  {
-   "path": "deliverables/ifc/2#综合楼-整栋.ifc",
-   "bytes": 1258291,
-   "format": "IFC4",
-   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "f8500d4f7b5fed01a86960b5899e96791418d3acf9570973b60fd3675db0da71",
-   "desc": "2# 整栋, 1403 实体, ALL_PASS"
-  },
-  {
-   "path": "deliverables/ifc/3#门卫室及设备用房-整栋.ifc",
-   "bytes": 140000,
-   "format": "IFC4",
-   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "ccd2b5724185aec1cc703aaae29bc444083999cf32a3a8fe75d4d4d2edc10f0c",
-   "desc": "3# 整栋, 131 实体, ALL_PASS"
-  },
-  {
-   "path": "deliverables/ifc/8#门卫室-整栋.ifc",
-   "bytes": 43417,
-   "format": "IFC4",
-   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "8635280cbfe410bde484bd8b43e09cce0d17137575125ee5e11aa3ea843f1512",
-   "desc": "8# 整栋, 49 实体, ALL_PASS"
-  },
-  {
-   "path": "deliverables/ifc/9#门卫室-整栋.ifc",
-   "bytes": 43417,
-   "format": "IFC4",
-   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "929df00df01b85871ae7b054c5f48611527476c6a9448fed541394898c433fb6",
-   "desc": "9# 整栋, 49 实体, ALL_PASS"
   }
  ],
  "decoded_tables": {
