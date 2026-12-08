@@ -41,6 +41,32 @@ def parse_section(sec):
     return nums[0], nums[0]
 
 
+def section_area_mm2(sec):
+    """截面面积(mm2): 按型钢类别算, 不再拿外包方盒当实心(那会把 361t 算成 1.4 万 t)"""
+    sec = (sec or '').upper().strip()
+    nums = [float(x) for x in re.findall(r'\d+(?:\.\d+)?', sec)]
+    if not nums:
+        return 200.0 * 200.0 * 0.2
+    if sec.startswith('PIPE') and len(nums) >= 2:
+        d, t = nums[0], nums[1]
+        return math.pi * t * (d - t)
+    if sec.startswith('ROD'):
+        d = nums[0]
+        return math.pi * d * d / 4.0
+    if sec.startswith('2L') and len(nums) >= 2:
+        a, t = nums[0], nums[1]
+        return 2.0 * ((a + (a - t)) * t)
+    if sec[:1] in ('C', 'Z') and len(nums) >= 4:
+        h, b, c, t = nums[0], nums[1], nums[2], nums[3]
+        return (h + 2 * b + 2 * c) * t
+    if len(nums) >= 4:
+        h, b, tw, tf = nums[0], nums[1], nums[2], nums[3]
+        return 2.0 * b * tf + max(0.0, h - 2.0 * tf) * tw
+    if len(nums) >= 2:
+        return nums[0] * nums[1] * 0.2
+    return nums[0] * nums[0] * 0.2
+
+
 def xyz(s):
     a, b, c = s.split(';')
     return float(a), float(b), float(c)
@@ -70,7 +96,8 @@ def main():
                 columns.append({
                     'id': mid + '_' + el, 'wing': 'world',
                     'center_world': [round((x0 + x1) / 2.0, 1), round((y0 + y1) / 2.0, 1)],
-                    'dx': w, 'dy': h, 'rot_deg': 0.0,
+                    'dx': w, 'dy': h, 'rot_deg': 0.0, 'steel': True,
+                    'kg_per_m': round(section_area_mm2(r['section']) * 7.85e-3, 3),
                     'z0': round(min(z0, z1), 1), 'z1': round(max(z0, z1), 1),
                 })
             else:
@@ -78,7 +105,8 @@ def main():
                     'id': mid + '_' + el, 'wing': 'world', 'floor': '1F' if min(z0, z1) < 12000 else 'RF',
                     'p0_world': [round(x0, 1), round(y0, 1)], 'p1_world': [round(x1, 1), round(y1, 1)],
                     'thk': max(h, 60.0), 'z0': round(min(z0, z1), 1), 'z1': round(max(z0, z1) + max(h, 100.0), 1),
-                    'section': r['section'], 'note': r['note'][:40],
+                    'section': r['section'], 'note': r['note'][:40], 'steel': True,
+                    'kg_per_m': round(section_area_mm2(r['section']) * 7.85e-3, 3),
                 })
 
     # 外墙围护: 054 第3批要求"勒脚+挡墙+压型钢板"三段复合. 本版先按整面墙建(一樘门要穿过三段,
@@ -172,6 +200,8 @@ def main():
     spec = {
         'meta': {'project': 'PJ-A_1S_Declarative', 'building': '1#厂房', 'tag': '1s', 'unit': 'mm',
                  'slab_free': True,
+                 'gross_floor_area_m2': 9601.75,  # 厂房总建筑面积, 单方造价分母(056 P0)
+                 'steel_tonnage_t': 1083.3,       # 钢构台账 steel-tonnage-1s.csv 合计(29 组), 几何法只作校核
                  'source': 'ub1s-geom-spec + partitions + openings-3d',
                  # 造价对账口径: 门窗面积按图纸门窗表, 不按模型里落得下的樘数
                  'opening_ledger': {'count': 136, 'area_m2': 1283.20,

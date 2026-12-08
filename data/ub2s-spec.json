@@ -3,7 +3,8 @@
   "project": "PJ-A_2S_Declarative",
   "building": "2#综合楼",
   "unit": "mm",
-  "source": "foundation/partitions/openings/innerdoors/beam-volume/centerline"
+  "source": "foundation/partitions/openings/innerdoors/beam-volume/centerline",
+  "gross_floor_area_m2": 2246.23
  },
  "levels": {
   "f1_floor": 0.0,

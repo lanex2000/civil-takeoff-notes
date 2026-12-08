@@ -4,7 +4,8 @@
   "building": "8#门卫室",
   "tag": "8s",
   "unit": "mm",
-  "source": "model-norm + ub8s-partitions-final"
+  "source": "model-norm + ub8s-partitions-final",
+  "gross_floor_area_m2": 48.88
  },
  "finishes": {
   "stone": true,

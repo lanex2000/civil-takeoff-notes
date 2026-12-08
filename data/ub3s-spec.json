@@ -4,7 +4,8 @@
   "building": "3#门卫室及设备用房",
   "version": "v4_declarative_ifc4",
   "pool_closure_note": "GB 50974 §5.1.9: inner_area=45.6339m2 x eff_depth=2.367m = 108.02m3 (pool_top=+2.750, pool_bot=-0.550, net_h=3.30m; OI-43待基础剖面复核)",
-  "unit": "mm"
+  "unit": "mm",
+  "gross_floor_area_m2": 155.78
  },
  "baseline_exempt": {
   "reason": "3# 无独立板台账, 板净方以定稿-3 造价 227,208.98 与 054 第2批读数对照代替(OI-43 池深待图)"
