@@ -523,6 +523,51 @@ def run_spatial_probe(resolved: dict) -> dict:
     for w in resolved["walls"]:
         if w["raw"].get("kind") == "glass" and curtain_vol <= 0.0:
             fails.append("[FAIL][CURTAIN] 幕墙墙段存在但幕墙量恒为 0")
+    # ---- 052 硬闸①: 同墙洞口区间不可重叠(杜绝连体门), 间距<0 直接红 ----
+    by_wall = {}
+    for op in resolved["openings"]:
+        by_wall.setdefault(op["wall_id"], []).append((op["dist"], op["dist"] + op["w"], op["id"]))
+    min_open_gap = None
+    overlap_pairs = 0
+    for wid, lst in by_wall.items():
+        lst.sort()
+        for i in range(len(lst) - 1):
+            gap = lst[i + 1][0] - lst[i][1]
+            if min_open_gap is None or gap < min_open_gap:
+                min_open_gap = gap
+            if gap < 0.0:
+                overlap_pairs += 1
+                fails.append("[FAIL][OPENING_OVERLAP] 墙 %s: %s 与 %s 洞口重叠 %.0f mm"
+                             % (wid, lst[i][2], lst[i + 1][2], -gap))
+
+    # ---- 052 硬闸②: 楼梯按梯段合并统计(禁把楼梯当散踏步一件件数) ----
+    step_flights = 0
+    if resolved["steps"]:
+        used = set()
+        for i, a in enumerate(resolved["steps"]):
+            if i in used:
+                continue
+            used.add(i)
+            stack = [a]
+            ax0, ay0 = a["poly"].centroid.x, a["poly"].centroid.y
+            while stack:
+                cur = stack.pop()
+                cx, cy = cur["poly"].centroid.x, cur["poly"].centroid.y
+                for j, b in enumerate(resolved["steps"]):
+                    if j in used:
+                        continue
+                    bx, by = b["poly"].centroid.x, b["poly"].centroid.y
+                    dx, dy = abs(bx - cx), abs(by - cy)
+                    if (dx <= 800.0 and dy <= 800.0) and abs(b["z0"] - cur["z0"]) <= 1000.0:
+                        used.add(j)
+                        stack.append(b)
+            step_flights += 1
+        if step_flights == len(resolved["steps"]):
+            warns.append("[WARN][STAIR_SPLIT] 楼梯 %d 件全为散踏步, 未按梯段合并(几何待改, 052 只记口径)"
+                         % step_flights)
+    else:
+        step_flights = 0
+
     # 基准闸(064-改): 接线状态三值 ok/exempt/absent 只描述接线, 超差红线由 fails 承载, 状态不表达越界
     # 台账 slab-2s-summary.csv 的合计只含主楼板+悬挑, 不含机房顶板(CAP_*), 也不含支承板
     base_line = resolved.get("baseline") or {}
@@ -565,6 +610,10 @@ def run_spatial_probe(resolved: dict) -> dict:
             "max_opening_ref_err_mm": round(max_ref_err, 1),
             "unsupported_columns": unsupported_cols,
             "clash_pairs": len(clashes),
+            "min_opening_gap_mm": (round(min_open_gap, 1) if min_open_gap is not None else None),
+            "opening_overlap_pairs": overlap_pairs,
+            "step_pieces": len(resolved["steps"]),
+            "stair_flights": step_flights,
         },
         "takeoff": takeoff,
     }
