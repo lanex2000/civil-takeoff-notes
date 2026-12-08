@@ -44,6 +44,11 @@ def sub_item(db, year, code):
 def price_items(items, db, year):
     priced = []
     for it in items:
+        if it.get("material_only"):
+            # 钢构按吨位单列, 无定额子目: 金额记 0 并亮缺价, 绝不套混凝土子目充数
+            priced.append(dict(it, unit_price=0.0, labor_per_unit=0.0, money=0.0,
+                               labor_money=0.0, verified="缺价: 钢构询价待定"))
+            continue
         name, unit, base, labor, mgmt, profit = sub_item(db, year, it["sub_code"])
         _, scale = bm.dim_of(unit)
         full_per_sub = (base or 0.0) + (mgmt or 0.0) + (profit or 0.0)

@@ -9,6 +9,7 @@
 """
 import argparse
 import json
+import math
 import os
 import sys
 
@@ -87,8 +88,39 @@ def build(spec_path, out_path):
     probe = sc.run_spatial_probe(resolved)
     rows = []
     sums = {}
+    steel_t = {}
     for key, cat, grade, vertical in CATS:
         for item in resolved.get(key, []) or []:
+            # 钢构件不进混凝土口径(054-056 P0): 按包围盒体积折吨单列, 不派生模板与钢筋
+            if (item.get("raw") or {}).get("steel") and (spec.get("meta") or {}).get("steel_tonnage_t"):
+                continue  # 台账有总吨位时按总额单列, 逐件几何只作校核(几何法会把 361t 级别的厂房算到千吨)
+            if (item.get("raw") or {}).get("steel"):
+                raw = item.get("raw") or {}
+                # 有截面线重量就按 长度×kg/m 折吨; 退化时退回包围盒体积×7.85 并在 trace 里标明
+                kgm = float(raw.get("kg_per_m") or 0.0)
+                L = item.get("length")
+                if L is None:
+                    p0 = raw.get("p0_world") or raw.get("p0_local")
+                    p1 = raw.get("p1_world") or raw.get("p1_local")
+                    if p0 and p1:
+                        L = math.hypot(p1[0] - p0[0], p1[1] - p0[1])
+                    else:
+                        b = item["poly"].bounds
+                        L = math.hypot(b[2] - b[0], b[3] - b[1])
+                if kgm > 0 and L and L > 1.0:
+                    t = L / 1000.0 * kgm / 1000.0
+                    trace = "钢构: 长度 %.2f m × %.3f kg/m (截面面积法)" % (L / 1000.0, kgm)
+                else:
+                    vol_s = area_m2(item["poly"]) * height_m(item)
+                    t = vol_s * 7.85
+                    trace = "钢构: 包围盒 %.4f m3 × 7.85 t/m3 (无截面数据)" % vol_s
+                cat_s = "08钢构-" + ("柱" if key == "columns" else "梁")
+                rows.append({"element_id": "%s/%s" % (key, item.get("id", "?")),
+                             "category": cat_s, "material_grade": "Q355", "unit": "t",
+                             "net_qty": round(t, 4), "formwork_m2": 0.0,
+                             "formula_trace": trace})
+                steel_t[cat_s] = round(steel_t.get(cat_s, 0.0) + t, 4)
+                continue
             vol, form, basis = element_qty(key if key != "footings" else "footings", item)
             eid = "%s/%s" % (key, item.get("id", "?"))
             rows.append({"element_id": eid, "category": cat, "material_grade": grade, "unit": "m3",
@@ -119,7 +151,14 @@ def build(spec_path, out_path):
     masonry_total = round(sum(v for k, v in sums.items() if k in MASONRY_CATS), 4)
     total_conc = round(sum(v for k, v in sums.items() if k not in MASONRY_CATS), 4)
     takeoff = probe.get("takeoff", {}) or {}
-    ledger = {"spec": os.path.basename(spec_path), "rows": rows,
+    _t_ledger = (spec.get("meta") or {}).get("steel_tonnage_t")
+    if _t_ledger:
+        t = float(_t_ledger)
+        rows.append({"element_id": "steel/all", "category": "08钢构-全厂", "material_grade": "Q355", "unit": "t",
+                     "net_qty": round(t, 4), "formwork_m2": 0.0,
+                     "formula_trace": "钢构总吨位取台账 steel-tonnage-1s.csv 合计 %.2f t (29 组分项)" % t})
+        steel_t = {"08钢构-全厂": round(t, 4)}
+    ledger = {"spec": os.path.basename(spec_path), "rows": rows, "steel_total_t": sum(steel_t.values()),
               "summary_m3": sums, "concrete_total_m3": total_conc, "masonry_total_m3": masonry_total,
               "openings": len(openings), "opening_area_m2": round(o_area, 4),
               "probe_takeoff": takeoff, "probe_verdict": probe.get("verdict")}

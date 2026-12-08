@@ -5,13 +5,13 @@
    "ok": true,
    "messages": [],
    "data": {
-    "spec_entities": 1171,
-    "spec_doors": 104,
-    "spec_windows": 51,
-    "spec_door_window": 1,
-    "openings_total": 156,
-    "covered": 1198,
-    "mapped_categories": 14
+    "spec_entities": 33,
+    "spec_doors": 2,
+    "spec_windows": 0,
+    "spec_door_window": 0,
+    "openings_total": 2,
+    "covered": 44,
+    "mapped_categories": 11
    }
   },
   {
@@ -19,7 +19,7 @@
    "ok": true,
    "messages": [],
    "data": {
-    "checked": 19,
+    "checked": 16,
     "worst_gap_pct": 0.0
    }
   },
@@ -30,9 +30,9 @@
     "假定/缺价项 5 类: 钢筋,屋面保温,木质门,主材信息价调差,通用措施费(脚手架/垂运/超高)"
    ],
    "data": {
-    "per_m2": 4310.19,
-    "baseline_per_m2": 3465.67,
-    "drift_pct": 24.37
+    "per_m2": 1423.35,
+    "baseline_per_m2": 1433.93,
+    "drift_pct": -0.74
    }
   },
   {
@@ -51,11 +51,11 @@
  "reconcile": [
   {
    "name": "含税合计",
-   "pipeline": 2019454.85,
-   "baseline": 1623769.92,
+   "pipeline": 69573.33,
+   "baseline": 70090.71,
    "reason": "定稿-3 仅有总额, 分项未拆; 本管线全口径含围护/屋面/地坪/保温"
   }
  ],
- "total_incl_tax": 2019454.85,
- "xlsx": "deliverables/cost/2#综合楼-清单组价.xlsx"
+ "total_incl_tax": 69573.33,
+ "xlsx": "deliverables/cost/9#门卫室-清单组价.xlsx"
 }

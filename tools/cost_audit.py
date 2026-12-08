@@ -41,6 +41,12 @@ def gate_orphan(spec, qto, boq):
     for r in qto["rows"]:
         for eid in r.get("element_ids") or []:
             covered.add(eid)
+    # 钢构按台账总吨单列(不是逐件), spec 里标了 steel 的构件视为已被该汇总行覆盖
+    if any(str(r.get("category", "")).startswith("08钢构-") for r in qto["rows"]):
+        for key in ("columns", "beams"):
+            for it in (spec.get(key) or []):
+                if it.get("steel"):
+                    covered.add("%s/%s" % (key, it.get("id", "?")))
     missing = sorted(spec_ids - covered)
     if missing:
         errs.append("spec 实体未进算量: %d 件 %s" % (len(missing), ",".join(missing[:6])))
@@ -171,6 +177,11 @@ def main():
     formwork_sk = round(sum(i["money"] for i in priced["items"] if "模板" in i["sub_name"]), 2)
     rebar = round(sum(i["money"] for i in priced["items"] if i["sub_code"].startswith("AE023") or i["sub_code"].startswith("AE024")), 2)
     baseline = load(a.baseline)
+    # 单方分母一律取建筑面积(spec.meta.gross_floor_area_m2), 不许拿单层占地面积充数(056 P0)
+    _spec_meta = (load(a.spec).get("meta") or {})
+    if _spec_meta.get("gross_floor_area_m2"):
+        baseline["area_m2"] = float(_spec_meta["gross_floor_area_m2"])
+        baseline["area_source"] = "spec.meta.gross_floor_area_m2"
     # 定稿只有总额时(baseline.split_available=False)不做分项对账, 免得拿编造的分项去凑数
     if baseline.get("split_available") is False:
         baseline["reconcile"] = [
