@@ -1,0 +1,61 @@
+{
+ "gates": [
+  {
+   "name": "G1 零孤儿构件",
+   "ok": true,
+   "messages": [],
+   "data": {
+    "spec_entities": 1272,
+    "spec_doors": 33,
+    "spec_windows": 30,
+    "spec_door_window": 0,
+    "openings_total": 63,
+    "covered": 1275,
+    "mapped_categories": 3
+   }
+  },
+  {
+   "name": "G2 量纲守恒<=1%",
+   "ok": true,
+   "messages": [],
+   "data": {
+    "checked": 3,
+    "worst_gap_pct": 0.0
+   }
+  },
+  {
+   "name": "G3 指标护栏",
+   "ok": true,
+   "messages": [
+    "假定/缺价项 5 类: 钢筋,屋面保温,木质门,主材信息价调差,单价措施单价(脚手架/垂直运输)"
+   ],
+   "data": {
+    "per_m2": 136.83,
+    "baseline_per_m2": 182.38,
+    "drift_pct": -24.97
+   }
+  },
+  {
+   "name": "G4 Excel 原生公式",
+   "ok": true,
+   "messages": [],
+   "data": {
+    "sheets": [
+     "分部分项",
+     "汇总",
+     "对账"
+    ]
+   }
+  }
+ ],
+ "reconcile": [
+  {
+   "name": "含税合计",
+   "pipeline": 1313826.91,
+   "baseline": 1751155.03,
+   "reason": "定稿-3 仅有总额, 分项未拆; 本管线全口径含围护/屋面/地坪/保温"
+  }
+ ],
+ "total_incl_tax": 1313826.91,
+ "xlsx": "deliverables/cost/1#厂房-清单组价.xlsx"
+}
