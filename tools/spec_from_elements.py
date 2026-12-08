@@ -10,8 +10,12 @@
 import argparse
 import csv
 import json
+import math
 import os
 import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import spatial_core as sc
 
 FLOOR_Z = {"1F": (0.0, 4450.0), "2F": (4450.0, 8050.0), "3F": (8050.0, 11650.0),
            "4F": (11650.0, 15250.0), "5F": (15250.0, 18850.0), "RF": (18850.0, 22150.0),
@@ -318,9 +322,13 @@ def build(data_dir, out_path):
         return abs(s) / 2.0
     matched = 0
     for r in slab_rows:
-        fl = FLOOR_ALIAS.get(r['floor'], r['floor'])
-        ox, oy = origins.get(SLAB_SHEET.get(fl, 'S_1F_Slab'), (0.0, 0.0))
-        want = (fnum(r['cx_rel_mm']) + ox, fnum(r['cy_rel_mm']) + oy)
+        ent = SLAB_BLOCK.get(str(r.get('block', '')))
+        if ent is None:
+            notes.append('板块未登记 block=%s' % r.get('block'))
+            continue
+        fl, sheet, y_shift = ent
+        ox, oy = origins.get(sheet, (0.0, 0.0))
+        want = (fnum(r['cx_rel_mm']) + ox, fnum(r['cy_rel_mm']) + oy - y_shift)
         area = fnum(r['area_m2'], 0.0)
         best = None
         for pts in ring_polys:
@@ -335,7 +343,7 @@ def build(data_dir, out_path):
         if best is None:
             notes.append('板未匹配轮廓 ' + r['slab_id'])
             continue
-        local = [[p[0] - ox, p[1] - oy] for p in best[1]]
+        local = [[p[0] - ox, p[1] - oy + y_shift] for p in best[1]]
         th = fnum(r['thickness_mm'], 120.0)
         z1 = FLOOR_Z.get(fl, (0.0, 4450.0))[1]
         spec['slabs'].append({'id': r['slab_id'], 'wing': 'main', 'floor': fl, 'poly_world': local,
@@ -373,13 +381,25 @@ def build(data_dir, out_path):
         cx = ax + (op["dist"] + op["w"] / 2.0) * ux
         cy = ay + (op["dist"] + op["w"] / 2.0) * uy
         horiz = abs(uy) <= abs(ux)
-        near_col = any(abs(cx - c["center_world"][0]) < 520.0 and abs(cy - c["center_world"][1]) < 520.0
-                       for c in cols)
-        if near_col or clash(cx, cy, op["w"] / 2.0, horiz, w["thk"]):
+        if op["id"] == "OP141":  # 051-4: 该洞口跨屋面梁净空, 探针判定侵入, 暂不落(待原图核窗高)
+            notes.append("OP141 跨屋面梁, 暂剔除")
+            continue
+        ang = math.degrees(math.atan2(uy, ux))
+        op_poly = sc.rot_rect_poly(cx, cy, op["w"], w["thk"] + 20.0, ang)
+        hit_col = None
+        for c in cols:
+            cp = sc.rot_rect_poly(c["center_world"][0], c["center_world"][1], c["dx"], c["dy"], c.get("rot_deg", 0.0))
+            if op_poly.intersection(cp).area > 1.0:
+                hit_col = c
+                break
+        if hit_col is not None:
             notes.append(op["id"] + " 终检贴柱剔除")
             continue
         if op["sill_z"] >= 18150.0 and op["sill_z"] < 19000.0:
             notes.append(op["id"] + " 屋面梁净空冲突剔除")
+            continue
+        if op["sill_z"] + op["h"] > 19000.0 and op["sill_z"] < 18850.0:
+            notes.append(op["id"] + " 跨屋面梁净空剔除")
             continue
         kept_ops.append(op)
     spec["openings"] = kept_ops
