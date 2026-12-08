@@ -47,6 +47,14 @@
    "feature": "加气混凝土砌块 现拌混合砂浆; 高 4.0 m"
   },
   {
+   "qto_category": "06内部-地坪钢筋网",
+   "boq_code": "010515004",
+   "boq_name": "地坪钢筋网片",
+   "boq_unit": "t",
+   "sub_code": "AE0249",
+   "feature": "Φ6@250 双向钢筋网片 制作安装"
+  },
+  {
    "qto_category": "01基础-垫层",
    "boq_code": "010501001",
    "boq_name": "C15垫层",

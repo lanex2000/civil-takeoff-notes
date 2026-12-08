@@ -74,6 +74,15 @@
    "formula_trace": "直录: 396.38 m2 x 120 mm | 室外散水"
   },
   {
+   "element_id": "direct/07",
+   "category": "06内部-地坪钢筋网",
+   "material_grade": "",
+   "unit": "t",
+   "net_qty": 16.8928,
+   "formwork_m2": 0.0,
+   "formula_trace": "直录: 9511.72 m2 x 8 m/m2 x 0.222 kg/m | Φ6@250 双向, 西南 18J812-7-1 地坪做法"
+  },
+  {
    "element_id": "openings/ledger",
    "category": "05门窗-门窗合计",
    "material_grade": "",
