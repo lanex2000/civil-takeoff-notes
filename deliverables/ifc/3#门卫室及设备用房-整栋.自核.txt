@@ -1,0 +1,36 @@
+3#门卫室及设备用房 声明式 IFC4 编译与空间探针自核报告 (spatial_core + ifc_compiler)
+规格真源: ub3s-spec.json | IFC 输出: 3#门卫室及设备用房-整栋.ifc | 探针判定: PASS
+标高真源 (mm): {'foot_bot': -2900.0, 'raft_bot': -2900.0, 'raft_top': -2400.0, 'f1_beam_bot': -550.0, 'f1_beam_top': -50.0, 'f1_floor': 0.0, 'rf_beam_bot': 2500.0, 'pool_roof_bot': 2750.0, 'rf_slab_bot': 2880.0, 'rf_top': 3000.0, 'roof_buildup_top': 3200.0, 'parapet_top': 3600.0}
+=== 翼区局部坐标系与派生外廓 (严禁 AABB) ===
+  North_Wing    : origin=(0.0, 0.0), rot=0.0 deg, area=37.50 m2, world_ext=[X:-100..4900, Y:2462..9962]
+  South_Wing    : origin=(12011.8, -16288.94), rot=42.5416 deg, area=51.33 m2, world_ext=[X:6123..16353, Y:-16430..-6031]
+  Whole_3S      : origin=(0.0, 0.0), rot=0.0 deg, area=160.59 m2, world_ext=[X:-100..16353, Y:-16430..9962]
+=== 五项空间探针读数 (Spatial Probe) ===
+  1) 门窗角度最大偏差: 0.0 deg (<=0.1 PASS)
+  2) 门窗中心最大偏心: 0.0 mm (<=5.0 PASS)
+  3) 门窗中心相对DXF实测最大误差: 300.0 mm
+  4) 碰撞对数 (clash_pairs): 0 (==0 PASS)
+  5) 失败红线 (FAIL): 0 | 待图提示 (WARN): 0
+=== Shapely 2.5D 精确算量汇总 (与 IFC 单一真源同出) ===
+  raft_m3             : 48.5137
+  footings_m3         : 11.646
+  cushions_m3         : 13.4972
+  columns_m3          : 10.3159
+  pool_walls_m3       : 54.2956
+  beams_net_m3        : 14.427
+  slabs_net_m3        : 25.1841
+  walls_net_m3        : 20.6251
+  roof_buildups_m3    : 32.1175
+  parapets_m3         : 8.1697
+  floors_m3           : 22.3057
+  aprons_m3           : 3.0304
+  steps_m3            : 0.756
+  openings_count      : 12
+=== IFC4 实体统计 ===
+  IfcBeam=44, IfcColumn=10, IfcDoor=6, IfcFooting=10, IfcOpeningElement=12, IfcSlab=20, IfcStair=2, IfcWall=20, IfcWindow=6 | TOTAL=130
+=== 自动出图自检 PNG ===
+  ub3s_01_foundation.png
+  ub3s_02_plan_openings.png
+  ub3s_03_roof_apron.png
+  ub3s_04_axon3d.png
+FINAL_VERDICT: ALL_PASS
