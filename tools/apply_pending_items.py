@@ -12,27 +12,35 @@ import json
 REPO = 'E:/Dev/工作/斯维尔建模/civil-takeoff-notes'
 PENDING = []
 
-# ---- 2#: 桩基(承台下 400x400, 桩顶坐承台底) ----
+# ---- 2#: 桩基 ----
+# 059 修: 旧做法把桩写成 400x400x400 的“柱块”挂在承台下, 既不是真桩(1.28 m3 对 107.73 m3),
+# 又让探针判“柱悬空 800mm”FAIL. 现在桩不再进 columns, 只记中心 + 台账量直录:
+#   混凝土 107.7252 m3 / 90 kg每m3 钢筋 9.70 t (data/ub2s-rebar-all.csv)
+#   成孔 20 根 x 10.72 m (D800, 由 107.7252 m3 / 0.5027 m2 反算)
+PILE_M3 = 107.7252
+PILE_LEN_M = 214.4
 p2 = REPO + '/data/ub2s-spec.json'
 s2 = json.load(io.open(p2, encoding='utf-8'))
-lv2 = s2['levels']
-foot_bot = float(lv2.get('foot_bot', -1200.0))
-have = {c['id'] for c in s2['columns'] if str(c['id']).startswith('PILE_')}
-added = 0
-for f in s2.get('footings', []):
-    pid = 'PILE_' + f['id']
-    if pid in have:
-        continue
-    c = f.get('center_world') or [(f['poly_world'][0][0] + f['poly_world'][2][0]) / 2.0,
-                                  (f['poly_world'][0][1] + f['poly_world'][2][1]) / 2.0]
-    s2['columns'].append({
-        'id': pid, 'wing': f.get('wing', 'main'), 'center_world': [round(c[0], 1), round(c[1], 1)],
-        'dx': 400.0, 'dy': 400.0, 'rot_deg': 0.0,
-        'z0': foot_bot, 'z1': round(float(f.get('z0', foot_bot + 400.0)), 1),
-    })
-    added += 1
+before = len(s2['columns'])
+s2['columns'] = [c for c in s2['columns'] if not str(c['id']).startswith('PILE_')]
+dropped = before - len(s2['columns'])
+s2['piles'] = [{'id': 'PILE_' + f['id'], 'from_footing': f['id'],
+                'center_world': f.get('center_world')} for f in s2.get('footings', [])]
+dq = [x for x in (s2.get('direct_quantities') or []) if not str(x.get('category', '')).startswith('01基础-桩')]
+dq += [
+    {'category': '01基础-灌注桩', 'unit': 'm3', 'qty': PILE_M3,
+     'source': 'data/ub2s-rebar-all.csv 桩行', 'note': '20 根 D800 桩身混凝土(90 kg每m3 配筋)'},
+    {'category': '01基础-桩成孔', 'unit': 'm', 'qty': PILE_LEN_M,
+     'source': '107.7252 m3 / 0.5027 m2 反算', 'note': '成孔长度, AC0078 按 10m 计'},
+]
+s2['direct_quantities'] = dq
+# 2# 钢筋按平法+含量台账 64.60 t(梁32.00/柱11.73/板9.16/承台2.01/桩9.70), 不再用 120 kg每m3 系数
+_s2meta = s2.setdefault('meta', {})
+_s2meta['rebar_t'] = 64.60
+_s2meta['rebar_source'] = 'data/ub2s-rebar-all.csv 五类合计'
 json.dump(s2, io.open(p2, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
-print('2# 桩基新增', added, '根 (z %s..承台底)' % foot_bot)
+print('2# 桩: 清掉旧柱块 %d 个, 记桩 %d 根, 直录混凝土 %.4f m3 / 成孔 %.1f m' %
+      (dropped, len(s2['piles']), PILE_M3, PILE_LEN_M))
 
 # ---- 1#: 1090 压型钢板下挡墙(四面, 门洞随宿主墙切穿) ----
 p1 = REPO + '/data/ub1s-spec.json'
@@ -40,9 +48,16 @@ s1 = json.load(io.open(p1, encoding='utf-8'))
 walls1 = {w['id']: w for w in s1['walls']}
 have_w = {w['id'] for w in s1['walls']}
 new_walls, new_ops = [], []
+# 059: build_1s_spec 已把 FAC_* 直接建成 1090 高挡墙, 再补 DANGQ_* 会同位重复计
+# (实测重复后砌体 342.47 -> 424.30 m3), 故先清旧的 DANGQ_*, 且 FAC 已是 1090 高就跳过
+s1['walls'] = [w for w in s1['walls'] if not str(w['id']).startswith('DANGQ_')]
+walls1 = {w['id']: w for w in s1['walls']}
+have_w = {w['id'] for w in s1['walls']}
 for fac in ('FAC_N', 'FAC_S', 'FAC_E', 'FAC_W'):
     if fac not in walls1:
         continue
+    if abs((float(walls1[fac]['z1']) - float(walls1[fac]['z0'])) - 1090.0) < 1.0:
+        continue  # 宿主墙本身已是 1090 挡墙, 无需另建
     wid = 'DANGQ_' + fac
     if wid in have_w:
         continue
@@ -76,6 +91,8 @@ lines = [
     '| 2# | 屋面检修口井壁与环梁 | 井口位置未定 |',
     '| 2# | 护窗与楼梯栏杆 | 属建筑细部, 不影响土建造价 |',
     '| 1# | 真实厚度次结构(隅撑/拉条) | geom-spec 已含构件, 但设计厚度需钢结构详图确认 |',
+    '| 1# | 外围护 200 厚 62 段(152.22 m)砌体高度 | 一层平面图只给墙线, 立面未标注是压型钢板墙裙还是通高砖墙; 现按 0 计 |',
+    '| 2# | 桩身直径与桩长 | 现按 107.7252 m3 反算 D800×10.72m 共 20 根; 待基础平面图核对 |',
     '| 3# | 设备房进排风百叶 | 图面无明确位置尺寸 |',
     '| 3# | OI-29 300mm 挡水门槛 | 位置待图 |',
     '| 3# | OI-42 北翼柱下无独基 / OI-43 池盖标高 | 挂账待基础剖面 |',

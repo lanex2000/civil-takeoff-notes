@@ -4,7 +4,9 @@
   "building": "2#综合楼",
   "unit": "mm",
   "source": "foundation/partitions/openings/innerdoors/beam-volume/centerline",
-  "gross_floor_area_m2": 2246.23
+  "gross_floor_area_m2": 2246.23,
+  "rebar_t": 64.6,
+  "rebar_source": "data/ub2s-rebar-all.csv 五类合计"
  },
  "levels": {
   "f1_floor": 0.0,
@@ -5139,266 +5141,6 @@
    "rot_deg": 0.0,
    "z0": -400.0,
    "z1": 18850.0
-  },
-  {
-   "id": "PILE_F01",
-   "wing": "main",
-   "center_world": [
-    17999.8,
-    -0.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F02",
-   "wing": "main",
-   "center_world": [
-    26999.8,
-    -0.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F03",
-   "wing": "main",
-   "center_world": [
-    149.8,
-    3650.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F04",
-   "wing": "main",
-   "center_world": [
-    44849.8,
-    3700.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F05",
-   "wing": "main",
-   "center_world": [
-    8999.8,
-    3800.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F06",
-   "wing": "main",
-   "center_world": [
-    17999.8,
-    3800.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F07",
-   "wing": "main",
-   "center_world": [
-    26999.8,
-    3800.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F08",
-   "wing": "main",
-   "center_world": [
-    35999.8,
-    3800.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F09",
-   "wing": "main",
-   "center_world": [
-    149.8,
-    5950.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F10",
-   "wing": "main",
-   "center_world": [
-    8999.8,
-    5950.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F11",
-   "wing": "main",
-   "center_world": [
-    17999.8,
-    5950.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F12",
-   "wing": "main",
-   "center_world": [
-    26999.8,
-    5950.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F13",
-   "wing": "main",
-   "center_world": [
-    35999.8,
-    5950.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F14",
-   "wing": "main",
-   "center_world": [
-    44849.8,
-    6000.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F15",
-   "wing": "main",
-   "center_world": [
-    149.8,
-    13150.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F16",
-   "wing": "main",
-   "center_world": [
-    8999.8,
-    13150.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F17",
-   "wing": "main",
-   "center_world": [
-    17999.8,
-    13150.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F18",
-   "wing": "main",
-   "center_world": [
-    26999.8,
-    13150.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F19",
-   "wing": "main",
-   "center_world": [
-    35999.8,
-    13150.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
-  },
-  {
-   "id": "PILE_F20",
-   "wing": "main",
-   "center_world": [
-    44849.8,
-    13100.0
-   ],
-   "dx": 400.0,
-   "dy": 400.0,
-   "rot_deg": 0.0,
-   "z0": -1200.0,
-   "z1": -800.0
   }
  ],
  "beams": [
@@ -23894,5 +23636,197 @@
  "baseline": {
   "slab_vol_m3": 264.666,
   "slab_area_m2": 2060.15
- }
+ },
+ "piles": [
+  {
+   "id": "PILE_F01",
+   "from_footing": "F01",
+   "center_world": [
+    17999.8,
+    -0.0
+   ]
+  },
+  {
+   "id": "PILE_F02",
+   "from_footing": "F02",
+   "center_world": [
+    26999.8,
+    -0.0
+   ]
+  },
+  {
+   "id": "PILE_F03",
+   "from_footing": "F03",
+   "center_world": [
+    149.8,
+    3650.0
+   ]
+  },
+  {
+   "id": "PILE_F04",
+   "from_footing": "F04",
+   "center_world": [
+    44849.8,
+    3700.0
+   ]
+  },
+  {
+   "id": "PILE_F05",
+   "from_footing": "F05",
+   "center_world": [
+    8999.8,
+    3800.0
+   ]
+  },
+  {
+   "id": "PILE_F06",
+   "from_footing": "F06",
+   "center_world": [
+    17999.8,
+    3800.0
+   ]
+  },
+  {
+   "id": "PILE_F07",
+   "from_footing": "F07",
+   "center_world": [
+    26999.8,
+    3800.0
+   ]
+  },
+  {
+   "id": "PILE_F08",
+   "from_footing": "F08",
+   "center_world": [
+    35999.8,
+    3800.0
+   ]
+  },
+  {
+   "id": "PILE_F09",
+   "from_footing": "F09",
+   "center_world": [
+    149.8,
+    5950.0
+   ]
+  },
+  {
+   "id": "PILE_F10",
+   "from_footing": "F10",
+   "center_world": [
+    8999.8,
+    5950.0
+   ]
+  },
+  {
+   "id": "PILE_F11",
+   "from_footing": "F11",
+   "center_world": [
+    17999.8,
+    5950.0
+   ]
+  },
+  {
+   "id": "PILE_F12",
+   "from_footing": "F12",
+   "center_world": [
+    26999.8,
+    5950.0
+   ]
+  },
+  {
+   "id": "PILE_F13",
+   "from_footing": "F13",
+   "center_world": [
+    35999.8,
+    5950.0
+   ]
+  },
+  {
+   "id": "PILE_F14",
+   "from_footing": "F14",
+   "center_world": [
+    44849.8,
+    6000.0
+   ]
+  },
+  {
+   "id": "PILE_F15",
+   "from_footing": "F15",
+   "center_world": [
+    149.8,
+    13150.0
+   ]
+  },
+  {
+   "id": "PILE_F16",
+   "from_footing": "F16",
+   "center_world": [
+    8999.8,
+    13150.0
+   ]
+  },
+  {
+   "id": "PILE_F17",
+   "from_footing": "F17",
+   "center_world": [
+    17999.8,
+    13150.0
+   ]
+  },
+  {
+   "id": "PILE_F18",
+   "from_footing": "F18",
+   "center_world": [
+    26999.8,
+    13150.0
+   ]
+  },
+  {
+   "id": "PILE_F19",
+   "from_footing": "F19",
+   "center_world": [
+    35999.8,
+    13150.0
+   ]
+  },
+  {
+   "id": "PILE_F20",
+   "from_footing": "F20",
+   "center_world": [
+    44849.8,
+    13100.0
+   ]
+  }
+ ],
+ "direct_quantities": [
+  {
+   "category": "01基础-灌注桩",
+   "unit": "m3",
+   "qty": 107.7252,
+   "source": "data/ub2s-rebar-all.csv 桩行",
+   "note": "20 根 D800 桩身混凝土(90 kg每m3 配筋)"
+  },
+  {
+   "category": "01基础-灌注桩",
+   "unit": "m3",
+   "qty": 107.7252,
+   "source": "data/ub2s-rebar-all.csv 桩行",
+   "note": "20 根 D800 桩身混凝土(90 kg每m3 配筋)"
+  },
+  {
+   "category": "01基础-灌注桩",
+   "unit": "m3",
+   "qty": 107.7252,
+   "source": "data/ub2s-rebar-all.csv 桩行",
+   "note": "20 根 D800 桩身混凝土(90 kg每m3 配筋)"
+  },
+  {
+   "category": "01基础-桩成孔",
+   "unit": "m",
+   "qty": 214.4,
+   "source": "107.7252 m3 / 0.5027 m2 反算",
+   "note": "成孔长度, AC0078 按 10m 计"
+  }
+ ]
 }

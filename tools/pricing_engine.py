@@ -101,22 +101,34 @@ def main():
     with open(a.boq, encoding="utf-8") as f:
         boq = json.load(f)
     items = price_items(boq["items"], a.quota, a.year)
+    # spec 在钢筋口径与单价措施两处都要用, 统一在开头读一次
+    with open(a.spec, encoding="utf-8") as _f:
+        _spec = json.load(_f)
     concrete_total = 0.0
     for it in boq["items"]:
         if (it["qto_category"] in SKELETON_CATS and it["qto_category"] not in REBAR_EXCLUDE_CATS
                 and it.get("source_field", "net_qty") == "net_qty"):
             concrete_total += it["boq_qty"]
-    rebar_t = concrete_total * REBAR_KG_PER_M3 / 1000.0
+    # 有平法/台账实测钢筋量的栋(meta.rebar_t)一律用台账, 系数只作无台账时的兜底
+    _meta = _spec.get("meta") or {}
+    if _meta.get("rebar_t"):
+        rebar_t = float(_meta["rebar_t"])
+        _rebar_src = "台账实测 %s" % (_meta.get("rebar_source") or "meta.rebar_t")
+        _rebar_feat = "台账钢筋量 %.2f t (%s)" % (rebar_t, _meta.get("rebar_source") or "")
+    else:
+        rebar_t = concrete_total * REBAR_KG_PER_M3 / 1000.0
+        _rebar_src = "assumed 系数"
+        _rebar_feat = "骨架含钢量 %.0f kg/m3 assumed (围护墙未计筋)" % REBAR_KG_PER_M3
     name, unit, base, labor, mgmt, profit = sub_item(a.quota, a.year, REBAR_SUB_CODE)
     _, scale = bm.dim_of(unit)
-    rebar_item = {"boq_code": REBAR_BOQ[0], "boq_name": REBAR_BOQ[1], "feature": "骨架含钢量 %.0f kg/m3 assumed (围护墙未计筋)" % REBAR_KG_PER_M3,
+    rebar_item = {"boq_code": REBAR_BOQ[0], "boq_name": REBAR_BOQ[1], "feature": _rebar_feat,
                   "boq_unit": "t", "boq_qty": round(rebar_t, 4), "sub_code": REBAR_SUB_CODE,
                   "sub_name": name, "sub_unit": unit, "sub_qty": round(rebar_t / scale, 6),
                   "qto_category": "02结构-钢筋", "source_field": "coef",
                   "unit_price": round(((base or 0) + (mgmt or 0) + (profit or 0)) / scale, 4),
                   "labor_per_unit": round((labor or 0) / scale, 4),
                   "money": round(rebar_t / scale * ((base or 0) + (mgmt or 0) + (profit or 0)), 2),
-                  "labor_money": round(rebar_t * (labor or 0), 2), "verified": "assumed 系数"}
+                  "labor_money": round(rebar_t * (labor or 0), 2), "verified": _rebar_src}
     items.append(rebar_item)
 
     # 总价措施费: 费率来自 data/measure-rates.json(外部审核清单反解), 基数为分部分项合价
@@ -141,8 +153,6 @@ def main():
 
     # 单价措施: 脚手架/垂直运输按建筑面积计取, 超高按檐高阈值判定
     # 单价一律来自 measure-rates.json 的 unit_priced(外部反解占位), 不在脚本里硬编码
-    with open(a.spec, encoding="utf-8") as _f:
-        _spec = json.load(_f)
     _area = float((_spec.get("meta") or {})["gross_floor_area_m2"])
     _eave = eave_height_m(_spec)
     unit_items = []
@@ -184,7 +194,7 @@ def main():
         {"item": "木质门", "reason": "按复合板门扇假定, 门表规格未逐樘核"},
         {"item": "主材信息价调差", "reason": "market_prices.csv 未建, 全部按定额基价"},
         {"item": "支模超高", "reason": "模板支撑超 3.6m 部分(2# 首层 4.45m)需逐层模板面积分组, 现计 0"},
-        {"item": "抹灰与内门", "reason": "1# 内墙抹灰 2787.60 m2 与内门 4 樘缺装饰册子目(仅有土建 2025 库)"},
+        {"item": "木质内门", "reason": "1# 内门 4 樘按成品门询价; 装饰册只有门扇子目, 无成品门"},
     ]
     out = {"spec": boq.get("spec"), "year": str(a.year), "items": items,
            "gross_floor_area_m2": _area, "eave_height_m": _eave, "ultra_high_money": _uh_amt,
