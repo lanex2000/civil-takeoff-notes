@@ -44,10 +44,10 @@
   },
   {
    "path": "deliverables/ifc/8#门卫室-整栋.ifc",
-   "bytes": 93702,
+   "bytes": 91481,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "b46b95447d2decb723450e49b76339199cebefd713a1ba3cd6f9fbe4983dc4fc",
+   "sha256": "e241d10f43a767668b6c5979f3e4bb8b45f8cdae99c76d1ff049d45a85aff281",
    "desc": "8#门卫室-整栋.ifc"
   },
   {
@@ -60,10 +60,10 @@
   },
   {
    "path": "deliverables/glb/8#门卫室-整栋.glb",
-   "bytes": 50624,
+   "bytes": 48944,
    "format": "glTF-Binary",
    "read_with": "任意 glTF 查看器",
-   "sha256": "787eaf077f40fd4fd39496aa53dad2f36109d4de4def1821de4de5a426bbd50d",
+   "sha256": "0e9f16f2716b363c8d0646b51985e8905e39f3364997fe045d315f91213b04f1",
    "desc": "8#门卫室-整栋.glb"
   },
   {
@@ -108,10 +108,10 @@
   },
   {
    "path": "deliverables/ifc/9#门卫室-整栋.ifc",
-   "bytes": 91477,
+   "bytes": 91481,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "fdb81d5c38a27f2339ef48e9db7319650b6bf196777def0978da47987ae5799d",
+   "sha256": "13900f9ac357128a9829062c203f3d9c12cc23445e695ad0caae125f18e210c7",
    "desc": "9#门卫室-整栋.ifc"
   },
   {
@@ -172,10 +172,10 @@
   },
   {
    "path": "deliverables/ifc/3#门卫室及设备用房-整栋.ifc",
-   "bytes": 203114,
+   "bytes": 203108,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "44f27da225b3d33e7c1c1853a256e733a29173761b8e08f744b2a6fe0a375246",
+   "sha256": "43f87c6befbe47bff74cd97bbf1cfbf3c7229e1be5c4859699f9b3e3ee54dd10",
    "desc": "3#门卫室及设备用房-整栋.ifc"
   },
   {
@@ -239,7 +239,7 @@
    "bytes": 2312250,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "5c1e175f1d871e489429f88f1629967dadaaf17afc1960b0686e74f5c9ef9020",
+   "sha256": "7491a3e269c57e9a59a94609c06f56ae846e835670e44e9cb374360992a0059d",
    "desc": "2#综合楼-整栋.ifc"
   },
   {
@@ -300,10 +300,10 @@
   },
   {
    "path": "deliverables/ifc/1#厂房-整栋.ifc",
-   "bytes": 1494461,
+   "bytes": 1346759,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "b5172159bf2d05b629d1d362a73551eee6d93213761cdfbf592b8ea792ed3091",
+   "sha256": "4ebae6216f92a0587fa2d2619b854a1339cef6a4746b9dc3a31ac589deb623ed",
    "desc": "1#厂房-整栋.ifc"
   },
   {
@@ -332,19 +332,123 @@
   },
   {
    "path": "deliverables/cost/1#厂房-清单组价.xlsx",
-   "bytes": 7710,
+   "bytes": 9397,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "ddcba3882550ab427ea889e69694580138a4bcb46a111861731d3f95e3200242",
+   "sha256": "9f2cd5b4a63b2a6936eb2a0ec915a6c5aca2806e9e2a1136ce5c4eee00998e3f",
    "desc": "1#厂房-清单组价.xlsx"
   },
   {
    "path": "deliverables/cost/2#综合楼-清单组价.xlsx",
-   "bytes": 9038,
+   "bytes": 10679,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "58c2d22d696e11bdd5a8cb828f068f47bca31935b2d492500b5f0c76f572e249",
+   "sha256": "97f978e14ecf83d5456dfe34a766dd12a70f1ece8719c0aece9dfb2e1df71bd1",
    "desc": "2#综合楼-清单组价.xlsx"
+  },
+  {
+   "path": "deliverables/glb/1#厂房.glb",
+   "bytes": 604512,
+   "format": "glTF-Binary",
+   "read_with": "任意 glTF 查看器",
+   "sha256": "8b0cc2419e9457659e6ea0d336320a4333d21a811fbfbf70dfa48a9fb311b89d",
+   "desc": "1#厂房.glb"
+  },
+  {
+   "path": "deliverables/glb/2#综合楼.glb",
+   "bytes": 1016600,
+   "format": "glTF-Binary",
+   "read_with": "任意 glTF 查看器",
+   "sha256": "cb2280e4ab0fbb98f6c6b242e74b1d9a13cde99e3fbc3ad72dd0f3268f7a5cfc",
+   "desc": "2#综合楼.glb"
+  },
+  {
+   "path": "deliverables/glb/3#门卫室及设备用房.glb",
+   "bytes": 115004,
+   "format": "glTF-Binary",
+   "read_with": "任意 glTF 查看器",
+   "sha256": "2372d33c01b9ad3a8894d58c8f258d578d9a4fb9330f30023c922fc7aa79862b",
+   "desc": "3#门卫室及设备用房.glb"
+  },
+  {
+   "path": "deliverables/glb/8#门卫室.glb",
+   "bytes": 48948,
+   "format": "glTF-Binary",
+   "read_with": "任意 glTF 查看器",
+   "sha256": "60660be6ecac2969f59d9eee9a4f848e5140d5e5acd52ef51554f75647c6e202",
+   "desc": "8#门卫室.glb"
+  },
+  {
+   "path": "deliverables/glb/9#门卫室.glb",
+   "bytes": 48948,
+   "format": "glTF-Binary",
+   "read_with": "任意 glTF 查看器",
+   "sha256": "60660be6ecac2969f59d9eee9a4f848e5140d5e5acd52ef51554f75647c6e202",
+   "desc": "9#门卫室.glb"
+  },
+  {
+   "path": "deliverables/cost/3#门卫室及设备用房-清单组价.xlsx",
+   "bytes": 10883,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "162a266b5588510cbdfa3a8d9733e608b465913245d110f31873f5fc1ccfe817",
+   "desc": "3#门卫室及设备用房-清单组价.xlsx"
+  },
+  {
+   "path": "deliverables/cost/8#门卫室-清单组价.xlsx",
+   "bytes": 10009,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "e4735d7075f9d7f310c7580fa66b7845d8da61e5b6c83e7c0fca3367ad5ee5c2",
+   "desc": "8#门卫室-清单组价.xlsx"
+  },
+  {
+   "path": "deliverables/cost/9#门卫室-清单组价.xlsx",
+   "bytes": 10009,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "962aef28a68eb2189cfacdd8b8cbfecdb8f4cd4431c5c4d5ca6e4a7569efc9a4",
+   "desc": "9#门卫室-清单组价.xlsx"
+  },
+  {
+   "path": "deliverables/qa_png/1s-axon.png",
+   "bytes": 737885,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "918c660cdad6c90be0668b4cc3534792c7c1f098de6b4304887f1641f4574f17",
+   "desc": "1s-axon.png"
+  },
+  {
+   "path": "deliverables/qa_png/2s-axon.png",
+   "bytes": 604603,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "9a6bba68bfe4d3ea6cbc31510b61d58ca0542cf165885d4112c5c50a0929f09d",
+   "desc": "2s-axon.png"
+  },
+  {
+   "path": "deliverables/qa_png/3s-axon.png",
+   "bytes": 312835,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "5a17c574896c30a00bedefd4ddbf483be91e4f0e7444a8613dfe59c8861b2096",
+   "desc": "3s-axon.png"
+  },
+  {
+   "path": "deliverables/qa_png/8s-axon.png",
+   "bytes": 329114,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "9c374d45aeec5d6ee3c3c6f12e6e862ad3ddec1b7f874491a96c0e1b696f8dd6",
+   "desc": "8s-axon.png"
+  },
+  {
+   "path": "deliverables/qa_png/9s-axon.png",
+   "bytes": 329114,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "9c374d45aeec5d6ee3c3c6f12e6e862ad3ddec1b7f874491a96c0e1b696f8dd6",
+   "desc": "9s-axon.png"
   }
  ],
  "decoded_tables": {
