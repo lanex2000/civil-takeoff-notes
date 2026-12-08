@@ -26,7 +26,10 @@ GLASS_TRANSPARENCY = 70
 GLASS_RGB = (166, 204, 235)  # 浅蓝玻璃
 
 
-def is_hidden(label):
+def is_hidden(obj_name, label):
+    """分类组节点(内部名 _ 前缀)一律保持可见: 组自身隐藏会把同组里应显示的件一起带隐(1# 重型地坪就是这种)"""
+    if is_group_node(obj_name):
+        return False
     return any(w in str(label or "") for w in HIDE_WORDS)
 
 
@@ -76,7 +79,7 @@ def publish_one(path, dry_run=False):
     stray = []
     for name, vp in vps:
         label = labels.get(name, "")
-        hide = is_hidden(label)
+        hide = is_hidden(name, label)
         ok = set_prop_int(vp, "Visibility", "false" if hide else "true")
         if not ok:
             stray.append(name + "(无 Visibility 属性)")

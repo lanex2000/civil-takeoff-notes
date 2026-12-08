@@ -16,7 +16,7 @@ if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 
 import gui_doc as gd
-from model_publish import HIDE_WORDS, GLASS_WORDS, is_hidden, is_glass
+from model_publish import HIDE_WORDS, GLASS_WORDS, is_hidden, is_glass, is_group_node
 
 
 def read_int_prop(vp, name, default=0):
@@ -51,7 +51,10 @@ def check_one(path):
     for name, vp in vps:
         label = labels.get(name, "")
         shown = read_bool_prop(vp, "Visibility", True)
-        if is_hidden(label):
+        if is_group_node(name):
+            if not shown:
+                errs.append("分组节点被隐: %s(%s)" % (label, name))
+        elif is_hidden(name, label):
             if shown:
                 errs.append("该隐未隐: %s(%s)" % (label, name))
             else:
