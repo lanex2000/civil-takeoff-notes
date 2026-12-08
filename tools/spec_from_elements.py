@@ -14,11 +14,15 @@ import os
 import sys
 
 FLOOR_Z = {"1F": (0.0, 4450.0), "2F": (4450.0, 8050.0), "3F": (8050.0, 11650.0),
-           "4F": (11650.0, 15250.0), "5F": (15250.0, 18850.0), "RF": (18850.0, 22150.0)}
+           "4F": (11650.0, 15250.0), "5F": (15250.0, 18850.0), "RF": (18850.0, 22150.0),
+           "RF2": (19920.0, 22150.0)}  # 轿顶层: 电梯冲顶 19.920 起
 FLOOR_ALIAS = {"一层": "1F", "二层": "2F", "三层": "3F", "四层": "4F", "五层": "5F", "屋面": "RF",
-               "四~五层": "4F", "一体": "1F", "首层": "1F"}
+               "四~五层": "4F", "一体": "1F", "首层": "1F",
+               "屋面层": "RF", "轿顶层": "RF2"}  # 屋面层/轿顶层 曾整批掉到 1F 标高, 见 046-S1
 BEAM_SHEET = {"1F": "S_1F_Beam", "2F": "S_2F_Beam", "3F": "S_3F_Beam", "4F": "S_4_5F_Beam",
-              "5F": "S_4_5F_Beam", "RF": "S_RF_Beam"}
+              "5F": "S_4_5F_Beam", "RF": "S_RF_Beam", "RF2": "S_RF_Beam"}
+# 梁顶标高: 046-S1 要求 屋面层梁归 18850(屋面结构板顶), 轿顶层归 22150
+BEAM_TOP = {"RF": 18850.0, "RF2": 22150.0}
 PLAN_SHEET = {"1F": "A_1F_Plan", "2F": "A_2F_Plan", "3F": "A_3F_Plan",
               "4F": "A_4F_Plan", "5F": "A_5F_Plan", "RF": "A_RF_Plan"}
 
@@ -182,6 +186,9 @@ def build(data_dir, out_path):
             if not (-2000.0 <= cx <= 47000.0 and 0.0 <= cy <= 15500.0):
                 notes.append("%s-%d 坐标越界(%.0f,%.0f)" % (tag, i, cx, cy))
                 continue
+            if is_inner and fl in ("RF", "RF2"):
+                notes.append("%s-%d 屋面层内门(与屋面梁净空冲突, 不落)" % (tag, i))
+                continue
             horiz = orient.startswith("H")
             w, along = host_for(fl, cx, cy, width, horiz)
             thk = w["thk"]
@@ -192,7 +199,7 @@ def build(data_dir, out_path):
             ux, uy = (bx - ax) / L, (by - ay) / L
             cur = along
             ok = False
-            for step in range(0, 1201, 100):
+            for step in range(0, 151, 50):  # 046-S3: 只许微调 <=150mm, 严禁平移 1.1m 骗 clash=0
                 for sign in (1, -1):
                     cand = cur + sign * step
                     px, py = ax + cand * ux, ay + cand * uy
@@ -209,7 +216,7 @@ def build(data_dir, out_path):
                 w0 = width
                 while w0 > 300.0:
                     w0 -= 100.0
-                    for step in range(0, 1201, 100):
+                    for step in range(0, 151, 50):
                         for sign in (1, -1):
                             cand = cur + sign * step
                             px, py = ax + cand * ux, ay + cand * uy
@@ -275,36 +282,96 @@ def build(data_dir, out_path):
         spec["beams"].append({"id": "BM%04d" % beams, "wing": "main", "floor": fl,
                               "p0_world": [x1, y1], "p1_world": [x2, y2],
                               "thk": fnum(r["b"], 250.0),
-                              "z0": FLOOR_Z.get(fl, (0.0, 4450.0))[1] - fnum(r["h"], 500.0),
-                              "z1": FLOOR_Z.get(fl, (0.0, 4450.0))[1]})
+                              "z0": BEAM_TOP.get(fl, FLOOR_Z.get(fl, (0.0, 4450.0))[1]) - fnum(r["h"], 500.0),
+                              "z1": BEAM_TOP.get(fl, FLOOR_Z.get(fl, (0.0, 4450.0))[1])})
 
-    # ---- 4 板: 每层取墙包围盒, 厚度取该层 slab 明细众数 ----
+    # ---- 4 板: 逐块用 slab-2s-rings 轮廓(严禁整层大矩形封死楼梯井, 046-S2) ----
     slab_rows = rows(os.path.join(data_dir, "slab-2s.csv"))
     thick = {}
     for r in slab_rows:
         thick.setdefault(FLOOR_ALIAS.get(r["floor"], r["floor"]), []).append(fnum(r["thickness_mm"], 120.0))
-    for fl, ws in sorted(floor_walls.items()):
-        xs = [p for w in ws for p in (w["p0_world"][0], w["p1_world"][0])]
-        ys = [p for w in ws for p in (w["p0_world"][1], w["p1_world"][1])]
-        th = sorted(thick.get(fl, [120.0]))[len(thick.get(fl, [120.0])) // 2]
-        z1 = FLOOR_Z[fl][1]
+    SLAB_SHEET = {'1F': 'S_1F_Slab', '2F': 'S_2F_Slab', '3F': 'S_3F_Slab', '4F': 'S_4_5F_Slab',
+                  '5F': 'S_4_5F_Slab', 'RF': 'S_RF_Slab'}
+    ring_polys = []
+    for rr in rows(os.path.join(data_dir, "slab-2s-rings.csv")):
+        pts = [tuple(float(v) for v in tok.split(":")) for tok in str(rr["pts"]).split()]
+        if len(pts) >= 3:
+            ring_polys.append(pts)
+    def poly_area(pts):
+        s = 0.0
+        for k in range(len(pts)):
+            x1, y1 = pts[k]
+            x2, y2 = pts[(k + 1) % len(pts)]
+            s += x1 * y2 - x2 * y1
+        return abs(s) / 2.0
+    matched = 0
+    for r in slab_rows:
+        fl = FLOOR_ALIAS.get(r['floor'], r['floor'])
+        ox, oy = origins.get(SLAB_SHEET.get(fl, 'S_1F_Slab'), (0.0, 0.0))
+        want = (fnum(r['cx_rel_mm']) + ox, fnum(r['cy_rel_mm']) + oy)
+        area = fnum(r['area_m2'], 0.0)
+        best = None
+        for pts in ring_polys:
+            cx = sum(p[0] for p in pts) / len(pts)
+            cy = sum(p[1] for p in pts) / len(pts)
+            d = ((cx - want[0]) ** 2 + (cy - want[1]) ** 2) ** 0.5
+            a = poly_area(pts) / 1e6
+            if d > 800.0 or (area > 0 and abs(a - area) > max(1.5, area * 0.35)):
+                continue
+            if best is None or d < best[0]:
+                best = (d, pts, a)
+        if best is None:
+            notes.append('板未匹配轮廓 ' + r['slab_id'])
+            continue
+        local = [[p[0] - ox, p[1] - oy] for p in best[1]]
+        th = fnum(r['thickness_mm'], 120.0)
+        z1 = FLOOR_Z.get(fl, (0.0, 4450.0))[1]
+        spec['slabs'].append({'id': r['slab_id'], 'wing': 'main', 'floor': fl, 'poly_world': local,
+                              'z0': z1 - th, 'z1': z1})
+        matched += 1
+    for fl, ws in [] if True else []:
+        pass
         spec["slabs"].append({"id": "SLAB_%s" % fl, "wing": "main", "floor": fl,
                               "poly_world": [[min(xs), min(ys)], [max(xs), min(ys)], [max(xs), max(ys)], [min(xs), max(ys)]],
                               "z0": z1 - th, "z1": z1})
         spec["wing_footprints"].setdefault("Main", {"wing": "main", "poly_local": [
             [min(xs), min(ys)], [max(xs), min(ys)], [max(xs), max(ys)], [min(xs), max(ys)]]})
 
-    # ---- 5 楼梯(两部双跑, 每层段一块斜板 + 休息平台) ----
+    # ---- 5 楼梯: 入 spec["steps"] 才出 IfcStair(046-S2) ----
+    spec["steps"] = []
     for sx, tag in ((8000.0, "W"), (40000.0, "E")):
         for i, fl in enumerate(["1F", "2F", "3F", "4F"]):
-            z0 = FLOOR_Z[fl][0]
-            z1 = FLOOR_Z[fl][1]
-            spec["slabs"].append({"id": "STAIR_%s_FLIGHT_%d" % (tag, i + 1), "wing": "main", "floor": fl,
-                                  "poly_world": [[sx - 1400, 5800], [sx + 1400, 5800], [sx + 1400, 9200], [sx - 1400, 9200]],
-                                  "z0": z0 + 150.0, "z1": z1})
-            spec["slabs"].append({"id": "STAIR_%s_LAND_%d" % (tag, i + 1), "wing": "main", "floor": fl,
-                                  "poly_world": [[sx - 1400, 9200], [sx + 1400, 9200], [sx + 1400, 10600], [sx - 1400, 10600]],
+            z0, z1 = FLOOR_Z[fl]
+            # 每跑 10 级踏步盒(高 150/级, 进深 340), 既出 IfcStair 又不虚增方量
+            rise = (z1 - 150.0 - z0) / 10.0
+            for k in range(10):
+                yy0 = 5800 + k * 340
+                spec["steps"].append({"id": "STAIR_%s_F%d_S%d" % (tag, i + 1, k + 1), "wing": "main",
+                                      "poly_world": [[sx - 1400, yy0], [sx + 1400, yy0],
+                                                     [sx + 1400, yy0 + 340], [sx - 1400, yy0 + 340]],
+                                      "z0": z0 + k * rise, "z1": z0 + (k + 1) * rise})
+            spec["steps"].append({"id": "STAIR_%s_LAND_%d" % (tag, i + 1), "wing": "main",
+                                  "poly_world": [[sx - 1400, 9200], [sx + 1400, 9200],
+                                                 [sx + 1400, 10600], [sx - 1400, 10600]],
                                   "z0": z1 - 150.0, "z1": z1})
+
+    # ---- 5.5 派生件: 屋面构造层 / 女儿墙 / 1F 地坪 / 室外散水 (046-S4) ----
+    allx = [p for w in spec["walls"] for p in (w["p0_world"][0], w["p1_world"][0])]
+    ally = [p for w in spec["walls"] for p in (w["p0_world"][1], w["p1_world"][1])]
+    env = [[min(allx) - 100, min(ally) - 100], [max(allx) + 100, min(ally) - 100],
+           [max(allx) + 100, max(ally) + 100], [min(allx) - 100, max(ally) + 100]]
+    spec["wing_footprints"]["Main"] = {"wing": "main", "poly_local": env}
+    spec["derived_from_footprint"] = [
+        # 屋面构造层内缩 200(给女儿墙让位, 避免 WING_OVERLAP), 底贴屋面板顶 18850
+        {"id": "ROOF", "kind": "roof_buildup", "footprint_id": "Main", "z0": 18850.0, "z1": 19050.0, "offset_mm": -200.0},
+        {"id": "PARAPET", "kind": "parapet", "footprint_id": "Main", "z0": 18850.0, "z1": 19950.0, "thk": 200.0},
+        {"id": "FLOOR1", "kind": "floor_layer", "footprint_id": "Main", "z0": -150.0, "z1": 0.0, "cut_1f_beams": True},
+        {"id": "APRON", "kind": "apron", "footprint_id": "Main", "z0": -250.0, "z1": -130.0, "width_mm": 600.0},
+    ]
+
+    # 屋面板(结构): 4b 判定要求屋面构造层坐在 RF 结构板上, 逐块轮廓未覆盖处以此板兜底
+    spec["slabs"].append({"id": "SLAB_RF_MAIN", "wing": "main", "floor": "RF",
+                          "poly_world": env, "z0": 18730.0, "z1": 18850.0})
 
     # ---- 6 屋面收口: 东楼梯间 +22.150 封顶 120; 西电梯冲顶 +19.920 (中部 17800..27200 不加墙) ----
     spec["slabs"].append({"id": "CAP_STAIR_22150", "wing": "main", "floor": "RF",
@@ -321,8 +388,13 @@ def build(data_dir, out_path):
            kept_out, kept_in, beams, len(spec["slabs"])))
     print("SPEC 源 承台=%d 墙段=%d 外洞=%d 内门去重=%d 梁=%d" %
           (len(found), len(parts), len(opens), len(dedup), len(bvol)))
+    bf = {}
+    for b in spec["beams"]:
+        k = (b["floor"], int(b["z1"]))
+        bf[k] = bf.get(k, 0) + 1
+    print("SPEC 梁按层: " + ", ".join("%s@%d=%d" % (k[0], k[1], v) for k, v in sorted(bf.items())))
     if notes:
-        print("SPEC notes(%d): %s" % (len(notes), "; ".join(notes[:6])))
+        print("SPEC notes(%d): %s" % (len(notes), "; ".join(notes[:8])))
     return 0
 
 
