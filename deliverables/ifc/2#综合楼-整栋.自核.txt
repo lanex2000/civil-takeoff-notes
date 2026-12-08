@@ -64,9 +64,4 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   PARAPET      QtoGross=   24.2729 | takeoff.parapets_m3=   24.2729 | 差   -0.00% | 女儿墙单件, 应相等
   POOL_WALL    QtoGross=    0.0000 | takeoff.pool_walls_m3=N/A
   STEP         QtoGross=   32.5976 | takeoff.steps_m3=   32.5976 | 差   +0.00% | 踏步单件, 应相等
-=== 自动出图自检 PNG ===
-  ub2s_01_foundation.png
-  ub2s_02_plan_openings.png
-  ub2s_03_roof_apron.png
-  ub2s_04_axon3d.png
 FINAL_VERDICT: ALL_PASS
