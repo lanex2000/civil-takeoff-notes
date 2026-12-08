@@ -15,17 +15,18 @@
   cushions_m3         : 4.886
   columns_m3          : 88.7425
   pool_walls_m3       : 0.0
-  beams_net_m3        : 77.9902
-  slabs_net_m3        : 61.9067
-  walls_net_m3        : 695.8999
+  beams_net_m3        : 281.6531
+  slabs_net_m3        : 245.8264
+  walls_net_m3        : 646.3113
+  curtain_glass_m3    : 47.1488
   roof_buildups_m3    : 89.2918
   parapets_m3         : 24.2729
-  floors_m3           : 61.2169
+  floors_m3           : 60.9446
   aprons_m3           : 8.1741
   steps_m3            : 32.5976
   openings_count      : 200
 === IFC4 实体统计 ===
-  IfcBeam=454, IfcColumn=20, IfcDoor=149, IfcFooting=40, IfcOpeningElement=200, IfcSlab=203, IfcStair=88, IfcWall=165, IfcWindow=51 | TOTAL=1370
+  IfcBeam=832, IfcColumn=20, IfcDoor=149, IfcFooting=40, IfcOpeningElement=200, IfcSlab=274, IfcStair=88, IfcWall=165, IfcWindow=51 | TOTAL=1819
 === 自动出图自检 PNG ===
   ub2s_01_foundation.png
   ub2s_02_plan_openings.png

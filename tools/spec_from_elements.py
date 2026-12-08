@@ -32,11 +32,15 @@ FLOORS_BLOCK = {
 SLAB_BLOCK = {
     "1": ("1F", "S_1F_Slab", 0.0), "3": ("2F", "S_2F_Slab", 0.0), "5": ("3F", "S_3F_Slab", 3700.0),
     "7": ("4F", "S_4_5F_Slab", 3700.0), "9": ("RF", "S_RF_Slab", 3700.0),
+    "11": ("RF2", "S_RF_Slab", 0.0),  # 轿顶层: 与屋面同图幅的第二份副本, 原点按块自身 xmin 派生
 }
 BEAM_SHEET = {"1F": "S_1F_Beam", "2F": "S_2F_Beam", "3F": "S_3F_Beam", "4F": "S_4_5F_Beam",
               "5F": "S_4_5F_Beam", "RF": "S_RF_Beam", "RF2": "S_RF_Beam"}
 # 梁顶标高: 046-S1 要求 屋面层梁归 18850(屋面结构板顶), 轿顶层归 22150
-BEAM_TOP = {"1F": -400.0, "2F": 4450.0, "3F": 8050.0, "4F": 11650.0, "RF": 18850.0, "RF2": 22150.0}
+BEAM_TOP = {"1F": -400.0, "2F": 4450.0, "3F": 8050.0, "4F": 11650.0, "5F": 15250.0,
+            "RF": 18850.0, "RF2": 22150.0}
+# 图幅倍数: 「四~五层」一幅 x mult=2 必须出 4F 与 5F 两份, 否则 5F 整层静默蒸发
+MULT_FLOORS = {"4F": ["4F", "5F"]}
 PLAN_SHEET = {"1F": "A_1F_Plan", "2F": "A_2F_Plan", "3F": "A_3F_Plan",
               "4F": "A_4F_Plan", "5F": "A_5F_Plan", "RF": "A_RF_Plan"}
 
@@ -279,13 +283,11 @@ def build(data_dir, out_path):
             if w["kind"] == "glass":
                 kept += 1
                 continue  # 幕墙上不生成混凝土过梁(052-3)
-            # 过梁: 洞口顶 +200, 两侧各伸入 300
-            spec["slabs"].append({"id": "LINTEL_%s%03d" % (tag, i), "wing": "main", "floor": fl,
-                                  "poly_world": [[px - width / 2 - 300, py - thk / 2], [px + width / 2 + 300, py - thk / 2],
-                                                 [px + width / 2 + 300, py + thk / 2], [px - width / 2 - 300, py + thk / 2]]
-                                  if horiz else
-                                  [[px - thk / 2, py - width / 2 - 300], [px + thk / 2, py - width / 2 - 300],
-                                   [px + thk / 2, py + width / 2 + 300], [px - thk / 2, py + width / 2 + 300]],
+            # 过梁: 洞口顶 +200, 两侧各伸入 300; 归 beams 严禁混入 slabs(类型纯度闸)
+            half_l = width / 2.0 + 300.0
+            lp0, lp1 = ([px - half_l, py], [px + half_l, py]) if horiz else ([px, py - half_l], [px, py + half_l])
+            spec["beams"].append({"id": "LINTEL_%s%03d" % (tag, i), "wing": "main", "floor": fl,
+                                  "p0_world": lp0, "p1_world": lp1, "thk": thk,
                                   "z0": pz + height, "z1": pz + height + 200.0})
             kept += 1
         return kept
@@ -324,61 +326,48 @@ def build(data_dir, out_path):
             continue
         x1, y1 = fnum(c["x1"]) - ox, fnum(c["y1"]) - oy + y_shift
         x2, y2 = fnum(c["x2"]) - ox, fnum(c["y2"]) - oy + y_shift
-        beams += 1
-        spec["beams"].append({"id": "BM%04d" % beams, "wing": "main", "floor": fl,
-                              "p0_world": [x1, y1], "p1_world": [x2, y2],
-                              "thk": fnum(r["b"], 250.0),
-                              "z0": BEAM_TOP.get(fl, 4450.0) - fnum(r["h"], 500.0),
-                              "z1": BEAM_TOP.get(fl, 4450.0)})
+        extra = MULT_FLOORS.get(fl, []) if int(fnum(r.get("mult", 1), 1)) > 1 else []
+        for bfl in [fl] + extra:
+            beams += 1
+            spec["beams"].append({"id": "BM%04d" % beams, "wing": "main", "floor": bfl,
+                                  "p0_world": [x1, y1], "p1_world": [x2, y2],
+                                  "thk": fnum(r["b"], 250.0),
+                                  "z0": BEAM_TOP.get(bfl, 4450.0) - fnum(r["h"], 500.0),
+                                  "z1": BEAM_TOP.get(bfl, 4450.0)})
 
     # ---- 4 板: 逐块用 slab-2s-rings 轮廓(严禁整层大矩形封死楼梯井, 046-S2) ----
-    slab_rows = rows(os.path.join(data_dir, "slab-2s.csv"))
-    thick = {}
-    for r in slab_rows:
-        thick.setdefault(FLOOR_ALIAS.get(r["floor"], r["floor"]), []).append(fnum(r["thickness_mm"], 120.0))
-    SLAB_SHEET = {'1F': 'S_1F_Slab', '2F': 'S_2F_Slab', '3F': 'S_3F_Slab', '4F': 'S_4_5F_Slab',
-                  '5F': 'S_4_5F_Slab', 'RF': 'S_RF_Slab'}
-    ring_polys = []
-    for rr in rows(os.path.join(data_dir, "slab-2s-rings.csv")):
-        pts = [tuple(float(v) for v in tok.split(":")) for tok in str(rr["pts"]).split()]
-        if len(pts) >= 3:
-            ring_polys.append(pts)
-    def poly_area(pts):
-        s = 0.0
-        for k in range(len(pts)):
-            x1, y1 = pts[k]
-            x2, y2 = pts[(k + 1) % len(pts)]
-            s += x1 * y2 - x2 * y1
-        return abs(s) / 2.0
+    # 板: 直吃 extract_2s_slabs.py 的几何导出(同源单一真源; 旧环匹配用块内相对坐标反解, 必然失配)
+    with open(os.path.join(data_dir, "slab-2s-geoms.json"), encoding="utf-8") as f:
+        slab_geoms = json.load(f)
     matched = 0
-    for r in slab_rows:
-        ent = SLAB_BLOCK.get(str(r.get('block', '')))
+    for bid, g in sorted(slab_geoms.items(), key=lambda kv: int(kv[0])):
+        ent = SLAB_BLOCK.get(str(bid))
         if ent is None:
-            notes.append('板块未登记 block=%s' % r.get('block'))
+            notes.append("板块未登记 block=%s" % bid)
             continue
         fl, sheet, y_shift = ent
-        ox, oy = origins.get(sheet, (0.0, 0.0))
-        want = (fnum(r['cx_rel_mm']) + ox, fnum(r['cy_rel_mm']) + oy - y_shift)
-        area = fnum(r['area_m2'], 0.0)
-        best = None
-        for pts in ring_polys:
-            cx = sum(p[0] for p in pts) / len(pts)
-            cy = sum(p[1] for p in pts) / len(pts)
-            d = ((cx - want[0]) ** 2 + (cy - want[1]) ** 2) ** 0.5
-            a = poly_area(pts) / 1e6
-            if d > 800.0 or (area > 0 and abs(a - area) > max(1.5, area * 0.35)):
-                continue
-            if best is None or d < best[0]:
-                best = (d, pts, a)
-        if best is None:
-            notes.append('板未匹配轮廓 ' + r['slab_id'])
-            continue
-        local = [[p[0] - ox, p[1] - oy + y_shift] for p in best[1]]
-        th = fnum(r['thickness_mm'], 120.0)
-        z1 = FLOOR_Z.get(fl, (0.0, 4450.0))[1]
-        spec['slabs'].append({'id': r['slab_id'], 'wing': 'main', 'floor': fl, 'poly_world': local,
-                              'z0': z1 - th, 'z1': z1})
-        matched += 1
+        # 几何导出的坐标是图幅内绝对坐标: 一律按块自身 xmin/ymin 派生原点(25mm 为图幅插入余量),
+        # 不得反解 slab-2s.csv 的块内相对坐标(同一图幅多份副本时 grid 表只登记第一份, 必错)
+        ox, oy = float(g["xmin"]) - 25.0, float(g["ymin"]) - 25.0
+        floors = MULT_FLOORS.get(fl, [fl]) if int(g.get("mult", 1)) > 1 else [fl]
+        for floor in floors:
+            z1 = FLOOR_Z.get(floor, (0.0, 4450.0))[1]
+            for pc in g["pieces"]:
+                pts = [[round(p[0] - ox, 1), round(p[1] - oy + y_shift, 1)] for p in pc["ext"]]
+                holes = [[[round(p[0] - ox, 1), round(p[1] - oy + y_shift, 1)] for p in ring]
+                         for ring in pc.get("holes", [])]
+                th = fnum(pc["thickness_mm"], 120.0)
+                sid = pc["slab_id"] if floor == floors[0] else "%s-%s" % (pc["slab_id"], floor)
+                spec["slabs"].append({"id": sid, "wing": "main", "floor": floor, "poly_world": pts,
+                                      "holes_world": holes, "z0": z1 - th, "z1": z1})
+                matched += 1
+    notes.append("板件入账 %d(四~五层出两份)" % matched)
+
+    # 基准: 板量与 slab-2s-summary.csv 全楼合计对账(守恒闸读数来源)
+    slab_sum = [r for r in rows(os.path.join(data_dir, "slab-2s-summary.csv")) if r["block"] == "ALL"]
+    assert slab_sum, "slab-2s-summary.csv 缺 ALL 合计行"
+    spec["baseline"] = {"slab_vol_m3": fnum(slab_sum[0]["total_vol_m3"]),
+                        "slab_area_m2": fnum(slab_sum[0]["slab_net_area_m2"])}
     for fl, ws in [] if True else []:
         pass
         spec["slabs"].append({"id": "SLAB_%s" % fl, "wing": "main", "floor": fl,
@@ -535,8 +524,9 @@ def build(data_dir, out_path):
                                   "p0_world": list(p0), "p1_world": list(p1), "thk": 200.0,
                                   "z0": 18850.0, "z1": ztop, "floor": "RF"})
 
-    # 屋面板(结构): 4b 判定要求屋面构造层坐在 RF 结构板上, 逐块轮廓未覆盖处以此板兜底
-    spec["slabs"].append({"id": "SLAB_RF_MAIN", "wing": "main", "floor": "RF",
+    # 屋面板: 实方由 block 9 逐块轮廓承载(36 片); 此大板只作屋面构造/女儿墙的支承面, 标 not_counted
+    # 供探针 4b 判连续性, 严禁计入方量(否则与逐块板重复, 白送 67.9 m3)
+    spec["slabs"].append({"id": "SLAB_RF_SUPPORT", "wing": "main", "floor": "RF", "not_counted": True,
                           "poly_world": env, "z0": 18730.0, "z1": 18850.0})
 
     # ---- 6 屋面收口: 东楼梯间 +22.150 封顶 120; 西电梯冲顶 +19.920 (中部 17800..27200 不加墙) ----
