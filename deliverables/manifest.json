@@ -44,18 +44,18 @@
   },
   {
    "path": "deliverables/ifc/8#门卫室-整栋.ifc",
-   "bytes": 72338,
+   "bytes": 93388,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "a786f68074f68ee95acd0d71e9f808b94e021dbcfb3b8ade22c854c66475509e",
+   "sha256": "6bc7fdb09745e19f0c5bbcd469bc3f8f1a5a644108c11d97acc0a546501d6d3a",
    "desc": "8#门卫室-整栋.ifc"
   },
   {
    "path": "deliverables/ifc/8#门卫室-整栋.自核.txt",
-   "bytes": 1804,
+   "bytes": 4285,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "2f833d71dcff794dd9e9f62fd5472eca9c1006355170665d9bbf8fb2f969df8d",
+   "sha256": "938f1486265302ab5e18d1183d8340c8d2006a3d38704eaecd831c0946dd77f4",
    "desc": "8#门卫室-整栋.自核.txt"
   },
   {
@@ -100,10 +100,10 @@
   },
   {
    "path": "deliverables/qa_png/ub8s_05_axon_full.png",
-   "bytes": 330202,
+   "bytes": 330331,
    "format": "PNG",
    "read_with": "任意看图工具",
-   "sha256": "cfd88c4793712c557fb650e82cd3be63fe2941175bcb1f96a3124a64196597b0",
+   "sha256": "dca9dd2b8f149d05f2e2b0ad4937c387ab8d5766c1fb8703c8c9cb014a25ecea",
    "desc": "ub8s_05_axon_full.png"
   }
  ],
