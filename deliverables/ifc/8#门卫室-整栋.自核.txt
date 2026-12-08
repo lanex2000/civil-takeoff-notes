@@ -1,8 +1,8 @@
 8#门卫室 声明式 IFC4 编译与空间探针自核报告 (spatial_core + ifc_compiler)
 规格真源: ub8s-spec.json | IFC 输出: 8#门卫室-整栋.ifc | 探针判定: WARN | baseline_status: exempt
 baseline_status 语义: ok=已接台账(体积+面积两键<=2%) | exempt=spec 显式豁免未接基准 | absent=无基准无豁免(必 FAIL)
-标高真源 (mm): {'f1_floor': 0.0, 'wall_top': 3800.0, 'roof_bot': 3670.0, 'roof_top': 4010.0, 'parapet_top': 4300.0}
-楼层树: 无 FOUND 层(本 spec 未声明 raft_bot/foot_bot)
+标高真源 (mm): {'foot_bot': -1200.0, 'f1_floor': 0.0, 'wall_top': 3800.0, 'roof_bot': 3670.0, 'roof_top': 4010.0, 'parapet_top': 4300.0}
+FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1_beam_bot, 不是基础底)
 === 翼区局部坐标系与派生外廓 (严禁 AABB) ===
   Main          : origin=(0.0, 0.0), rot=0.0 deg, area=46.00 m2, world_ext=[X:-100..9100, Y:-100..4900]
 === 五项空间探针读数 (Spatial Probe) ===
@@ -32,7 +32,8 @@ baseline_status 语义: ok=已接台账(体积+面积两键<=2%) | exempt=spec �
   IfcBeam=9, IfcColumn=6, IfcCovering=10, IfcCurtainWall=2, IfcDoor=2, IfcFooting=12, IfcMember=21, IfcOpeningElement=2, IfcSlab=6, IfcWall=9 | TOTAL=79
   构件实体(不含洞口)=77 | 产品总数(含洞口)=79 | IfcOpeningElement=2
 === 楼层树与归层件数(spec levels 派生) ===
-  1F     elev=      0.0 mm  归层件数=69
+  FOUND  elev=  -1200.0 mm  归层件数=43
+  1F     elev=      0.0 mm  归层件数=26
   RF     elev=   4010.0 mm  归层件数=8
 === 门窗族样板(step3 只做样板; 面数口径=IfcExtrudedAreaSolid 件数×6 棱柱面, 三角面数=件数×12) ===
   样板件: 无

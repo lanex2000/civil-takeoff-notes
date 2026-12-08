@@ -44,18 +44,18 @@
   },
   {
    "path": "deliverables/ifc/8#门卫室-整栋.ifc",
-   "bytes": 93388,
+   "bytes": 93702,
    "format": "IFC4",
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "6bc7fdb09745e19f0c5bbcd469bc3f8f1a5a644108c11d97acc0a546501d6d3a",
+   "sha256": "b46b95447d2decb723450e49b76339199cebefd713a1ba3cd6f9fbe4983dc4fc",
    "desc": "8#门卫室-整栋.ifc"
   },
   {
    "path": "deliverables/ifc/8#门卫室-整栋.自核.txt",
-   "bytes": 4285,
+   "bytes": 4396,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "938f1486265302ab5e18d1183d8340c8d2006a3d38704eaecd831c0946dd77f4",
+   "sha256": "36470cd79c6c156d2e082b40b8f89d52ec317819d71862549fc3b420e86a407e",
    "desc": "8#门卫室-整栋.自核.txt"
   },
   {
@@ -100,11 +100,75 @@
   },
   {
    "path": "deliverables/qa_png/ub8s_05_axon_full.png",
-   "bytes": 330331,
+   "bytes": 330471,
    "format": "PNG",
    "read_with": "任意看图工具",
-   "sha256": "dca9dd2b8f149d05f2e2b0ad4937c387ab8d5766c1fb8703c8c9cb014a25ecea",
+   "sha256": "88027cd0b7e5772960ee62c2c05e1b55f8418e0a31f4957196dab2a8d96a4800",
    "desc": "ub8s_05_axon_full.png"
+  },
+  {
+   "path": "deliverables/ifc/9#门卫室-整栋.ifc",
+   "bytes": 92652,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "c410d68361b6d0d57e576f62dec6ceb71f685c97407355ef6397c7473b092c2b",
+   "desc": "9#门卫室-整栋.ifc"
+  },
+  {
+   "path": "deliverables/ifc/9#门卫室-整栋.自核.txt",
+   "bytes": 4397,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "8fe26a51e2da74cb4883320945e9dbc8fcfd425435d31cbbea4906e13ab72c34",
+   "desc": "9#门卫室-整栋.自核.txt"
+  },
+  {
+   "path": "deliverables/glb/9#门卫室-整栋.glb",
+   "bytes": 49696,
+   "format": "glTF-Binary",
+   "read_with": "任意 glTF 查看器",
+   "sha256": "d65e74ca28cdf62d59afefc23ec6abb3c4094350d1df46dfbbbd3736dc814814",
+   "desc": "9#门卫室-整栋.glb"
+  },
+  {
+   "path": "deliverables/qa_png/ub9s_01_foundation.png",
+   "bytes": 64238,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "a9b324c1512d023e67432749c683867aa00d51c06f75378f3e283dd706e351f8",
+   "desc": "ub9s_01_foundation.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub9s_02_plan_openings.png",
+   "bytes": 50601,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "8b00535fe6d450666c7f1066cd1cef4204da5c37c5bd5cdfc7a4572fb0015d0f",
+   "desc": "ub9s_02_plan_openings.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub9s_03_roof_apron.png",
+   "bytes": 71603,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "1e21eba9315cb455056871c1cd8ccd913818671bdf6d7fed77a9be0fdc21d03b",
+   "desc": "ub9s_03_roof_apron.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub9s_04_axon3d.png",
+   "bytes": 247591,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "b940d7a26ba8283b3d7441279d008ca50151eeb747fbd8f2282fe2120f813b02",
+   "desc": "ub9s_04_axon3d.png"
+  },
+  {
+   "path": "deliverables/qa_png/ub9s_05_axon_full.png",
+   "bytes": 329698,
+   "format": "PNG",
+   "read_with": "任意看图工具",
+   "sha256": "e46560ff8c383b5004b6870bfdf910b134ed71e548a3d85ac05c3e6ab9682313",
+   "desc": "ub9s_05_axon_full.png"
   }
  ],
  "decoded_tables": {
