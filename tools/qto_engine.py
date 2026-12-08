@@ -127,6 +127,19 @@ def build(spec_path, out_path):
                          "net_qty": round(vol, 4), "formwork_m2": round(form, 4),
                          "formula_trace": basis})
             sums[cat] = round(sums.get(cat, 0.0) + vol, 4)
+    # 砌体墙与探针同源: 逐段相加会把柱/池墙重叠算两遍, 探针 union 后净量才是对的(2# 696.66 vs 542.33)
+    take0 = probe.get("takeoff", {}) or {}
+    w_rows = [x for x in rows if x["category"] == "03围护-墙"]
+    w_sum = round(sum(x["net_qty"] for x in w_rows), 4)
+    w_net = take0.get("walls_net_m3")
+    if w_rows and w_net is not None and abs(w_sum - float(w_net)) > max(0.5, 0.01 * float(w_net)):
+        for x in w_rows:
+            rows.remove(x)
+        rows.append({"element_id": "walls/all", "category": "03围护-墙", "material_grade": "砌体", "unit": "m3",
+                     "net_qty": round(float(w_net), 4), "formwork_m2": 0.0,
+                     "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = %.4f m3 (逐段毛量 %.4f 会重复计重叠段)" % (float(w_net), w_sum)})
+        sums["03围护-墙"] = round(float(w_net), 4)
+
     openings = resolved.get("openings", []) or []
     groups = {}
     for op in openings:
