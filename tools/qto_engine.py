@@ -193,6 +193,18 @@ def build(spec_path, out_path):
                      "unit": "m2", "net_qty": fa, "formwork_m2": 0.0,
                      "formula_trace": "楼面底盘投影面积"})
 
+    # 门窗按图纸台账口径(模型只落了能吸附到宿主墙的那部分, 造价必须按台账)
+    _led = (spec.get("meta") or {}).get("opening_ledger")
+    if _led and _led.get("area_m2"):
+        for x in [r for r in rows if str(r.get("category", "")).startswith("05门窗-")]:
+            rows.remove(x)
+        groups = {}
+        rows.append({"element_id": "openings/ledger", "category": "05门窗-门窗合计", "material_grade": "",
+                     "unit": "m2", "net_qty": round(float(_led["area_m2"]), 4), "formwork_m2": 0.0,
+                     "piece_count": int(_led.get("count") or 0),
+                     "formula_trace": "图纸门窗表口径: %s 樘 / %.2f m2 (模型只落 %d 樘, 差异见 pending-items)" % (
+                         _led.get("count"), float(_led["area_m2"]), len(resolved.get("openings") or []))})
+
     _t_ledger = (spec.get("meta") or {}).get("steel_tonnage_t")
     if _t_ledger:
         t = float(_t_ledger)

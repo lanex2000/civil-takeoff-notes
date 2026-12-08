@@ -90,7 +90,7 @@ def build(qto_path, rules_path, db, year, out_path):
                       "base_price": sub[3], "labor": sub[4], "qto_category": cat,
                       "source_field": field})
     # 钢构与非结构装饰量: 有量无定额子目(或需市场询价), 单列并亮缺价
-    MATERIAL_ONLY_PREFIX = ("08钢构-", "05装饰-", "04屋面-防水", "06内部-地坪面层")
+    MATERIAL_ONLY_PREFIX = ("08钢构-", "05装饰-", "04屋面-防水", "06内部-地坪面层", "05门窗-门窗合计")
     for cat in list(by_cat):
         if cat in used or not cat.startswith(MATERIAL_ONLY_PREFIX):
             continue
