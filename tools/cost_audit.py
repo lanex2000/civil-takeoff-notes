@@ -43,7 +43,7 @@ def gate_orphan(spec, qto, boq):
             covered.add(eid)
     # 钢构按台账总吨单列(不是逐件), spec 里标了 steel 的构件视为已被该汇总行覆盖
     # 汇总行(逐件明细被合并成 all)视为覆盖对应整类
-    AGG = {"walls/all": ("walls",), "steel/all": ("columns", "beams")}
+    AGG = {"walls/all": ("walls",), "steel/all": ("columns", "beams"), "openings/ledger": ("openings",)}
     for r in qto["rows"]:
         eid = str(r.get("element_id", ""))
         if eid in AGG:
