@@ -1,20 +1,24 @@
 # -*- coding: utf-8 -*-
 """模型显示闸 model_check.py —— 只读检查, 不改任何文件
-做什么: 校验五栋模型是否「全部可见(轴网隐藏) + 分类配色 + 组名规范」
-入口: FREECAD_USER_HOME=/e/Dev/Cache/dsh-scratch/fcuser FreeCADCmd model_check.py
-判据: 每栋 可见+隐藏=总件, 隐藏件均为轴网, 上色件=总件, 组名=顶层+00~07; 任一不满足退出码 1
+做什么: 校验五栋模型是否「轴网与基础隐藏, 其余可见 + 分类配色 + 组名规范」
+入口: FREECAD_USER_HOME=<ASCII目录>/fcuser FreeCADCmd model_check.py
+判据: 每栋 可见+隐藏=总件, 隐藏件只许属 00轴网/01基础, 上色件=总件, 组名=顶层+00~07; 任一不满足退出码 1
 变更: 2026-12-08 建立, 供每次写盘后与交付前调用
 踩过: 无 GUI 保存会清掉 GuiDocument, 只查几何查不出来
 """
-import FreeCAD, FreeCADGui as Gui, time, sys
+import FreeCAD, FreeCADGui as Gui, time, sys, os, tempfile
 from PySide import QtGui
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+OUT_DIR = os.environ.get("UB_OUT_DIR") or os.path.join(ROOT, "产出", "整栋")
 PUB = {
- "1#": r"E:\Dev\工作\斯维尔建模\产出\整栋\1#厂房-整栋.FCStd",
- "2#": r"E:\Dev\工作\斯维尔建模\产出\整栋\2#综合楼-整栋.FCStd",
- "3#": r"E:\Dev\工作\斯维尔建模\产出\整栋\3#门卫室及设备用房-整栋.FCStd",
- "8#": r"E:\Dev\工作\斯维尔建模\产出\整栋\8#门卫室-整栋.FCStd",
- "9#": r"E:\Dev\工作\斯维尔建模\产出\整栋\9#门卫室-整栋.FCStd",
+ "1#": os.path.join(OUT_DIR, "1#厂房-整栋.FCStd"),
+ "2#": os.path.join(OUT_DIR, "2#综合楼-整栋.FCStd"),
+ "3#": os.path.join(OUT_DIR, "3#门卫室及设备用房-整栋.FCStd"),
+ "8#": os.path.join(OUT_DIR, "8#门卫室-整栋.FCStd"),
+ "9#": os.path.join(OUT_DIR, "9#门卫室-整栋.FCStd"),
 }
+# 01基础与轴网同级隐藏: 见 model_publish.py 注释
+HIDE_CATS = ("00轴网", "01基础")
 CATS = ["00轴网","01基础","02结构","03围护","04屋面","05门窗","06内部","07室外"]
 
 def main():
@@ -38,12 +42,17 @@ def main():
         groups = [g.Label for g in d.Objects if g.TypeId.endswith("DocumentObjectGroup")]
         miss = [c for c in CATS if c not in groups]
         errs = []
+        hid_cats = {}
+        for g in d.Objects:
+            if g.TypeId.endswith("DocumentObjectGroup") and g.Label in HIDE_CATS:
+                for m in g.Group:
+                    hid_cats[m.Name] = g.Label
         hidden = [o for o in objs if o.ViewObject is not None and not o.ViewObject.Visibility]
-        stray = [o.Label for o in hidden if not (o.Label or "").startswith("轴网")]
+        stray = [o.Label for o in hidden if o.Name not in hid_cats]
         if len(vis) + len(hidden) != len(objs):
             errs.append("可见+隐藏≠总件 %d+%d/%d" % (len(vis), len(hidden), len(objs)))
         if stray:
-            errs.append("非轴网被隐藏 " + ",".join(stray[:5]))
+            errs.append("轴网/基础以外被隐藏 " + ",".join(stray[:5]))
         if colored != len(objs): errs.append("上色 %d/%d" % (colored, len(objs)))
         if miss: errs.append("缺组 " + ",".join(miss))
         FreeCAD.closeDocument(d.Name)
@@ -54,6 +63,7 @@ def main():
 
 if __name__ in ("__main__", "model_check"):
     _code = main()
-    with open(r"E:\Dev\Cache\dsh-scratch\20261208\check_result.txt", "w", encoding="utf-8") as _f:
+    _res = os.path.join(tempfile.gettempdir(), "model_check_result.txt")
+    with open(_res, "w", encoding="utf-8") as _f:
         _f.write("CHECK_EXIT %d\n" % _code)
     sys.exit(_code)
