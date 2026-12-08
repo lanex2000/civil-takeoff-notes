@@ -6,9 +6,72 @@
    "category": "03围护-墙",
    "material_grade": "砌体",
    "unit": "m3",
-   "net_qty": 1381.5748,
+   "net_qty": 1323.7248,
    "formwork_m2": 0.0,
-   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 1381.5748 m3 (逐段毛量 1510.4976 会重复计重叠段)"
+   "formula_trace": "砌体净方与探针同源: 全墙 union 后扣柱/池墙/洞口 = 1323.7248 m3 (逐段毛量 1428.5174 会重复计重叠段)"
+  },
+  {
+   "element_id": "direct/00",
+   "category": "01基础-承台",
+   "material_grade": "",
+   "unit": "m3",
+   "net_qty": 234.08,
+   "formwork_m2": 0.0,
+   "formula_trace": "直录: boq-quantity.csv 1#/基础承台与独基 | 承台与独基合并量(94 个)"
+  },
+  {
+   "element_id": "direct/01",
+   "category": "01基础-短柱",
+   "material_grade": "",
+   "unit": "m3",
+   "net_qty": 14.6441,
+   "formwork_m2": 0.0,
+   "formula_trace": "直录: boq-quantity.csv 1#/基础短柱 | 柱脚短柱"
+  },
+  {
+   "element_id": "direct/02",
+   "category": "01基础-灌注桩",
+   "material_grade": "",
+   "unit": "m3",
+   "net_qty": 235.2425,
+   "formwork_m2": 0.0,
+   "formula_trace": "直录: boq-quantity.csv 1#/灌注桩 78 根 D800x6m | 水下混凝土灌注体积"
+  },
+  {
+   "element_id": "direct/03",
+   "category": "01基础-桩成孔",
+   "material_grade": "",
+   "unit": "m",
+   "net_qty": 468.0,
+   "formwork_m2": 0.0,
+   "formula_trace": "直录: 78 根 x 6 m 折算 | 成孔长度, 供 AC0078 按 10m 计"
+  },
+  {
+   "element_id": "direct/04",
+   "category": "01基础-垫层",
+   "material_grade": "",
+   "unit": "m3",
+   "net_qty": 951.1723,
+   "formwork_m2": 0.0,
+   "formula_trace": "直录: 9511.72 m2 x 100 mm | 重型地坪 C15 垫层"
+  },
+  {
+   "element_id": "direct/05",
+   "category": "06内部-地坪",
+   "material_grade": "",
+   "unit": "m3",
+   "net_qty": 1902.3446,
+   "formwork_m2": 0.0,
+   "formula_trace": "直录: 9511.72 m2 x 200 mm | 重型地坪 C30 面层"
+  },
+  {
+   "element_id": "direct/06",
+   "category": "07室外-散水",
+   "material_grade": "",
+   "unit": "m3",
+   "net_qty": 47.5656,
+   "formwork_m2": 0.0,
+   "formula_trace": "直录: 396.38 m2 x 120 mm | 室外散水"
   },
   {
    "element_id": "openings/ledger",
@@ -18,7 +81,7 @@
    "net_qty": 1283.2,
    "formwork_m2": 0.0,
    "piece_count": 136,
-   "formula_trace": "图纸门窗表口径: 136 樘 / 1283.20 m2 (模型只落 63 樘, 差异见 pending-items)"
+   "formula_trace": "图纸门窗表口径: 136 樘 / 1283.20 m2 (模型只落 57 樘, 差异见 pending-items)"
   },
   {
    "element_id": "steel/all",
@@ -32,12 +95,18 @@
  ],
  "steel_total_t": 361.1,
  "summary_m3": {
-  "03围护-墙": 1381.5748
+  "03围护-墙": 1323.7248,
+  "01基础-承台": 234.08,
+  "01基础-短柱": 14.6441,
+  "01基础-灌注桩": 235.2425,
+  "01基础-垫层": 951.1723,
+  "06内部-地坪": 1902.3446,
+  "07室外-散水": 47.5656
  },
- "concrete_total_m3": 0,
- "masonry_total_m3": 1381.5748,
- "openings": 63,
- "opening_area_m2": 536.26,
+ "concrete_total_m3": 3385.0491,
+ "masonry_total_m3": 1323.7248,
+ "openings": 57,
+ "opening_area_m2": 436.36,
  "probe_takeoff": {
   "raft_m3": 0.0,
   "footings_m3": 0,
@@ -46,14 +115,14 @@
   "pool_walls_m3": 0.0,
   "beams_net_m3": 1732.5457,
   "slabs_net_m3": 0.0,
-  "walls_net_m3": 1381.5748,
+  "walls_net_m3": 1323.7248,
   "curtain_glass_m3": 0.0,
   "roof_buildups_m3": 0.0,
   "parapets_m3": 0.0,
   "floors_m3": 0.0,
   "aprons_m3": 0.0,
   "steps_m3": 0.0,
-  "openings_count": 63
+  "openings_count": 57
  },
- "probe_verdict": "FAIL"
+ "probe_verdict": "WARN"
 }

@@ -38,7 +38,7 @@ CATS = [
 
 
 # 砌体不属混凝土, 单独汇总; 定稿-3 的「混凝土+砌体」合并列也据此拆得开
-MASONRY_CATS = ("03围护-墙",)
+MASONRY_CATS = ("03围护-墙", "03围护-内隔墙")
 
 
 def area_m2(poly):
@@ -161,6 +161,15 @@ def build(spec_path, out_path):
                      "element_ids": ["openings/" + i for i in g["ids"]],
                      "formula_trace": "%d 樘: %s" % (g["count"], ",".join(g["ids"][:14]))})
     o_area = sum(g["area"] for g in groups.values())
+    # 直录量: spec 里声明的实测部位(无几何实体), 必须进 sums 才被清单与探针看见
+    for _i, _dq in enumerate(spec.get("direct_quantities") or []):
+        _qty = round(float(_dq["qty"]), 4)
+        rows.append({"element_id": "direct/%02d" % _i, "category": _dq["category"],
+                     "material_grade": _dq.get("material_grade", ""), "unit": _dq["unit"],
+                     "net_qty": _qty, "formwork_m2": 0.0,
+                     "formula_trace": "直录: %s | %s" % (_dq.get("source", ""), _dq.get("note", ""))})
+        if _dq["unit"] == "m3":
+            sums[_dq["category"]] = round(sums.get(_dq["category"], 0.0) + _qty, 4)
     masonry_total = round(sum(v for k, v in sums.items() if k in MASONRY_CATS), 4)
     total_conc = round(sum(v for k, v in sums.items() if k not in MASONRY_CATS), 4)
     takeoff = probe.get("takeoff", {}) or {}

@@ -22574,70 +22574,6 @@
    "thk": 200.0,
    "z0": -150.0,
    "z1": 12000.0
-  },
-  {
-   "id": "DANGQ_FAC_N",
-   "wing": "world",
-   "kind": "outer",
-   "p0_world": [
-    -310.0,
-    102100.0
-   ],
-   "p1_world": [
-    54100.0,
-    102100.0
-   ],
-   "thk": 240.0,
-   "z0": 0.0,
-   "z1": 1090.0
-  },
-  {
-   "id": "DANGQ_FAC_S",
-   "wing": "world",
-   "kind": "outer",
-   "p0_world": [
-    -310.0,
-    -180.0
-   ],
-   "p1_world": [
-    54100.0,
-    -180.0
-   ],
-   "thk": 240.0,
-   "z0": 0.0,
-   "z1": 1090.0
-  },
-  {
-   "id": "DANGQ_FAC_E",
-   "wing": "world",
-   "kind": "outer",
-   "p0_world": [
-    54100.0,
-    -180.0
-   ],
-   "p1_world": [
-    54100.0,
-    102100.0
-   ],
-   "thk": 240.0,
-   "z0": 0.0,
-   "z1": 1090.0
-  },
-  {
-   "id": "DANGQ_FAC_W",
-   "wing": "world",
-   "kind": "outer",
-   "p0_world": [
-    -310.0,
-    -180.0
-   ],
-   "p1_world": [
-    -310.0,
-    102100.0
-   ],
-   "thk": 240.0,
-   "z0": 0.0,
-   "z1": 1090.0
   }
  ],
  "openings": [
@@ -23324,78 +23260,6 @@
    "h": 1200.0,
    "ref_cx": 82600.0,
    "ref_cy": 96225.0
-  },
-  {
-   "id": "OP1-004_DQ",
-   "code": "M5060",
-   "type": "门",
-   "wall_id": "DANGQ_FAC_S",
-   "dist": 9810.0,
-   "sill_z": 0.0,
-   "w": 5000.0,
-   "h": 6000.0,
-   "ref_cx": 12000.0,
-   "ref_cy": -125.0
-  },
-  {
-   "id": "OP1-030_DQ",
-   "code": "M5060",
-   "type": "门",
-   "wall_id": "DANGQ_FAC_S",
-   "dist": 32310.0,
-   "sill_z": 0.0,
-   "w": 5000.0,
-   "h": 6000.0,
-   "ref_cx": 34500.0,
-   "ref_cy": -125.0
-  },
-  {
-   "id": "OP1-029_DQ",
-   "code": "M1522",
-   "type": "门",
-   "wall_id": "DANGQ_FAC_S",
-   "dist": 8310.0,
-   "sill_z": 0.0,
-   "w": 1500.0,
-   "h": 2200.0,
-   "ref_cx": 8750.0,
-   "ref_cy": -125.0
-  },
-  {
-   "id": "OP1-031_DQ",
-   "code": "M1522",
-   "type": "门",
-   "wall_id": "DANGQ_FAC_S",
-   "dist": 30810.0,
-   "sill_z": 0.0,
-   "w": 1500.0,
-   "h": 2200.0,
-   "ref_cx": 31250.0,
-   "ref_cy": -125.0
-  },
-  {
-   "id": "OP1-025_DQ",
-   "code": "M5060",
-   "type": "门",
-   "wall_id": "DANGQ_FAC_E",
-   "dist": 72880.0,
-   "sill_z": 0.0,
-   "w": 5000.0,
-   "h": 6000.0,
-   "ref_cx": 54000.0,
-   "ref_cy": 75200.0
-  },
-  {
-   "id": "OP1-026_DQ",
-   "code": "M1522",
-   "type": "门",
-   "wall_id": "DANGQ_FAC_E",
-   "dist": 77880.0,
-   "sill_z": 0.0,
-   "w": 1500.0,
-   "h": 2200.0,
-   "ref_cx": 54000.0,
-   "ref_cy": 78450.0
   }
  ],
  "slabs": [],
@@ -23405,5 +23269,56 @@
  "cushions": [],
  "pool_walls": [],
  "derived_from_footprint": [],
- "steps": []
+ "steps": [],
+ "direct_quantities": [
+  {
+   "category": "01基础-承台",
+   "unit": "m3",
+   "qty": 234.08,
+   "source": "boq-quantity.csv 1#/基础承台与独基",
+   "note": "承台与独基合并量(94 个)"
+  },
+  {
+   "category": "01基础-短柱",
+   "unit": "m3",
+   "qty": 14.6441,
+   "source": "boq-quantity.csv 1#/基础短柱",
+   "note": "柱脚短柱"
+  },
+  {
+   "category": "01基础-灌注桩",
+   "unit": "m3",
+   "qty": 235.2425,
+   "source": "boq-quantity.csv 1#/灌注桩 78 根 D800x6m",
+   "note": "水下混凝土灌注体积"
+  },
+  {
+   "category": "01基础-桩成孔",
+   "unit": "m",
+   "qty": 468.0,
+   "source": "78 根 x 6 m 折算",
+   "note": "成孔长度, 供 AC0078 按 10m 计"
+  },
+  {
+   "category": "01基础-垫层",
+   "unit": "m3",
+   "qty": 951.1723,
+   "source": "9511.72 m2 x 100 mm",
+   "note": "重型地坪 C15 垫层"
+  },
+  {
+   "category": "06内部-地坪",
+   "unit": "m3",
+   "qty": 1902.3446,
+   "source": "9511.72 m2 x 200 mm",
+   "note": "重型地坪 C30 面层"
+  },
+  {
+   "category": "07室外-散水",
+   "unit": "m3",
+   "qty": 47.5656,
+   "source": "396.38 m2 x 120 mm",
+   "note": "室外散水"
+  }
+ ]
 }
