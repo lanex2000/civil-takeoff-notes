@@ -7,7 +7,12 @@
 踩过: 无 GUI 保存会清掉 GuiDocument, 只查几何查不出来
 """
 import FreeCAD, FreeCADGui as Gui, time, sys, os, tempfile
-from PySide import QtGui
+try:
+    from PySide import QtGui, QtWidgets  # FreeCAD 0.20 系
+    _QT_VER = "PySide2"
+except ImportError:
+    from PySide6 import QtGui, QtWidgets  # FreeCAD 1.x 自带 PySide6
+    _QT_VER = "PySide6"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.environ.get("UB_OUT_DIR") or os.path.join(ROOT, "产出", "整栋")
 PUB = {
@@ -23,7 +28,7 @@ CATS = ["00轴网","01基础","02结构","03围护","04屋面","05门窗","06内
 
 def main():
     Gui.showMainWindow(); time.sleep(0.3)
-    app = QtGui.QApplication
+    app = QtWidgets.QApplication
     for _ in range(12):
         app.processEvents(); time.sleep(0.05)
     bad = 0
