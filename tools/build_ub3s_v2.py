@@ -13,9 +13,11 @@ import zipfile
 import FreeCAD as App
 import Part
 
-IN_FCSTD = r"E:\Dev\工作\斯维尔建模\产出\整栋\3#门卫室及设备用房-整栋.FCStd"
-OUT_FCSTD = r"E:\Dev\工作\斯维尔建模\产出\整栋\3#门卫室及设备用房-整栋.FCStd"
-OUT_REPORT = r"E:\Dev\工作\斯维尔建模\产出\整栋\3#门卫室及设备用房-整栋.自核.txt"
+import os as _os
+_P = _os.environ.get("UB_PROJECT_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+IN_FCSTD = _P + r"\产出\整栋\3#门卫室及设备用房-整栋.FCStd"
+OUT_FCSTD = _P + r"\产出\整栋\3#门卫室及设备用房-整栋.FCStd"
+OUT_REPORT = _P + r"\产出\整栋\3#门卫室及设备用房-整栋.自核.txt"
 
 SOUTH_ANGLE_DEG = -42.5416
 

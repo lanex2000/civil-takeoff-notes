@@ -22,17 +22,24 @@ from collections import defaultdict
 import FreeCAD as App
 import Part
 
-TOOLS_DIR = r"E:\Dev\工作\斯维尔建模\模型\tools"
+import os as _os
+_P = _os.environ.get("UB_PROJECT_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+_EXT = _os.environ.get("UB_EXT_INPUT")
+def _ext(name):
+    if not _EXT:
+        raise SystemExit("外部输入目录未设: 请设 UB_EXT_INPUT 再跑")
+    return _os.path.join(_EXT, name)
+TOOLS_DIR = _P + r"\模型\tools"
 if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 
 import build_1s_v3 as v3
 
-WHOLE_JSON = r"C:\Users\LANE\.gemini\antigravity\brain\f1cd2ff3-1b38-424a-a55c-e5eea19c2a9c\scratch\ub1s_whole_geom.json"
-FIX1_JSON = r"C:\Users\LANE\.gemini\antigravity\brain\f1cd2ff3-1b38-424a-a55c-e5eea19c2a9c\scratch\fix_1s_plan_openings.json"
-OUT_FCSTD = r"E:\Dev\工作\斯维尔建模\产出\整栋\1#厂房-整栋.FCStd"
+WHOLE_JSON = _ext("ub1s_whole_geom.json")
+FIX1_JSON = _ext("fix_1s_plan_openings.json")
+OUT_FCSTD = _P + r"\产出\整栋\1#厂房-整栋.FCStd"
 OUT_REPORT = os.path.splitext(OUT_FCSTD)[0] + ".自核.txt"
-OUT_OPEN_CSV = r"E:\Dev\工作\斯维尔建模\模型\data\ub1s-openings-3d.csv"
+OUT_OPEN_CSV = _P + r"\模型\data\ub1s-openings-3d.csv"
 
 PARTITION_H = 4000.0
 

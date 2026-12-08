@@ -11,7 +11,9 @@ from xml.etree import ElementTree as ET
 import FreeCAD as App
 import Part
 
-FCSTD = r"E:\Dev\工作\斯维尔建模\产出\整栋\3#门卫室及设备用房-整栋.FCStd"
+import os as _os
+_P = _os.environ.get("UB_PROJECT_ROOT") or _os.path.dirname(_os.path.dirname(_os.path.dirname(_os.path.abspath(__file__))))
+FCSTD = _P + r"\产出\整栋\3#门卫室及设备用房-整栋.FCStd"
 REPORT = os.path.splitext(FCSTD)[0] + ".自核.txt"
 W1 = (-300, 5100, 2262, 10162)      # 北翼
 W2 = (5856, 16553, -16630, -5757)   # 南翼
