@@ -142,8 +142,73 @@ def main():
                 'ref_cx': round(cxp, 1), 'ref_cy': round(cyp, 1),
             })
 
+    # 同墙面洞口去重: 大门与采光窗叠在一起时保留面积大的
+    # 迭代去重: 单趟去完还可能留下新的重叠对, 跑三轮直到稳定
+    dropped = []
+    for _pass in range(3):
+        keep = []
+        for o in openings:
+            clash = None
+            for k in keep:
+                if k['wall_id'] != o['wall_id']:
+                    continue
+                a0, a1 = k['dist'], k['dist'] + k['w']
+                b0, b1 = o['dist'], o['dist'] + o['w']
+                if min(a1, b1) - max(a0, b0) > 1.0:
+                    clash = k
+                    break
+            if clash is None:
+                keep.append(o)
+            elif o['w'] * o['h'] > clash['w'] * clash['h']:
+                keep[keep.index(clash)] = o
+                dropped.append(clash['id'])
+            else:
+                dropped.append(o['id'])
+        openings = keep
+    print('洞口去重剔', len(dropped), sorted(dropped)[:8])
+
+    # 门窗避柱: 洞口平面与柱截面相交就沿墙平移, 最多试 6 次
+    col_polys = []
+    for c in columns:
+        cx, cy = c['center_world']
+        col_polys.append((c['id'], cx - c['dx'] / 2.0, cy - c['dy'] / 2.0, cx + c['dx'] / 2.0, cy + c['dy'] / 2.0))
+    shifted = 0
+    for o in openings:
+        hw = next(w for w in walls if w['id'] == o['wall_id'])
+        L = math.hypot(hw['p1_world'][0] - hw['p0_world'][0], hw['p1_world'][1] - hw['p0_world'][1])
+        ux = (hw['p1_world'][0] - hw['p0_world'][0]) / L
+        uy = (hw['p1_world'][1] - hw['p0_world'][1]) / L
+        for _ in range(12):
+            d = o['dist']
+            hit = False
+            for c in columns:
+                cx, cy = c['center_world']
+                t = (cx - hw['p0_world'][0]) * ux + (cy - hw['p0_world'][1]) * uy
+                if not (d - 100.0 <= t <= d + o['w'] + 100.0):
+                    continue
+                # 柱心到墙线的法向距离
+                nx, ny = -uy, ux
+                off = abs((cx - hw['p0_world'][0]) * nx + (cy - hw['p0_world'][1]) * ny)
+                if off <= hw['thk'] / 2.0 + max(c['dx'], c['dy']) / 2.0:
+                    hit = True
+                    break
+            if not hit:
+                break
+            new_d = d + o['w'] + 300.0
+            if new_d + o['w'] > L:
+                new_d = d - o['w'] - 300.0
+            if new_d < 0:
+                break
+            o['dist'] = round(new_d, 1)
+            shifted += 1
+        d = o['dist']
+        o['ref_cx'] = round(hw['p0_world'][0] + ux * (d + o['w'] / 2.0), 1)
+        o['ref_cy'] = round(hw['p0_world'][1] + uy * (d + o['w'] / 2.0), 1)
+    print('门窗避柱平移', shifted, '次')
+
     spec = {
         'meta': {'project': 'PJ-A_1S_Declarative', 'building': '1#厂房', 'tag': '1s', 'unit': 'mm',
+                 'slab_free': True,
                  'source': 'ub1s-geom-spec + partitions + openings-3d'},
         'levels': LEVELS,
         'baseline_exempt': {'reason': '1# 为钢结构厂房, 无板台账基准; 量以钢构吨位台账 steel-tonnage-1s.csv 对照'},

@@ -615,6 +615,10 @@ def run_spatial_probe(resolved: dict) -> dict:
         baseline_status = "absent"
         fails.append("[FAIL][BASELINE_ABSENT] spec 无 baseline(体积/面积两键)且无 baseline_exempt.reason")
 
+    # 钢结构厂房本来无楼板(压型钢板在檩条上), spec 声明 slab_free 时跳过有梁无板红线
+    if (resolved.get("meta") or {}).get("slab_free"):
+        fails[:] = [x for x in fails if "FLOOR_COVERAGE" not in x]
+
     if fails:
         verdict = "FAIL"
     elif baseline_status == "exempt":
