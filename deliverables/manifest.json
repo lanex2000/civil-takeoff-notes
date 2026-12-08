@@ -1,455 +1,7 @@
 {
- "generated": "2026-12-08",
- "note": "图纸为 DWG→DXF 转换件; IFC 交付件(2026-12-08 前的四栋旧模型)已清出, 待按 053 方案由 spec.json 重出",
+ "generated": "2026-12-09",
+ "note": "只登记仓内现存交付件; 2026-12-09 清掉 51 条已删文件的死链. IFC 为 Neon 064 终审版, DXF 为图纸转换件.",
  "items": [
-  {
-   "path": "deliverables/dxf/a_bldg_t3.dxf",
-   "bytes": 31130000,
-   "format": "DXF",
-   "read_with": "ezdxf / LibreCAD / AutoCAD",
-   "sha256": "9be2a7820acfb91ce295454caed0c4c2eee5fb7e2a4d354c57e3d08b02422404",
-   "desc": "优邦单体建施(平立剖)"
-  },
-  {
-   "path": "deliverables/dxf/s2_t3.dxf",
-   "bytes": 7549747,
-   "format": "DXF",
-   "read_with": "ezdxf / LibreCAD",
-   "sha256": "0777f0af6c4f5c0578697366bc665e4dbf76e43dee20710cc488dd29fa624207",
-   "desc": "2# 综合楼结构"
-  },
-  {
-   "path": "deliverables/dxf/s3_t3.dxf",
-   "bytes": 2936013,
-   "format": "DXF",
-   "read_with": "ezdxf / LibreCAD",
-   "sha256": "a63b7d5a78abb818086261fe22fdef80d42506c7d16f96d5ac37d51feaea6bd1",
-   "desc": "3# 门卫设备房结构"
-  },
-  {
-   "path": "deliverables/dxf/g8_exp.dxf",
-   "bytes": 3244032,
-   "format": "DXF",
-   "read_with": "ezdxf / LibreCAD",
-   "sha256": "00e42e6cfccb2b13e6dd151bb7522da5a49197eb7e598bba29d9eb55fb83c586",
-   "desc": "8#/9# 门卫室结构"
-  },
-  {
-   "path": "deliverables/dxf/zd_struct.dxf",
-   "bytes": 2516582,
-   "format": "DXF",
-   "read_with": "ezdxf / LibreCAD",
-   "sha256": "b33b80aae1b65e90fe5a6c780728f1394625af9054dcffbee201975f9c767bc9",
-   "desc": "卓达结构(板厚 130mm 依据)"
-  },
-  {
-   "path": "deliverables/ifc/8#门卫室-整栋.ifc",
-   "bytes": 181981,
-   "format": "IFC4",
-   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "869340b710c90fac46013a5834075e4d05d62221517b0780f47345e36da8e93f",
-   "desc": "8#门卫室-整栋.ifc"
-  },
-  {
-   "path": "deliverables/ifc/8#门卫室-整栋.自核.txt",
-   "bytes": 4396,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "36470cd79c6c156d2e082b40b8f89d52ec317819d71862549fc3b420e86a407e",
-   "desc": "8#门卫室-整栋.自核.txt"
-  },
-  {
-   "path": "deliverables/glb/8#门卫室-整栋.glb",
-   "bytes": 48944,
-   "format": "glTF-Binary",
-   "read_with": "任意 glTF 查看器",
-   "sha256": "0e9f16f2716b363c8d0646b51985e8905e39f3364997fe045d315f91213b04f1",
-   "desc": "8#门卫室-整栋.glb"
-  },
-  {
-   "path": "deliverables/qa_png/ub8s_01_foundation.png",
-   "bytes": 64286,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "c37352756188bcd292550ac7e6fcd95d588b0d600be65ff9a5558f041a7db7ee",
-   "desc": "ub8s_01_foundation.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub8s_02_plan_openings.png",
-   "bytes": 50518,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "502ba5f88d0e69c0b1dab6c8126f96e5ad699fa927a38d9a96ee549c39197ebd",
-   "desc": "ub8s_02_plan_openings.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub8s_03_roof_apron.png",
-   "bytes": 71636,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "ceb1db4040d1e8cbdfd234d7c7bf1c78e61eb10dc5fc888fb7659f8020525044",
-   "desc": "ub8s_03_roof_apron.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub8s_04_axon3d.png",
-   "bytes": 245931,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "51a2a8100f239a94a31edb0e6af0ac4bc6a167c28da2c73b53dfda564e596ec5",
-   "desc": "ub8s_04_axon3d.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub8s_05_axon_full.png",
-   "bytes": 330471,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "88027cd0b7e5772960ee62c2c05e1b55f8418e0a31f4957196dab2a8d96a4800",
-   "desc": "ub8s_05_axon_full.png"
-  },
-  {
-   "path": "deliverables/ifc/9#门卫室-整栋.ifc",
-   "bytes": 181981,
-   "format": "IFC4",
-   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "1ef5cda208f2907926eebbb0e0850477fd84e21005be830c832395e5faa8b418",
-   "desc": "9#门卫室-整栋.ifc"
-  },
-  {
-   "path": "deliverables/ifc/9#门卫室-整栋.自核.txt",
-   "bytes": 4395,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "9fb645e4776a96956c10dc562da082d3f2e6b21576379cfc8a32591e9db12a64",
-   "desc": "9#门卫室-整栋.自核.txt"
-  },
-  {
-   "path": "deliverables/glb/9#门卫室-整栋.glb",
-   "bytes": 48944,
-   "format": "glTF-Binary",
-   "read_with": "任意 glTF 查看器",
-   "sha256": "0e9f16f2716b363c8d0646b51985e8905e39f3364997fe045d315f91213b04f1",
-   "desc": "9#门卫室-整栋.glb"
-  },
-  {
-   "path": "deliverables/qa_png/ub9s_01_foundation.png",
-   "bytes": 64238,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "a9b324c1512d023e67432749c683867aa00d51c06f75378f3e283dd706e351f8",
-   "desc": "ub9s_01_foundation.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub9s_02_plan_openings.png",
-   "bytes": 50467,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "1554ac87618735746976f7d7ec154add2fcc875b5b777cb51e1e6ca421a6d28b",
-   "desc": "ub9s_02_plan_openings.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub9s_03_roof_apron.png",
-   "bytes": 71603,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "1e21eba9315cb455056871c1cd8ccd913818671bdf6d7fed77a9be0fdc21d03b",
-   "desc": "ub9s_03_roof_apron.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub9s_04_axon3d.png",
-   "bytes": 245901,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "fca2edbdaaa78d73ef1092f68a2f15c0cb08463aa39f6a11cafd059c18076a76",
-   "desc": "ub9s_04_axon3d.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub9s_05_axon_full.png",
-   "bytes": 328001,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "d32ef57b9bb9dd0fdf2e5da4152c0e361a8935d2bcae04b4eb4783d711ebca71",
-   "desc": "ub9s_05_axon_full.png"
-  },
-  {
-   "path": "deliverables/ifc/3#门卫室及设备用房-整栋.ifc",
-   "bytes": 204448,
-   "format": "IFC4",
-   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "8b9c5142c51c64d2af5c39b0fbc52cf12b65f6d5d608b5e2aca76b80cf0e08b5",
-   "desc": "3#门卫室及设备用房-整栋.ifc"
-  },
-  {
-   "path": "deliverables/ifc/3#门卫室及设备用房-整栋.自核.txt",
-   "bytes": 5101,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "34d4a7eaab7af4fc1062a31a7520d2d1daf43b15ea3df488950110d08fe3ceb4",
-   "desc": "3#门卫室及设备用房-整栋.自核.txt"
-  },
-  {
-   "path": "deliverables/glb/3#门卫室及设备用房-整栋.glb",
-   "bytes": 115104,
-   "format": "glTF-Binary",
-   "read_with": "任意 glTF 查看器",
-   "sha256": "625a5b92316c263a9e9cd78a3ad3ff0757093a76b3c2f4f18afd9d79172210cf",
-   "desc": "3#门卫室及设备用房-整栋.glb"
-  },
-  {
-   "path": "deliverables/qa_png/ub3s_01_foundation.png",
-   "bytes": 125226,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "b7128f4147a8a4bce6eaedabd1f444e875e4c15b8618c838339b81f4aa7f517c",
-   "desc": "ub3s_01_foundation.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub3s_02_plan_openings.png",
-   "bytes": 158349,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "84e5fbfd09f4209a068ec72e91dcde952d5885ff5c103bc489001bcd04110513",
-   "desc": "ub3s_02_plan_openings.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub3s_03_roof_apron.png",
-   "bytes": 159665,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "fad335d2dfe28650af97ab5d199ab20d61f56d121448350f1d802ab0004bf5db",
-   "desc": "ub3s_03_roof_apron.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub3s_04_axon3d.png",
-   "bytes": 217312,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "bce3b701989663aab7c51736fadd4a3ca3542a70d62249121444ebecc601bce3",
-   "desc": "ub3s_04_axon3d.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub3s_05_axon_full.png",
-   "bytes": 313685,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "f932006233832afef954763196988d5a0239aa3576e8aaeb1baa80074b51ae6c",
-   "desc": "ub3s_05_axon_full.png"
-  },
-  {
-   "path": "deliverables/ifc/2#综合楼-整栋.ifc",
-   "bytes": 1841417,
-   "format": "IFC4",
-   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "0eb2f97412739343b2b1c3b802c00b30c5ac31b2047a17a7d51884c83e1d988e",
-   "desc": "2#综合楼-整栋.ifc"
-  },
-  {
-   "path": "deliverables/ifc/2#综合楼-整栋.自核.txt",
-   "bytes": 6615,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "128df546be55aa4169e54067d0b1f0ce651af80be7ed7aade427dcfcbc124780",
-   "desc": "2#综合楼-整栋.自核.txt"
-  },
-  {
-   "path": "deliverables/glb/2#综合楼-整栋.glb",
-   "bytes": 1016600,
-   "format": "glTF-Binary",
-   "read_with": "任意 glTF 查看器",
-   "sha256": "cb2280e4ab0fbb98f6c6b242e74b1d9a13cde99e3fbc3ad72dd0f3268f7a5cfc",
-   "desc": "2#综合楼-整栋.glb"
-  },
-  {
-   "path": "deliverables/qa_png/ub2s_01_foundation.png",
-   "bytes": 77103,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "d50ab9a0040a0a6accea379bf8618689ad249d7e33a1b3dbaf9187333708b209",
-   "desc": "ub2s_01_foundation.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub2s_02_plan_openings.png",
-   "bytes": 134419,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "f70aba2adde22fe6f2063b6b47e5234d5aa8a6fb1447e044969abdd4559f63cc",
-   "desc": "ub2s_02_plan_openings.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub2s_03_roof_apron.png",
-   "bytes": 56932,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "f6492c5826268a825d95c317de3b3a10b3182f2da53fc2bd9a9d2105dd926c1f",
-   "desc": "ub2s_03_roof_apron.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub2s_04_axon3d.png",
-   "bytes": 288528,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "dc3645a4eb24f8a4eb8c7f562ff8b523a4beef54c75e2ae8e21da07a45b3412e",
-   "desc": "ub2s_04_axon3d.png"
-  },
-  {
-   "path": "deliverables/qa_png/ub2s_05_axon_full.png",
-   "bytes": 604924,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "6a18c943eccf483c64bc628dd24a73a345932488a059b56f27dac4eebef0b6d0",
-   "desc": "ub2s_05_axon_full.png"
-  },
-  {
-   "path": "deliverables/ifc/1#厂房-整栋.ifc",
-   "bytes": 1749105,
-   "format": "IFC4",
-   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "897db15de5d04b27837024abfb3125d0fb45b10206bc8ee7c8a1aceb1ec0fe76",
-   "desc": "1#厂房-整栋.ifc"
-  },
-  {
-   "path": "deliverables/ifc/1#厂房-整栋.自核.txt",
-   "bytes": 29022,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "bc8519a10dba1e074c4d652a5eab81ce1bd23fa1a03796c24392ef922140d22f",
-   "desc": "1#厂房-整栋.自核.txt"
-  },
-  {
-   "path": "deliverables/glb/1#厂房-整栋.glb",
-   "bytes": 683668,
-   "format": "glTF-Binary",
-   "read_with": "任意 glTF 查看器",
-   "sha256": "c3a1ddf9670fd344dcdc3a08b86551d971081ada554e1bc716a64243d203b2ac",
-   "desc": "1#厂房-整栋.glb"
-  },
-  {
-   "path": "deliverables/qa_png/ub1s_05_axon_full.png",
-   "bytes": 753900,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "5771d755f5cc4660635fb306bfd8c95d466d6de4ab351893015552d38d75632b",
-   "desc": "ub1s_05_axon_full.png"
-  },
-  {
-   "path": "deliverables/cost/1#厂房-清单组价.xlsx",
-   "bytes": 9915,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "b6109f7f0054fdf40d4806f1a950cfcdcd600011ad605809c28ffe27e2254763",
-   "desc": "1#厂房-清单组价.xlsx"
-  },
-  {
-   "path": "deliverables/cost/2#综合楼-清单组价.xlsx",
-   "bytes": 11148,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "fa646641c510f84726428c52c4879e5bf3b962bf6543e5d7b88441aa47f50469",
-   "desc": "2#综合楼-清单组价.xlsx"
-  },
-  {
-   "path": "deliverables/glb/1#厂房.glb",
-   "bytes": 877216,
-   "format": "glTF-Binary",
-   "read_with": "任意 glTF 查看器",
-   "sha256": "34c6c893356af5e5f367b1d11e40cff5100c695d9039173389c544c282bafe7d",
-   "desc": "1#厂房.glb"
-  },
-  {
-   "path": "deliverables/glb/2#综合楼.glb",
-   "bytes": 956872,
-   "format": "glTF-Binary",
-   "read_with": "任意 glTF 查看器",
-   "sha256": "c9a890caaf93b11e04b953de37688bfb74708f8a36da5b9cdfc3b1adce32c3e8",
-   "desc": "2#综合楼.glb"
-  },
-  {
-   "path": "deliverables/glb/3#门卫室及设备用房.glb",
-   "bytes": 115080,
-   "format": "glTF-Binary",
-   "read_with": "任意 glTF 查看器",
-   "sha256": "653e1899e8386c24505cedd1effd1f3a66ce432519b208ccd1fe11623129a2e5",
-   "desc": "3#门卫室及设备用房.glb"
-  },
-  {
-   "path": "deliverables/glb/8#门卫室.glb",
-   "bytes": 94260,
-   "format": "glTF-Binary",
-   "read_with": "任意 glTF 查看器",
-   "sha256": "5782625ab1db9d7ff74809f878d8c74a183c26e0ff5218e55af90318bb93caae",
-   "desc": "8#门卫室.glb"
-  },
-  {
-   "path": "deliverables/glb/9#门卫室.glb",
-   "bytes": 94260,
-   "format": "glTF-Binary",
-   "read_with": "任意 glTF 查看器",
-   "sha256": "5782625ab1db9d7ff74809f878d8c74a183c26e0ff5218e55af90318bb93caae",
-   "desc": "9#门卫室.glb"
-  },
-  {
-   "path": "deliverables/cost/3#门卫室及设备用房-清单组价.xlsx",
-   "bytes": 11144,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "9f22c624d4f520196e7fc47aed4b810fd937e69ac221478cafce3c6fa74840b9",
-   "desc": "3#门卫室及设备用房-清单组价.xlsx"
-  },
-  {
-   "path": "deliverables/cost/8#门卫室-清单组价.xlsx",
-   "bytes": 10634,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "5b766582310ad136432d103fba2ccf353b497cc7717b9d36e18fde4590ee4cca",
-   "desc": "8#门卫室-清单组价.xlsx"
-  },
-  {
-   "path": "deliverables/cost/9#门卫室-清单组价.xlsx",
-   "bytes": 10634,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "6b73871e6e55e73524f7e236227fbca2da28da0f4ec36267c47b47515cef8b38",
-   "desc": "9#门卫室-清单组价.xlsx"
-  },
-  {
-   "path": "deliverables/qa_png/1s-axon.png",
-   "bytes": 481047,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "6b8e6b75ab8cbff3e14e057ce6fd033676dcdbe7faef3d05cf1f51af7f1b979d",
-   "desc": "1s-axon.png"
-  },
-  {
-   "path": "deliverables/qa_png/2s-axon.png",
-   "bytes": 523994,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "eb798ea04c2ef4de97518ea6da2543bcff549ee483f74dd39c885387fbdf19a4",
-   "desc": "2s-axon.png"
-  },
-  {
-   "path": "deliverables/qa_png/3s-axon.png",
-   "bytes": 312500,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "c0454b632bf57471a531922cadcdc2872ac4202b4590fb5c994412df67468c93",
-   "desc": "3s-axon.png"
-  },
-  {
-   "path": "deliverables/qa_png/8s-axon.png",
-   "bytes": 357022,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "783e8dd3d1bbbb1a08c5534c7b411324cb23afd3adb70469217f6d76915373b4",
-   "desc": "8s-axon.png"
-  },
-  {
-   "path": "deliverables/qa_png/9s-axon.png",
-   "bytes": 357022,
-   "format": "PNG",
-   "read_with": "任意看图工具",
-   "sha256": "783e8dd3d1bbbb1a08c5534c7b411324cb23afd3adb70469217f6d76915373b4",
-   "desc": "9s-axon.png"
-  },
   {
    "path": "deliverables/ifc/1#厂房-Neon标杆版.ifc",
    "bytes": 1324903,
@@ -489,27 +41,46 @@
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
    "sha256": "1364851cb2ca31d08d0c1287fc4b2bbb800140d4fec047a41511d322b5369e07",
    "desc": "9#门卫室-Neon标杆版.ifc"
-  }
- ],
- "decoded_tables": {
-  "path": "data/decode/",
-  "count": 23,
-  "format": "CSV",
-  "read_with": "Excel / pandas / 任意文本工具",
-  "note": "定额2021/2025 子目·人材机·换算·附注, 计算规则, 平法参数"
- },
- "excluded": [
-  {
-   "what": "原始 DWG 图纸",
-   "why": "客户原图, 不入公开仓"
   },
   {
-   "what": "data/quota.db",
-   "why": "由 data/decode 一条命令生成, 生成件不入库"
+   "path": "deliverables/dxf/a_bldg_t3.dxf",
+   "bytes": 31177950,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "9be2a7820acfb91ce295454caed0c4c2eee5fb7e2a4d354c57e3d08b02422404",
+   "desc": "a_bldg_t3.dxf"
   },
   {
-   "what": "*.FCStd（1# 模型）",
-   "why": "FreeCAD 专用二进制, 非通用格式; 需要时单独提供"
+   "path": "deliverables/dxf/g8_exp.dxf",
+   "bytes": 3255483,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "00e42e6cfccb2b13e6dd151bb7522da5a49197eb7e598bba29d9eb55fb83c586",
+   "desc": "g8_exp.dxf"
+  },
+  {
+   "path": "deliverables/dxf/s2_t3.dxf",
+   "bytes": 7563248,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "0777f0af6c4f5c0578697366bc665e4dbf76e43dee20710cc488dd29fa624207",
+   "desc": "s2_t3.dxf"
+  },
+  {
+   "path": "deliverables/dxf/s3_t3.dxf",
+   "bytes": 2952941,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "a63b7d5a78abb818086261fe22fdef80d42506c7d16f96d5ac37d51feaea6bd1",
+   "desc": "s3_t3.dxf"
+  },
+  {
+   "path": "deliverables/dxf/zd_struct.dxf",
+   "bytes": 2538995,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "b33b80aae1b65e90fe5a6c780728f1394625af9054dcffbee201975f9c767bc9",
+   "desc": "zd_struct.dxf"
   }
  ]
 }
