@@ -27,7 +27,9 @@ HIDE_CATS = ("00轴网", "01基础")
 CATS = ["00轴网","01基础","02结构","03围护","04屋面","05门窗","06内部","07室外"]
 
 def main():
-    Gui.showMainWindow(); time.sleep(0.3)
+    if hasattr(Gui, "showMainWindow"):
+        Gui.showMainWindow()  # FreeCAD 1.x 已删该 API, 只有 getMainWindow
+    time.sleep(0.3)
     app = QtWidgets.QApplication
     for _ in range(12):
         app.processEvents(); time.sleep(0.05)
