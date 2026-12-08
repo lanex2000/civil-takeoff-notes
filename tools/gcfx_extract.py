@@ -25,16 +25,42 @@ def parse_table(raw):
     while i < len(tokens) - 1:
         t = tokens[i]
         if t in KEY:
+            nxt = tokens[i + 1]
             if t == "bh" and cur:
                 recs.append(cur)
                 cur = {}
-            cur[t] = tokens[i + 1]
+            # 缺字段记录会让下一个键名顶到值位(如 istempremoverow), 这类必须跳过
+            if nxt in KEY or not _plausible(t, nxt):
+                i += 1
+                continue
+            cur[t] = nxt
             i += 2
         else:
             i += 1
     if cur:
         recs.append(cur)
-    return [r for r in recs if re.fullmatch(r"\d{12}", r.get("bh", ""))]
+    # 只保留有 12 位清单编码、且单价/合价为数字、单位没被串位(dw=='dw')的记录
+    good = []
+    for r in recs:
+        if not re.fullmatch(r"\d{12}", r.get("bh", "")):
+            continue
+        if r.get("dw") == "dw":
+            continue
+        if not re.fullmatch(r"-?\d+(\.\d+)?", r.get("hj", "") or ""):
+            continue
+        if not re.fullmatch(r"-?\d+(\.\d+)?", r.get("dj", "") or ""):
+            continue
+        good.append(r)
+    return good
+
+
+def _plausible(key, val):
+    """值位合理性: 数字类必须像数字, 文本类不许是内部指令串"""
+    if val in ("istempremoverow", "null", "None") or val.startswith("istem"):
+        return False
+    if key in ("dj", "gcl", "hj", "iszb", "mbid", "sjgcl", "ysbh", "zdyxsw"):
+        return bool(re.fullmatch(r"-?\d+(\.\d+)?", val))
+    return True
 
 
 def main():
