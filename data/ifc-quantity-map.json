@@ -1,0 +1,202 @@
+{
+ "meta": {
+  "note": "IFC 类×材质 → 清单+定额 映射; 供 tools/price_from_ifc.py 用",
+  "source": "参考资料/PJ-AB五栋IFC4精确算量汇总表.csv",
+  "revision": "2026-12-09 建立"
+ },
+ "rules": [
+  {
+   "key": "IFCCOLUMN|C30结构柱混凝土",
+   "boq_code": "010502001",
+   "boq_name": "矩形柱(混凝土)",
+   "unit": "m3",
+   "field": "vol",
+   "sub_code": "AE0024"
+  },
+  {
+   "key": "IFCBEAM|C30结构梁混凝土",
+   "boq_code": "010503002",
+   "boq_name": "矩形梁(混凝土)",
+   "unit": "m3",
+   "field": "vol",
+   "sub_code": "AE0036"
+  },
+  {
+   "key": "IFCWALL|C30抗渗剪力墙混凝土",
+   "boq_code": "010504001",
+   "boq_name": "直形墙(剪力墙)",
+   "unit": "m3",
+   "field": "vol",
+   "sub_code": "AE0048"
+  },
+  {
+   "key": "IFCWALL|C20防水反坎",
+   "boq_code": "010504002",
+   "boq_name": "防水反坎",
+   "unit": "m3",
+   "field": "vol",
+   "sub_code": "AE0048"
+  },
+  {
+   "key": "IFCSLAB|C30楼屋面板混凝土",
+   "boq_code": "010505001",
+   "boq_name": "平板(楼屋面板)",
+   "unit": "m3",
+   "field": "vol",
+   "sub_code": "AE0066"
+  },
+  {
+   "key": "IFCFOOTING|C30基础混凝土",
+   "boq_code": "010501003",
+   "boq_name": "独立基础",
+   "unit": "m3",
+   "field": "vol",
+   "sub_code": "AE0010"
+  },
+  {
+   "key": "IFCFOOTING|C15素混凝土垫层",
+   "boq_code": "010501001",
+   "boq_name": "基础垫层",
+   "unit": "m3",
+   "field": "vol",
+   "sub_code": "AE0001"
+  },
+  {
+   "key": "IFCSLAB|C20室外散水台阶",
+   "boq_code": "010507004",
+   "boq_name": "散水",
+   "unit": "m3",
+   "field": "vol",
+   "sub_code": "AE0098"
+  },
+  {
+   "key": "IFCPILE|C30水下混凝土",
+   "boq_code": "010302001",
+   "boq_name": "灌注桩(水下混凝土)",
+   "unit": "m3",
+   "field": "vol",
+   "sub_code": "AC0189"
+  },
+  {
+   "key": "IFCSTAIR|C30楼屋面板混凝土",
+   "boq_code": "010506001",
+   "boq_name": "直形楼梯",
+   "unit": "m2",
+   "field": "area",
+   "sub_code": "AE0090"
+  },
+  {
+   "key": "IFCSTAIR|C20室外散水台阶",
+   "boq_code": "010507005",
+   "boq_name": "台阶",
+   "unit": "m3",
+   "field": "vol",
+   "sub_code": "AE0106"
+  },
+  {
+   "key": "IFCWALL|蒸压加气混凝土砌块",
+   "boq_code": "010402001",
+   "boq_name": "加气混凝土砌块墙",
+   "unit": "m3",
+   "field": "vol",
+   "sub_code": "AD0085"
+  },
+  {
+   "key": "IFCSLAB|细石混凝土室内地坪",
+   "boq_code": "010507001",
+   "boq_name": "混凝土地坪(200mm)",
+   "unit": "m2",
+   "field": "area",
+   "sub_code": "AE0100"
+  },
+  {
+   "key": "IFCROOF|屋面保温防水构造层",
+   "boq_code": "011001001",
+   "boq_name": "屋面保温(构造层)",
+   "unit": "m2",
+   "field": "area",
+   "sub_code": "AK0033",
+   "note": "只套保温子目; 防水层未从构造层拆出"
+  },
+  {
+   "key": "IFCDOOR|木质/钢质门扇",
+   "boq_code": "010801001",
+   "boq_name": "木质门",
+   "unit": "m2",
+   "field": "area",
+   "sub_code": "AH0014"
+  },
+  {
+   "key": "IFCWINDOW|断桥铝合金型材",
+   "boq_code": "010807001",
+   "boq_name": "断桥铝合金窗",
+   "unit": "m2",
+   "field": "area",
+   "sub_code": "AH0141"
+  },
+  {
+   "key": "IFCDOOR|断桥铝合金型材",
+   "boq_code": "010801002",
+   "boq_name": "铝合金门",
+   "unit": "m2",
+   "field": "area",
+   "material_only": true,
+   "note": "库内无铝合金门子目, 待询价"
+  },
+  {
+   "key": "IFCWINDOW|中空钢化玻璃",
+   "boq_code": "010807009",
+   "boq_name": "中空玻璃(单列)",
+   "unit": "m2",
+   "field": "area",
+   "material_only": true
+  },
+  {
+   "key": "IFCCURTAINWALL|中空钢化玻璃",
+   "boq_code": "010810001",
+   "boq_name": "玻璃幕墙",
+   "unit": "m2",
+   "field": "area",
+   "material_only": true
+  },
+  {
+   "key": "IFCROOF|屋面保温防水构造层#防水",
+   "boq_code": "-",
+   "boq_name": "-",
+   "unit": "-",
+   "field": "-",
+   "skip": true
+  }
+ ],
+ "material_only_keywords": [
+  "Q355B",
+  "镀锌冷弯薄壁型钢",
+  "304不锈钢",
+  "镀铝锌",
+  "岩棉夹芯",
+  "石材",
+  "中空钢化玻璃"
+ ],
+ "buildings": {
+  "1#厂房": {
+   "area_m2": 9601.75,
+   "eave_m": 12
+  },
+  "2#综合楼": {
+   "area_m2": 2246.23,
+   "eave_m": 18.85
+  },
+  "3#门卫室及设备用房": {
+   "area_m2": 155.78,
+   "eave_m": 3
+  },
+  "8#门卫室": {
+   "area_m2": 48.88,
+   "eave_m": 3.8
+  },
+  "9#门卫室": {
+   "area_m2": 48.88,
+   "eave_m": 3.8
+  }
+ }
+}

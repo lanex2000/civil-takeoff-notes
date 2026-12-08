@@ -81,6 +81,14 @@
    "read_with": "通用工具",
    "sha256": "b33b80aae1b65e90fe5a6c780728f1394625af9054dcffbee201975f9c767bc9",
    "desc": "zd_struct.dxf"
+  },
+  {
+   "path": "deliverables/cost/PJ-AB-五栋清单组价.xlsx",
+   "bytes": 16697,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "f571e77575c290260ded18b43a7e80aa7a3e2d70432dca32852737f59e64f481",
+   "desc": "PJ-AB-五栋清单组价.xlsx"
   }
  ]
 }
