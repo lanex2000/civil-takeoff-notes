@@ -312,8 +312,10 @@ def resolve_geometry(spec: dict) -> dict:
         z0, z1 = resolve_z(item["z0"], levels), resolve_z(item["z1"], levels)
         res["steps"].append({"id": item["id"], "wing": item.get("wing", "world"), "poly": p, "z0": z0, "z1": z1, "raw": item})
 
-    # 基准台账读数(供守恒闸比对; 缺失即表明 spec 生成链没接台账, 由闸直接判红)
-    res["baseline"] = spec.get("baseline", {})
+    # 基准台账读数(供守恒闸比对). 缺键不再静默跳过: run_spatial_probe 判 [FAIL][BASELINE_ABSENT]
+    # 只有 spec 显式声明 baseline_exempt.reason 才降级 WARN(3#/8#/9# 无独立板台账, 见各自 spec)
+    res["baseline"] = spec.get("baseline") or {}
+    res["baseline_exempt"] = spec.get("baseline_exempt") or {}
 
     return res
 
@@ -521,17 +523,40 @@ def run_spatial_probe(resolved: dict) -> dict:
     for w in resolved["walls"]:
         if w["raw"].get("kind") == "glass" and curtain_vol <= 0.0:
             fails.append("[FAIL][CURTAIN] 幕墙墙段存在但幕墙量恒为 0")
+    # 基准闸(064-改): 接线状态三值 ok/exempt/absent 只描述接线, 超差红线由 fails 承载, 状态不表达越界
+    # 台账 slab-2s-summary.csv 的合计只含主楼板+悬挑, 不含机房顶板(CAP_*), 也不含支承板
     base_line = resolved.get("baseline") or {}
-    if base_line.get("slab_vol_m3"):
-        # 台账 slab-2s-summary.csv 的合计只含主楼板+悬挑, 不含机房顶板(CAP_*), 也不含支承板
-        gross_slab = sum(sl["poly"].area * (sl["z1"] - sl["z0"]) / 1e9 for sl in resolved["slabs"]
-                         if not sl["raw"].get("not_counted") and not sl["id"].startswith("CAP_"))
-        dev = abs(gross_slab - base_line["slab_vol_m3"]) / base_line["slab_vol_m3"]
-        if dev > 0.02:
-            fails.append(f"[FAIL][SLAB_BASELINE] 板毛方 {gross_slab:.2f} vs 台账 {base_line['slab_vol_m3']:.2f} 偏差 {dev*100:.1f}% > 2%")
+    exempt = resolved.get("baseline_exempt") or {}
+    gross = [sl for sl in resolved["slabs"]
+             if not sl["raw"].get("not_counted") and not sl["id"].startswith("CAP_")]
+    gross_slab = sum(sl["poly"].area * (sl["z1"] - sl["z0"]) / 1e9 for sl in gross)
+    gross_area = sum(sl["poly"].area / 1e6 for sl in gross)
+    has_base = base_line.get("slab_vol_m3") is not None and base_line.get("slab_area_m2") is not None
+    if has_base:
+        baseline_status = "ok"
+        dev_v = abs(gross_slab - base_line["slab_vol_m3"]) / base_line["slab_vol_m3"]
+        dev_a = abs(gross_area - base_line["slab_area_m2"]) / base_line["slab_area_m2"]
+        if dev_v > 0.02:
+            fails.append(f"[FAIL][SLAB_BASELINE] 板毛方 {gross_slab:.2f} vs 台账 {base_line['slab_vol_m3']:.2f} 偏差 {dev_v*100:.2f}% > 2%")
+        if dev_a > 0.02:
+            fails.append(f"[FAIL][SLAB_AREA_BASELINE] 板面积 {gross_area:.2f} vs 台账 {base_line['slab_area_m2']:.2f} 偏差 {dev_a*100:.2f}% > 2%")
+    elif exempt.get("reason"):
+        baseline_status = "exempt"
+        warns.append(f"[WARN][BASELINE_EXEMPT] 未接板台账, 显式豁免: {exempt['reason']}")
+    else:
+        baseline_status = "absent"
+        fails.append("[FAIL][BASELINE_ABSENT] spec 无 baseline(体积/面积两键)且无 baseline_exempt.reason")
+
+    if fails:
+        verdict = "FAIL"
+    elif baseline_status == "exempt":
+        verdict = "WARN"
+    else:
+        verdict = "PASS"
 
     return {
-        "verdict": "PASS" if len(fails) == 0 else "FAIL",
+        "verdict": verdict,
+        "baseline_status": baseline_status,
         "fails": fails,
         "warns": warns,
         "metrics": {

@@ -368,13 +368,6 @@ def build(data_dir, out_path):
     assert slab_sum, "slab-2s-summary.csv 缺 ALL 合计行"
     spec["baseline"] = {"slab_vol_m3": fnum(slab_sum[0]["total_vol_m3"]),
                         "slab_area_m2": fnum(slab_sum[0]["slab_net_area_m2"])}
-    for fl, ws in [] if True else []:
-        pass
-        spec["slabs"].append({"id": "SLAB_%s" % fl, "wing": "main", "floor": fl,
-                              "poly_world": [[min(xs), min(ys)], [max(xs), min(ys)], [max(xs), max(ys)], [min(xs), max(ys)]],
-                              "z0": z1 - th, "z1": z1})
-        spec["wing_footprints"].setdefault("Main", {"wing": "main", "poly_local": [
-            [min(xs), min(ys)], [max(xs), min(ys)], [max(xs), max(ys)], [min(xs), max(ys)]]})
 
     # 轿顶层(block 12): 取消质心硬锁; 按 X 分两簇, 分别落东楼梯间(36250..45100@+22.150)与西电梯(5800..11400@+19.920)
     ph = [b for b in spec["beams"] if b["floor"] == "RF2"]

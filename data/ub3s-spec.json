@@ -6,6 +6,9 @@
     "pool_closure_note": "GB 50974 §5.1.9: inner_area=45.6339m2 x eff_depth=2.367m = 108.02m3 (pool_top=+2.750, pool_bot=-0.550, net_h=3.30m; OI-43待基础剖面复核)",
     "unit": "mm"
   },
+  "baseline_exempt": {
+   "reason": "ub3s 无独立板台账: ub3s-skeleton-summary.csv 的 slabrf_m3 北翼 2.8374+南翼 5.5367=8.37, 与 spec 板 25.18 差三倍, 口径未定(池顶/雨篷是否计入), 拿模型自身值当基准即自证"
+  },
   "levels": {
     "foot_bot": -2900.0,
     "raft_bot": -2900.0,

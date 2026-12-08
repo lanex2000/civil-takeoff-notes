@@ -6,6 +6,9 @@
   "unit": "mm",
   "source": "model-norm + ub8s-partitions-final"
  },
+ "baseline_exempt": {
+  "reason": "8# 仅有 data/guard8-layers.csv 屋面做法层, 无独立板台账, 无外部板量可比对"
+ },
  "levels": {
   "f1_floor": 0.0,
   "wall_top": 3800.0,
