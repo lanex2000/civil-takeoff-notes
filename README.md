@@ -22,7 +22,7 @@
 |---|---:|---:|---:|---|
 | 1#厂房 | 257 | 238 | 19 | 已发布;窗位未逐樘对表;挡墙高 1,090 未验 |
 | 2#综合楼 | 58 | 48 | 10 | 已发布;检修口缺井壁环梁;高屋面围合待剖 |
-| 3#门卫室及设备用房 | 13 | — | — | 从零重建;基础与柱已落;梁板墙门窗待建 |
+| 3#门卫室及设备用房 | 13(FCStd) / 128(IFC4) | — | — | 交付以 IFC4 为准(`产出/整栋/3#门卫室及设备用房-整栋.ifc`,12 樘门窗,探针 `ALL_PASS`);FCStd 13 件留作过程件 |
 | 8#门卫室 | 69 | 64 | 5 | 已发布 |
 | 9#门卫室 | 69 | 64 | 5 | 已发布 |
 
@@ -41,7 +41,7 @@
 
 ## 四 建模管线六条铁律
 
-1 设纯 ASCII `FREECAD_USER_HOME`(如 `E:\Dev\Cache\fchome`),中文路径先复制到 ASCII 路径
+1 设纯 ASCII `FREECAD_USER_HOME`(如 `<ASCII目录>/fchome`),中文路径先复制到 ASCII 路径
 2 入口用 `runpy.run_path(path, run_name='__main__')`;FreeCADCmd 下 `__name__` 不是 `__main__`
 3 布尔先单 Solid 级 AABB 粗筛再精切;禁 `Compound` 互切;AABB 相交对不等于零重叠
 4 写盘只走 `tools/model_publish.py`(GUI 赋值 + 回读校验),复核走 `tools/model_check.py`,两入口均带退出码
