@@ -48,7 +48,7 @@ FOUND 层标高由旧常量 -550 改为 raft_bot 派生 -2900(旧值取的是 f1
   OP008/MLC8038B   门联窗  件数=3 折合棱柱面=18 三角面=36 | 左 0.6w 门扇到顶 + 右 0.4w 上窗(sill 0.4h) + 下槛(3 件)
   门窗几何口径: 单实体 151 件, 多实体 5 件(即样板件), 其余保持原单片几何
 === 材质与 Qto(件级 GrossVolume; 类毛量 vs takeoff 类净量 两套口径) ===
-  IfcMaterial: 3 条 | 材质关联件数: C30混凝土=854, Glass70钢化玻璃=84, 砌块=237
+  IfcMaterial: 3 条 | 材质关联件数: C30混凝土=915, Glass70钢化玻璃=84, 砌块=176
   IfcElementQuantity: 1801 条 | 实体件 1801 件 | NotCounted 剔除 0 件(几何保留, 不进类合计)
   口径: 件级=几何毛方 GrossVolume; takeoff=聚合净量(union 去重叠 + 扣柱/池墙/洞口/梁)
   IfcBeam      QtoGross=  288.3324 | takeoff.beams_net_m3=  279.4465 | 差   +3.18% | 交叉梁 union 去重 + 扣柱/池墙

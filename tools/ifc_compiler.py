@@ -402,7 +402,12 @@ def compile_spec_to_ifc(spec_path: str, out_ifc: str, qa_dir: str = None, report
     for it in resolved["walls"]:
         w_style = styles["window"] if it.get("kind") == "glass" else styles["wall"]
         w_sk = storey_for(it)
-        w_mat = MAT_GLASS if it.get("kind") == "glass" else MAT_MASONRY
+        if it.get("kind") == "glass":
+            w_mat = MAT_GLASS
+        elif (it.get("raw") or {}).get("material") == "concrete":
+            w_mat = MAT_CONCRETE  # 核心筒/楼梯间砼墙, spec 自动推断标注(待图核)
+        else:
+            w_mat = MAT_MASONRY
         w_cls = "IfcCurtainWall" if it.get("kind") == "glass" else "IfcWall"
         w_pd = "USERDEFINED" if it.get("kind") == "glass" else ("PARTITIONING" if it["kind"] == "inner" else "SOLIDWALL")
         w_el = add_element(w_cls, w_sk, it["id"], f"墙_{it['id']}", make_extruded_items(f, it["poly"], it["z0"], it["z1"], w_style), w_pd, material=w_mat)
