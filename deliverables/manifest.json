@@ -329,6 +329,22 @@
    "read_with": "任意看图工具",
    "sha256": "5771d755f5cc4660635fb306bfd8c95d466d6de4ab351893015552d38d75632b",
    "desc": "ub1s_05_axon_full.png"
+  },
+  {
+   "path": "deliverables/cost/1#厂房-清单组价.xlsx",
+   "bytes": 7710,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "ddcba3882550ab427ea889e69694580138a4bcb46a111861731d3f95e3200242",
+   "desc": "1#厂房-清单组价.xlsx"
+  },
+  {
+   "path": "deliverables/cost/2#综合楼-清单组价.xlsx",
+   "bytes": 9038,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "58c2d22d696e11bdd5a8cb828f068f47bca31935b2d492500b5f0c76f572e249",
+   "desc": "2#综合楼-清单组价.xlsx"
   }
  ],
  "decoded_tables": {
