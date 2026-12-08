@@ -33,6 +33,21 @@
    "source_field": "net_qty"
   },
   {
+   "boq_code": "010504001",
+   "boq_name": "直形墙(核心筒)",
+   "feature": "现拌混凝土 C30; 058 分账出核心筒砼墙",
+   "boq_unit": "m3",
+   "boq_qty": 217.3318,
+   "sub_code": "AE0048",
+   "sub_name": "直形墙 现拌混凝土",
+   "sub_unit": "10m3",
+   "sub_qty": 21.73318,
+   "base_price": 4242.13,
+   "labor": 1098.76,
+   "qto_category": "02结构-核心筒墙",
+   "source_field": "net_qty"
+  },
+  {
    "boq_code": "011702006",
    "boq_name": "板模板超高增加费",
    "feature": "混凝土模板及支撑 板 每超过1m增加费",
@@ -157,11 +172,11 @@
    "boq_name": "砌块墙(围护)",
    "feature": "加气混凝土砌块 现拌混合砂浆(砌体, 非现浇墙)",
    "boq_unit": "m3",
-   "boq_qty": 542.3318,
+   "boq_qty": 325.0,
    "sub_code": "AD0085",
    "sub_name": "加气混凝土砌块墙 现拌混合砂浆",
    "sub_unit": "10m3",
-   "sub_qty": 54.23318,
+   "sub_qty": 32.5,
    "base_price": 4742.33,
    "labor": 2111.28,
    "qto_category": "03围护-墙",
@@ -243,36 +258,6 @@
    "source_field": "net_qty"
   },
   {
-   "boq_code": "010801001",
-   "boq_name": "木质门(复合板门扇)",
-   "feature": "复合板装饰门扇 assumed",
-   "boq_unit": "m2",
-   "boq_qty": 197.5,
-   "sub_code": "AH0014",
-   "sub_name": "复合板装饰门扇",
-   "sub_unit": "100m2",
-   "sub_qty": 1.975,
-   "base_price": 30828.15,
-   "labor": 3872.55,
-   "qto_category": "05门窗-门",
-   "source_field": "net_qty"
-  },
-  {
-   "boq_code": "010807001",
-   "boq_name": "塑钢窗(推拉)",
-   "feature": "塑钢推拉窗 assumed, 待门窗表定材质",
-   "boq_unit": "m2",
-   "boq_qty": 322.725,
-   "sub_code": "AH0145",
-   "sub_name": "塑钢窗 推拉窗",
-   "sub_unit": "100m2",
-   "sub_qty": 3.22725,
-   "base_price": 25874.11,
-   "labor": 4552.4,
-   "qto_category": "05门窗-窗",
-   "source_field": "net_qty"
-  },
-  {
    "boq_code": "011702001",
    "boq_name": "独立基础模板",
    "feature": "复合模板",
@@ -348,21 +333,6 @@
    "source_field": "formwork_m2"
   },
   {
-   "boq_code": "010801002",
-   "boq_name": "门联窗",
-   "feature": "门联窗 按门计(assumed)",
-   "boq_unit": "m2",
-   "boq_qty": 30.0,
-   "sub_code": "AH0014",
-   "sub_name": "复合板装饰门扇",
-   "sub_unit": "100m2",
-   "sub_qty": 0.3,
-   "base_price": 30828.15,
-   "labor": 3872.55,
-   "qto_category": "05门窗-门联窗",
-   "source_field": "net_qty"
-  },
-  {
    "boq_code": "01B001",
    "boq_name": "05装饰-幕墙",
    "feature": "05装饰-幕墙, 按市场价询价",
@@ -391,6 +361,22 @@
    "base_price": 0.0,
    "labor": 0.0,
    "qto_category": "04屋面-防水",
+   "source_field": "net_qty",
+   "material_only": true
+  },
+  {
+   "boq_code": "01B001",
+   "boq_name": "05门窗-门窗合计",
+   "feature": "05门窗-门窗合计, 按市场价询价",
+   "boq_unit": "m2",
+   "boq_qty": 895.17,
+   "sub_code": "MARKET",
+   "sub_name": "市场价项(待询价)",
+   "sub_unit": "m2",
+   "sub_qty": 895.17,
+   "base_price": 0.0,
+   "labor": 0.0,
+   "qto_category": "05门窗-门窗合计",
    "source_field": "net_qty",
    "material_only": true
   }

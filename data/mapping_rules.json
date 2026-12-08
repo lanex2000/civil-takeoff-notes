@@ -47,6 +47,14 @@
    "feature": "加气混凝土砌块 现拌混合砂浆; 高 4.0 m"
   },
   {
+   "qto_category": "02结构-核心筒墙",
+   "boq_code": "010504001",
+   "boq_name": "直形墙(核心筒)",
+   "boq_unit": "m3",
+   "sub_code": "AE0048",
+   "feature": "现拌混凝土 C30; 058 分账出核心筒砼墙"
+  },
+  {
    "qto_category": "11措施-支模超高·板",
    "boq_code": "011702006",
    "boq_name": "板模板超高增加费",

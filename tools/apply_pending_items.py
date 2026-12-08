@@ -26,7 +26,9 @@ s2['columns'] = [c for c in s2['columns'] if not str(c['id']).startswith('PILE_'
 dropped = before - len(s2['columns'])
 s2['piles'] = [{'id': 'PILE_' + f['id'], 'from_footing': f['id'],
                 'center_world': f.get('center_world')} for f in s2.get('footings', [])]
-dq = [x for x in (s2.get('direct_quantities') or []) if not str(x.get('category', '')).startswith('01基础-桩')]
+# 幂等: 桩类整组删掉再重建(灌注桩 与 桩成孔 名字不同, 不能用 startswith('01基础-桩') 粗筛)
+PILE_CATS = ('01基础-灌注桩', '01基础-桩成孔')
+dq = [x for x in (s2.get('direct_quantities') or []) if x.get('category') not in PILE_CATS]
 dq += [
     {'category': '01基础-灌注桩', 'unit': 'm3', 'qty': PILE_M3,
      'source': 'data/ub2s-rebar-all.csv 桩行', 'note': '20 根 D800 桩身混凝土(90 kg每m3 配筋)'},
@@ -77,6 +79,39 @@ s1['walls'].extend(new_walls)
 s1['openings'].extend(new_ops)
 json.dump(s1, io.open(p1, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 print('1# 挡墙新增', len(new_walls), '段, 联动门洞', len(new_ops), '樘')
+
+# ---- 058 对账后的台账覆盖(四处) ----
+# 依据: N4 058 逐栋对账 + data/ 台账. 一律走 meta/direct_quantities, 不改几何
+def _load(tag):
+    path = REPO + '/data/ub' + tag + '-spec.json'
+    return path, json.load(io.open(path, encoding='utf-8'))
+
+
+# 2# 墙分账: 建施毛量 430.08, 管线 542.33 含核心筒砼墙; 台账砌体约 325
+p, s = _load('2s')
+s.setdefault('meta', {})['wall_split'] = {'masonry': 325.0, 'source': '058 N4: 剔除核心筒后砌体约 325 m3'}
+# 2# 门窗: 改按图纸外门窗台账 140 樘 / 895.17 m2(模型 156 樘 550.22 含落幕墙的 33 樘, 防重)
+s['meta']['opening_ledger'] = {'count': 140, 'area_m2': 895.17,
+                               'note': 'openings.csv 图纸外门窗; 幕墙 823.64 m2 已单列, 不重复计门窗'}
+json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('2# 墙分账(砌体 325) + 门窗台账 140 樘/895.17 m2')
+
+# 3# 板: 台账 3D 净方 19.3569 m3(含池顶板 10.9828), 管线毛方 26.60 未扣梁
+p, s = _load('3s')
+s.setdefault('meta', {})['slab_net_m3'] = 19.3569
+s['meta']['slab_net_source'] = 'data/ub3s-skeleton-summary.csv TOTAL slabrf_m3'
+json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('3# 板净方覆盖 19.3569 m3')
+
+# 8#/9# 梁: 台账 12 根 8.512, 管线 9 根 5.570, 缺 KL2_A/KL2_B/L1_W 三根净方 1.920
+for tag in ('8s', '9s'):
+    p, s = _load(tag)
+    dq = [x for x in (s.get('direct_quantities') or []) if x.get('category') != '02结构-梁']
+    dq.append({'category': '02结构-梁', 'unit': 'm3', 'qty': 1.920,
+               'source': 'data/guard8-beams.csv 缺的 3 根净方', 'note': 'KL2_A 0.776 + KL2_B 0.776 + L1_W 0.368'})
+    s['direct_quantities'] = dq
+    json.dump(s, io.open(p, 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+print('8#/9# 补梁 1.920 m3 x2')
 
 # ---- 待补清单(需要图纸坐标, 不编造) ----
 lines = [

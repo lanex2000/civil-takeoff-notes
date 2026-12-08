@@ -636,108 +636,108 @@
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 2.2087,
+   "net_qty": 1.6071,
    "formwork_m2": 18.4062,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "slabs/S3-RF-02",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 1.0402,
+   "net_qty": 0.7569,
    "formwork_m2": 8.6687,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "slabs/S3-RF-03",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 1.9084,
+   "net_qty": 1.3886,
    "formwork_m2": 14.6803,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "slabs/S3-RF-04",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 2.695,
+   "net_qty": 1.961,
    "formwork_m2": 22.4585,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "slabs/S3-RF-05",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 4.2698,
+   "net_qty": 3.1069,
    "formwork_m2": 17.0791,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "slabs/S3-RF-06",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 4.3401,
+   "net_qty": 3.158,
    "formwork_m2": 17.3603,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "slabs/S3-RF-07",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.2375,
+   "net_qty": 0.1728,
    "formwork_m2": 1.9793,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "slabs/S3-RF-08",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 2.8475,
+   "net_qty": 2.0719,
    "formwork_m2": 23.7293,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "slabs/S3-RF-09",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.2268,
+   "net_qty": 0.165,
    "formwork_m2": 1.89,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "slabs/S3-RF-10",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 0.2268,
+   "net_qty": 0.165,
    "formwork_m2": 1.89,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "slabs/S3-RF-11",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 1.824,
+   "net_qty": 1.3272,
    "formwork_m2": 15.2,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "slabs/S3-RF-12",
    "category": "02结构-板",
    "material_grade": "C30",
    "unit": "m3",
-   "net_qty": 4.7777,
+   "net_qty": 3.4764,
    "formwork_m2": 19.1108,
-   "formula_trace": "结构板: 面积×厚; 模板按底面积"
+   "formula_trace": "结构板: 面积×厚; 模板按底面积 | 按台账净方 19.3569/26.6025 缩放 x0.7276"
   },
   {
    "element_id": "roof_buildups/Roof_Whole",
@@ -925,7 +925,7 @@
   "02结构-柱": 10.316,
   "02结构-池墙": 51.782,
   "02结构-梁": 14.4793,
-  "02结构-板": 26.6025,
+  "02结构-板": 19.3569,
   "03围护-墙": 23.9563,
   "04屋面-构造": 32.1175,
   "04屋面-女儿墙": 8.1697,
@@ -933,7 +933,7 @@
   "07室外-散水": 3.0304,
   "07室外-踏步": 0.756
  },
- "concrete_total_m3": 243.216,
+ "concrete_total_m3": 235.9704,
  "masonry_total_m3": 23.9563,
  "openings": 15,
  "opening_area_m2": 49.865,
