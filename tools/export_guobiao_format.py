@@ -724,7 +724,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                         for g in rates.get("general", [])), 2)  # 与 F.4 同基数(含模板)
     zanlie = round((part_only + unit_sum + gen_est) * 0.05, 2)
     oth = [("暂列金额", zanlie, "按分部分项+单价措施+总价措施 5% 计, 可按招标文件调整"),
-           ("专业工程暂估价", 0.0, "本次无(1# 钢构、门窗幕墙已在 E.4 单列, 未作暂估价)"),
+           ("专业工程暂估价", 0.0, "本次无(钢构、门窗幕墙已在 E.4 单列, 未作暂估价)"),
            ("计日工", 0.0, "本次无"),
            ("总承包服务费", 0.0, "本次无")]
     for i, (name, amt, note) in enumerate(oth, 1):
@@ -800,12 +800,27 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     rr9, adj_sum = 4, 0.0
     for i, (label, key, off_price, base_price, unit) in enumerate(MAT, 1):
         if key in ("C30", "C20", "C15"):
-            q = round(sum(v for m, v in qd.items() if key in m and "混凝土" in m), 3)
+            # 按清单名称归类: 材质名里常缺等级(如「细石混凝土室内地坪」实为 C30),
+            # 只按材质名匹配会漏掉地坪/散水/垫层, 这是 069 复核抓出的漏量点
+            tot = 0.0
+            for d in rows:
+                nm = str(d[1])
+                if str(d[3]) != "m3":
+                    continue
+                if key == "C30" and ("C30" in nm or "刚性地坪" in nm or "散水" in nm
+                                     or "短柱" in nm or "灌注桩混凝土" in nm) and "垫层" not in nm:
+                    tot += float(d[4])
+                elif key == "C20" and ("C20" in nm or "台阶" in nm) and "垫层" not in nm:
+                    tot += float(d[4])
+                elif key == "C15" and ("C15" in nm or "垫层" in nm):
+                    tot += float(d[4])
+            q = round(tot, 3)
         elif key == "钢筋":
             q = round(sum(float(d[4]) for d in rows
                           if "钢筋" in str(d[1]) and str(d[3]) == "t"), 3)
         else:
-            q = round(sum(v for m, v in qd.items() if "砌块" in m), 3)
+            q = round(sum(float(d[4]) for d in rows
+                          if "砌块" in str(d[1]) and str(d[3]) == "m3"), 3)
         if not q:
             continue
         adj = round(q * (off_price - base_price), 2)
