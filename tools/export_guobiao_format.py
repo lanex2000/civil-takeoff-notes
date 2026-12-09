@@ -565,6 +565,9 @@ def half_by(code, name):
     # 钢筋行按用途拆: 基础/桩/承台/独基/地梁/地坪 以下, 其余(框架梁/次梁/板筋/箍筋/分布筋/二次结构/零星) 以上
     if "钢筋" in name:
         return "以下" if any(k in name for k in ("桩", "承台", "独基", "地梁", "基础", "地坪")) else "以上"
+    # 基坑明沟集水井/集水井排水在 ±0 以下施工, 但清单码落 011707 段, 会被下面按段号的「以上」兜底吞掉
+    if "集水井" in name or "基坑明沟" in name:
+        return "以下"
     for kw in BELOW_KW:
         if kw in name:
             return "以下"
@@ -766,6 +769,18 @@ def emit_segment(ws, r, seq_no, fb_code, fb_text, items, outline=False, hide=Fal
     put(ws, r, 6, "")
     put(ws, r, 7, round(sum(x[6] for x in items), 2), RIGHT, bold=True, fmt="0.00")
     return r + 1, seq_no
+
+
+def assert_flat(tag, bld, lhs_name, lhs, rhs_name, rhs):
+    """平账硬断言(fail-closed): 不平就打 DIFF 并让本册生成失败(非零退出), 不许只 warn 放过
+
+    为什么必须非零退出: 合计与明细差一笔时, Excel 照样能生成、肉眼照样像"正常册",
+    只有退出码能让流水线停住; 判据读数进 stdout, 失败原因进 stderr
+    """
+    if abs(round(float(lhs), 2) - round(float(rhs), 2)) >= 0.01:
+        print("[DIFF][%s] %s %s %.2f != %s %.2f" % (tag, bld, lhs_name, lhs, rhs_name, rhs))
+        raise SystemExit("[FAIL][%s] %s %s %.2f != %s %.2f" % (tag, bld, lhs_name, lhs, rhs_name, rhs))
+    print("[CHECK][%s] %s %s = %s = %.2f" % (tag, bld, lhs_name, rhs_name, round(float(rhs), 2)))
 
 
 def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None, qtymap=None, fenbu=None):
@@ -1271,8 +1286,11 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             d.append(new_code)
 
     part_total = round(sum(float(d[6]) for d in rows), 2)
+    # 0117(措施)判定必须与 F.1.1 明细用同一判据 code_of(清单码优先, 定额号兜底);
+    # 原先按 QDBM[d[2]] 只认定额号, 空定额号的行(如履带式旋挖钻机进出场 9,593.12)漏判,
+    # 于是 part_only 里含着 0117 那几笔, F.1.1 合计比自身明细多钱
     part_only = round(sum(float(d[6]) for d in rows
-                          if not QDBM.get(d[2], "").startswith("0117")), 2)
+                          if not code_of(d).startswith("0117")), 2)
     eave = EAVE[b]
     labor_total = mech_total = 0.0
     for d in rows:
@@ -1331,6 +1349,14 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     put(ws, r, 6, "")
     put(ws, r, 7, part_only, RIGHT, bold=True, fmt="0.00")
     part_row = r
+    # 硬断言(读回写好的表, 不信中间变量): 明细清单行累加 == 合计行; 不平即整册生成失败
+    _detail = 0.0
+    for _r in range(4, part_row):
+        _c2 = str(ws.cell(row=_r, column=2).value or "")
+        _c3 = str(ws.cell(row=_r, column=3).value or "")
+        if len(_c2) == 12 and _c2.isdigit() and not _c3.startswith("　定额"):
+            _detail += float(ws.cell(row=_r, column=7).value or 0)
+    assert_flat("F1.1", b, "F.1.1明细累加", round(_detail, 2), "F.1.1合计行", part_only)
 
     # ---------- F.1.2 单价措施(工程树) ----------
     ws2 = wb.create_sheet(("F.1.2 单价措施项目清单计价表(表-08)" + SERIAL[b]))
@@ -1371,12 +1397,14 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     put(ws2, r, 7, unit_sum, RIGHT, bold=True, fmt="0.00")
     unit_row = r
     _half_sum = add_half_import_sheets(wb, ws, ws2, b)
-    # 比对基准取两张表的合计行, 不能用 part_only: 0117 类(如旋挖进出场)在 F.1.1 里被剔出合计
-    _sum0117 = round(sum(float(d[6]) for d in rows if code_of(d).startswith("0117")), 2)
-    _base_sum = round(part_total - _sum0117 + unit_sum, 2)
-    print("[HALF] %s 以下 %.2f + 以上 %.2f = %.2f | F.1.1+F.1.2 = %.2f | %s"
-          % (b, _half_sum["以下"], _half_sum["以上"], _half_sum["以下"] + _half_sum["以上"],
-             _base_sum, "OK" if abs(_half_sum["以下"] + _half_sum["以上"] - _base_sum) < 0.01 else "DIFF"))
+    # 比对基准就是两张正式表的合计行之和. 原式 part_total - _sum0117 + unit_sum 是拿导入表自己的
+    # 口径去扣 0117 来自证清白, 会把「F.1.1 合计比明细多钱」一起吞掉, 故一并理顺
+    _base_sum = round(part_only + unit_sum, 2)
+    _half_tot = round(_half_sum["以下"] + _half_sum["以上"], 2)
+    print("[HALF] %s 以下 %.2f + 以上 %.2f = %.2f | F.1.1合计+F.1.2合计 = %.2f | %s"
+          % (b, _half_sum["以下"], _half_sum["以上"], _half_tot, _base_sum,
+             "OK" if abs(_half_tot - _base_sum) < 0.01 else "DIFF"))
+    assert_flat("HALF", b, "导入以下+以上", _half_tot, "F.1.1合计+F.1.2合计", _base_sum)
     # 总价措施与人工费调整的基数要含单价措施全部(模板 + 脚手架/垂直运输):
     # part_total 只含模板, 脚手架与垂直运输走 rates.unit_priced, 原漏计 052.18 万基数
     measure_base = round(part_only + unit_sum, 2)
