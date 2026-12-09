@@ -378,7 +378,11 @@ def add_covers(wb, proj, total):
                  "  5.1 二次结构（构造柱/圈梁/过梁/压顶）按规范原则暂估：混凝土取砌体体积 10%，拆分 40/30/20/10，含钢 100 kg/m3，需按图复核后调整\n"
                  "  5.2 桩基附属按桩数推算：凿桩头按 0.5m 桩头计体，桩头钢筋整理按根计\n"
                  "  5.3 雨篷、坡道及各栋其余栏杆：图纸未标尺寸、图形无图层区分，暂挂待补，待立面大样到位或结算按实调整\n"
-                 "  5.4 2# 楼梯栏杆按水平投影 110.25 m2 折算长度，单价取市场综合价，待询价确认")
+                 "  5.4 2# 楼梯栏杆按水平投影 110.25 m2 折算长度，单价取市场综合价，待询价确认\n"
+                 "  5.5 暂列金额按 分部分项+单价措施+总价措施 的 5% 计，可按招标文件调整\n"
+                 "6.与同类审核清单的口径差异\n"
+                 "  本册按四川 2025 定额与 GB50500-2024 编制，规费已并入综合单价、另计地区人工费调整 5.47%；"
+                 "若甲方要求按 2020 定额口径（含规费与规费税金），需另出一版费用表，两者不可直接比较")
     ws3["A1"].font = Font(name=FONT, size=16, bold=True)
     ws3["A2"].font = Font(name=FONT, size=11)
     ws3["A3"].font = Font(name=FONT, size=10)
@@ -652,16 +656,24 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         c.font = Font(name=FONT, size=10, bold=True)
         c.alignment = CENTER
         c.border = BOX
-    for i, (name, note) in enumerate([("暂列金额", "按合同约定，本次未列"), ("专业工程暂估价", "本次无"),
-                                      ("计日工", "本次无"), ("总承包服务费", "本次无")], 1):
+    # 暂列金额按「分部分项+单价措施+总价措施」的 5% 计(Neon 069 建议, 政府公开招标常用档); 其余三项本次无
+    gen_est = round(sum(round(part_total * float(g["rate"]), 2)
+                        for g in rates.get("general", [])), 2)  # 与 F.4 同基数(含模板)
+    zanlie = round((part_only + unit_sum + gen_est) * 0.05, 2)
+    oth = [("暂列金额", zanlie, "按分部分项+单价措施+总价措施 5% 计, 可按招标文件调整"),
+           ("专业工程暂估价", 0.0, "本次无(1# 钢构、门窗幕墙已在 E.4 单列, 未作暂估价)"),
+           ("计日工", 0.0, "本次无"),
+           ("总承包服务费", 0.0, "本次无")]
+    for i, (name, amt, note) in enumerate(oth, 1):
         put(ws6, 4 + i - 1, 1, i)
         put(ws6, 4 + i - 1, 2, name, LEFT)
-        put(ws6, 4 + i - 1, 3, 0.0, RIGHT, fmt="0.00")
+        put(ws6, 4 + i - 1, 3, amt, RIGHT, fmt="0.00")
         put(ws6, 4 + i - 1, 4, 0.0, RIGHT, fmt="0.00")
         put(ws6, 4 + i - 1, 5, note, LEFT)
+    oth_sum = round(sum(x[1] for x in oth), 2)
     put(ws6, 8, 1, "")
     put(ws6, 8, 2, "合　计", LEFT, bold=True)
-    put(ws6, 8, 3, 0.0, RIGHT, bold=True, fmt="0.00")
+    put(ws6, 8, 3, oth_sum, RIGHT, bold=True, fmt="0.00")
     put(ws6, 8, 4, 0.0, RIGHT, fmt="0.00")
     put(ws6, 8, 5, "")
     widths(ws6, {"A": 6, "B": 26, "C": 14, "D": 14, "E": 24})
@@ -808,8 +820,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     # ---------- E.3 单位工程汇总 ----------
     labor_adj = round(labor_total * LABOR_ADJ_RATE, 2)
     # 税基与合计一律用 分部分项(不含模板) + 单价措施(含模板), 防模板重复
-    tax = round((part_only + unit_sum + gen_sum + labor_adj) * 0.09, 2)
-    total_val = round(part_only + unit_sum + gen_sum + labor_adj + tax, 2)
+    tax = round((part_only + unit_sum + gen_sum + oth_sum + labor_adj) * 0.09, 2)
+    total_val = round(part_only + unit_sum + gen_sum + oth_sum + labor_adj + tax, 2)
     ws2e = wb.create_sheet(("E.2 单项工程汇总(表-03)" + SERIAL[b]))
     banner(ws2e, "单项工程招标控制价/投标报价汇总表", 4)
     ws2e.merge_cells("A2:D2")
@@ -839,8 +851,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
              ("1.2", "单价措施项目", unit_sum),
              ("2", "总价措施项目", gen_sum),
              ("2.1", "其中：安全文明施工费", safe_sum),
-             ("3", "其他项目", 0.0),
-             ("3.1", "其中：暂列金额", 0.0),
+             ("3", "其他项目", oth_sum),
+             ("3.1", "其中：暂列金额", zanlie),
              ("3.2", "其中：专业工程暂估价", 0.0),
              ("3.3", "其中：计日工", 0.0),
              ("3.4", "其中：总承包服务费", 0.0),
