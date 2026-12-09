@@ -789,6 +789,13 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         _note = _r["备注"].strip()
         if _src == "0108":
             continue   # 门窗整项由 E.4 折价生成, 数据件那几行是对账口径, 不另列项
+        if _src == "0111" and _nm.startswith("金刚砂耐磨面层"):
+            # 087 复核: 9,031.88 + 471.01 = 9,502.89 已超地面1 净面积 9,376.34,
+            # 说明 058 的 9,031.88 是扣卫生间后的总量且已含 4 间分隔室, 分隔室那行再列就重复
+            if "分隔室" in _nm:
+                continue
+            _qty = 9376.34
+            _note = "地面1 净面积 9,547.00 - 卫生间 170.66 = 9,376.34; 已含 4 间分隔室 471.01, 不重列; " + _note
         if _src == "0109" and _nm.startswith("冲减") and b != "2#综合楼":
             continue   # 四栋合计冲减只落一次, 挂 2# 并按 058 明细待拆
         if _src == "0101" and _deb in FENBU_MECH:
