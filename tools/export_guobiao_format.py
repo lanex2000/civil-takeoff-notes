@@ -38,6 +38,7 @@ QDBM = {
     "AE0048": "010504001001", "AE0171": "011702026001",
     "AE0066": "010505001001", "AE0179": "011702014001",
     "AE0002": "010507001001", "AE0098": "010507004001", "AE0106": "010507005001",
+    "AE0144": "011702001001", "AE0147": "011702001001",
     "AD0085": "010402001001", "AK0008": "011001001001", "AE0236": "010515001001",
 }
 LABOR_ADJ_RATE = 0.0547
@@ -319,8 +320,62 @@ def add_covers(wb, proj, total):
             "D 工程计价总说明(表-01)清单计价编制说明"]
 
 
+FBMC = {"0101": "土石方工程", "0103": "桩基工程", "0104": "砌筑工程",
+        "0105": "混凝土及钢筋混凝土工程", "0106": "金属结构工程", "0107": "门窗工程",
+        "0109": "屋面及防水工程", "0110": "保温、隔热、防腐工程", "0111": "楼地面装饰工程",
+        "0112": "墙柱面装饰工程", "0114": "油漆涂料裱糊工程", "0117": "措施项目"}
+
+
+def fb_name(code):
+    return FBMC.get((code or "")[:4], "其他工程")
+
+
+def put_tree_head(ws, title, proj, b):
+    """工程树表头: 序号 | 编码 | 名称 | 工程量 | 单位 | 单价 | 合价"""
+    banner(ws, title, 7)
+    ws.merge_cells("A2:E2")
+    put(ws, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
+    for col, text in ((1, "序号"), (2, "编码"), (3, "名称"), (4, "工程量"),
+                      (5, "单位"), (6, "单价"), (7, "合价")):
+        c = ws.cell(row=3, column=col, value=text)
+        c.font = Font(name=FONT, size=10, bold=True)
+        c.alignment = CENTER
+        c.border = BOX
+    widths(ws, {"A": 8, "B": 16, "C": 34, "D": 12, "E": 8, "F": 11, "G": 14})
+
+
+def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
+    """一组: 段行 -> 目行 -> 小计; items=[(seq,code,name,qty,unit,price,money)]"""
+    put(ws, r, 1, "F段%d" % seg_no)
+    put(ws, r, 2, fb_code)
+    put(ws, r, 3, fb_text, LEFT)
+    for c in (4, 5, 6, 7):
+        put(ws, r, c, "")
+    r += 1
+    lo = r
+    for seq, code, name, qty, unit, price, money in items:
+        put(ws, r, 1, "F目%d" % seq)
+        put(ws, r, 2, code, fmt="@")
+        put(ws, r, 3, name, LEFT)
+        put(ws, r, 4, qty, RIGHT, fmt="0.000")
+        put(ws, r, 5, unit)
+        put(ws, r, 6, price, RIGHT, fmt="0.00")
+        put(ws, r, 7, money, RIGHT, fmt="0.00")
+        r += 1
+    put(ws, r, 1, "F段%d" % seg_no)
+    put(ws, r, 2, "")
+    put(ws, r, 3, "小计", LEFT, bold=True)
+    put(ws, r, 4, "")
+    put(ws, r, 5, "")
+    put(ws, r, 6, "")
+    put(ws, r, 7, round(sum(x[6] for x in items), 2), RIGHT, bold=True, fmt="0.00")
+    return r + 1
+
+
 def build_unit(wb, b, proj, area, rows, rates, quota, refs):
     part_total = round(sum(float(d[6]) for d in rows), 2)
+    part_only = round(sum(float(d[6]) for d in rows
+                          if not QDBM.get(d[2], "").startswith("0117")), 2)
     eave = EAVE[b]
     labor_total = mech_total = 0.0
     for d in rows:
@@ -330,62 +385,41 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
         mech_total += float(d[4]) * jxf / sc
     labor_total, mech_total = round(labor_total, 2), round(mech_total, 2)
 
-    # ---------- F.1.1 分部分项 ----------
+    # ---------- F.1.1 分部分项(工程树: 段/目/小计) ----------
     ws = wb.create_sheet(("F.1.1 分部分项工程清单计价表(表-08)" + SERIAL[b]))
-    banner(ws, "分部分项工程清单与计价表", 11)
-    ws.merge_cells("A2:E2")
-    put(ws, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
-    ws.merge_cells("F2:H2")
-    put(ws, 2, 6, "标段：", LEFT)
-    header_2tier(ws, [
-        ("序号", (3, 1), (5, 1)), (" 项目编码 ", (3, 2), (5, 2)), ("项目名称", (3, 3), (5, 3)),
-        ("项目特征描述", (3, 4), (5, 4)), ("计量\n单位", (3, 5), (5, 5)), ("工程量", (3, 6), (5, 6)),
-        ("金额（元）", (3, 7), (3, 11)), ("综合单价", (4, 7), (5, 7)), ("合价", (4, 8), (5, 8)),
-        ("其中", (4, 9), (4, 11)), ("定额人工费", (5, 9), (5, 9)), ("定额机械费", (5, 10), (5, 10)),
-        ("暂估价", (5, 11), (5, 11)),
-    ])
-    r = 6
-    for i, d in enumerate(rows, 1):
-        dw, rgf, jxf = quota.get(d[2], ("", 0.0, 0.0))
-        sc = unit_scale(dw)
-        put(ws, r, 1, i)
-        put(ws, r, 2, QDBM.get(d[2], ""), fmt="@")
-        put(ws, r, 3, d[1], LEFT)
-        put(ws, r, 4, FEATURE.get(d[2], "1.构件名称：%s\n2.材质做法：按设计图纸\n3.计量口径：按清单规范" % d[1]), LEFT)
-        put(ws, r, 5, d[3])
-        put(ws, r, 6, float(d[4]), RIGHT, fmt="0.000")
-        put(ws, r, 7, float(d[5]), RIGHT, fmt="0.00")
-        put(ws, r, 8, float(d[6]), RIGHT, fmt="0.00")
-        put(ws, r, 9, round(float(d[4]) * rgf / sc, 2), RIGHT, fmt="0.00")
-        put(ws, r, 10, round(float(d[4]) * jxf / sc, 2), RIGHT, fmt="0.00")
-        put(ws, r, 11, "")
-        r += 1
-    put(ws, r, 1, "合　计", bold=True)
-    for c in range(2, 8):
-        put(ws, r, c, "")
-    put(ws, r, 8, part_total, RIGHT, bold=True, fmt="0.00")
-    put(ws, r, 9, labor_total, RIGHT, bold=True, fmt="0.00")
-    put(ws, r, 10, mech_total, RIGHT, bold=True, fmt="0.00")
-    put(ws, r, 11, "")
+    put_tree_head(ws, "分部分项工程清单与计价表", proj, b)
+    groups, cuoshi = {}, []
+    for d in rows:
+        code = QDBM.get(d[2], "")
+        if code.startswith("0117"):
+            cuoshi.append(d)   # 模板属单价措施, 走 F.1.2
+            continue
+        groups.setdefault((code[:4], fb_name(code)), []).append(d)
+    r, seq, seg = 4, 0, 0
+    for (fb_code, fb_text), ds in sorted(groups.items(), key=lambda x: x[0][0] or "9999"):
+        seg += 1
+        items = []
+        for d in ds:
+            seq += 1
+            items.append((seq, QDBM.get(d[2], ""), d[1], float(d[4]), d[3], float(d[5]), float(d[6])))
+        r = emit_segment(ws, r, seg, fb_code or "-", fb_text, items)
+    put(ws, r, 1, "")
+    put(ws, r, 2, "")
+    put(ws, r, 3, "合　计", LEFT, bold=True)
+    put(ws, r, 4, "")
+    put(ws, r, 5, "")
+    put(ws, r, 6, "")
+    put(ws, r, 7, part_only, RIGHT, bold=True, fmt="0.00")
     part_row = r
-    widths(ws, {"A": 4.4, "B": 12.4, "C": 15.5, "D": 29.1, "E": 6.1, "F": 7.9,
-                "G": 8.1, "H": 10.5, "I": 9.3, "J": 9.3, "K": 8.6})
 
-    # ---------- F.1.2 单价措施 ----------
+    # ---------- F.1.2 单价措施(工程树) ----------
     ws2 = wb.create_sheet(("F.1.2 单价措施项目清单计价表(表-08)" + SERIAL[b]))
-    banner(ws2, "单价措施项目清单与计价表", 11)
-    ws2.merge_cells("A2:F2")
-    put(ws2, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
-    ws2.merge_cells("G2:I2")
-    put(ws2, 2, 7, "标段：", LEFT)
-    header_2tier(ws2, [
-        ("序号", (3, 1), (5, 1)), (" 项目编码 ", (3, 2), (5, 2)), ("项目名称", (3, 3), (5, 3)),
-        ("项目特征描述", (3, 4), (5, 4)), ("计量\n单位", (3, 5), (5, 5)), ("工程量", (3, 6), (5, 6)),
-        ("金额（元）", (3, 7), (3, 11)), ("综合单价", (4, 7), (5, 7)), ("合价", (4, 8), (5, 8)),
-        ("其中", (4, 9), (4, 11)), ("定额人工费", (5, 9), (5, 9)), ("定额机械费", (5, 10), (5, 10)),
-        ("暂估价", (5, 11), (5, 11)),
-    ])
-    r, unit_sum, idx = 6, 0.0, 0
+    put_tree_head(ws2, "单价措施项目清单与计价表", proj, b)
+    r, unit_sum, idx = 4, 0.0, 0
+    items = []
+    for d in cuoshi:
+        idx += 1
+        items.append((idx, QDBM.get(d[2], ""), d[1], float(d[4]), d[3], float(d[5]), float(d[6])))
     for u in rates.get("unit_priced", []):
         rate, sub = float(u.get("rate") or 0), u.get("sub", "")
         if u.get("tiers"):
@@ -393,37 +427,21 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
             hit = [t for t in tiers if eave <= float(t["max_eave_m"])] or tiers[-1:]
             rate, sub = float(hit[0]["rate"]), hit[0].get("sub", "")
         amt = round(area * rate, 2)
-        unit_sum += amt
         idx += 1
-        put(ws2, r, 1, "")
-        put(ws2, r, 2, "")
-        put(ws2, r, 3, u["name"], LEFT)
-        ws2.merge_cells(start_row=r, start_column=3, end_row=r, end_column=4)
-        for c in (5, 6, 7, 8, 9, 10, 11):
-            put(ws2, r, c, "")
-        r += 1
-        put(ws2, r, 1, idx)
-        put(ws2, r, 2, u["code"], fmt="@")
-        put(ws2, r, 3, u["name"], LEFT)
-        put(ws2, r, 4, "檐高 %.2f m, 定额 %s" % (eave, sub), LEFT)
-        put(ws2, r, 5, "m²")
-        put(ws2, r, 6, area, RIGHT, fmt="0.00")
-        put(ws2, r, 7, rate, RIGHT, fmt="0.00")
-        put(ws2, r, 8, amt, RIGHT, fmt="0.00")
-        put(ws2, r, 9, "")
-        put(ws2, r, 10, "")
-        put(ws2, r, 11, "")
-        r += 1
-    unit_sum = round(unit_sum, 2)
-    put(ws2, r, 1, "合　计", bold=True)
-    for c in range(2, 8):
-        put(ws2, r, c, "")
-    put(ws2, r, 8, unit_sum, RIGHT, bold=True, fmt="0.00")
-    for c in (9, 10, 11):
-        put(ws2, r, c, "")
+        mcode = str(u["code"])
+        if mcode.isdigit() and len(mcode) == 9:
+            mcode += "001"   # 9 位大类码补 3 位顺序码, 与 12 位清单码对齐
+        items.append((idx, mcode, "%s（檐高 %.2f m）" % (u["name"], eave), area, "m²", rate, amt))
+    r = emit_segment(ws2, r, 1, "0117", "措施项目", items)
+    unit_sum = round(sum(x[6] for x in items), 2)
+    put(ws2, r, 1, "")
+    put(ws2, r, 2, "")
+    put(ws2, r, 3, "合　计", LEFT, bold=True)
+    put(ws2, r, 4, "")
+    put(ws2, r, 5, "")
+    put(ws2, r, 6, "")
+    put(ws2, r, 7, unit_sum, RIGHT, bold=True, fmt="0.00")
     unit_row = r
-    widths(ws2, {"A": 4.5, "B": 13.4, "C": 15.5, "D": 24.8, "E": 6.1, "F": 8.5,
-                 "G": 9.0, "H": 9.4, "I": 10.0, "J": 10.1, "K": 9.9})
 
     # ---------- F.4 总价措施 ----------
     ws4 = wb.create_sheet(("F.4 总价措施项目清单计价表(表-11)" + SERIAL[b]))
@@ -549,6 +567,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
         r += 1
     widths(ws3, {"A": 8.0, "B": 30.0, "C": 18.0, "D": 16.0})
     return {"part": part_total, "unit": unit_sum, "gen": gen_sum, "safe": safe_sum,
+            "cuoshi": round(sum(float(d[6]) for d in cuoshi), 2),
             "labor": labor_total, "mech": mech_total, "labor_adj": labor_adj,
             "tax": tax, "total": total_val}
 
@@ -634,9 +653,10 @@ def main():
         for b in blds:
             v = info[b]
             csv_v = round(float(meta[b][idx["分部分项(元)"]]) + float(meta[b][idx["单价措施(元)"]]), 2)
-            ok = abs(v["part"] + v["unit"] - csv_v) < 1.5
-            print("%-20s F1.1 %12.2f + F1.2 %10.2f | 合计 %12.2f | %s" %
-                  (b, v["part"], v["unit"], v["total"], "OK" if ok else "DIFF"))
+            f11 = round(v["part"] - v["cuoshi"], 2)   # 分部分项(不含模板)
+            ok = abs(f11 + v["unit"] - csv_v) < 1.5
+            print("%-20s F1.1 %12.2f + F1.2 %10.2f = %12.2f | CSV %12.2f | %s" %
+                  (b, f11, v["unit"], f11 + v["unit"], csv_v, "OK" if ok else "DIFF"))
             if not ok:
                 rc = 1
         out = os.path.join(a.out_dir, fn)
