@@ -596,20 +596,19 @@ def make_import_rows(ws_src):
     return out
 
 
-def write_import_book(path, proj):
-    """单独一本导入簿: 首页说明 + 每栋一张, 供斯维尔「从 Excel 导入工程数据」逐表指定
+def add_import_sheets(wb, proj):
+    """把导入表并进本项目总册: 斯维尔要先从 E.1/E.2 认工程树, 再选数据源表
 
-    不并进总册: 总册只放正式报表, 导入表列序与正式表不同(特征列位置), 混在一本里容易选错表
+    单独一本导入簿没有 E.1/E.2, 导入时报「未能识别工程树数据」, 所以导入表必须跟总册同簿;
+    说明页放最前, 写清数据源请选「导入-N#」而不是 F.1.1(列序不同: 特征列在单位/工程量之前)
     """
-    wb = openpyxl.Workbook()
-    ws = wb.active
-    ws.title = "说明"
+    ws = wb.create_sheet("说明")
     lines = [
         ("清单导入表", proj),
         ("用途", "供斯维尔「从 Excel 导入工程数据」逐表导入, 每张表对应一个单位工程"),
         ("表头列序", "序号 | 项目编码 | 项目名称 | 项目特征描述 | 计量单位 | 工程量 | 综合单价 | 合价"),
         ("行结构", "清单行(12 位编码)在前, 其下紧跟该清单的定额子目行(6 位及以上定额号, 名称前加「定额 」)"),
-        ("导入方式", "斯维尔 → 从 Excel 导入工程数据 → 逐张工作表分别指定目标单位工程, 不要一次全选"),
+        ("导入方式", "斯维尔 → 从 Excel 导入工程数据 → 由 E.1/E.2 认工程树 → 数据源逐表选「导入-N#」"),
         ("", ""),
         ("表名", "对应单位工程"),
     ]
@@ -634,8 +633,7 @@ def write_import_book(path, proj):
             for c, v in enumerate(vals, 1):
                 sh.cell(row=r, column=c, value=v)
         widths(sh, {"A": 6, "B": 16, "C": 34, "D": 40, "E": 9, "F": 12, "G": 11, "H": 13})
-    wb.save(path)
-    print("WRITTEN", path, len(wb.sheetnames), "页")
+    wb.move_sheet("说明", offset=-(wb.sheetnames.index("说明")))   # 说明页放到最前
 
 
 def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None, qtymap=None, fenbu=None):
@@ -1825,13 +1823,13 @@ def main():
                 if _ws.row_dimensions[_rn].hidden:
                     _hid += 1
             print("OUTLINE %s | level0 %d | level1 %d | 默认隐藏 %d" % (_ws.title[:28], _l0, _l1, _hid))
+        # 导入表并进本项目总册(斯维尔靠 E.1/E.2 认树, 单独一本导入簿会报「未能识别工程树数据」)
+        if IMPORT_SETS:
+            add_import_sheets(wb, proj)
+            del IMPORT_SETS[:]
         out = os.path.join(a.out_dir, fn)
         wb.save(out)
         print("WRITTEN", out, len(wb.sheetnames), "页")
-        # 导入簿按项目各出一本, 不跨项目混装(两项目分属不同合同/单位工程树)
-        if IMPORT_SETS:
-            write_import_book(os.path.join(a.out_dir, fn.replace("造价总册", "清单导入表")), proj)
-            del IMPORT_SETS[:]
     return rc
 
 

@@ -44,35 +44,19 @@
   },
   {
    "path": "deliverables/cost/四川优邦智能科技有限公司营山厂区项目-三栋造价总册.xlsx",
-   "bytes": 92445,
+   "bytes": 113298,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "90333216ec6ce9043b758fc82cd6f890d334c36614c81169b7fd3fec0ed68d6b",
+   "sha256": "d629e68f766c429279b26316fae4b3ed40b71dce64d2d98a119c324427967e7d",
    "desc": "四川优邦智能科技有限公司营山厂区项目-三栋造价总册.xlsx"
   },
   {
    "path": "deliverables/cost/营山县卓达综合物流基地及分拣配送中心建设项目-门卫室两栋造价总册.xlsx",
-   "bytes": 57417,
+   "bytes": 68365,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "2435acad4b7acef2067d627f612af15aa3a57c6011bbaae434f9637f479cf182",
+   "sha256": "33495e3fb6d3392fd49bd9cfc7090a0cbfc068cd17776ec91d68c1998697e920",
    "desc": "营山县卓达综合物流基地及分拣配送中心建设项目-门卫室两栋造价总册.xlsx"
-  },
-  {
-   "path": "deliverables/cost/四川优邦智能科技有限公司营山厂区项目-三栋清单导入表.xlsx",
-   "bytes": 25239,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "fc90d1c53682baa2bf4564b401c00f6d9436fd34ff311fa496dd6f268799b4c4",
-   "desc": "斯维尔导入用: 说明 + 导入-1#厂房/2#综合楼/3#门卫室及设备用房"
-  },
-  {
-   "path": "deliverables/cost/营山县卓达综合物流基地及分拣配送中心建设项目-门卫室两栋清单导入表.xlsx",
-   "bytes": 15359,
-   "format": "BIN",
-   "read_with": "通用工具",
-   "sha256": "f6a8e410d836c3c91fdb7bfeb52c1201be52bd0faea523a06f82dec6f0321559",
-   "desc": "斯维尔导入用: 说明 + 导入-8#门卫室/9#门卫室"
   },
   {
    "path": "deliverables/dxf/01.（结构-1#厂房）四川优邦智能科技有限公司-营山厂区项目2025.11.30_t3.dxf",
