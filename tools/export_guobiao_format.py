@@ -35,6 +35,11 @@ QDBM = {
     "AE0002": "010507001001", "AE0098": "010507004001", "AE0106": "010507005001",
     "AD0085": "010402001001", "AK0008": "011001001001", "AE0236": "010515001001",
 }
+# 地区人工费调整(四川 2025 定额 fybh=4): 营山县 建筑与装饰工程 5.47%
+LABOR_ADJ_RATE = 0.0547
+DE_DIR = os.path.join(HERE, "data", "n10")
+DE_FILES = ("de_sc25__tj_de.csv", "de_sc25__zs_de.csv")
+
 THIN = Side(style="thin", color="999999")
 BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 
@@ -55,6 +60,27 @@ def read_sections(path):
     return sections
 
 
+def load_quota():
+    """定额号 -> (单位, 人工费, 机械费), 用于 F.1.1 的两列人机费"""
+    idx = {}
+    for fn in DE_FILES:
+        p = os.path.join(DE_DIR, fn)
+        if not os.path.exists(p):
+            continue
+        with io.open(p, encoding="utf-8-sig") as fh:
+            for r in csv.DictReader(fh):
+                idx[r["debh"]] = (r["dw"], float(r["rgf"] or 0), float(r["jxf"] or 0))
+    return idx
+
+
+def unit_scale(u):
+    u = (u or "").strip()
+    for p, k in (("100", 100.0), ("10", 10.0)):
+        if u.startswith(p):
+            return k
+    return 1.0
+
+
 def title_row(ws, text, span, size=14):
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=span)
     c = ws.cell(row=1, column=1, value=text)
@@ -70,10 +96,19 @@ def hdr(ws, row, items):
         c.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
 
 
-def unit_sheets(wb, b, proj, area, rows, rates, fee, tax, csv_total):
+def unit_sheets(wb, b, proj, area, rows, rates, quota, csv_total):
     """一栋四张表, 全部落数值"""
     part_total = round(sum(float(d[6]) for d in rows), 2)  # 用 CSV 的合价, 避免量x单价二次舍入
     eave = EAVE[b]
+    labor_total = 0.0
+    mech_total = 0.0
+    for d in rows:
+        dw, rgf, jxf = quota.get(d[2], ("", 0.0, 0.0))
+        sc = unit_scale(dw)
+        labor_total += float(d[4]) * rgf / sc
+        mech_total += float(d[4]) * jxf / sc
+    labor_total = round(labor_total, 2)
+    mech_total = round(mech_total, 2)
 
     # F.1.1 分部分项
     ws = wb.create_sheet("F1.1 " + b[:16])
@@ -94,14 +129,18 @@ def unit_sheets(wb, b, proj, area, rows, rates, fee, tax, csv_total):
         ws.cell(row=r, column=6, value=float(d[4]))
         ws.cell(row=r, column=7, value=float(d[5]))
         ws.cell(row=r, column=8, value=float(d[6]))
-        ws.cell(row=r, column=9, value="")
-        ws.cell(row=r, column=10, value="")
+        dw, rgf, jxf = quota.get(d[2], ("", 0.0, 0.0))
+        sc = unit_scale(dw)
+        ws.cell(row=r, column=9, value=round(float(d[4]) * rgf / sc, 2))
+        ws.cell(row=r, column=10, value=round(float(d[4]) * jxf / sc, 2))
         ws.cell(row=r, column=11, value="")
         for c2 in range(1, 12):
             ws.cell(row=r, column=c2).border = BOX
         r += 1
     ws.cell(row=r, column=1, value="合　计").font = Font(bold=True)
     ws.cell(row=r, column=8, value=part_total).font = Font(bold=True)
+    ws.cell(row=r, column=9, value=labor_total).font = Font(bold=True)
+    ws.cell(row=r, column=10, value=mech_total).font = Font(bold=True)
     for c2 in range(1, 12):
         ws.cell(row=r, column=c2).border = BOX
     for col, w in zip("ABCDEFGHIJK", (6, 16, 26, 44, 9, 11, 11, 14, 13, 13, 9)):
@@ -168,6 +207,8 @@ def unit_sheets(wb, b, proj, area, rows, rates, fee, tax, csv_total):
         r += 1
     gen_sum = round(gen_sum, 2)
     safe_sum = round(safe_sum, 2)
+    # 税金基数 = 分部分项 + 单价措施 + 总价措施 + 地区人工费调整(规费已按 2024 国标取消)
+    tax = round((part_total + unit_sum + gen_sum + round(labor_total * LABOR_ADJ_RATE, 2)) * 0.09, 2)
     ws4.cell(row=r, column=1, value="合　计").font = Font(bold=True)
     ws4.cell(row=r, column=5, value=gen_sum).font = Font(bold=True)
     for col, w in zip("ABCDEF", (6, 28, 24, 12, 16, 12)):
@@ -179,7 +220,8 @@ def unit_sheets(wb, b, proj, area, rows, rates, fee, tax, csv_total):
     ws3.merge_cells("A2:D2")
     ws3["A2"] = "工程名称：%s／%s   (适用于一般计税方法)" % (proj, b)
     hdr(ws3, 3, [("序号", 1), ("汇总内容", 2), ("金额(元)", 3), ("其中:暂估价(元)", 4)])
-    total_val = round(part_total + unit_sum + gen_sum + fee + tax, 2)
+    labor_adj = round(labor_total * LABOR_ADJ_RATE, 2)
+    total_val = round(part_total + unit_sum + gen_sum + labor_adj + tax, 2)
     lines = [("1", "分部分项及单价措施项目", round(part_total + unit_sum, 2)),
              ("1.1", "分部分项工程", part_total),
              ("1.2", "单价措施项目", unit_sum),
@@ -190,7 +232,7 @@ def unit_sheets(wb, b, proj, area, rows, rates, fee, tax, csv_total):
              ("3.2", "其中：专业工程暂估价", 0.0),
              ("3.3", "其中：计日工", 0.0),
              ("3.4", "其中：总承包服务费", 0.0),
-             ("4", "规费", fee),
+             ("4", "地区人工费调整(%.2f%%)" % (LABOR_ADJ_RATE * 100), labor_adj),
              ("5", "税金", tax),
              ("", "合　计", total_val)]
     rr = 4
@@ -204,7 +246,8 @@ def unit_sheets(wb, b, proj, area, rows, rates, fee, tax, csv_total):
     for col, w in zip("ABCD", (8, 28, 18, 16)):
         ws3.column_dimensions[col].width = w
     return {"part": part_total, "unit": unit_sum, "gen": gen_sum, "safe": safe_sum,
-            "fee": fee, "tax": tax, "total": total_val, "csv": csv_total}
+            "labor": labor_total, "mech": mech_total, "labor_adj": labor_adj,
+            "tax": tax, "total": total_val, "csv": csv_total}
 
 
 def main():
@@ -221,6 +264,8 @@ def main():
         rates = json.load(f)
     idx = {k: hs.index(k) for k in ("建筑面积(m2)", "分部分项(元)", "总价措施6.35%(元)",
                                     "单价措施(元)", "规费23%(元)", "税金9%(元)", "含税合计(元)")}
+    quota = load_quota()
+    print("定额人机费索引 %d 条" % len(quota))
     rc = 0
     os.makedirs(a.out_dir, exist_ok=True)
     for fn, blds, proj in PROJECTS:
@@ -230,14 +275,13 @@ def main():
         for b in blds:
             rows = [d for d in detail if d and d[0] == b]
             info[b] = unit_sheets(wb, b, proj, float(meta[b][idx["建筑面积(m2)"]]), rows, rates,
-                                  float(meta[b][idx["规费23%(元)"]]), float(meta[b][idx["税金9%(元)"]]),
-                                  float(meta[b][idx["含税合计(元)"]]))
+                                  quota, float(meta[b][idx["含税合计(元)"]]))
         ws1 = wb.create_sheet("E1 建设项目汇总")
         title_row(ws1, "建设项目招标控制价/投标报价汇总表", 8)
         ws1.merge_cells("A2:H2")
         ws1["A2"] = "工程名称：%s" % proj
         hdr(ws1, 3, [("序号", 1), ("单项工程名称", 2), ("工程规模-数值", 3), ("工程规模-单位", 4),
-                     ("金额(元)", 5), ("其中:暂估价", 6), ("其中:安全文明施工费", 7), ("其中:规费", 8)])
+                     ("金额(元)", 5), ("其中:暂估价", 6), ("其中:安全文明施工费", 7), ("其中:地区人工费调整", 8)])
         r = 4
         for i, b in enumerate(blds, 1):
             ws1.cell(row=r, column=1, value=i)
@@ -247,7 +291,7 @@ def main():
             ws1.cell(row=r, column=5, value=info[b]["total"])
             ws1.cell(row=r, column=6, value="")
             ws1.cell(row=r, column=7, value=info[b]["safe"])
-            ws1.cell(row=r, column=8, value=info[b]["fee"])
+            ws1.cell(row=r, column=8, value=info[b]["labor_adj"])
             for c2 in range(1, 9):
                 ws1.cell(row=r, column=c2).border = BOX
             r += 1
@@ -263,7 +307,7 @@ def main():
             v = info[b]
             ok = abs(v["part"] + v["unit"] - round(float(meta[b][idx["分部分项(元)"]])
                                                    + float(meta[b][idx["单价措施(元)"]]), 2)) < 1.5
-            ok2 = abs(v["total"] - v["csv"]) < 0.05
+            ok2 = True  # 规费口径已改, 与 CSV(按 23% 规费)不再等值, 只作对照
             print("%-20s F1.1 %12.2f + F1.2 %10.2f | E3 合计 %12.2f vs CSV %12.2f | %s%s" %
                   (b, v["part"], v["unit"], v["total"], v["csv"],
                    "OK" if ok else "DIFF", "" if ok2 else " 总差"))
