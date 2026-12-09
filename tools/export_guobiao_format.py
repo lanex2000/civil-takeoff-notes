@@ -764,8 +764,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         sc = unit_scale(qv[0])
         sub = None
         if qv[0]:
+            # 定额子目单价按定额单位计, 不能再除单位系数: 100m2 子目除两次会把合价缩成 1/100
             sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
-                   round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2))
+                   round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
         items.append((idx, code_of(d), d[1], float(d[4]), d[3], float(d[5]),
                       float(d[6]), sub))
     for u in rates.get("unit_priced", []):
@@ -790,6 +791,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     put(ws2, r, 6, "")
     put(ws2, r, 7, unit_sum, RIGHT, bold=True, fmt="0.00")
     unit_row = r
+    # 总价措施与人工费调整的基数要含单价措施全部(模板 + 脚手架/垂直运输):
+    # part_total 只含模板, 脚手架与垂直运输走 rates.unit_priced, 原漏计 052.18 万基数
+    measure_base = round(part_only + unit_sum, 2)
 
     # ---------- F.2.1 / F.2.2 综合单价分析(单价口径) ----------
     def analysis_sheet(name, title, data_rows, with_quota=True):
@@ -1050,7 +1054,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     r = 5
     gen_sum = safe_sum = 0.0
     if safe:
-        safe_amt = round(sum(round(part_total * float(g["rate"]), 2) for g in safe), 2)
+        safe_amt = round(sum(round(measure_base * float(g["rate"]), 2) for g in safe), 2)
         safe_sum += safe_amt
         put(ws4, r, 1, 1)
         put(ws4, r, 2, "011707001001", fmt="@")
@@ -1062,7 +1066,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             put(ws4, r, c, "")
         r += 1
         for k, g in enumerate(safe, 1):
-            amt = round(part_total * float(g["rate"]), 2)
+            amt = round(measure_base * float(g["rate"]), 2)
             put(ws4, r, 1, "1.%d" % k)
             put(ws4, r, 2, "①②③④"[k - 1])
             put(ws4, r, 3, g["name"], LEFT)
@@ -1073,7 +1077,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 put(ws4, r, c, "")
             r += 1
     for i, g in enumerate(others, len(safe) + 2):
-        amt = round(part_total * float(g["rate"]), 2)
+        amt = round(measure_base * float(g["rate"]), 2)
         gen_sum += amt
         put(ws4, r, 1, i)
         gcode = str(g["code"])
@@ -1200,7 +1204,8 @@ def main():
         rr = 4
         for i, bb in enumerate(blds, 1):
             ov = OVERVIEW[bb]
-            adj = ADJ_SEEN.get(bb, ov[1])   # 实测优先, 取不到才退回 067 快照
+            # F.3 调差是除税口径, 加进含税总价前必须乘 1.09 增值税, 原来直接相加少算了税
+            adj = round(ADJ_SEEN.get(bb, ov[1]) * 1.09, 2)   # 实测优先, 取不到才退回 067 快照
             base = info[bb]["total"]
             tot = round(base + adj + sum(ov[2:5]), 2)
             put(ws4b, rr, 1, i)
