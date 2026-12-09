@@ -61,6 +61,14 @@ PLAN = [
 ]
 
 
+# 期价库: 每库覆盖 21 个地市的一期信息价, 表 cljgb 无期号字段, 只能按地区导出
+MATPRICE_DBS = [
+    ("ca31d1a2edd848b7be6566357eb7da76.db3", "nanchong_A"),
+    ("705b62035e854c19b74e90d9786e3329.db3", "nanchong_B"),
+]
+MATPRICE_DQ_SQL = "dqdm like '5104%'"  # 南充市及辖区
+
+
 def dump(con, table, out_path, cap):
     cur = con.execute('SELECT * FROM "%s"' % table)
     cols = [d[0] for d in cur.description]
@@ -119,6 +127,27 @@ def main():
               "合计约 %.1f MB。" % (total / 1048576.0)]
     with io.open(os.path.join(a.out_dir, "README.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(lines) + "\n")
+    # 期价库: 南充市 2026 年 8/9 月两个候选库(库内无期号字段, 两个都导, 由 067 口径书对照认定)
+    mdir = os.path.join(a.n10_dir, "MATERINfOPRICEDB")
+    for fn_db, tag in MATPRICE_DBS:
+        p = os.path.join(mdir, fn_db)
+        if not os.path.exists(p):
+            print("SKIP 期价库缺失", fn_db)
+            continue
+        con = sqlite3.connect("file:%s?mode=ro" % p.replace(chr(92), "/"), uri=True)
+        out = os.path.join(a.out_dir, "matprice_%s_%s.csv" % (tag, "nanchong"))
+        cur = con.execute("SELECT clmc,clgg,cldw,csj,hsj,clpp,clcd,clms FROM cljgb WHERE " + MATPRICE_DQ_SQL)
+        cols = [d[0] for d in cur.description]
+        n = 0
+        with io.open(out, "w", encoding="utf-8-sig", newline="") as fh:
+            w = csv.writer(fh)
+            w.writerow(cols)
+            for row in cur:
+                w.writerow(["" if v is None else v for v in row])
+                n += 1
+        sz = os.path.getsize(out)
+        total += sz
+        print("OUT 期价 %-28s %5d 行 %7.1f KB" % (tag, n, sz / 1024.0))
     print("合计 %.1f MB" % (total / 1048576.0))
     return 0
 
