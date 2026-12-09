@@ -83,6 +83,10 @@ OVERVIEW = {
     "9#门卫室": (68326.77, -4513.12, 632.23, 36003.65, 0.0),
 }
 # 项目特征描述: 按 GB50500 清单规范编号分条(参照件即此写法), 每项 3~5 条
+# 无定额号的市场暂估价项 FEATURE 里挂不上, 单列此表按名称落特征 —— 买土 25 元/m3 是暂估, 必须随清单写清来源
+FEATURE_BY_NAME = {
+    "缺土外购(买土)": "1.土源：外购(挖填平衡缺土 10.02 m3)\n2.单价口径：暂按 25 元/m3 暂估待询(区间 20~30 取中值)\n3.松方或天然方、运距与压实待确认",
+}
 FEATURE = {
     "AC0189": "1.桩类型：泥浆护壁回旋钻孔灌注桩\n2.桩径：φ800\n3.混凝土种类：水下商品混凝土 C30\n4.施工方法：回旋钻机成孔、导管灌注、桩顶浮浆凿除",
     "AC0292": "1.桩类型：干作业机械旋挖嵌岩灌注桩\n2.桩径：φ600\n3.混凝土种类：商品混凝土 C30\n4.施工方法：旋挖钻机干作业成孔、导管灌注、桩顶浮浆凿除\n5.嵌岩深度：不小于 1.2m",
@@ -659,9 +663,12 @@ def apply_zero_price(rows, b):
         d[4] = "%.3f" % area
         setp(d, 21.0667, "借 AJ0136 墙面砂浆防水一层; 桩头直径 φ%d 按台账推, 面积 πr²×%d 根 = %.3f m2, 待设计确认"
              % (r_mm, roots, area))
-    # 2 缺土外购: 单价保留 0, 写待询
+    # 2 缺土外购: 有价(数据件已给暂估)就留价并注明暂估, 无价才写「暂列 0 待询」
     for d in pick("缺土外购"):
-        d[7] = "买土需询价: 土源 / 松方或天然方 / 运距与压实, 单价暂列 0 待询"
+        if float(d[5] or 0) > 0:
+            d[7] = "买土暂按 %s 元/m3 暂估待询; %s" % (d[5], d[7])
+        else:
+            d[7] = "买土需询价: 土源 / 松方或天然方 / 运距与压实, 单价暂列 0 待询"
     # 3 基底钎探(3# 数量 0 -> 126.23)
     for d in pick("基底钎探"):
         if float(d[4]) == 0:
@@ -1028,12 +1035,14 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         EXPECT[b] = round(delta, 2)
 
     # ---- 058 并册: 0101/0108/0109/0111~0115(数据件在 参考资料/分部-*.csv) ----
-    def _fb_add(nm, deb, unit, qty, qd, note):
-        price = 0.0
-        if deb:
-            qv = quota.get(deb)
-            if qv:
-                price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / unit_scale(qv[0]), 2)
+    def _fb_add(nm, deb, unit, qty, qd, note, price=None):
+        # 数据件「单价」列优先: 无定额号的项(如买土)本来只能落 0, 现由数据件给暂估参考价
+        if price is None:
+            price = 0.0
+            if deb:
+                qv = quota.get(deb)
+                if qv:
+                    price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / unit_scale(qv[0]), 2)
         amt = round(qty * price, 2)
         rows.append([b, nm, deb, unit, "%.3f" % qty, str(price), str(amt), note, qd])
         return amt
@@ -1081,7 +1090,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                          "304 不锈钢天沟市场综合价 300 元/m2(含税折除税), 待询", "010902001"])
             _fb_total += _amt
             continue
-        _fb_total += _fb_add(_nm, _deb, _r["单位"].strip(), _qty, _qd, _note)
+        _p_csv = (_r.get("单价") or "").strip()
+        _fb_total += _fb_add(_nm, _deb, _r["单位"].strip(), _qty, _qd, _note,
+                             float(_p_csv) if _p_csv else None)
 
     # 058 3.1: 2#/3#/8#/9# 原「屋面保温防水构造层 AK0008 炉渣砼」按 058 第三节拆回保温与防水层,
     # 原行整行删除(不再用跨栋负数量冲减; 1# 不在 130.796 m3 口径内, 保留)
@@ -1339,7 +1350,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
                        round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
             items.append((len(items) + 1, code_of(d), d[1], float(d[4]), d[3], float(d[5]),
-                          float(d[6]), sub, FEATURE.get(d[2], "")))
+                          float(d[6]), sub, FEATURE.get(d[2], "") or FEATURE_BY_NAME.get(str(d[1]), "")))
         r, seq = emit_segment(ws, r, seq, fb_code or "-", fb_text, items, outline=True, hide=COLLAPSE)
     put(ws, r, 1, "")
     put(ws, r, 2, "")
