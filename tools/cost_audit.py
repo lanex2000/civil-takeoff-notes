@@ -4,8 +4,9 @@
 做什么: 读 priced_ledger.json, 跑 4 条硬闸(零孤儿/量纲守恒/指标护栏/Excel 原生公式), 与 cost-summary 定稿-3 对账, 出 xlsx 与分析台账
 入口: python tools/cost_audit.py --priced data/priced-ledger-3s.json --qto data/qto-ledger-3s.json --boq data/boq-ledger-3s.json --baseline data/ub3s-cost-baseline.json --out-xlsx <xlsx>
 判据: 四闸全过(含 WARN 可放行, FAIL 必须非零退出); 对账差额逐项给出根因, 无根因即 FAIL
-变更: 2026-12-08 建立. 起因: 造价自证要能一眼看出与定稿差在哪
+变更: 2026-12-08 建立. 起因: 造价自证要能一眼看出与定稿差在哪; 2026-12-09 汇总页规费改 2025 口径(地区人工费调整 5.47%), 原硬编码 23% 已清, 依据 参考资料/086
 踩过: 定稿-3 的 base 只含骨架混凝土+模板+钢筋, 把围护/屋面/地坪一起比会把差额算成错账
+踩过: 汇总页曾写死 规费=人工费×23%, 该费率无库内依据(data/boq-gap.csv GAP-18), 与两册 5.47% 口径冲突; 现与 tools/export_guobiao_format.py 同口径
 """
 import argparse
 import json
@@ -16,6 +17,9 @@ import openpyxl
 from openpyxl.styles import Font
 
 from pricing_engine import SKELETON_CATS  # 单一真源: 钢筋与对账共用同一骨架口径
+
+# 地区人工费调整(2025 口径): 规费并入综合单价, 另计此项; 与 export_guobiao_format.py 的 LABOR_ADJ_RATE 同值
+LABOR_ADJ_RATE = 0.0547
 
 
 def load(p):
@@ -132,7 +136,7 @@ def write_excel(priced, baseline, out_xlsx):
     ws2 = wb.create_sheet("汇总")
     rows = [("分部分项合价", "=SUM(分部分项!K2:K%d)" % last),
             ("定额人工费合计", "=SUM(分部分项!M2:M%d)" % last),
-            ("规费(人工费×23%)", "=B2*0.23"),
+            ("地区人工费调整(人工费×%s%%)" % ("%g" % (LABOR_ADJ_RATE * 100)), "=B2*%s" % LABOR_ADJ_RATE),
             ("税前小计", "=B1+B3"),
             ("增值税(9%)", "=B4*0.09"),
             ("含税合计", "=B4+B5")]
