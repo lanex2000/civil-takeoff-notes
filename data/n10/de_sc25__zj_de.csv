@@ -1,0 +1,28 @@
+﻿fid,debh,xmmc,dw,jj,rgf,clf,jxf,glf,lr,qtsm,gcnr,jsgz,xmtz,xmqp,dwqp,xmjp,dwjp,zjbh
+1,TA0001,蒸压轻质加气砼隔墙板（ALC板）安装 机器人立起、辅助安装 100mm厚,10m2,1163.79,329.7,751.73,82.36,35.85,81.42,,结合面清理、构件搬运、就位堆放、切割、机器人安装、校正、固定、修整、水泥砂浆坐浆、勾缝、墙板拼缝处贴布打胶、板面清扫。,,,zhengyaqingzhijiaqitonggeqiangban（ALCban）anzhuang jiqirenliqi、fuzhuanzhuang 100mmhou,10m2,ZYQZJQTGQB（ALCB）AZ JQRLQ、FZAZ 100MMH,10M2,TA01
+2,TA0002,蒸压轻质加气砼隔墙板（ALC板）安装 机器人立起、辅助安装 150mm厚,10m2,1461.73,366.75,1012.62,82.36,39.07,88.74,,结合面清理、构件搬运、就位堆放、切割、机器人安装、校正、固定、修整、水泥砂浆坐浆、勾缝、墙板拼缝处贴布打胶、板面清扫。,,,zhengyaqingzhijiaqitonggeqiangban（ALCban）anzhuang jiqirenliqi、fuzhuanzhuang 150mmhou,10m2,ZYQZJQTGQB（ALCB）AZ JQRLQ、FZAZ 150MMH,10M2,TA01
+3,TA0003,蒸压轻质加气砼隔墙板（ALC板）安装 机器人立起、辅助安装 200mm厚,10m2,1641.08,403.05,1155.67,82.36,42.23,95.92,,结合面清理、构件搬运、就位堆放、切割、机器人安装、校正、固定、修整、水泥砂浆坐浆、勾缝、墙板拼缝处贴布打胶、板面清扫。,,,zhengyaqingzhijiaqitonggeqiangban（ALCban）anzhuang jiqirenliqi、fuzhuanzhuang 200mmhou,10m2,ZYQZJQTGQB（ALCB）AZ JQRLQ、FZAZ 200MMH,10M2,TA01
+4,TA0004,商品混凝土 垫层（机器人）,10m3,3908.25,448.0,3349.28,110.97,53.1,121.3,,混凝土浇筑、机器人振捣整平、养护等。,,,shangpinhunningtu dianceng（jiqiren）,10m3,SPHNT DC（JQR）,10M3,TA0201
+5,TA0005,商品混凝土 满堂基础（机器人）,10m3,4156.4,346.88,3730.65,78.87,40.45,92.39,,混凝土浇筑、机器人振捣整平、养护等。,,,shangpinhunningtu mantangjichu（jiqiren）,10m3,SPHNT MTJC（JQR）,10M3,TA0202
+6,TA0006,商品混凝土 有梁板（机器人）,10m3,4193.84,369.66,3745.31,78.87,42.61,97.33,,混凝土浇筑、机器人振捣整平、养护等。,,,shangpinhunningtu youliangban（jiqiren）,10m3,SPHNT YLB（JQR）,10M3,TA0203
+7,TA0007,商品混凝土 无梁板（机器人）,10m3,4179.82,354.97,3745.98,78.87,41.21,94.14,,混凝土浇筑、机器人振捣整平、养护等。,,,shangpinhunningtu wuliangban（jiqiren）,10m3,SPHNT WLB（JQR）,10M3,TA0203
+8,TA0008,商品混凝土 平板（机器人）,10m3,4287.55,431.95,3750.43,105.17,51.03,116.56,,混凝土浇筑、机器人振捣整平、养护等。,,,shangpinhunningtu pingban（jiqiren）,10m3,SPHNT PB（JQR）,10M3,TA0203
+9,TA0009,平面砂浆找平层（机器人） 在填充材料上 厚20mm,100m2,2424.29,910.74,1300.29,213.26,46.08,104.53,,清理基层、人工材料搬运、机器人施工等。,,,pingmianshajiangzhaopingceng（jiqiren） zaitianchongcailiaoshang hou20mm,100m2,PMSJZPC（JQR） ZTCCLS H20MM,100M2,TA0301
+10,TA0010,平面砂浆找平层（机器人） 在混凝土或硬基层上 厚20mm,100m2,2081.14,830.52,1039.92,210.7,42.69,96.83,,清理基层、人工材料搬运、机器人施工等。,,,pingmianshajiangzhaopingceng（jiqiren） zaihunningtuhuoyingjicengshang hou20mm,100m2,PMSJZPC（JQR） ZHNTHYJCS H20MM,100M2,TA0301
+11,TA0011,平面砂浆找平层（机器人） 每增减5mm,100m2,453.99,165.66,259.62,28.71,7.97,18.08,,清理基层、人工材料搬运、机器人施工等。,,,pingmianshajiangzhaopingceng（jiqiren） meizengjian5mm,100m2,PMSJZPC（JQR） MZJ5MM,100M2,TA0301
+12,TA0012,商品细石混凝土找平层（机器人） 厚30mm,100m2,1580.95,396.47,1026.22,158.26,32.17,72.95,,清理基层，浇捣细石混凝土，机器人捣平、压实。,,,shangpinxishihunningtuzhaopingceng（jiqiren） hou30mm,100m2,SPXSHNTZPC（JQR） H30MM,100M2,TA0302
+13,TA0013,商品细石混凝土找平层（机器人） 每增减5mm,100m2,215.66,31.33,171.02,13.31,2.59,5.87,,清理基层，浇捣细石混凝土，机器人捣平、压实。,,,shangpinxishihunningtuzhaopingceng（jiqiren） meizengjian5mm,100m2,SPXSHNTZPC（JQR） MZJ5MM,100M2,TA0302
+14,TA0014,环氧自流平地面（机器人） 厚2mm,100m2,5609.5,1165.53,3680.19,763.78,111.9,253.7,,清洁处理地面，机器人打磨，吸尘，机器人刷底漆、批刮中涂层、刷面漆。,,,huanyangziliupingdimian（jiqiren） hou2mm,100m2,HYZLPDM（JQR） H2MM,100M2,TA0303
+15,TA0015,环氧自流平地面（机器人） 每增减0.5mm,100m2,1696.02,261.77,1289.18,145.07,23.6,53.5,,清洁处理地面，机器人打磨，吸尘，机器人刷底漆、批刮中涂层、刷面漆。,,,huanyangziliupingdimian（jiqiren） meizengjian0.5mm,100m2,HYZLPDM（JQR） MZJ0.5MM,100M2,TA0303
+16,TA0016,内墙面一般抹灰（机器人） 厚20mm,100m2,2688.42,1180.22,910.52,597.68,72.89,165.34,,"1．清理基层、修补堵眼、湿润基层、调运砂浆、清扫落地灰；
+2．机器人分层抹灰找平，面层压光；
+3．人工收边收口。",,,neiqiangmianyibanmohui（jiqiren） hou20mm,100m2,NQMYBMH（JQR） H20MM,100M2,TA04
+17,TA0017,内墙面一般抹灰（机器人） 每增减5mm,100m2,460.38,148.16,226.16,86.06,9.6,21.78,,"1．清理基层、修补堵眼、湿润基层、调运砂浆、清扫落地灰；
+2．机器人分层抹灰找平，面层压光；
+3．人工收边收口。",,,neiqiangmianyibanmohui（jiqiren） meizengjian5mm,100m2,NQMYBMH（JQR） MZJ5MM,100M2,TA04
+18,TA0018,喷涂腻子（机器人） 内墙面 两遍,100m2,991.33,360.78,108.59,521.96,51.2,116.08,,清扫、配浆、打磨、机器人喷涂腻子、人工收边收口。,,,pentunizi（jiqiren） neiqiangmian liangbian,100m2,PTNZ（JQR） NQM LB,100M2,TA0501
+19,TA0019,喷涂腻子（机器人） 天棚面 两遍,100m2,1208.07,450.09,108.59,649.39,63.77,144.58,,清扫、配浆、打磨、机器人喷涂腻子、人工收边收口。,,,pentunizi（jiqiren） tianpengmian liangbian,100m2,PTNZ（JQR） TPM LB,100M2,TA0501
+20,TA0020,喷涂腻子（机器人） 每增减一遍,100m2,415.68,147.79,54.29,213.6,20.96,47.52,,清扫、配浆、打磨、机器人喷涂腻子、人工收边收口。,,,pentunizi（jiqiren） meizengjianyibian,100m2,PTNZ（JQR） MZJYB,100M2,TA0501
+21,TA0021,喷涂乳胶漆（机器人） 内墙面 底漆一遍面漆两遍,100m2,927.56,292.8,377.31,257.45,31.91,72.36,,清扫、配浆、打磨、机器人喷涂乳胶漆、人工收边收口。,,,penturujiaoqi（jiqiren） neiqiangmian diqiyibianmianqiliangbian,100m2,PTRJQ（JQR） NQM DQYBMQLB,100M2,TA0502
+22,TA0022,喷涂乳胶漆（机器人） 天棚面 底漆一遍面漆两遍,100m2,1069.63,367.34,377.31,324.98,40.15,91.04,,清扫、配浆、打磨、机器人喷涂乳胶漆、人工收边收口。,,,penturujiaoqi（jiqiren） tianpengmian diqiyibianmianqiliangbian,100m2,PTRJQ（JQR） TPM DQYBMQLB,100M2,TA0502
+23,TA0023,喷涂乳胶漆（机器人） 每增减一遍,100m2,351.78,119.94,126.33,105.51,13.08,29.65,,清扫、配浆、打磨、机器人喷涂乳胶漆、人工收边收口。,,,penturujiaoqi（jiqiren） meizengjianyibian,100m2,PTRJQ（JQR） MZJYB,100M2,TA0502

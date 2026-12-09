@@ -1,0 +1,992 @@
+﻿fid,debh,xmmc,dw,jj,rgf,clf,jxf,glf,lr,qtsm,gcnr,jsgz,xmtz,xmqp,dwqp,xmjp,dwjp,zjbh
+1,XA0001,履带式推土机 功率(kW) 50 中型 △,台班,315.51,0.0,0.0,315.51,0.0,0.0,,,,,lvdaishituituji gonglv(kW) 50 zhongxing △,taiban,LDSTTJ GL(KW) 50 ZX △,TB,XA01
+2,XA0002,履带式推土机 功率(kW) 60 中型 △,台班,378.15,0.0,0.0,378.15,0.0,0.0,,,,,lvdaishituituji gonglv(kW) 60 zhongxing △,taiban,LDSTTJ GL(KW) 60 ZX △,TB,XA01
+3,XA0003,履带式推土机 功率(kW) 75 中型 △,台班,601.28,0.0,0.0,601.28,0.0,0.0,,,,,lvdaishituituji gonglv(kW) 75 zhongxing △,taiban,LDSTTJ GL(KW) 75 ZX △,TB,XA01
+4,XA0004,履带式推土机 功率(kW) 90 大型 △,台班,675.19,0.0,0.0,675.19,0.0,0.0,,,,,lvdaishituituji gonglv(kW) 90 daxing △,taiban,LDSTTJ GL(KW) 90 DX △,TB,XA01
+5,XA0005,履带式推土机 功率(kW) 105 大型 △,台班,725.54,0.0,0.0,725.54,0.0,0.0,,,,,lvdaishituituji gonglv(kW) 105 daxing △,taiban,LDSTTJ GL(KW) 105 DX △,TB,XA01
+6,XA0006,履带式推土机 功率(kW) 120 大型 △,台班,835.41,0.0,0.0,835.41,0.0,0.0,,,,,lvdaishituituji gonglv(kW) 120 daxing △,taiban,LDSTTJ GL(KW) 120 DX △,TB,XA01
+7,XA0007,履带式推土机 功率(kW) 135 大型 △,台班,891.82,0.0,0.0,891.82,0.0,0.0,,,,,lvdaishituituji gonglv(kW) 135 daxing △,taiban,LDSTTJ GL(KW) 135 DX △,TB,XA01
+8,XA0008,履带式推土机 功率(kW) 165 大型 △,台班,1177.54,0.0,0.0,1177.54,0.0,0.0,,,,,lvdaishituituji gonglv(kW) 165 daxing △,taiban,LDSTTJ GL(KW) 165 DX △,TB,XA01
+9,XA0009,履带式推土机 功率(kW) 240 特型 △,台班,1578.93,0.0,0.0,1578.93,0.0,0.0,,,,,lvdaishituituji gonglv(kW) 240 texing △,taiban,LDSTTJ GL(KW) 240 TX △,TB,XA01
+10,XA0010,履带式推土机 功率(kW) 320 特型 △,台班,2006.56,0.0,0.0,2006.56,0.0,0.0,,,,,lvdaishituituji gonglv(kW) 320 texing △,taiban,LDSTTJ GL(KW) 320 TX △,TB,XA01
+11,XA0011,湿地推土机 功率(kW) 105 大型 △,台班,739.93,0.0,0.0,739.93,0.0,0.0,,,,,shidituituji gonglv(kW) 105 daxing △,taiban,SDTTJ GL(KW) 105 DX △,TB,XA01
+12,XA0012,湿地推土机 功率(kW) 135 大型 △,台班,964.86,0.0,0.0,964.86,0.0,0.0,,,,,shidituituji gonglv(kW) 135 daxing △,taiban,SDTTJ GL(KW) 135 DX △,TB,XA01
+13,XA0013,湿地推土机 功率(kW) 165 大型 △,台班,1202.37,0.0,0.0,1202.37,0.0,0.0,,,,,shidituituji gonglv(kW) 165 daxing △,taiban,SDTTJ GL(KW) 165 DX △,TB,XA01
+14,XA0014,履带式松土机 松土深度(mm) 500 大型,台班,640.11,0.0,0.0,640.11,0.0,0.0,,,,,lvdaishisongtuji songtushendu(mm) 500 daxing,taiban,LDSSTJ STSD(MM) 500 DX,TB,XA01
+15,XA0015,履带式松土机 松土深度(mm) 1000 大型,台班,755.23,0.0,0.0,755.23,0.0,0.0,,,,,lvdaishisongtuji songtushendu(mm) 1000 daxing,taiban,LDSSTJ STSD(MM) 1000 DX,TB,XA01
+16,XA0016,履带式除根机 清除宽度(mm) 1500 中型,台班,636.2,0.0,0.0,636.2,0.0,0.0,,,,,lvdaishichugenji qingchukuandu(mm) 1500 zhongxing,taiban,LDSCGJ QCKD(MM) 1500 ZX,TB,XA01
+17,XA0017,履带式除荆机 清除宽度(mm) 4000 中型,台班,622.25,0.0,0.0,622.25,0.0,0.0,,,,,lvdaishichujingji qingchukuandu(mm) 4000 zhongxing,taiban,LDSCJJ QCKD(MM) 4000 ZX,TB,XA01
+18,XA0018,履带式单斗液压挖掘机 斗容量(m3) 0.6 大型 △,台班,492.0,0.0,0.0,492.0,0.0,0.0,,,,,lvdaishidandouyeyawajueji dourongliang(m3) 0.6 daxing △,taiban,LDSDDYYWJJ DRL(M3) 0.6 DX △,TB,XA01
+19,XA0019,履带式单斗液压挖掘机 斗容量(m3) 0.8 大型 △,台班,714.57,0.0,0.0,714.57,0.0,0.0,,,,,lvdaishidandouyeyawajueji dourongliang(m3) 0.8 daxing △,taiban,LDSDDYYWJJ DRL(M3) 0.8 DX △,TB,XA01
+20,XA0020,履带式单斗液压挖掘机 斗容量(m3) 1 大型 △,台班,814.43,0.0,0.0,814.43,0.0,0.0,,,,,lvdaishidandouyeyawajueji dourongliang(m3) 1 daxing △,taiban,LDSDDYYWJJ DRL(M3) 1 DX △,TB,XA01
+21,XA0021,履带式单斗液压挖掘机 斗容量(m3) 1.25 大型 △,台班,993.01,0.0,0.0,993.01,0.0,0.0,,,,,lvdaishidandouyeyawajueji dourongliang(m3) 1.25 daxing △,taiban,LDSDDYYWJJ DRL(M3) 1.25 DX △,TB,XA01
+22,XA0022,履带式单斗液压挖掘机 斗容量(m3) 1.6 大型 △,台班,1068.34,0.0,0.0,1068.34,0.0,0.0,,,,,lvdaishidandouyeyawajueji dourongliang(m3) 1.6 daxing △,taiban,LDSDDYYWJJ DRL(M3) 1.6 DX △,TB,XA01
+23,XA0023,履带式单斗液压挖掘机 斗容量(m3) 1.8 大型 △,台班,1112.33,0.0,0.0,1112.33,0.0,0.0,,,,,lvdaishidandouyeyawajueji dourongliang(m3) 1.8 daxing △,taiban,LDSDDYYWJJ DRL(M3) 1.8 DX △,TB,XA01
+24,XA0024,履带式单斗液压挖掘机 斗容量(m3) 2 大型 △,台班,1130.74,0.0,0.0,1130.74,0.0,0.0,,,,,lvdaishidandouyeyawajueji dourongliang(m3) 2 daxing △,taiban,LDSDDYYWJJ DRL(M3) 2 DX △,TB,XA01
+25,XA0025,履带式单斗液压挖掘机 斗容量(m3) 2.5 大型 △,台班,1232.34,0.0,0.0,1232.34,0.0,0.0,,,,,lvdaishidandouyeyawajueji dourongliang(m3) 2.5 daxing △,taiban,LDSDDYYWJJ DRL(M3) 2.5 DX △,TB,XA01
+26,XA0026,履带式单斗液压挖掘机 斗容量(m3) 3 大型 △,台班,1370.84,0.0,0.0,1370.84,0.0,0.0,,,,,lvdaishidandouyeyawajueji dourongliang(m3) 3 daxing △,taiban,LDSDDYYWJJ DRL(M3) 3 DX △,TB,XA01
+27,XA0027,履带式单斗机械挖掘机 斗容量(m3) 1 大型 △,台班,729.77,0.0,0.0,729.77,0.0,0.0,,,,,lvdaishidandoujixiewajueji dourongliang(m3) 1 daxing △,taiban,LDSDDJXWJJ DRL(M3) 1 DX △,TB,XA01
+28,XA0028,履带式单斗机械挖掘机 斗容量(m3) 1.5 大型 △,台班,935.04,0.0,0.0,935.04,0.0,0.0,,,,,lvdaishidandoujixiewajueji dourongliang(m3) 1.5 daxing △,taiban,LDSDDJXWJJ DRL(M3) 1.5 DX △,TB,XA01
+29,XA0029,轮胎式单斗液压挖掘机 斗容量(m3) 0.2 中型 -,台班,332.99,0.0,0.0,332.99,0.0,0.0,,,,,luntaishidandouyeyawajueji dourongliang(m3) 0.2 zhongxing -,taiban,LTSDDYYWJJ DRL(M3) 0.2 ZX -,TB,XA01
+30,XA0030,轮胎式单斗液压挖掘机 斗容量(m3) 0.4 中型 -,台班,358.16,0.0,0.0,358.16,0.0,0.0,,,,,luntaishidandouyeyawajueji dourongliang(m3) 0.4 zhongxing -,taiban,LTSDDYYWJJ DRL(M3) 0.4 ZX -,TB,XA01
+31,XA0031,轮胎式单斗液压挖掘机 斗容量(m3) 0.6 中型 -,台班,369.74,0.0,0.0,369.74,0.0,0.0,,,,,luntaishidandouyeyawajueji dourongliang(m3) 0.6 zhongxing -,taiban,LTSDDYYWJJ DRL(M3) 0.6 ZX -,TB,XA01
+32,XA0032,挖掘装载机 斗容量(m3) 0.3 大型,台班,441.42,0.0,0.0,441.42,0.0,0.0,,,,,wajuezhuangzaiji dourongliang(m3) 0.3 daxing,taiban,WJZZJ DRL(M3) 0.3 DX,TB,XA01
+33,XA0033,挖掘装载机 斗容量(m3) 0.35 大型,台班,526.63,0.0,0.0,526.63,0.0,0.0,,,,,wajuezhuangzaiji dourongliang(m3) 0.35 daxing,taiban,WJZZJ DRL(M3) 0.35 DX,TB,XA01
+34,XA0034,轮胎式装载机 斗容量(m3) 0.5 中型,台班,402.04,0.0,0.0,402.04,0.0,0.0,,,,,luntaishizhuangzaiji dourongliang(m3) 0.5 zhongxing,taiban,LTSZZJ DRL(M3) 0.5 ZX,TB,XA01
+35,XA0035,轮胎式装载机 斗容量(m3) 1 中型,台班,449.15,0.0,0.0,449.15,0.0,0.0,,,,,luntaishizhuangzaiji dourongliang(m3) 1 zhongxing,taiban,LTSZZJ DRL(M3) 1 ZX,TB,XA01
+36,XA0036,轮胎式装载机 斗容量(m3) 1.5 中型,台班,555.78,0.0,0.0,555.78,0.0,0.0,,,,,luntaishizhuangzaiji dourongliang(m3) 1.5 zhongxing,taiban,LTSZZJ DRL(M3) 1.5 ZX,TB,XA01
+37,XA0037,轮胎式装载机 斗容量(m3) 2 中型,台班,638.37,0.0,0.0,638.37,0.0,0.0,,,,,luntaishizhuangzaiji dourongliang(m3) 2 zhongxing,taiban,LTSZZJ DRL(M3) 2 ZX,TB,XA01
+38,XA0038,轮胎式装载机 斗容量(m3) 2.5 大型,台班,720.15,0.0,0.0,720.15,0.0,0.0,,,,,luntaishizhuangzaiji dourongliang(m3) 2.5 daxing,taiban,LTSZZJ DRL(M3) 2.5 DX,TB,XA01
+39,XA0039,轮胎式装载机 斗容量(m3) 3 大型,台班,866.88,0.0,0.0,866.88,0.0,0.0,,,,,luntaishizhuangzaiji dourongliang(m3) 3 daxing,taiban,LTSZZJ DRL(M3) 3 DX,TB,XA01
+40,XA0040,轮胎式装载机 斗容量(m3) 3.5 大型,台班,945.41,0.0,0.0,945.41,0.0,0.0,,,,,luntaishizhuangzaiji dourongliang(m3) 3.5 daxing,taiban,LTSZZJ DRL(M3) 3.5 DX,TB,XA01
+41,XA0041,轮胎式装载机 斗容量(m3) 5 大型,台班,1138.44,0.0,0.0,1138.44,0.0,0.0,,,,,luntaishizhuangzaiji dourongliang(m3) 5 daxing,taiban,LTSZZJ DRL(M3) 5 DX,TB,XA01
+42,XA0042,自行式铲运机 斗容量(m3) 3 大型,台班,543.76,0.0,0.0,543.76,0.0,0.0,,,,,zixingshichanyunji dourongliang(m3) 3 daxing,taiban,ZXSCYJ DRL(M3) 3 DX,TB,XA01
+43,XA0043,自行式铲运机 斗容量(m3) 4 大型,台班,676.08,0.0,0.0,676.08,0.0,0.0,,,,,zixingshichanyunji dourongliang(m3) 4 daxing,taiban,ZXSCYJ DRL(M3) 4 DX,TB,XA01
+44,XA0044,自行式铲运机 斗容量(m3) 6 大型,台班,738.1,0.0,0.0,738.1,0.0,0.0,,,,,zixingshichanyunji dourongliang(m3) 6 daxing,taiban,ZXSCYJ DRL(M3) 6 DX,TB,XA01
+45,XA0045,自行式铲运机 斗容量(m3) 7 大型,台班,772.92,0.0,0.0,772.92,0.0,0.0,,,,,zixingshichanyunji dourongliang(m3) 7 daxing,taiban,ZXSCYJ DRL(M3) 7 DX,TB,XA01
+46,XA0046,自行式铲运机 斗容量(m3) 8 大型,台班,807.46,0.0,0.0,807.46,0.0,0.0,,,,,zixingshichanyunji dourongliang(m3) 8 daxing,taiban,ZXSCYJ DRL(M3) 8 DX,TB,XA01
+47,XA0047,自行式铲运机 斗容量(m3) 10 大型,台班,870.19,0.0,0.0,870.19,0.0,0.0,,,,,zixingshichanyunji dourongliang(m3) 10 daxing,taiban,ZXSCYJ DRL(M3) 10 DX,TB,XA01
+48,XA0048,自行式铲运机 斗容量(m3) 12 大型,台班,978.46,0.0,0.0,978.46,0.0,0.0,,,,,zixingshichanyunji dourongliang(m3) 12 daxing,taiban,ZXSCYJ DRL(M3) 12 DX,TB,XA01
+49,XA0049,自行式铲运机 斗容量(m3) 16 大型,台班,1203.15,0.0,0.0,1203.15,0.0,0.0,,,,,zixingshichanyunji dourongliang(m3) 16 daxing,taiban,ZXSCYJ DRL(M3) 16 DX,TB,XA01
+50,XA0050,拖式铲运机 斗容量(m3) 3 中型,台班,315.57,0.0,0.0,315.57,0.0,0.0,,,,,tuoshichanyunji dourongliang(m3) 3 zhongxing,taiban,TSCYJ DRL(M3) 3 ZX,TB,XA01
+51,XA0051,拖式铲运机 斗容量(m3) 7 中型,台班,633.95,0.0,0.0,633.95,0.0,0.0,,,,,tuoshichanyunji dourongliang(m3) 7 zhongxing,taiban,TSCYJ DRL(M3) 7 ZX,TB,XA01
+52,XA0052,拖式铲运机 斗容量(m3) 10 中型,台班,753.59,0.0,0.0,753.59,0.0,0.0,,,,,tuoshichanyunji dourongliang(m3) 10 zhongxing,taiban,TSCYJ DRL(M3) 10 ZX,TB,XA01
+53,XA0053,拖式铲运机 斗容量(m3) 12 中型,台班,835.44,0.0,0.0,835.44,0.0,0.0,,,,,tuoshichanyunji dourongliang(m3) 12 zhongxing,taiban,TSCYJ DRL(M3) 12 ZX,TB,XA01
+54,XA0054,平地机 功率(kW) 75 大型,台班,395.68,0.0,0.0,395.68,0.0,0.0,,,,,pingdiji gonglv(kW) 75 daxing,taiban,PDJ GL(KW) 75 DX,TB,XA01
+55,XA0055,平地机 功率(kW) 90 大型,台班,492.95,0.0,0.0,492.95,0.0,0.0,,,,,pingdiji gonglv(kW) 90 daxing,taiban,PDJ GL(KW) 90 DX,TB,XA01
+56,XA0056,平地机 功率(kW) 120 大型,台班,710.8,0.0,0.0,710.8,0.0,0.0,,,,,pingdiji gonglv(kW) 120 daxing,taiban,PDJ GL(KW) 120 DX,TB,XA01
+57,XA0057,平地机 功率(kW) 132 大型,台班,791.86,0.0,0.0,791.86,0.0,0.0,,,,,pingdiji gonglv(kW) 132 daxing,taiban,PDJ GL(KW) 132 DX,TB,XA01
+58,XA0058,平地机 功率(kW) 150 大型,台班,906.67,0.0,0.0,906.67,0.0,0.0,,,,,pingdiji gonglv(kW) 150 daxing,taiban,PDJ GL(KW) 150 DX,TB,XA01
+59,XA0059,平地机 功率(kW) 180 大型,台班,1098.98,0.0,0.0,1098.98,0.0,0.0,,,,,pingdiji gonglv(kW) 180 daxing,taiban,PDJ GL(KW) 180 DX,TB,XA01
+60,XA0060,平地机 功率(kW) 220 大型,台班,1333.36,0.0,0.0,1333.36,0.0,0.0,,,,,pingdiji gonglv(kW) 220 daxing,taiban,PDJ GL(KW) 220 DX,TB,XA01
+61,XA0061,履带式拖拉机 功率(kW) 50 中型,台班,314.8,0.0,0.0,314.8,0.0,0.0,,,,,lvdaishituolaji gonglv(kW) 50 zhongxing,taiban,LDSTLJ GL(KW) 50 ZX,TB,XA01
+62,XA0062,履带式拖拉机 功率(kW) 60 中型,台班,367.51,0.0,0.0,367.51,0.0,0.0,,,,,lvdaishituolaji gonglv(kW) 60 zhongxing,taiban,LDSTLJ GL(KW) 60 ZX,TB,XA01
+63,XA0063,履带式拖拉机 功率(kW) 75 中型,台班,551.02,0.0,0.0,551.02,0.0,0.0,,,,,lvdaishituolaji gonglv(kW) 75 zhongxing,taiban,LDSTLJ GL(KW) 75 ZX,TB,XA01
+64,XA0064,履带式拖拉机 功率(kW) 90 大型,台班,675.39,0.0,0.0,675.39,0.0,0.0,,,,,lvdaishituolaji gonglv(kW) 90 daxing,taiban,LDSTLJ GL(KW) 90 DX,TB,XA01
+65,XA0065,履带式拖拉机 功率(kW) 105 大型,台班,735.77,0.0,0.0,735.77,0.0,0.0,,,,,lvdaishituolaji gonglv(kW) 105 daxing,taiban,LDSTLJ GL(KW) 105 DX,TB,XA01
+66,XA0066,履带式拖拉机 功率(kW) 120 大型,台班,845.55,0.0,0.0,845.55,0.0,0.0,,,,,lvdaishituolaji gonglv(kW) 120 daxing,taiban,LDSTLJ GL(KW) 120 DX,TB,XA01
+67,XA0067,履带式拖拉机 功率(kW) 135 大型,台班,894.9,0.0,0.0,894.9,0.0,0.0,,,,,lvdaishituolaji gonglv(kW) 135 daxing,taiban,LDSTLJ GL(KW) 135 DX,TB,XA01
+68,XA0068,履带式拖拉机 功率(kW) 165 大型,台班,1067.67,0.0,0.0,1067.67,0.0,0.0,,,,,lvdaishituolaji gonglv(kW) 165 daxing,taiban,LDSTLJ GL(KW) 165 DX,TB,XA01
+69,XA0069,手扶式拖拉机 功率(kW) 9 中型 -,台班,86.12,0.0,0.0,86.12,0.0,0.0,,,,,shoufushituolaji gonglv(kW) 9 zhongxing -,taiban,SFSTLJ GL(KW) 9 ZX -,TB,XA01
+70,XA0070,轮胎式拖拉机 功率(kW) 21 中型 -,台班,156.08,0.0,0.0,156.08,0.0,0.0,,,,,luntaishituolaji gonglv(kW) 21 zhongxing -,taiban,LTSTLJ GL(KW) 21 ZX -,TB,XA01
+71,XA0071,轮胎式拖拉机 功率(kW) 41 中型 -,台班,300.1,0.0,0.0,300.1,0.0,0.0,,,,,luntaishituolaji gonglv(kW) 41 zhongxing -,taiban,LTSTLJ GL(KW) 41 ZX -,TB,XA01
+72,XA0072,轮胎式拖拉机 功率(kW) 75 中型 -,台班,475.13,0.0,0.0,475.13,0.0,0.0,,,,,luntaishituolaji gonglv(kW) 75 zhongxing -,taiban,LTSTLJ GL(KW) 75 ZX -,TB,XA01
+73,XA0073,拖式单筒羊角碾 工作质量(t) 3 中型,台班,18.66,0.0,0.0,18.66,0.0,0.0,,,,,tuoshidantongyangjiaonian gongzuozhiliang(t) 3 zhongxing,taiban,TSDTYJN GZZL(T) 3 ZX,TB,XA01
+74,XA0074,拖式双筒羊角碾 工作质量(t) 6 中型,台班,31.05,0.0,0.0,31.05,0.0,0.0,,,,,tuoshishuangtongyangjiaonian gongzuozhiliang(t) 6 zhongxing,taiban,TSSTYJN GZZL(T) 6 ZX,TB,XA01
+75,XA0075,手扶式振动压实机 工作质量(t) 1 中型,台班,69.8,0.0,0.0,69.8,0.0,0.0,,,,,shoufushizhendongyashiji gongzuozhiliang(t) 1 zhongxing,taiban,SFSZDYSJ GZZL(T) 1 ZX,TB,XA01
+76,XA0076,钢轮内燃压路机 工作质量(t) 6 中型 △,台班,198.93,0.0,0.0,198.93,0.0,0.0,,,,,ganglunneiranyaluji gongzuozhiliang(t) 6 zhongxing △,taiban,GLNRYLJ GZZL(T) 6 ZX △,TB,XA01
+77,XA0077,钢轮内燃压路机 工作质量(t) 8 中型 △,台班,258.79,0.0,0.0,258.79,0.0,0.0,,,,,ganglunneiranyaluji gongzuozhiliang(t) 8 zhongxing △,taiban,GLNRYLJ GZZL(T) 8 ZX △,TB,XA01
+78,XA0078,钢轮内燃压路机 工作质量(t) 12 中型 △,台班,385.47,0.0,0.0,385.47,0.0,0.0,,,,,ganglunneiranyaluji gongzuozhiliang(t) 12 zhongxing △,taiban,GLNRYLJ GZZL(T) 12 ZX △,TB,XA01
+79,XA0079,钢轮内燃压路机 工作质量(t) 15 中型 △,台班,489.72,0.0,0.0,489.72,0.0,0.0,,,,,ganglunneiranyaluji gongzuozhiliang(t) 15 zhongxing △,taiban,GLNRYLJ GZZL(T) 15 ZX △,TB,XA01
+80,XA0080,钢轮内燃压路机 工作质量(t) 18 中型 △,台班,778.5,0.0,0.0,778.5,0.0,0.0,,,,,ganglunneiranyaluji gongzuozhiliang(t) 18 zhongxing △,taiban,GLNRYLJ GZZL(T) 18 ZX △,TB,XA01
+81,XA0081,钢轮内燃压路机 工作质量(t) 20 大型 △,台班,899.72,0.0,0.0,899.72,0.0,0.0,,,,,ganglunneiranyaluji gongzuozhiliang(t) 20 daxing △,taiban,GLNRYLJ GZZL(T) 20 DX △,TB,XA01
+82,XA0082,钢轮内燃压路机 工作质量(t) 25 大型 △,台班,1013.82,0.0,0.0,1013.82,0.0,0.0,,,,,ganglunneiranyaluji gongzuozhiliang(t) 25 daxing △,taiban,GLNRYLJ GZZL(T) 25 DX △,TB,XA01
+83,XA0083,轮胎压路机 工作质量(t) 9 中型,台班,297.59,0.0,0.0,297.59,0.0,0.0,,,,,luntaiyaluji gongzuozhiliang(t) 9 zhongxing,taiban,LTYLJ GZZL(T) 9 ZX,TB,XA01
+84,XA0084,轮胎压路机 工作质量(t) 16 大型,台班,558.94,0.0,0.0,558.94,0.0,0.0,,,,,luntaiyaluji gongzuozhiliang(t) 16 daxing,taiban,LTYLJ GZZL(T) 16 DX,TB,XA01
+85,XA0085,轮胎压路机 工作质量(t) 20 大型,台班,691.69,0.0,0.0,691.69,0.0,0.0,,,,,luntaiyaluji gongzuozhiliang(t) 20 daxing,taiban,LTYLJ GZZL(T) 20 DX,TB,XA01
+86,XA0086,轮胎压路机 工作质量(t) 26 大型,台班,803.19,0.0,0.0,803.19,0.0,0.0,,,,,luntaiyaluji gongzuozhiliang(t) 26 daxing,taiban,LTYLJ GZZL(T) 26 DX,TB,XA01
+87,XA0087,轮胎压路机 工作质量(t) 30 大型,台班,935.47,0.0,0.0,935.47,0.0,0.0,,,,,luntaiyaluji gongzuozhiliang(t) 30 daxing,taiban,LTYLJ GZZL(T) 30 DX,TB,XA01
+88,XA0088,钢轮振动压路机 工作质量(t) 6 中型 △,台班,271.09,0.0,0.0,271.09,0.0,0.0,,,,,ganglunzhendongyaluji gongzuozhiliang(t) 6 zhongxing △,taiban,GLZDYLJ GZZL(T) 6 ZX △,TB,XA01
+89,XA0089,钢轮振动压路机 工作质量(t) 8 中型 △,台班,426.01,0.0,0.0,426.01,0.0,0.0,,,,,ganglunzhendongyaluji gongzuozhiliang(t) 8 zhongxing △,taiban,GLZDYLJ GZZL(T) 8 ZX △,TB,XA01
+90,XA0090,钢轮振动压路机 工作质量(t) 10 中型 △,台班,536.2,0.0,0.0,536.2,0.0,0.0,,,,,ganglunzhendongyaluji gongzuozhiliang(t) 10 zhongxing △,taiban,GLZDYLJ GZZL(T) 10 ZX △,TB,XA01
+91,XA0091,钢轮振动压路机 工作质量(t) 12 大型 △,台班,675.43,0.0,0.0,675.43,0.0,0.0,,,,,ganglunzhendongyaluji gongzuozhiliang(t) 12 daxing △,taiban,GLZDYLJ GZZL(T) 12 DX △,TB,XA01
+92,XA0092,钢轮振动压路机 工作质量(t) 15 大型 △,台班,947.93,0.0,0.0,947.93,0.0,0.0,,,,,ganglunzhendongyaluji gongzuozhiliang(t) 15 daxing △,taiban,GLZDYLJ GZZL(T) 15 DX △,TB,XA01
+93,XA0093,钢轮振动压路机 工作质量(t) 18 大型 △,台班,1114.74,0.0,0.0,1114.74,0.0,0.0,,,,,ganglunzhendongyaluji gongzuozhiliang(t) 18 daxing △,taiban,GLZDYLJ GZZL(T) 18 DX △,TB,XA01
+94,XA0094,钢轮振动压路机 工作质量(t) 25 大型 △,台班,1471.97,0.0,0.0,1471.97,0.0,0.0,,,,,ganglunzhendongyaluji gongzuozhiliang(t) 25 daxing △,taiban,GLZDYLJ GZZL(T) 25 DX △,TB,XA01
+95,XA0095,电动夯实机 夯击能量(N·m) 250 中型,台班,28.27,0.0,0.0,28.27,0.0,0.0,,,,,diandonghangshiji hangjinengliang(N·m) 250 zhongxing,taiban,DDHSJ HJNL(N·M) 250 ZX,TB,XA01
+96,XA0096,内燃夯实机 夯击能量(N·m) 700 中型,台班,30.7,0.0,0.0,30.7,0.0,0.0,,,,,neiranhangshiji hangjinengliang(N·m) 700 zhongxing,taiban,NRHSJ HJNL(N·M) 700 ZX,TB,XA01
+97,XA0097,振动平板夯 激振力(kN) 20 中型,台班,35.98,0.0,0.0,35.98,0.0,0.0,,,,,zhendongpingbanhang jizhenli(kN) 20 zhongxing,taiban,ZDPBH JZL(KN) 20 ZX,TB,XA01
+98,XA0098,振动冲击夯 激振力(kN) 30 中型,台班,39.21,0.0,0.0,39.21,0.0,0.0,,,,,zhendongchongjihang jizhenli(kN) 30 zhongxing,taiban,ZDCJH JZL(KN) 30 ZX,TB,XA01
+99,XA0099,强夯机械 夯击能量(kN·m) 800 大型 △,台班,446.53,0.0,0.0,446.53,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 800 daxing △,taiban,QHJX HJNL(KN·M) 800 DX △,TB,XA01
+100,XA0100,强夯机械 夯击能量(kN·m) 1000 大型 △,台班,527.93,0.0,0.0,527.93,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 1000 daxing △,taiban,QHJX HJNL(KN·M) 1000 DX △,TB,XA01
+101,XA0101,强夯机械 夯击能量(kN·m) 1200 大型 △,台班,606.31,0.0,0.0,606.31,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 1200 daxing △,taiban,QHJX HJNL(KN·M) 1200 DX △,TB,XA01
+102,XA0102,强夯机械 夯击能量(kN·m) 1500 大型 △,台班,668.49,0.0,0.0,668.49,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 1500 daxing △,taiban,QHJX HJNL(KN·M) 1500 DX △,TB,XA01
+103,XA0103,强夯机械 夯击能量(kN·m) 2000 大型 △,台班,892.91,0.0,0.0,892.91,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 2000 daxing △,taiban,QHJX HJNL(KN·M) 2000 DX △,TB,XA01
+104,XA0104,强夯机械 夯击能量(kN·m) 3000 大型 △,台班,1188.43,0.0,0.0,1188.43,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 3000 daxing △,taiban,QHJX HJNL(KN·M) 3000 DX △,TB,XA01
+105,XA0105,强夯机械 夯击能量(kN·m) 4000 大型 △,台班,1395.92,0.0,0.0,1395.92,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 4000 daxing △,taiban,QHJX HJNL(KN·M) 4000 DX △,TB,XA01
+106,XA0106,强夯机械 夯击能量(kN·m) 5000 大型 △,台班,1602.8,0.0,0.0,1602.8,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 5000 daxing △,taiban,QHJX HJNL(KN·M) 5000 DX △,TB,XA01
+107,XA0107,强夯机械 夯击能量(kN·m) 6000 大型 △,台班,1758.81,0.0,0.0,1758.81,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 6000 daxing △,taiban,QHJX HJNL(KN·M) 6000 DX △,TB,XA01
+108,XA0108,强夯机械 夯击能量(kN·m) 7000 大型 △,台班,1879.53,0.0,0.0,1879.53,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 7000 daxing △,taiban,QHJX HJNL(KN·M) 7000 DX △,TB,XA01
+109,XA0109,强夯机械 夯击能量(kN·m) 8000 大型 △,台班,1984.94,0.0,0.0,1984.94,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 8000 daxing △,taiban,QHJX HJNL(KN·M) 8000 DX △,TB,XA01
+110,XA0110,强夯机械 夯击能量(kN·m) 10000 大型 △,台班,2251.93,0.0,0.0,2251.93,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 10000 daxing △,taiban,QHJX HJNL(KN·M) 10000 DX △,TB,XA01
+111,XA0111,强夯机械 夯击能量(kN·m) 12000 大型 △,台班,2479.69,0.0,0.0,2479.69,0.0,0.0,,,,,qianghangjixie hangjinengliang(kN·m) 12000 daxing △,taiban,QHJX HJNL(KN·M) 12000 DX △,TB,XA01
+112,XA0112,气腿式风动凿岩机 小型,台班,14.3,0.0,0.0,14.3,0.0,0.0,,,,,qituishifengdongzaoyanji xiaoxing,taiban,QTSFDZYJ XX,TB,XA01
+113,XA0113,手持式风动凿岩机 小型,台班,12.25,0.0,0.0,12.25,0.0,0.0,,,,,shouchishifengdongzaoyanji xiaoxing,taiban,SCSFDZYJ XX,TB,XA01
+114,XA0114,手持式内燃凿岩机 凿孔深度(m) 6 小型,台班,109.74,0.0,0.0,109.74,0.0,0.0,,,,,shouchishineiranzaoyanji zaokongshendu(m) 6 xiaoxing,taiban,SCSNRZYJ ZKSD(M) 6 XX,TB,XA01
+115,XA0115,轮胎式凿岩台车 中型,台班,87.05,0.0,0.0,87.05,0.0,0.0,,,,,luntaishizaoyantaiche zhongxing,taiban,LTSZYTC ZX,TB,XA01
+116,XA0116,履带式凿岩台车 中型,台班,218.63,0.0,0.0,218.63,0.0,0.0,,,,,lvdaishizaoyantaiche zhongxing,taiban,LDSZYTC ZX,TB,XA01
+117,XA0117,锚杆钻孔机 锚杆直径(mm) 25 大型 -,台班,1060.74,0.0,0.0,1060.74,0.0,0.0,,,,,maoganzuankongji maoganzhijing(mm) 25 daxing -,taiban,MGZKJ MGZJ(MM) 25 DX -,TB,XA01
+118,XA0118,锚杆钻孔机 锚杆直径(mm) 32 大型 -,台班,1517.96,0.0,0.0,1517.96,0.0,0.0,,,,,maoganzuankongjimaoganzhijing(mm)32 daxing,taiban,MGZKJMGZJ(MM)32 DX,TB,XA01
+119,XA0119,气动装岩机 斗容量(m3) 0.12 中型,台班,55.68,0.0,0.0,55.68,0.0,0.0,,,,,qidongzhuangyanjidourongliang(m3)0.12 zhongxing,taiban,QDZYJDRL(M3)0.12 ZX,TB,XA01
+120,XA0120,电动装岩机 斗容量(m3) 0.2 中型,台班,114.56,0.0,0.0,114.56,0.0,0.0,,,,,diandongzhuangyanjidourongliang(m3)0.2 zhongxing,taiban,DDZYJDRL(M3)0.2 ZX,TB,XA01
+121,XA0121,电动装岩机 斗容量(m3) 0.4 中型,台班,150.68,0.0,0.0,150.68,0.0,0.0,,,,,diandongzhuangyanjidourongliang(m3)0.4 zhongxing,taiban,DDZYJDRL(M3)0.4 ZX,TB,XA01
+122,XA0122,电动装岩机 斗容量(m3) 0.5 中型,台班,174.22,0.0,0.0,174.22,0.0,0.0,,,,,diandongzhuangyanjidourongliang(m3)0.5 zhongxing,taiban,DDZYJDRL(M3)0.5 ZX,TB,XA01
+123,XA0123,电动装岩机 斗容量(m3) 0.6 中型,台班,203.71,0.0,0.0,203.71,0.0,0.0,,,,,diandongzhuangyanjidourongliang(m3)0.6 zhongxing,taiban,DDZYJDRL(M3)0.6 ZX,TB,XA01
+124,XA0124,立爪扒渣机 大型,台班,573.8,0.0,0.0,573.8,0.0,0.0,,,,,lizhuabazhaji daxing,taiban,LZBZJ DX,TB,XA01
+125,XA0125,梭式矿车 装载容量8m3 中型,台班,551.02,0.0,0.0,551.02,0.0,0.0,,,,,suoshikuangche zhuangzairongliang8m3 zhongxing,taiban,SSKC ZZRL8M3 ZX,TB,XA01
+126,XA0126,稳定土拌合机 功率(kW) 90 中型,台班,614.37,0.0,0.0,614.37,0.0,0.0,,,,,wendingtubanheji gonglv(kW) 90 zhongxing,taiban,WDTBHJ GL(KW) 90 ZX,TB,XA01
+127,XA0127,稳定土拌合机 功率(kW) 105 大型,台班,644.71,0.0,0.0,644.71,0.0,0.0,,,,,wendingtubanheji gonglv(kW) 105 daxing,taiban,WDTBHJ GL(KW) 105 DX,TB,XA01
+128,XA0128,稳定土拌合机 功率(kW) 135 大型,台班,848.05,0.0,0.0,848.05,0.0,0.0,,,,,wendingtubanheji gonglv(kW) 135 daxing,taiban,WDTBHJ GL(KW) 135 DX,TB,XA01
+129,XA0129,稳定土拌合机 功率(kW) 230 大型,台班,914.84,0.0,0.0,914.84,0.0,0.0,,,,,wendingtubanheji gonglv(kW) 230 daxing,taiban,WDTBHJ GL(KW) 230 DX,TB,XA01
+130,XA0130,车载式碎石撒布机 撒布宽度 3000mm 中型,台班,331.05,0.0,0.0,331.05,0.0,0.0,,,,,chezaishisuishisabuji sabukuandu 3000mm zhongxing,taiban,CZSSSSBJ SBKD 3000MM ZX,TB,XA01
+131,XA0131,汽车式沥青喷洒机 箱容量(L) 4000 中型,台班,514.4,0.0,0.0,514.4,0.0,0.0,,,,,qicheshiliqingpensaji xiangrongliang(L) 4000 zhongxing,taiban,QCSLQPSJ XRL(L) 4000 ZX,TB,XA01
+132,XA0132,汽车式沥青喷洒机 箱容量(L) 7500 大型,台班,704.57,0.0,0.0,704.57,0.0,0.0,,,,,qicheshiliqingpensaji xiangrongliang(L) 7500 daxing,taiban,QCSLQPSJ XRL(L) 7500 DX,TB,XA01
+133,XA0133,沥青混凝土拌合机 生产率(t/h) 10 中型,台班,1307.69,0.0,0.0,1307.69,0.0,0.0,,,,,liqinghunningtubanheji shengchanlv(t/h) 10 zhongxing,taiban,LQHNTBHJ SCL(T/H) 10 ZX,TB,XA01
+134,XA0134,沥青混凝土拌合机 生产率(t/h) 15 大型,台班,1586.6,0.0,0.0,1586.6,0.0,0.0,,,,,liqinghunningtubanheji shengchanlv(t/h) 15 daxing,taiban,LQHNTBHJ SCL(T/H) 15 DX,TB,XA01
+135,XA0135,沥青混凝土拌合机 生产率(t/h) 20 大型,台班,1792.26,0.0,0.0,1792.26,0.0,0.0,,,,,liqinghunningtubanheji shengchanlv(t/h) 20 daxing,taiban,LQHNTBHJ SCL(T/H) 20 DX,TB,XA01
+136,XA0136,沥青混凝土拌合机 生产率(t/h) 30 大型,台班,2151.76,0.0,0.0,2151.76,0.0,0.0,,,,,liqinghunningtubanheji shengchanlv(t/h) 30 daxing,taiban,LQHNTBHJ SCL(T/H) 30 DX,TB,XA01
+137,XA0137,沥青混凝土拌合机 生产率(t/h) 60 大型,台班,3176.66,0.0,0.0,3176.66,0.0,0.0,,,,,liqinghunningtubanheji shengchanlv(t/h) 60 daxing,taiban,LQHNTBHJ SCL(T/H) 60 DX,TB,XA01
+138,XA0138,沥青混凝土拌合机 生产率(t/h) 100 大型,台班,3675.42,0.0,0.0,3675.42,0.0,0.0,,,,,liqinghunningtubanheji shengchanlv(t/h) 100 daxing,taiban,LQHNTBHJ SCL(T/H) 100 DX,TB,XA01
+139,XA0139,沥青混凝土拌合机 生产率(t/h) 150 大型,台班,5551.74,0.0,0.0,5551.74,0.0,0.0,,,,,liqinghunningtubanheji shengchanlv(t/h) 150 daxing,taiban,LQHNTBHJ SCL(T/H) 150 DX,TB,XA01
+140,XA0140,沥青混凝土摊铺机 装载质量(t) 4 中型,台班,464.57,0.0,0.0,464.57,0.0,0.0,,,,,liqinghunningtutanpuji zhuangzaizhiliang(t) 4 zhongxing,taiban,LQHNTTPJ ZZZL(T) 4 ZX,TB,XA01
+141,XA0141,沥青混凝土摊铺机 装载质量(t) 6 大型,台班,485.99,0.0,0.0,485.99,0.0,0.0,,,,,liqinghunningtutanpuji zhuangzaizhiliang(t) 6 daxing,taiban,LQHNTTPJ ZZZL(T) 6 DX,TB,XA01
+142,XA0142,沥青混凝土摊铺机 装载质量(t) 8 大型,台班,628.65,0.0,0.0,628.65,0.0,0.0,,,,,liqinghunningtutanpuji zhuangzaizhiliang(t) 8 daxing,taiban,LQHNTTPJ ZZZL(T) 8 DX,TB,XA01
+143,XA0143,沥青混凝土摊铺机 装载质量(t) 12 大型,台班,893.6,0.0,0.0,893.6,0.0,0.0,,,,,liqinghunningtutanpuji zhuangzaizhiliang(t) 12 daxing,taiban,LQHNTTPJ ZZZL(T) 12 DX,TB,XA01
+144,XA0144,沥青混凝土摊铺机 装载质量(t) 13 大型,台班,1288.98,0.0,0.0,1288.98,0.0,0.0,,,,,liqinghunningtutanpuji zhuangzaizhiliang(t) 13 daxing,taiban,LQHNTTPJ ZZZL(T) 13 DX,TB,XA01
+145,XA0145,沥青混凝土摊铺机 装载质量(t) 14 大型,台班,1672.67,0.0,0.0,1672.67,0.0,0.0,,,,,liqinghunningtutanpuji zhuangzaizhiliang(t) 14 daxing,taiban,LQHNTTPJ ZZZL(T) 14 DX,TB,XA01
+146,XA0146,沥青混凝土摊铺机 装载质量(t) 15 大型,台班,2274.02,0.0,0.0,2274.02,0.0,0.0,,,,,liqinghunningtutanpuji zhuangzaizhiliang(t) 15 daxing,taiban,LQHNTTPJ ZZZL(T) 15 DX,TB,XA01
+147,XA0147,路面铣刨机 宽度(mm) 300 中型,台班,499.48,0.0,0.0,499.48,0.0,0.0,,,,,lumianxianbaoji kuandu(mm) 300 zhongxing,taiban,LMXBJ KD(MM) 300 ZX,TB,XA01
+148,XA0148,路面铣刨机 宽度(mm) 350 大型,台班,685.0,0.0,0.0,685.0,0.0,0.0,,,,,lumianxianbaoji kuandu(mm) 350 daxing,taiban,LMXBJ KD(MM) 350 DX,TB,XA01
+149,XA0149,路面铣刨机 宽度(mm) 500 大型,台班,762.81,0.0,0.0,762.81,0.0,0.0,,,,,lumianxianbaoji kuandu(mm) 500 daxing,taiban,LMXBJ KD(MM) 500 DX,TB,XA01
+150,XA0150,路面铣刨机 宽度(mm) 1000 大型,台班,882.68,0.0,0.0,882.68,0.0,0.0,,,,,lumianxianbaoji kuandu(mm) 1000 daxing,taiban,LMXBJ KD(MM) 1000 DX,TB,XA01
+151,XA0151,路面铣刨机 宽度(mm) 2000 特型,台班,2517.1,0.0,0.0,2517.1,0.0,0.0,,,,,lumianxianbaoji kuandu(mm) 2000 texing,taiban,LMXBJ KD(MM) 2000 TX,TB,XA01
+152,XA0152,电动路面铣刨机 功率(kW) 7.5 中型,台班,112.44,0.0,0.0,112.44,0.0,0.0,,,,,diandonglumianxianbaoji gonglv(kW) 7.5 zhongxing,taiban,DDLMXBJ GL(KW) 7.5 ZX,TB,XA01
+153,XA0153,路面再生机 宽度×深度(mm) 2300×400 大型 -,台班,900.38,0.0,0.0,900.38,0.0,0.0,,,,,lumianzaishengji kuandu×shendu(mm) 2300×400 daxing,taiban,LMZSJ KD×SD(MM) 2300×400 DX,TB,XA01
+154,XA0154,汽车式路面划线机 喷涂宽度(mm) 450 中型 -,台班,379.39,0.0,0.0,379.39,0.0,0.0,,,,,qicheshilumianhuaxianji pentukuandu(mm) 450 zhongxing,taiban,QCSLMHXJ PTKD(MM) 450 ZX,TB,XA01
+155,XA0155,颚式破碎机 进料口(mm) 250×400 中型,台班,97.5,0.0,0.0,97.5,0.0,0.0,,,,,eshiposuiji jinliaokou(mm) 250×400 zhongxing,taiban,ESPSJ JLK(MM) 250×400 ZX,TB,XA01
+156,XA0156,颚式破碎机 进料口(mm) 250×500 中型,台班,127.52,0.0,0.0,127.52,0.0,0.0,,,,,eshiposuiji jinliaokou(mm) 250×500 zhongxing,taiban,ESPSJ JLK(MM) 250×500 ZX,TB,XA01
+157,XA0157,颚式破碎机 进料口(mm) 400×600 中型,台班,193.44,0.0,0.0,193.44,0.0,0.0,,,,,eshiposuiji jinliaokou(mm) 400×600 zhongxing,taiban,ESPSJ JLK(MM) 400×600 ZX,TB,XA01
+158,XA0158,颚式破碎机 进料口(mm) 500×750 中型,台班,338.21,0.0,0.0,338.21,0.0,0.0,,,,,eshiposuiji jinliaokou(mm) 500×750 zhongxing,taiban,ESPSJ JLK(MM) 500×750 ZX,TB,XA01
+159,XA0159,颚式破碎机 进料口(mm) 600×900 中型,台班,480.39,0.0,0.0,480.39,0.0,0.0,,,,,eshiposuiji jinliaokou(mm) 600×900 zhongxing,taiban,ESPSJ JLK(MM) 600×900 ZX,TB,XA01
+160,XA0160,移动式颚式破碎机 进料口(mm) 250×440 中型,台班,192.7,0.0,0.0,192.7,0.0,0.0,,,,,yidongshieshiposuiji jinliaokou(mm) 250×440 zhongxing,taiban,YDSESPSJ JLK(MM) 250×440 ZX,TB,XA01
+161,XA0161,鹰嘴式凿岩机 功率270kW 大型,台班,1418.14,0.0,0.0,1418.14,0.0,0.0,,,,,yingzuishizaoyanji gonglv270kW daxing,taiban,YZSZYJ GL270KW DX,TB,XA01
+162,XA0162,碎土机 中型,台班,17.76,0.0,0.0,17.76,0.0,0.0,,,,,suituji zhongxing,taiban,STJ ZX,TB,XA01
+163,XA0163,热熔划线车手推式 中型,台班,65.86,0.0,0.0,65.86,0.0,0.0,,,,,reronghuaxiancheshoutuishi zhongxing,taiban,RRHXCSTS ZX,TB,XA01
+164,XA0164,热熔釜溶解车 中型,台班,197.87,0.0,0.0,197.87,0.0,0.0,,,,,rerongfurongjieche zhongxing,taiban,RRFRJC ZX,TB,XA01
+165,XA0165,轻便钻机 XJ-100 中型,台班,101.47,0.0,0.0,101.47,0.0,0.0,,,,,qingbianzuanji XJ-100 zhongxing,taiban,QBZJ XJ-100 ZX,TB,XA01
+166,XA0166,稀浆封层机 摊铺宽度(m) 2.5～3.5 中型,台班,1895.34,0.0,0.0,1895.34,0.0,0.0,,,,,xijiangfengcengji tanpukuandu(m) 2.5～3.5 zhongxing,taiban,XJFCJ TPKD(M) 2.5～3.5 ZX,TB,XA01
+167,XB0001,履带式柴油打桩机 冲击质量(t) 2.5 大型 △,台班,619.36,0.0,0.0,619.36,0.0,0.0,,,,,lvdaishichaiyoudazhuangji chongjizhiliang(t) 2.5 daxing,taiban,LDSCYDZJ CJZL(T) 2.5 DX,TB,XB01
+168,XB0002,履带式柴油打桩机 冲击质量(t) 3.5 大型 △,台班,850.61,0.0,0.0,850.61,0.0,0.0,,,,,lvdaishichaiyoudazhuangji chongjizhiliang(t) 3.5 daxing,taiban,LDSCYDZJ CJZL(T) 3.5 DX,TB,XB01
+169,XB0003,履带式柴油打桩机 冲击质量(t) 5 特型 △,台班,1570.0,0.0,0.0,1570.0,0.0,0.0,,,,,lvdaishichaiyoudazhuangji chongjizhiliang(t) 5 texing,taiban,LDSCYDZJ CJZL(T) 5 TX,TB,XB01
+170,XB0004,履带式柴油打桩机 冲击质量(t) 7 特型 △,台班,1747.65,0.0,0.0,1747.65,0.0,0.0,,,,,lvdaishichaiyoudazhuangji chongjizhiliang(t) 7 texing,taiban,LDSCYDZJ CJZL(T) 7 TX,TB,XB01
+171,XB0005,履带式柴油打桩机 冲击质量(t) 8 特型 △,台班,1836.94,0.0,0.0,1836.94,0.0,0.0,,,,,lvdaishichaiyoudazhuangji chongjizhiliang(t) 8 texing,taiban,LDSCYDZJ CJZL(T) 8 TX,TB,XB01
+172,XB0006,轨道式柴油打桩机 冲击质量(t) 0.6 中型 △,台班,119.01,0.0,0.0,119.01,0.0,0.0,,,,,guidaoshichaiyoudazhuangji chongjizhiliang(t) 0.6 zhongxing,taiban,GDSCYDZJ CJZL(T) 0.6 ZX,TB,XB01
+173,XB0007,轨道式柴油打桩机 冲击质量(t) 0.8 中型 △,台班,159.69,0.0,0.0,159.69,0.0,0.0,,,,,guidaoshichaiyoudazhuangji chongjizhiliang(t) 0.8 zhongxing,taiban,GDSCYDZJ CJZL(T) 0.8 ZX,TB,XB01
+174,XB0008,轨道式柴油打桩机 冲击质量(t) 1.2 大型 △,台班,425.47,0.0,0.0,425.47,0.0,0.0,,,,,guidaoshichaiyoudazhuangji chongjizhiliang(t) 1.2 daxing,taiban,GDSCYDZJ CJZL(T) 1.2 DX,TB,XB01
+175,XB0009,轨道式柴油打桩机 冲击质量(t) 1.8 大型 △,台班,518.51,0.0,0.0,518.51,0.0,0.0,,,,,guidaoshichaiyoudazhuangji chongjizhiliang(t) 1.8 daxing,taiban,GDSCYDZJ CJZL(T) 1.8 DX,TB,XB01
+176,XB0010,轨道式柴油打桩机 冲击质量(t) 2.5 大型 △,台班,789.72,0.0,0.0,789.72,0.0,0.0,,,,,guidaoshichaiyoudazhuangji chongjizhiliang(t) 2.5 daxing,taiban,GDSCYDZJ CJZL(T) 2.5 DX,TB,XB01
+177,XB0011,轨道式柴油打桩机 冲击质量(t) 3.5 大型 △,台班,1148.77,0.0,0.0,1148.77,0.0,0.0,,,,,guidaoshichaiyoudazhuangji chongjizhiliang(t) 3.5 daxing,taiban,GDSCYDZJ CJZL(T) 3.5 DX,TB,XB01
+178,XB0012,轨道式柴油打桩机 冲击质量(t) 4 大型 △,台班,1257.64,0.0,0.0,1257.64,0.0,0.0,,,,,guidaoshichaiyoudazhuangji chongjizhiliang(t) 4 daxing,taiban,GDSCYDZJ CJZL(T) 4 DX,TB,XB01
+179,XB0013,轨道式柴油打桩机 冲击质量(t) 5 大型 △,台班,1324.76,0.0,0.0,1324.76,0.0,0.0,,,,,guidaoshichaiyoudazhuangji chongjizhiliang(t) 5 daxing,taiban,GDSCYDZJ CJZL(T) 5 DX,TB,XB01
+180,XB0014,轨道式柴油打桩机 冲击质量(t) 7 大型 △,台班,1450.13,0.0,0.0,1450.13,0.0,0.0,,,,,guidaoshichaiyoudazhuangji chongjizhiliang(t) 7 daxing,taiban,GDSCYDZJ CJZL(T) 7 DX,TB,XB01
+181,XB0015,步履式电动打桩机 功率(kW) 45 大型,台班,643.09,0.0,0.0,643.09,0.0,0.0,,,,,bulvshidiandongdazhuangji gonglv(kW) 45 daxing,taiban,BLSDDDZJ GL(KW) 45 DX,TB,XB01
+182,XB0016,步履式电动打桩机 功率(kW) 60 大型,台班,764.61,0.0,0.0,764.61,0.0,0.0,,,,,bulvshidiandongdazhuangji gonglv(kW) 60 daxing,taiban,BLSDDDZJ GL(KW) 60 DX,TB,XB01
+183,XB0017,步履式电动打桩机 功率(kW) 90 大型,台班,816.3,0.0,0.0,816.3,0.0,0.0,,,,,bulvshidiandongdazhuangji gonglv(kW) 90 daxing,taiban,BLSDDDZJ GL(KW) 90 DX,TB,XB01
+184,XB0018,步履式电动打桩机 功率(kW) 200 大型,台班,868.41,0.0,0.0,868.41,0.0,0.0,,,,,bulvshidiandongdazhuangji gonglv(kW) 200 daxing,taiban,BLSDDDZJ GL(KW) 200 DX,TB,XB01
+185,XB0019,重锤打桩机 冲击质量(t) 0.6 大型,台班,272.5,0.0,0.0,272.5,0.0,0.0,,,,,zhongchuidazhuangji chongjizhiliang(t) 0.6 daxing,taiban,ZCDZJ CJZL(T) 0.6 DX,TB,XB01
+186,XB0020,振动沉拔桩机 激振力(kN) 300 大型,台班,581.26,0.0,0.0,581.26,0.0,0.0,,,,,zhendongchenbazhuangji jizhenli(kN) 300 daxing,taiban,ZDCBZJ JZL(KN) 300 DX,TB,XB01
+187,XB0021,振动沉拔桩机 激振力(kN) 400 大型,台班,751.62,0.0,0.0,751.62,0.0,0.0,,,,,zhendongchenbazhuangji jizhenli(kN) 400 daxing,taiban,ZDCBZJ JZL(KN) 400 DX,TB,XB01
+188,XB0022,振动沉拔桩机 激振力(kN) 500 大型,台班,939.72,0.0,0.0,939.72,0.0,0.0,,,,,zhendongchenbazhuangji jizhenli(kN) 500 daxing,taiban,ZDCBZJ JZL(KN) 500 DX,TB,XB01
+189,XB0023,振动沉拔桩机 激振力(kN) 600 大型,台班,1070.51,0.0,0.0,1070.51,0.0,0.0,,,,,zhendongchenbazhuangji jizhenli(kN) 600 daxing,taiban,ZDCBZJ JZL(KN) 600 DX,TB,XB01
+190,XB0024,静力压桩机 压力(kN) 900 大型 △,台班,839.38,0.0,0.0,839.38,0.0,0.0,,,,,jingliyazhuangji yali(kN) 900 daxing △,taiban,JLYZJ YL(KN) 900 DX △,TB,XB01
+191,XB0025,静力压桩机 压力(kN) 1200 大型 △,台班,1104.02,0.0,0.0,1104.02,0.0,0.0,,,,,jingliyazhuangji yali(kN) 1200 daxing △,taiban,JLYZJ YL(KN) 1200 DX △,TB,XB01
+192,XB0026,静力压桩机 压力(kN) 1600 大型 △,台班,1528.93,0.0,0.0,1528.93,0.0,0.0,,,,,jingliyazhuangji yali(kN) 1600 daxing △,taiban,JLYZJ YL(KN) 1600 DX △,TB,XB01
+193,XB0027,静力压桩机 压力(kN) 2000 大型 △,台班,2514.22,0.0,0.0,2514.22,0.0,0.0,,,,,jingliyazhuangji yali(kN) 2000 daxing △,taiban,JLYZJ YL(KN) 2000 DX △,TB,XB01
+194,XB0028,静力压桩机 压力(kN) 3000 大型 △,台班,3003.86,0.0,0.0,3003.86,0.0,0.0,,,,,jingliyazhuangji yali(kN) 3000 daxing △,taiban,JLYZJ YL(KN) 3000 DX △,TB,XB01
+195,XB0029,静力压桩机 压力(kN) 4000 特型 △,台班,3301.23,0.0,0.0,3301.23,0.0,0.0,,,,,jingliyazhuangji yali(kN) 4000 texing △,taiban,JLYZJ YL(KN) 4000 TX △,TB,XB01
+196,XB0030,静力压桩机 压力(kN) 5000 特型 △,台班,3369.85,0.0,0.0,3369.85,0.0,0.0,,,,,jingliyazhuangji yali(kN) 5000 texing △,taiban,JLYZJ YL(KN) 5000 TX △,TB,XB01
+197,XB0031,静力压桩机 压力(kN) 6000 特型 △,台班,3470.69,0.0,0.0,3470.69,0.0,0.0,,,,,jingliyazhuangji yali(kN) 6000 texing △,taiban,JLYZJ YL(KN) 6000 TX △,TB,XB01
+198,XB0032,静力压桩机 压力(kN) 8000 特型 △,台班,3583.9,0.0,0.0,3583.9,0.0,0.0,,,,,jingliyazhuangji yali(kN) 8000 texing △,taiban,JLYZJ YL(KN) 8000 TX △,TB,XB01
+199,XB0033,静力压桩机 压力(kN) 10000 特型 △,台班,3748.26,0.0,0.0,3748.26,0.0,0.0,,,,,jingliyazhuangji yali(kN) 10000 texing △,taiban,JLYZJ YL(KN) 10000 TX △,TB,XB01
+200,XB0034,汽车式钻机 孔径(kN) 400 中型 -,台班,642.6,0.0,0.0,642.6,0.0,0.0,,,,,qicheshizuanji kongjing(kN) 400 zhongxing -,taiban,QCSZJ KJ(KN) 400 ZX -,TB,XB01
+201,XB0035,汽车式钻机 孔径(kN) 1000 大型 -,台班,656.21,0.0,0.0,656.21,0.0,0.0,,,,,qicheshizuanji kongjing(kN) 1000 daxing -,taiban,QCSZJ KJ(KN) 1000 DX -,TB,XB01
+202,XB0036,汽车式钻机 孔径(kN) 2000 大型 -,台班,895.94,0.0,0.0,895.94,0.0,0.0,,,,,qicheshizuanji kongjing(kN) 2000 daxing -,taiban,QCSZJ KJ(KN) 2000 DX -,TB,XB01
+203,XB0037,潜水钻机 孔径(mm) 800 中型,台班,334.24,0.0,0.0,334.24,0.0,0.0,,,,,qianshuizuanji kongjing(mm) 800 zhongxing,taiban,QSZJ KJ(MM) 800 ZX,TB,XB01
+204,XB0038,潜水钻机 孔径(mm) 1250 中型,台班,354.74,0.0,0.0,354.74,0.0,0.0,,,,,qianshuizuanji kongjing(mm) 1250 zhongxing,taiban,QSZJ KJ(MM) 1250 ZX,TB,XB01
+205,XB0039,潜水钻机 孔径(mm) 1500 大型,台班,453.15,0.0,0.0,453.15,0.0,0.0,,,,,qianshuizuanji kongjing(mm) 1500 daxing,taiban,QSZJ KJ(MM) 1500 DX,TB,XB01
+206,XB0040,潜水钻机 孔径(mm) 2500 大型,台班,579.87,0.0,0.0,579.87,0.0,0.0,,,,,qianshuizuanji kongjing(mm) 2500 daxing,taiban,QSZJ KJ(MM) 2500 DX,TB,XB01
+207,XB0041,回旋钻机 孔径(mm) 500 中型,台班,258.49,0.0,0.0,258.49,0.0,0.0,,,,,huixuanzuanji kongjing(mm) 500 zhongxing,taiban,HXZJ KJ(MM) 500 ZX,TB,XB01
+208,XB0042,回旋钻机 孔径(mm) 800 大型,台班,314.27,0.0,0.0,314.27,0.0,0.0,,,,,huixuanzuanji kongjing(mm) 800 daxing,taiban,HXZJ KJ(MM) 800 DX,TB,XB01
+209,XB0043,回旋钻机 孔径(mm) 1000 大型,台班,336.34,0.0,0.0,336.34,0.0,0.0,,,,,huixuanzuanji kongjing(mm) 1000 daxing,taiban,HXZJ KJ(MM) 1000 DX,TB,XB01
+210,XB0044,回旋钻机 孔径(mm) 1500 大型,台班,359.03,0.0,0.0,359.03,0.0,0.0,,,,,huixuanzuanji kongjing(mm) 1500 daxing,taiban,HXZJ KJ(MM) 1500 DX,TB,XB01
+211,XB0045,回旋钻机 孔径(mm) 2000 大型,台班,411.98,0.0,0.0,411.98,0.0,0.0,,,,,huixuanzuanji kongjing(mm) 2000 daxing,taiban,HXZJ KJ(MM) 2000 DX,TB,XB01
+212,XB0046,回旋钻机 孔径(mm) 2500 大型,台班,446.21,0.0,0.0,446.21,0.0,0.0,,,,,huixuanzuanji kongjing(mm) 2500 daxing,taiban,HXZJ KJ(MM) 2500 DX,TB,XB01
+213,XB0047,螺旋钻机 孔径(mm) 400 大型,台班,278.41,0.0,0.0,278.41,0.0,0.0,,,,,luoxuanzuanji kongjing(mm) 400 daxing,taiban,LXZJ KJ(MM) 400 DX,TB,XB01
+214,XB0048,螺旋钻机 孔径(mm) 600 大型,台班,336.48,0.0,0.0,336.48,0.0,0.0,,,,,luoxuanzuanji kongjing(mm) 600 daxing,taiban,LXZJ KJ(MM) 600 DX,TB,XB01
+215,XB0049,螺旋钻机 孔径(mm) 800 大型,台班,432.11,0.0,0.0,432.11,0.0,0.0,,,,,luoxuanzuanji kongjing(mm) 800 daxing,taiban,LXZJ KJ(MM) 800 DX,TB,XB01
+216,XB0050,螺旋钻机 孔径(mm) 1200 大型,台班,708.1,0.0,0.0,708.1,0.0,0.0,,,,,luoxuanzuanji kongjing(mm) 1200 daxing,taiban,LXZJ KJ(MM) 1200 DX,TB,XB01
+217,XB0051,冲击成孔机 孔径(mm) 700 中型,台班,209.37,0.0,0.0,209.37,0.0,0.0,,,,,chongjichengkongji kongjing(mm) 700 zhongxing,taiban,CJCKJ KJ(MM) 700 ZX,TB,XB01
+218,XB0052,冲击成孔机 孔径(mm) 1000 中型,台班,246.32,0.0,0.0,246.32,0.0,0.0,,,,,chongjichengkongji kongjing(mm) 1000 zhongxing,taiban,CJCKJ KJ(MM) 1000 ZX,TB,XB01
+219,XB0053,履带式旋挖钻机 孔径(mm) 800 大型 △,台班,1436.12,0.0,0.0,1436.12,0.0,0.0,,,,,lvdaishixuanwazuanji kongjing(mm) 800 daxing,taiban,LDSXWZJ KJ(MM) 800 DX,TB,XB01
+220,XB0054,履带式旋挖钻机 孔径(mm) 1000 大型 △,台班,1549.38,0.0,0.0,1549.38,0.0,0.0,,,,,lvdaishixuanwazuanji kongjing(mm) 1000 daxing,taiban,LDSXWZJ KJ(MM) 1000 DX,TB,XB01
+221,XB0055,履带式旋挖钻机 孔径(mm) 1200 大型 △,台班,1784.58,0.0,0.0,1784.58,0.0,0.0,,,,,lvdaishixuanwazuanji kongjing(mm) 1200 daxing,taiban,LDSXWZJ KJ(MM) 1200 DX,TB,XB01
+222,XB0056,履带式旋挖钻机 孔径(mm) 1500 大型 △,台班,2169.58,0.0,0.0,2169.58,0.0,0.0,,,,,lvdaishixuanwazuanji kongjing(mm) 1500 daxing,taiban,LDSXWZJ KJ(MM) 1500 DX,TB,XB01
+223,XB0057,履带式旋挖钻机 孔径(mm) 1800 特型 △,台班,2591.84,0.0,0.0,2591.84,0.0,0.0,,,,,lvdaishixuanwazuanji kongjing(mm) 1800 texing,taiban,LDSXWZJ KJ(MM) 1800 TX,TB,XB01
+224,XB0058,履带式旋挖钻机 孔径(mm) 2000 特型 △,台班,2868.96,0.0,0.0,2868.96,0.0,0.0,,,,,lvdaishixuanwazuanji kongjing(mm) 2000 texing,taiban,LDSXWZJ KJ(MM) 2000 TX,TB,XB01
+225,XB0059,粉喷桩机 大型,台班,284.88,0.0,0.0,284.88,0.0,0.0,,,,,fenpenzhuangji daxing,taiban,FPZJ DX,TB,XB01
+226,XB0060,旋喷桩机 孔径(mm) 600 中型,台班,266.17,0.0,0.0,266.17,0.0,0.0,,,,,xuanpenzhuangji kongjing(mm) 600 zhongxing,taiban,XPZJ KJ(MM) 600 ZX,TB,XB01
+227,XB0061,旋喷桩机 孔径(mm) 800 大型,台班,290.84,0.0,0.0,290.84,0.0,0.0,,,,,xuanpenzhuangji kongjing(mm) 800 daxing,taiban,XPZJ KJ(MM) 800 DX,TB,XB01
+228,XB0062,旋喷桩机 孔径(mm) 1200 大型,台班,298.79,0.0,0.0,298.79,0.0,0.0,,,,,xuanpenzhuangji kongjing(mm) 1200 daxing,taiban,XPZJ KJ(MM) 1200 DX,TB,XB01
+229,XB0063,三轴搅拌桩机 轴径(mm) 650 大型 -,台班,299.63,0.0,0.0,299.63,0.0,0.0,,,,,sanzhoujiaobanzhuangji zhoujing(mm) 650 daxing -,taiban,SZJBZJ ZJ(MM) 650 DX -,TB,XB01
+230,XB0064,三轴搅拌桩机 轴径(mm) 850 大型 -,台班,466.17,0.0,0.0,466.17,0.0,0.0,,,,,sanzhoujiaobanzhuangji zhoujing(mm) 850 daxing -,taiban,SZJBZJ ZJ(MM) 850 DX -,TB,XB01
+231,XB0065,袋装砂井机 不带门架功率(kW) 7.5 中型,台班,178.61,0.0,0.0,178.61,0.0,0.0,,,,,daizhuangshajingji budaimenjiagonglv(kW) 7.5 zhongxing,taiban,DZSJJ BDMJGL(KW) 7.5 ZX,TB,XB01
+232,XB0066,袋装砂井机 带门架功率(kW) 20 中型,台班,253.52,0.0,0.0,253.52,0.0,0.0,,,,,daizhuangshajingji daimenjiagonglv(kW) 20 zhongxing,taiban,DZSJJ DMJGL(KW) 20 ZX,TB,XB01
+233,XB0067,气动灌浆机 中型,台班,11.02,0.0,0.0,11.02,0.0,0.0,,,,,qidongguanjiangji zhongxing,taiban,QDGJJ ZX,TB,XB01
+234,XB0068,电动灌浆机 中型,台班,26.41,0.0,0.0,26.41,0.0,0.0,,,,,diandongguanjiangji zhongxing,taiban,DDGJJ ZX,TB,XB01
+235,XC0001,履带式电动起重机 提升质量(t) 3 中型 △,台班,84.36,0.0,0.0,84.36,0.0,0.0,,,,,lvdaishidiandongqizhongji tishengzhiliang(t) 3 zhongxing △,taiban,LDSDDQZJ TSZL(T) 3 ZX △,TB,XC01
+236,XC0002,履带式电动起重机 提升质量(t) 5 中型 △,台班,100.86,0.0,0.0,100.86,0.0,0.0,,,,,lvdaishidiandongqizhongji tishengzhiliang(t) 5 zhongxing △,taiban,LDSDDQZJ TSZL(T) 5 ZX △,TB,XC01
+237,XC0003,履带式电动起重机 提升质量(t) 40 大型 △,台班,881.94,0.0,0.0,881.94,0.0,0.0,,,,,lvdaishidiandongqizhongji tishengzhiliang(t) 40 daxing △,taiban,LDSDDQZJ TSZL(T) 40 DX △,TB,XC01
+238,XC0004,履带式电动起重机 提升质量(t) 50 大型 △,台班,944.25,0.0,0.0,944.25,0.0,0.0,,,,,lvdaishidiandongqizhongji tishengzhiliang(t) 50 daxing △,taiban,LDSDDQZJ TSZL(T) 50 DX △,TB,XC01
+239,XC0005,履带式起重机 提升质量(t) 5 中型 △,台班,182.84,0.0,0.0,182.84,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 5 zhongxing △,taiban,LDSQZJ TSZL(T) 5 ZX △,TB,XC01
+240,XC0006,履带式起重机 提升质量(t) 10 大型 △,台班,271.27,0.0,0.0,271.27,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 10 daxing △,taiban,LDSQZJ TSZL(T) 10 DX △,TB,XC01
+241,XC0007,履带式起重机 提升质量(t) 15 大型 △,台班,363.04,0.0,0.0,363.04,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 15 daxing △,taiban,LDSQZJ TSZL(T) 15 DX △,TB,XC01
+242,XC0008,履带式起重机 提升质量(t) 20 大型 △,台班,377.97,0.0,0.0,377.97,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 20 daxing △,taiban,LDSQZJ TSZL(T) 20 DX △,TB,XC01
+243,XC0009,履带式起重机 提升质量(t) 25 大型 △,台班,416.05,0.0,0.0,416.05,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 25 daxing △,taiban,LDSQZJ TSZL(T) 25 DX △,TB,XC01
+244,XC0010,履带式起重机 提升质量(t) 30 大型 △,台班,501.82,0.0,0.0,501.82,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 30 daxing △,taiban,LDSQZJ TSZL(T) 30 DX △,TB,XC01
+245,XC0011,履带式起重机 提升质量(t) 40 大型 △,台班,777.87,0.0,0.0,777.87,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 40 daxing △,taiban,LDSQZJ TSZL(T) 40 DX △,TB,XC01
+246,XC0012,履带式起重机 提升质量(t) 50 大型 -,台班,869.22,0.0,0.0,869.22,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 50 daxing -,taiban,LDSQZJ TSZL(T) 50 DX -,TB,XC01
+247,XC0013,履带式起重机 提升质量(t) 60 大型 -,台班,934.58,0.0,0.0,934.58,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 60 daxing -,taiban,LDSQZJ TSZL(T) 60 DX -,TB,XC01
+248,XC0014,履带式起重机 提升质量(t) 70 大型,台班,1098.82,0.0,0.0,1098.82,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 70 daxing,taiban,LDSQZJ TSZL(T) 70 DX,TB,XC01
+249,XC0015,履带式起重机 提升质量(t) 80 特型,台班,1490.24,0.0,0.0,1490.24,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 80 texing,taiban,LDSQZJ TSZL(T) 80 TX,TB,XC01
+250,XC0016,履带式起重机 提升质量(t) 90 特型,台班,1792.0,0.0,0.0,1792.0,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 90 texing,taiban,LDSQZJ TSZL(T) 90 TX,TB,XC01
+251,XC0017,履带式起重机 提升质量(t) 100 特型,台班,1935.11,0.0,0.0,1935.11,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 100 texing,taiban,LDSQZJ TSZL(T) 100 TX,TB,XC01
+252,XC0018,履带式起重机 提升质量(t) 140 特型,台班,2719.58,0.0,0.0,2719.58,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 140 texing,taiban,LDSQZJ TSZL(T) 140 TX,TB,XC01
+253,XC0019,履带式起重机 提升质量(t) 150 特型,台班,2820.54,0.0,0.0,2820.54,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 150 texing,taiban,LDSQZJ TSZL(T) 150 TX,TB,XC01
+254,XC0020,履带式起重机 提升质量(t) 200 大型,台班,1807.41,0.0,0.0,1807.41,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 200 daxing,taiban,LDSQZJ TSZL(T) 200 DX,TB,XC01
+255,XC0021,履带式起重机 提升质量(t) 250 特型,台班,4278.47,0.0,0.0,4278.47,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 250 texing,taiban,LDSQZJ TSZL(T) 250 TX,TB,XC01
+256,XC0022,履带式起重机 提升质量(t) 300 特型,台班,4757.44,0.0,0.0,4757.44,0.0,0.0,,,,,lvdaishiqizhongji tishengzhiliang(t) 300 texing,taiban,LDSQZJ TSZL(T) 300 TX,TB,XC01
+257,XC0023,轮胎式起重机 提升质量(t) 8 大型,台班,326.04,0.0,0.0,326.04,0.0,0.0,,,,,luntaishiqizhongji tishengzhiliang(t) 8 daxing,taiban,LTSQZJ TSZL(T) 8 DX,TB,XC01
+258,XC0024,轮胎式起重机 提升质量(t) 16 大型,台班,449.99,0.0,0.0,449.99,0.0,0.0,,,,,luntaishiqizhongji tishengzhiliang(t) 16 daxing,taiban,LTSQZJ TSZL(T) 16 DX,TB,XC01
+259,XC0025,轮胎式起重机 提升质量(t) 20 大型,台班,601.43,0.0,0.0,601.43,0.0,0.0,,,,,luntaishiqizhongji tishengzhiliang(t) 20 daxing,taiban,LTSQZJ TSZL(T) 20 DX,TB,XC01
+260,XC0026,轮胎式起重机 提升质量(t) 25 大型,台班,641.39,0.0,0.0,641.39,0.0,0.0,,,,,luntaishiqizhongji tishengzhiliang(t) 25 daxing,taiban,LTSQZJ TSZL(T) 25 DX,TB,XC01
+261,XC0027,轮胎式起重机 提升质量(t) 40 大型,台班,837.52,0.0,0.0,837.52,0.0,0.0,,,,,luntaishiqizhongji tishengzhiliang(t) 40 daxing,taiban,LTSQZJ TSZL(T) 40 DX,TB,XC01
+262,XC0028,轮胎式起重机 提升质量(t) 50 大型,台班,1049.0,0.0,0.0,1049.0,0.0,0.0,,,,,luntaishiqizhongji tishengzhiliang(t) 50 daxing,taiban,LTSQZJ TSZL(T) 50 DX,TB,XC01
+263,XC0029,轮胎式起重机 提升质量(t) 60 大型,台班,1181.02,0.0,0.0,1181.02,0.0,0.0,,,,,luntaishiqizhongji tishengzhiliang(t) 60 daxing,taiban,LTSQZJ TSZL(T) 60 DX,TB,XC01
+264,XC0030,汽车式起重机 提升质量(t) 8 大型,台班,387.51,0.0,0.0,387.51,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 8 daxing,taiban,QCSQZJ TSZL(T) 8 DX,TB,XC01
+265,XC0031,汽车式起重机 提升质量(t) 10 大型,台班,449.5,0.0,0.0,449.5,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 10 daxing,taiban,QCSQZJ TSZL(T) 10 DX,TB,XC01
+266,XC0032,汽车式起重机 提升质量(t) 12 大型,台班,471.47,0.0,0.0,471.47,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 12 daxing,taiban,QCSQZJ TSZL(T) 12 DX,TB,XC01
+267,XC0033,汽车式起重机 提升质量(t) 16 大型,台班,566.41,0.0,0.0,566.41,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 16 daxing,taiban,QCSQZJ TSZL(T) 16 DX,TB,XC01
+268,XC0034,汽车式起重机 提升质量(t) 20 大型,台班,630.57,0.0,0.0,630.57,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 20 daxing,taiban,QCSQZJ TSZL(T) 20 DX,TB,XC01
+269,XC0035,汽车式起重机 提升质量(t) 25 大型,台班,680.67,0.0,0.0,680.67,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 25 daxing,taiban,QCSQZJ TSZL(T) 25 DX,TB,XC01
+270,XC0036,汽车式起重机 提升质量(t) 30 大型,台班,718.58,0.0,0.0,718.58,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 30 daxing,taiban,QCSQZJ TSZL(T) 30 DX,TB,XC01
+271,XC0037,汽车式起重机 提升质量(t) 32 大型,台班,833.32,0.0,0.0,833.32,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 32 daxing,taiban,QCSQZJ TSZL(T) 32 DX,TB,XC01
+272,XC0038,汽车式起重机 提升质量(t) 40 大型,台班,1069.46,0.0,0.0,1069.46,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 40 daxing,taiban,QCSQZJ TSZL(T) 40 DX,TB,XC01
+273,XC0039,汽车式起重机 提升质量(t) 50 大型,台班,1885.34,0.0,0.0,1885.34,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 50 daxing,taiban,QCSQZJ TSZL(T) 50 DX,TB,XC01
+274,XC0040,汽车式起重机 提升质量(t) 60 特型,台班,2274.78,0.0,0.0,2274.78,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 60 texing,taiban,QCSQZJ TSZL(T) 60 TX,TB,XC01
+275,XC0041,汽车式起重机 提升质量(t) 70 特型,台班,2350.73,0.0,0.0,2350.73,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 70 texing,taiban,QCSQZJ TSZL(T) 70 TX,TB,XC01
+276,XC0042,汽车式起重机 提升质量(t) 75 特型,台班,2475.91,0.0,0.0,2475.91,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 75 texing,taiban,QCSQZJ TSZL(T) 75 TX,TB,XC01
+277,XC0043,汽车式起重机 提升质量(t) 80 特型,台班,2950.5,0.0,0.0,2950.5,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 80 texing,taiban,QCSQZJ TSZL(T) 80 TX,TB,XC01
+278,XC0044,汽车式起重机 提升质量(t) 90 特型,台班,3404.89,0.0,0.0,3404.89,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 90 texing,taiban,QCSQZJ TSZL(T) 90 TX,TB,XC01
+279,XC0045,汽车式起重机 提升质量(t) 100 特型,台班,3780.43,0.0,0.0,3780.43,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 100 texing,taiban,QCSQZJ TSZL(T) 100 TX,TB,XC01
+280,XC0046,汽车式起重机 提升质量(t) 110 特型,台班,5539.32,0.0,0.0,5539.32,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 110 texing,taiban,QCSQZJ TSZL(T) 110 TX,TB,XC01
+281,XC0047,汽车式起重机 提升质量(t) 120 特型,台班,6417.1,0.0,0.0,6417.1,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 120 texing,taiban,QCSQZJ TSZL(T) 120 TX,TB,XC01
+282,XC0048,汽车式起重机 提升质量(t) 125 特型,台班,6745.98,0.0,0.0,6745.98,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 125 texing,taiban,QCSQZJ TSZL(T) 125 TX,TB,XC01
+283,XC0049,汽车式起重机 提升质量(t) 150 特型,台班,6994.68,0.0,0.0,6994.68,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 150 texing,taiban,QCSQZJ TSZL(T) 150 TX,TB,XC01
+284,XC0050,汽车式起重机 提升质量(t) 160 特型,台班,7362.88,0.0,0.0,7362.88,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 160 texing,taiban,QCSQZJ TSZL(T) 160 TX,TB,XC01
+285,XC0051,汽车式起重机 提升质量(t) 200 特型,台班,8226.51,0.0,0.0,8226.51,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 200 texing,taiban,QCSQZJ TSZL(T) 200 TX,TB,XC01
+286,XC0052,汽车式起重机 提升质量(t) 300 特型,台班,10324.53,0.0,0.0,10324.53,0.0,0.0,,,,,qicheshiqizhongji tishengzhiliang(t) 300 texing,taiban,QCSQZJ TSZL(T) 300 TX,TB,XC01
+287,XC0053,叉式起重机 提升质量(t) 3 中型,台班,344.35,0.0,0.0,344.35,0.0,0.0,,,,,chashiqizhongji tishengzhiliang(t) 3 zhongxing,taiban,CSQZJ TSZL(T) 3 ZX,TB,XC01
+288,XC0054,叉式起重机 提升质量(t) 5 中型,台班,329.4,0.0,0.0,329.4,0.0,0.0,,,,,chashiqizhongji tishengzhiliang(t) 5 zhongxing,taiban,CSQZJ TSZL(T) 5 ZX,TB,XC01
+289,XC0055,叉式起重机 提升质量(t) 6 中型,台班,369.3,0.0,0.0,369.3,0.0,0.0,,,,,chashiqizhongji tishengzhiliang(t) 6 zhongxing,taiban,CSQZJ TSZL(T) 6 ZX,TB,XC01
+290,XC0056,叉式起重机 提升质量(t) 10 大型,台班,578.24,0.0,0.0,578.24,0.0,0.0,,,,,chashiqizhongji tishengzhiliang(t) 10 daxing,taiban,CSQZJ TSZL(T) 10 DX,TB,XC01
+291,XC0057,叉式起重机 提升质量(t) 16 大型,台班,696.91,0.0,0.0,696.91,0.0,0.0,,,,,chashiqizhongji tishengzhiliang(t) 16 daxing,taiban,CSQZJ TSZL(T) 16 DX,TB,XC01
+292,XC0058,叉式起重机 提升质量(t) 20 大型,台班,818.93,0.0,0.0,818.93,0.0,0.0,,,,,chashiqizhongji tishengzhiliang(t) 20 daxing,taiban,CSQZJ TSZL(T) 20 DX,TB,XC01
+293,XC0059,自升式塔式起重机 起重力矩(kN·m) 400 大型 △,台班,290.65,0.0,0.0,290.65,0.0,0.0,,,,,zishengshitashiqizhongji qizhongliju(kN·m) 400 daxing △,taiban,ZSSTSQZJ QZLJ(KN·M) 400 DX △,TB,XC01
+294,XC0060,自升式塔式起重机 起重力矩(kN·m) 600 大型 △,台班,313.69,0.0,0.0,313.69,0.0,0.0,,,,,zishengshitashiqizhongji qizhongliju(kN·m) 600 daxing △,taiban,ZSSTSQZJ QZLJ(KN·M) 600 DX △,TB,XC01
+295,XC0061,自升式塔式起重机 起重力矩(kN·m) 800 大型 △,台班,360.54,0.0,0.0,360.54,0.0,0.0,,,,,zishengshitashiqizhongji qizhongliju(kN·m) 800 daxing △,taiban,ZSSTSQZJ QZLJ(KN·M) 800 DX △,TB,XC01
+296,XC0062,自升式塔式起重机 起重力矩(kN·m) 1000 大型 △,台班,455.05,0.0,0.0,455.05,0.0,0.0,,,,,zishengshitashiqizhongji qizhongliju(kN·m) 1000 daxing △,taiban,ZSSTSQZJ QZLJ(KN·M) 1000 DX △,TB,XC01
+297,XC0063,自升式塔式起重机 起重力矩(kN·m) 1250 大型 △,台班,478.5,0.0,0.0,478.5,0.0,0.0,,,,,zishengshitashiqizhongji qizhongliju(kN·m) 1250 daxing △,taiban,ZSSTSQZJ QZLJ(KN·M) 1250 DX △,TB,XC01
+298,XC0064,自升式塔式起重机 起重力矩(kN·m) 1500 大型 △,台班,535.89,0.0,0.0,535.89,0.0,0.0,,,,,zishengshitashiqizhongji qizhongliju(kN·m) 1500 daxing △,taiban,ZSSTSQZJ QZLJ(KN·M) 1500 DX △,TB,XC01
+299,XC0065,自升式塔式起重机 起重力矩(kN·m) 2500 大型 △,台班,734.0,0.0,0.0,734.0,0.0,0.0,,,,,zishengshitashiqizhongji qizhongliju(kN·m) 2500 daxing △,taiban,ZSSTSQZJ QZLJ(KN·M) 2500 DX △,TB,XC01
+300,XC0066,自升式塔式起重机 起重力矩(kN·m) 3000 大型 △,台班,843.49,0.0,0.0,843.49,0.0,0.0,,,,,zishengshitashiqizhongji qizhongliju(kN·m) 3000 daxing △,taiban,ZSSTSQZJ QZLJ(KN·M) 3000 DX △,TB,XC01
+301,XC0067,自升式塔式起重机 起重力矩(kN·m) 4500 特型 △,台班,1163.35,0.0,0.0,1163.35,0.0,0.0,,,,,zishengshitashiqizhongji qizhongliju(kN·m) 4500 texing △,taiban,ZSSTSQZJ QZLJ(KN·M) 4500 TX △,TB,XC01
+302,XC0068,自升式塔式起重机 起重力矩(kN·m) 5000 特型 △,台班,2082.31,0.0,0.0,2082.31,0.0,0.0,,,,,zishengshitashiqizhongji qizhongliju(kN·m) 5000 texing △,taiban,ZSSTSQZJ QZLJ(KN·M) 5000 TX △,TB,XC01
+303,XC0069,电动单梁起重机 提升质量(t) 5 中型,台班,81.77,0.0,0.0,81.77,0.0,0.0,,,,,diandongdanliangqizhongji tishengzhiliang(t) 5 zhongxing,taiban,DDDLQZJ TSZL(T) 5 ZX,TB,XC01
+304,XC0070,电动单梁起重机 提升质量(t) 10 中型,台班,129.12,0.0,0.0,129.12,0.0,0.0,,,,,diandongdanliangqizhongji tishengzhiliang(t) 10 zhongxing,taiban,DDDLQZJ TSZL(T) 10 ZX,TB,XC01
+305,XC0071,桥式起重机 提升质量(t) 5 大型,台班,115.89,0.0,0.0,115.89,0.0,0.0,,,,,qiaoshiqizhongji tishengzhiliang(t) 5 daxing,taiban,QSQZJ TSZL(T) 5 DX,TB,XC01
+306,XC0072,桥式起重机 提升质量(t) 15 大型,台班,152.35,0.0,0.0,152.35,0.0,0.0,,,,,qiaoshiqizhongji tishengzhiliang(t) 15 daxing,taiban,QSQZJ TSZL(T) 15 DX,TB,XC01
+307,XC0073,桥式起重机 提升质量(t) 20 大型,台班,235.1,0.0,0.0,235.1,0.0,0.0,,,,,qiaoshiqizhongji tishengzhiliang(t) 20 daxing,taiban,QSQZJ TSZL(T) 20 DX,TB,XC01
+308,XC0074,桥式起重机 提升质量(t) 30 大型,台班,302.37,0.0,0.0,302.37,0.0,0.0,,,,,qiaoshiqizhongji tishengzhiliang(t) 30 daxing,taiban,QSQZJ TSZL(T) 30 DX,TB,XC01
+309,XC0075,桥式起重机 提升质量(t) 50 大型,台班,415.67,0.0,0.0,415.67,0.0,0.0,,,,,qiaoshiqizhongji tishengzhiliang(t) 50 daxing,taiban,QSQZJ TSZL(T) 50 DX,TB,XC01
+310,XC0076,桥式起重机 提升质量(t) 75 大型,台班,559.41,0.0,0.0,559.41,0.0,0.0,,,,,qiaoshiqizhongji tishengzhiliang(t) 75 daxing,taiban,QSQZJ TSZL(T) 75 DX,TB,XC01
+311,XC0077,桥式起重机 提升质量(t) 100 大型,台班,771.25,0.0,0.0,771.25,0.0,0.0,,,,,qiaoshiqizhongji tishengzhiliang(t) 100 daxing,taiban,QSQZJ TSZL(T) 100 DX,TB,XC01
+312,XC0078,桥式起重机 提升质量(t) 150 大型,台班,848.47,0.0,0.0,848.47,0.0,0.0,,,,,qiaoshiqizhongji tishengzhiliang(t) 150 daxing,taiban,QSQZJ TSZL(T) 150 DX,TB,XC01
+313,XC0079,门式起重机 提升质量(t) 5 中型,台班,85.68,0.0,0.0,85.68,0.0,0.0,,,,,menshiqizhongji tishengzhiliang(t) 5 zhongxing,taiban,MSQZJ TSZL(T) 5 ZX,TB,XC01
+314,XC0080,门式起重机 提升质量(t) 10 大型,台班,174.71,0.0,0.0,174.71,0.0,0.0,,,,,menshiqizhongji tishengzhiliang(t) 10 daxing,taiban,MSQZJ TSZL(T) 10 DX,TB,XC01
+315,XC0081,门式起重机 提升质量(t) 20 大型,台班,358.07,0.0,0.0,358.07,0.0,0.0,,,,,menshiqizhongji tishengzhiliang(t) 20 daxing,taiban,MSQZJ TSZL(T) 20 DX,TB,XC01
+316,XC0082,门式起重机 提升质量(t) 30 大型,台班,456.5,0.0,0.0,456.5,0.0,0.0,,,,,menshiqizhongji tishengzhiliang(t) 30 daxing,taiban,MSQZJ TSZL(T) 30 DX,TB,XC01
+317,XC0083,门式起重机 提升质量(t) 40 大型,台班,589.65,0.0,0.0,589.65,0.0,0.0,,,,,menshiqizhongji tishengzhiliang(t) 40 daxing,taiban,MSQZJ TSZL(T) 40 DX,TB,XC01
+318,XC0084,门式起重机 提升质量(t) 50 大型,台班,819.98,0.0,0.0,819.98,0.0,0.0,,,,,menshiqizhongji tishengzhiliang(t) 50 daxing,taiban,MSQZJ TSZL(T) 50 DX,TB,XC01
+319,XC0085,门式起重机 提升质量(t) 75 大型,台班,1026.2,0.0,0.0,1026.2,0.0,0.0,,,,,menshiqizhongji tishengzhiliang(t) 75 daxing,taiban,MSQZJ TSZL(T) 75 DX,TB,XC01
+320,XC0086,桅杆式起重机 提升质量(t) 5 中型,台班,142.71,0.0,0.0,142.71,0.0,0.0,,,,,weiganshiqizhongji tishengzhiliang(t) 5 zhongxing,taiban,WGSQZJ TSZL(T) 5 ZX,TB,XC01
+321,XC0087,桅杆式起重机 提升质量(t) 10 中型,台班,188.53,0.0,0.0,188.53,0.0,0.0,,,,,weiganshiqizhongji tishengzhiliang(t) 10 zhongxing,taiban,WGSQZJ TSZL(T) 10 ZX,TB,XC01
+322,XC0088,桅杆式起重机 提升质量(t) 15 中型,台班,266.35,0.0,0.0,266.35,0.0,0.0,,,,,weiganshiqizhongji tishengzhiliang(t) 15 zhongxing,taiban,WGSQZJ TSZL(T) 15 ZX,TB,XC01
+323,XC0089,桅杆式起重机 提升质量(t) 40 大型,台班,410.1,0.0,0.0,410.1,0.0,0.0,,,,,weiganshiqizhongji tishengzhiliang(t) 40 daxing,taiban,WGSQZJ TSZL(T) 40 DX,TB,XC01
+324,XC0090,抓管机 功率(kW) 80 中型,台班,541.82,0.0,0.0,541.82,0.0,0.0,,,,,zhuaguanji gonglv(kW) 80 zhongxing,taiban,ZGJ GL(KW) 80 ZX,TB,XC01
+325,XC0091,抓管机 功率(kW) 120 大型 -,台班,784.54,0.0,0.0,784.54,0.0,0.0,,,,,zhuaguanji gonglv(kW) 120 daxing -,taiban,ZGJ GL(KW) 120 DX -,TB,XC01
+326,XC0092,抓管机 功率(kW) 160 大型 -,台班,975.75,0.0,0.0,975.75,0.0,0.0,,,,,zhuaguanji gonglv(kW) 160 daxing -,taiban,ZGJ GL(KW) 160 DX -,TB,XC01
+327,XC0093,吊管机 功率(kW) 75 中型,台班,515.27,0.0,0.0,515.27,0.0,0.0,,,,,diaoguanji gonglv(kW) 75 zhongxing,taiban,DGJ GL(KW) 75 ZX,TB,XC01
+328,XC0094,吊管机 功率(kW) 165 大型,台班,1016.83,0.0,0.0,1016.83,0.0,0.0,,,,,diaoguanji gonglv(kW) 165 daxing,taiban,DGJ GL(KW) 165 DX,TB,XC01
+329,XC0095,吊管机 功率(kW) 240 大型,台班,1281.85,0.0,0.0,1281.85,0.0,0.0,,,,,diaoguanji gonglv(kW) 240 daxing,taiban,DGJ GL(KW) 240 DX,TB,XC01
+330,XC0096,门座吊 提升质量(t) 30 大型,台班,380.28,0.0,0.0,380.28,0.0,0.0,,,,,menzuodiao tishengzhiliang(t) 30 daxing,taiban,MZD TSZL(T) 30 DX,TB,XC01
+331,XC0097,门座吊 提升质量(t) 60 大型,台班,735.79,0.0,0.0,735.79,0.0,0.0,,,,,menzuodiao tishengzhiliang(t) 60 daxing,taiban,MZD TSZL(T) 60 DX,TB,XC01
+332,XC0098,架桥机 提升质量(t) 130 大型 -,台班,607.67,0.0,0.0,607.67,0.0,0.0,,,,,jiaqiaoji tishengzhiliang(t) 130 daxing -,taiban,JQJ TSZL(T) 130 DX -,TB,XC01
+333,XC0099,架桥机 提升质量(t) 160 大型 -,台班,830.58,0.0,0.0,830.58,0.0,0.0,,,,,jiaqiaoji tishengzhiliang(t) 160 daxing -,taiban,JQJ TSZL(T) 160 DX -,TB,XC01
+334,XC0100,少先吊 提升质量(t) 1 中型,台班,29.63,0.0,0.0,29.63,0.0,0.0,,,,,shaoxiandiao tishengzhiliang(t) 1 zhongxing,taiban,SXD TSZL(T) 1 ZX,TB,XC01
+335,XC0101,立式油压千斤顶 起重量(t) 100 中型,台班,10.21,0.0,0.0,10.21,0.0,0.0,,,,,lishiyouyaqianjinding qizhongliang(t) 100 zhongxing,taiban,LSYYQJD QZL(T) 100 ZX,TB,XC01
+336,XC0102,立式油压千斤顶 起重量(t) 200 中型,台班,11.5,0.0,0.0,11.5,0.0,0.0,,,,,lishiyouyaqianjinding qizhongliang(t) 200 zhongxing,taiban,LSYYQJD QZL(T) 200 ZX,TB,XC01
+337,XC0103,立式油压千斤顶 起重量(t) 300 中型,台班,16.48,0.0,0.0,16.48,0.0,0.0,,,,,lishiyouyaqianjinding qizhongliang(t) 300 zhongxing,taiban,LSYYQJD QZL(T) 300 ZX,TB,XC01
+338,XD0001,载重汽车 装载质量(t) 2 中型,台班,240.53,0.0,0.0,240.53,0.0,0.0,,,,,zaizhongqiche zhuangzaizhiliang(t) 2 zhongxing,taiban,ZZQC ZZZL(T) 2 ZX,TB,XD01
+339,XD0002,载重汽车 装载质量(t) 3 中型,台班,291.37,0.0,0.0,291.37,0.0,0.0,,,,,zaizhongqiche zhuangzaizhiliang(t) 3 zhongxing,taiban,ZZQC ZZZL(T) 3 ZX,TB,XD01
+340,XD0003,载重汽车 装载质量(t) 4 中型,台班,315.27,0.0,0.0,315.27,0.0,0.0,,,,,zaizhongqiche zhuangzaizhiliang(t) 4 zhongxing,taiban,ZZQC ZZZL(T) 4 ZX,TB,XD01
+341,XD0004,载重汽车 装载质量(t) 5 中型,台班,320.12,0.0,0.0,320.12,0.0,0.0,,,,,zaizhongqiche zhuangzaizhiliang(t) 5 zhongxing,taiban,ZZQC ZZZL(T) 5 ZX,TB,XD01
+342,XD0005,载重汽车 装载质量(t) 6 中型,台班,340.21,0.0,0.0,340.21,0.0,0.0,,,,,zaizhongqiche zhuangzaizhiliang(t) 6 zhongxing,taiban,ZZQC ZZZL(T) 6 ZX,TB,XD01
+343,XD0006,载重汽车 装载质量(t) 8 中型,台班,400.31,0.0,0.0,400.31,0.0,0.0,,,,,zaizhongqiche zhuangzaizhiliang(t) 8 zhongxing,taiban,ZZQC ZZZL(T) 8 ZX,TB,XD01
+344,XD0007,载重汽车 装载质量(t) 10 中型,台班,451.45,0.0,0.0,451.45,0.0,0.0,,,,,zaizhongqiche zhuangzaizhiliang(t) 10 zhongxing,taiban,ZZQC ZZZL(T) 10 ZX,TB,XD01
+345,XD0008,载重汽车 装载质量(t) 12 大型,台班,578.78,0.0,0.0,578.78,0.0,0.0,,,,,zaizhongqiche zhuangzaizhiliang(t) 12 daxing,taiban,ZZQC ZZZL(T) 12 DX,TB,XD01
+346,XD0009,载重汽车 装载质量(t) 15 大型,台班,698.16,0.0,0.0,698.16,0.0,0.0,,,,,zaizhongqiche zhuangzaizhiliang(t) 15 daxing,taiban,ZZQC ZZZL(T) 15 DX,TB,XD01
+347,XD0010,载重汽车 装载质量(t) 18 大型,台班,737.66,0.0,0.0,737.66,0.0,0.0,,,,,zaizhongqiche zhuangzaizhiliang(t) 18 daxing,taiban,ZZQC ZZZL(T) 18 DX,TB,XD01
+348,XD0011,载重汽车 装载质量(t) 20 大型,台班,791.12,0.0,0.0,791.12,0.0,0.0,,,,,zaizhongqiche zhuangzaizhiliang(t) 20 daxing,taiban,ZZQC ZZZL(T) 20 DX,TB,XD01
+349,XD0012,自卸汽车 装载质量(t) 2 中型,台班,251.27,0.0,0.0,251.27,0.0,0.0,,,,,zixieqiche zhuangzaizhiliang(t) 2 zhongxing,taiban,ZXQC ZZZL(T) 2 ZX,TB,XD01
+350,XD0013,自卸汽车 装载质量(t) 4 中型,台班,383.26,0.0,0.0,383.26,0.0,0.0,,,,,zixieqiche zhuangzaizhiliang(t) 4 zhongxing,taiban,ZXQC ZZZL(T) 4 ZX,TB,XD01
+351,XD0014,自卸汽车 装载质量(t) 5 中型,台班,407.78,0.0,0.0,407.78,0.0,0.0,,,,,zixieqiche zhuangzaizhiliang(t) 5 zhongxing,taiban,ZXQC ZZZL(T) 5 ZX,TB,XD01
+352,XD0015,自卸汽车 装载质量(t) 6 中型,台班,456.32,0.0,0.0,456.32,0.0,0.0,,,,,zixieqiche zhuangzaizhiliang(t) 6 zhongxing,taiban,ZXQC ZZZL(T) 6 ZX,TB,XD01
+353,XD0016,自卸汽车 装载质量(t) 8 中型,台班,505.22,0.0,0.0,505.22,0.0,0.0,,,,,zixieqiche zhuangzaizhiliang(t) 8 zhongxing,taiban,ZXQC ZZZL(T) 8 ZX,TB,XD01
+354,XD0017,自卸汽车 装载质量(t) 10 大型,台班,549.41,0.0,0.0,549.41,0.0,0.0,,,,,zixieqiche zhuangzaizhiliang(t) 10 daxing,taiban,ZXQC ZZZL(T) 10 DX,TB,XD01
+355,XD0018,自卸汽车 装载质量(t) 12 大型,台班,599.31,0.0,0.0,599.31,0.0,0.0,,,,,zixieqiche zhuangzaizhiliang(t) 12 daxing,taiban,ZXQC ZZZL(T) 12 DX,TB,XD01
+356,XD0019,自卸汽车 装载质量(t) 15 大型,台班,704.11,0.0,0.0,704.11,0.0,0.0,,,,,zixieqiche zhuangzaizhiliang(t) 15 daxing,taiban,ZXQC ZZZL(T) 15 DX,TB,XD01
+357,XD0020,自卸汽车 装载质量(t) 18 大型,台班,751.69,0.0,0.0,751.69,0.0,0.0,,,,,zixieqiche zhuangzaizhiliang(t) 18 daxing,taiban,ZXQC ZZZL(T) 18 DX,TB,XD01
+358,XD0021,自卸汽车 装载质量(t) 20 大型,台班,848.15,0.0,0.0,848.15,0.0,0.0,,,,,zixieqiche zhuangzaizhiliang(t) 20 daxing,taiban,ZXQC ZZZL(T) 20 DX,TB,XD01
+359,XD0022,平板拖车组 装载质量(t) 8 中型,台班,499.0,0.0,0.0,499.0,0.0,0.0,,,,,pingbantuochezuzhuangzaizhiliang(t) 8 zhongxing,taiban,PBTCZZZZL(T) 8 ZX,TB,XD01
+360,XD0023,平板拖车组 装载质量(t) 10 中型,台班,587.79,0.0,0.0,587.79,0.0,0.0,,,,,pingbantuochezuzhuangzaizhiliang(t) 10 zhongxing,taiban,PBTCZZZZL(T) 10 ZX,TB,XD01
+361,XD0024,平板拖车组 装载质量(t) 15 大型,台班,697.94,0.0,0.0,697.94,0.0,0.0,,,,,pingbantuochezuzhuangzaizhiliang(t) 15 daxing,taiban,PBTCZZZZL(T) 15 DX,TB,XD01
+362,XD0025,平板拖车组 装载质量(t) 20 大型,台班,746.45,0.0,0.0,746.45,0.0,0.0,,,,,pingbantuochezuzhuangzaizhiliang(t) 20 daxing,taiban,PBTCZZZZL(T) 20 DX,TB,XD01
+363,XD0026,平板拖车组 装载质量(t) 30 大型,台班,912.99,0.0,0.0,912.99,0.0,0.0,,,,,pingbantuochezuzhuangzaizhiliang(t) 30 daxing,taiban,PBTCZZZZL(T) 30 DX,TB,XD01
+364,XD0027,平板拖车组 装载质量(t) 40 大型,台班,1119.6,0.0,0.0,1119.6,0.0,0.0,,,,,pingbantuochezuzhuangzaizhiliang(t) 40 daxing,taiban,PBTCZZZZL(T) 40 DX,TB,XD01
+365,XD0028,平板拖车组 装载质量(t) 50 大型,台班,1199.57,0.0,0.0,1199.57,0.0,0.0,,,,,pingbantuochezu zhuangzaizhiliang(t) 50 daxing,taiban,PBTCZ ZZZL(T) 50 DX,TB,XD01
+366,XD0029,平板拖车组 装载质量(t) 60 大型,台班,1290.52,0.0,0.0,1290.52,0.0,0.0,,,,,pingbantuochezuzhuangzaizhiliang(t) 60 daxing,taiban,PBTCZZZZL(T) 60 DX,TB,XD01
+367,XD0030,平板拖车组 装载质量(t) 80 大型,台班,1509.5,0.0,0.0,1509.5,0.0,0.0,,,,,pingbantuochezuzhuangzaizhiliang(t) 80 daxing,taiban,PBTCZZZZL(T) 80 DX,TB,XD01
+368,XD0031,平板拖车组 装载质量(t) 100 大型,台班,2467.66,0.0,0.0,2467.66,0.0,0.0,,,,,pingbantuochezuzhuangzaizhiliang(t) 100 daxing,taiban,PBTCZZZZL(T) 100 DX,TB,XD01
+369,XD0032,平板拖车组 装载质量(t) 120 大型,台班,2991.76,0.0,0.0,2991.76,0.0,0.0,,,,,pingbantuochezuzhuangzaizhiliang(t) 120 daxing,taiban,PBTCZZZZL(T) 120 DX,TB,XD01
+370,XD0033,平板拖车组 装载质量(t) 150 特型,台班,3736.1,0.0,0.0,3736.1,0.0,0.0,,,,,pingbantuochezuzhuangzaizhiliang(t) 150 texing,taiban,PBTCZZZZL(T) 150 TX,TB,XD01
+371,XD0034,平板拖车组 装载质量(t) 200 特型,台班,4629.8,0.0,0.0,4629.8,0.0,0.0,,,,,pingbantuochezu zhuangzaizhiliang(t) 200 texing,taiban,PBTCZ ZZZL(T) 200 TX,TB,XD01
+372,XD0035,长材运输车 装载质量(t) 9 中型,台班,516.95,0.0,0.0,516.95,0.0,0.0,,,,,zhangcaiyunshuchezhuangzaizhiliang(t) 9 zhongxing,taiban,ZCYSCZZZL(T) 9 ZX,TB,XD01
+373,XD0036,长材运输车 装载质量(t) 12 大型,台班,618.55,0.0,0.0,618.55,0.0,0.0,,,,,zhangcaiyunshuchezhuangzaizhiliang(t) 12 daxing,taiban,ZCYSCZZZL(T) 12 DX,TB,XD01
+374,XD0037,长材运输车 装载质量(t) 15 大型,台班,718.5,0.0,0.0,718.5,0.0,0.0,,,,,zhangcaiyunshuchezhuangzaizhiliang(t) 15 daxing,taiban,ZCYSCZZZL(T) 15 DX,TB,XD01
+375,XD0038,长材运输车 装载质量(t) 20 大型,台班,802.68,0.0,0.0,802.68,0.0,0.0,,,,,zhangcaiyunshuche zhuangzaizhiliang(t) 20 daxing,taiban,ZCYSC ZZZL(T) 20 DX,TB,XD01
+376,XD0039,管子拖车 装载质量(t) 8 大型,台班,1000.72,0.0,0.0,1000.72,0.0,0.0,,,,,guanzituoche zhuangzaizhiliang(t) 8 daxing,taiban,GZTC ZZZL(T) 8 DX,TB,XD01
+377,XD0040,管子拖车 装载质量(t) 10 大型,台班,1034.74,0.0,0.0,1034.74,0.0,0.0,,,,,guanzituochezhuangzaizhiliang(t) 10 daxing,taiban,GZTCZZZL(T) 10 DX,TB,XD01
+378,XD0041,管子拖车 装载质量(t) 24 大型,台班,1459.98,0.0,0.0,1459.98,0.0,0.0,,,,,guanzituochezhuangzaizhiliang(t) 24 daxing,taiban,GZTCZZZL(T) 24 DX,TB,XD01
+379,XD0042,管子拖车 装载质量(t) 27 大型,台班,1672.54,0.0,0.0,1672.54,0.0,0.0,,,,,guanzituochezhuangzaizhiliang(t) 27 daxing,taiban,GZTCZZZL(T) 27 DX,TB,XD01
+380,XD0043,管子拖车 装载质量(t) 35 大型,台班,1829.72,0.0,0.0,1829.72,0.0,0.0,,,,,guanzituochezhuangzaizhiliang(t) 35 daxing,taiban,GZTCZZZL(T) 35 DX,TB,XD01
+381,XD0044,机动翻斗车 装载质量(t) 1 中型,台班,81.27,0.0,0.0,81.27,0.0,0.0,,,,,jidongfandouchezhuangzaizhiliang(t) 1 zhongxing,taiban,JDFDCZZZL(T) 1 ZX,TB,XD01
+382,XD0045,机动翻斗车 装载质量(t) 1.5 中型,台班,107.46,0.0,0.0,107.46,0.0,0.0,,,,,jidongfandouche zhuangzaizhiliang(t) 1.5 zhongxing,taiban,JDFDC ZZZL(T) 1.5 ZX,TB,XD01
+383,XD0046,轨道平车 装载质量(t) 5 中型,台班,48.45,0.0,0.0,48.45,0.0,0.0,,,,,guidaopingchezhuangzaizhiliang(t) 5 zhongxing,taiban,GDPCZZZL(T) 5 ZX,TB,XD01
+384,XD0047,轨道平车 装载质量(t) 10 中型,台班,101.39,0.0,0.0,101.39,0.0,0.0,,,,,guidaopingchezhuangzaizhiliang(t) 10 zhongxing,taiban,GDPCZZZL(T) 10 ZX,TB,XD01
+385,XD0048,轨道平车 装载质量(t) 20 中型,台班,139.58,0.0,0.0,139.58,0.0,0.0,,,,,guidaopingchezhuangzaizhiliang(t) 20 zhongxing,taiban,GDPCZZZL(T) 20 ZX,TB,XD01
+386,XD0049,轨道平车 装载质量(t) 30 中型,台班,232.44,0.0,0.0,232.44,0.0,0.0,,,,,guidaopingchezhuangzaizhiliang(t) 30 zhongxing,taiban,GDPCZZZL(T) 30 ZX,TB,XD01
+387,XD0050,轨道平车 装载质量(t) 60 大型,台班,371.59,0.0,0.0,371.59,0.0,0.0,,,,,guidaopingchezhuangzaizhiliang(t) 60 daxing,taiban,GDPCZZZL(T) 60 DX,TB,XD01
+388,XD0051,油罐车 罐容量(L) 3000 中型,台班,383.52,0.0,0.0,383.52,0.0,0.0,,,,,youguancheguanrongliang(L) 3000 zhongxing,taiban,YGCGRL(L) 3000 ZX,TB,XD01
+389,XD0052,油罐车 罐容量(L) 5000 中型,台班,419.76,0.0,0.0,419.76,0.0,0.0,,,,,youguancheguanrongliang(L) 5000 zhongxing,taiban,YGCGRL(L) 5000 ZX,TB,XD01
+390,XD0053,油罐车 罐容量(L) 8000 中型,台班,427.23,0.0,0.0,427.23,0.0,0.0,,,,,youguancheguanrongliang(L) 8000 zhongxing,taiban,YGCGRL(L) 8000 ZX,TB,XD01
+391,XD0054,洒水车 罐容量(L) 3000 中型,台班,347.86,0.0,0.0,347.86,0.0,0.0,,,,,sashuiche guanrongliang(L) 3000 zhongxing,taiban,SSC GRL(L) 3000 ZX,TB,XD01
+392,XD0055,洒水车 罐容量(L) 4000 中型,台班,390.7,0.0,0.0,390.7,0.0,0.0,,,,,sashuiche guanrongliang(L) 4000 zhongxing,taiban,SSC GRL(L) 4000 ZX,TB,XD01
+393,XD0056,洒水车 罐容量(L) 6000 中型,台班,429.59,0.0,0.0,429.59,0.0,0.0,,,,,sashuicheguanrongliang(L) 6000 zhongxing,taiban,SSCGRL(L) 6000 ZX,TB,XD01
+394,XD0057,洒水车 罐容量(L) 8000 中型,台班,438.02,0.0,0.0,438.02,0.0,0.0,,,,,sashuicheguanrongliang(L) 8000 zhongxing,taiban,SSCGRL(L) 8000 ZX,TB,XD01
+395,XD0058,多功能高压疏通车 罐容量(L) 5000 大型,台班,519.99,0.0,0.0,519.99,0.0,0.0,,,,,duogongnenggaoyashutongcheguanrongliang(L) 5000 daxing,taiban,DGNGYSTCGRL(L) 5000 DX,TB,XD01
+396,XD0059,多功能高压疏通车 罐容量(L) 8000 大型,台班,623.89,0.0,0.0,623.89,0.0,0.0,,,,,duogongnenggaoyashutongcheguanrongliang(L) 8000 daxing,taiban,DGNGYSTCGRL(L) 8000 DX,TB,XD01
+397,XD0060,泥浆罐车 罐容量(L) 5000 中型,台班,421.72,0.0,0.0,421.72,0.0,0.0,,,,,nijiangguancheguanrongliang(L) 5000 zhongxing,taiban,NJGCGRL(L) 5000 ZX,TB,XD01
+398,XD0061,散装水泥车 装载质量(t) 7 中型,台班,434.47,0.0,0.0,434.47,0.0,0.0,,,,,sanzhuangshuiniche zhuangzaizhiliang(t) 7 zhongxing,taiban,SZSNC ZZZL(T) 7 ZX,TB,XD01
+399,XD0062,散装水泥车 装载质量(t) 10 大型,台班,600.01,0.0,0.0,600.01,0.0,0.0,,,,,sanzhuangshuinichezhuangzaizhiliang(t) 10 daxing,taiban,SZSNCZZZL(T) 10 DX,TB,XD01
+400,XD0063,散装水泥车 装载质量(t) 15 大型,台班,740.05,0.0,0.0,740.05,0.0,0.0,,,,,sanzhuangshuinichezhuangzaizhiliang(t) 15 daxing,taiban,SZSNCZZZL(T) 15 DX,TB,XD01
+401,XD0064,散装水泥车 装载质量(t) 20 大型,台班,1011.3,0.0,0.0,1011.3,0.0,0.0,,,,,sanzhuangshuinichezhuangzaizhiliang(t) 20 daxing,taiban,SZSNCZZZL(T) 20 DX,TB,XD01
+402,XD0065,散装水泥车 装载质量(t) 26 大型,台班,1437.14,0.0,0.0,1437.14,0.0,0.0,,,,,sanzhuangshuiniche zhuangzaizhiliang(t) 26 daxing,taiban,SZSNC ZZZL(T) 26 DX,TB,XD01
+403,XD0066,吸污车 装载质量(t) 4 中型 -,台班,357.81,0.0,0.0,357.81,0.0,0.0,,,,,xiwuche zhuangzaizhiliang(t) 4 zhongxing -,taiban,XWC ZZZL(T) 4 ZX -,TB,XD01
+404,XD0067,吸污车 装载质量(t) 6 中型 -,台班,402.39,0.0,0.0,402.39,0.0,0.0,,,,,xiwuche zhuangzaizhiliang(t) 6 zhongxing -,taiban,XWC ZZZL(T) 6 ZX -,TB,XD01
+405,XD0068,吸污车 装载质量(t) 8 中型 -,台班,457.11,0.0,0.0,457.11,0.0,0.0,,,,,xiwuche zhuangzaizhiliang(t) 8 zhongxing -,taiban,XWC ZZZL(T) 8 ZX -,TB,XD01
+406,XD0069,吸污车 装载质量(t) 10 中型 -,台班,487.0,0.0,0.0,487.0,0.0,0.0,,,,,xiwuche zhuangzaizhiliang(t) 10 zhongxing -,taiban,XWC ZZZL(T) 10 ZX -,TB,XD01
+407,XD0070,电瓶车 牵引质量(t) 2.5 中型,台班,49.97,0.0,0.0,49.97,0.0,0.0,,,,,dianpingcheqianyinzhiliang(t) 2.5 zhongxing,taiban,DPCQYZL(T) 2.5 ZX,TB,XD01
+408,XD0071,电瓶车 牵引质量(t) 5 中型,台班,83.6,0.0,0.0,83.6,0.0,0.0,,,,,dianpingcheqianyinzhiliang(t) 5 zhongxing,taiban,DPCQYZL(T) 5 ZX,TB,XD01
+409,XD0072,电瓶车 牵引质量(t) 7 中型,台班,96.82,0.0,0.0,96.82,0.0,0.0,,,,,dianpingcheqianyinzhiliang(t) 7 zhongxing,taiban,DPCQYZL(T) 7 ZX,TB,XD01
+410,XD0073,电瓶车 牵引质量(t) 8 中型,台班,99.99,0.0,0.0,99.99,0.0,0.0,,,,,dianpingcheqianyinzhiliang(t) 8 zhongxing,taiban,DPCQYZL(T) 8 ZX,TB,XD01
+411,XD0074,电瓶车 牵引质量(t) 10 中型,台班,112.31,0.0,0.0,112.31,0.0,0.0,,,,,dianpingcheqianyinzhiliang(t) 10 zhongxing,taiban,DPCQYZL(T) 10 ZX,TB,XD01
+412,XD0075,电瓶车 牵引质量(t) 12 中型,台班,133.08,0.0,0.0,133.08,0.0,0.0,,,,,dianpingcheqianyinzhiliang(t) 12 zhongxing,taiban,DPCQYZL(T) 12 ZX,TB,XD01
+413,XD0076,托盘车 装载质量(t) 8 中型 -,台班,418.07,0.0,0.0,418.07,0.0,0.0,,,,,tuopanche zhuangzaizhiliang(t) 8 zhongxing -,taiban,TPC ZZZL(T) 8 ZX -,TB,XD01
+414,XD0077,木驳船 中型 -,台班,63.71,0.0,0.0,63.71,0.0,0.0,,,,,mubochuan zhongxing -,taiban,MBC ZX -,TB,XD01
+415,XD0078,工程驳船 装载质量 50t以内 中型 -,台班,73.34,0.0,0.0,73.34,0.0,0.0,,,,,gongchengbochuan zhuangzaizhiliang 50tyinei zhongxing -,taiban,GCBC ZZZL 50TYN ZX -,TB,XD01
+416,XD0079,工程驳船 装载质量 100t以内 中型 -,台班,133.16,0.0,0.0,133.16,0.0,0.0,,,,,gongchengbochuan zhuangzaizhiliang 100tyinei zhongxing -,taiban,GCBC ZZZL 100TYN ZX -,TB,XD01
+417,XD0080,工程驳船 装载质量 400t以内 中型 -,台班,346.01,0.0,0.0,346.01,0.0,0.0,,,,,gongchengbochuan zhuangzaizhiliang 400tyinei zhongxing -,taiban,GCBC ZZZL 400TYN ZX -,TB,XD01
+418,XE0001,电动单筒快速卷扬机 牵引力(kN) 5 中型,台班,23.23,0.0,0.0,23.23,0.0,0.0,,,,,diandongdantongkuaisujuanyangjiqianyinli(kN)5 zhongxing,taiban,DDDTKSJYJQYL(KN)5 ZX,TB,XE01
+419,XE0002,电动单筒快速卷扬机 牵引力(kN) 10 中型,台班,38.07,0.0,0.0,38.07,0.0,0.0,,,,,diandongdantongkuaisujuanyangji qianyinli(kN) 10 zhongxing,taiban,DDDTKSJYJ QYL(KN) 10 ZX,TB,XE01
+420,XE0003,电动单筒快速卷扬机 牵引力(kN) 15 中型,台班,51.94,0.0,0.0,51.94,0.0,0.0,,,,,diandongdantongkuaisujuanyangji qianyinli(kN) 15 zhongxing,taiban,DDDTKSJYJ QYL(KN) 15 ZX,TB,XE01
+421,XE0004,电动单筒快速卷扬机 牵引力(kN) 20 中型,台班,68.03,0.0,0.0,68.03,0.0,0.0,,,,,diandongdantongkuaisujuanyangji qianyinli(kN) 20 zhongxing,taiban,DDDTKSJYJ QYL(KN) 20 ZX,TB,XE01
+422,XE0005,电动单筒快速卷扬机 牵引力(kN) 30 中型,台班,86.24,0.0,0.0,86.24,0.0,0.0,,,,,diandongdantongkuaisujuanyangji qianyinli(kN) 30 zhongxing,taiban,DDDTKSJYJ QYL(KN) 30 ZX,TB,XE01
+423,XE0006,电动双筒快速卷扬机 牵引力(kN) 10 中型,台班,82.94,0.0,0.0,82.94,0.0,0.0,,,,,diandongshuangtongkuaisujuanyangji qianyinli(kN) 10 zhongxing,taiban,DDSTKSJYJ QYL(KN) 10 ZX,TB,XE01
+424,XE0007,电动双筒快速卷扬机 牵引力(kN) 30 中型,台班,106.19,0.0,0.0,106.19,0.0,0.0,,,,,diandongshuangtongkuaisujuanyangji qianyinli(kN) 30 zhongxing,taiban,DDSTKSJYJ QYL(KN) 30 ZX,TB,XE01
+425,XE0008,电动双筒快速卷扬机 牵引力(kN) 50 中型,台班,137.51,0.0,0.0,137.51,0.0,0.0,,,,,diandongshuangtongkuaisujuanyangji qianyinli(kN) 50 zhongxing,taiban,DDSTKSJYJ QYL(KN) 50 ZX,TB,XE01
+426,XE0009,电动单筒慢速卷扬机 牵引力(kN) 10 中型,台班,39.54,0.0,0.0,39.54,0.0,0.0,,,,,diandongdantongmansujuanyangji qianyinli(kN) 10 zhongxing,taiban,DDDTMSJYJ QYL(KN) 10 ZX,TB,XE01
+427,XE0010,电动单筒慢速卷扬机 牵引力(kN) 30 中型,台班,46.38,0.0,0.0,46.38,0.0,0.0,,,,,diandongdantongmansujuanyangji qianyinli(kN) 30 zhongxing,taiban,DDDTMSJYJ QYL(KN) 30 ZX,TB,XE01
+428,XE0011,电动单筒慢速卷扬机 牵引力(kN) 50 中型,台班,51.86,0.0,0.0,51.86,0.0,0.0,,,,,diandongdantongmansujuanyangji qianyinli(kN) 50 zhongxing,taiban,DDDTMSJYJ QYL(KN) 50 ZX,TB,XE01
+429,XE0012,电动单筒慢速卷扬机 牵引力(kN) 80 中型,台班,96.3,0.0,0.0,96.3,0.0,0.0,,,,,diandongdantongmansujuanyangji qianyinli(kN) 80 zhongxing,taiban,DDDTMSJYJ QYL(KN) 80 ZX,TB,XE01
+430,XE0013,电动单筒慢速卷扬机 牵引力(kN) 100 中型,台班,126.59,0.0,0.0,126.59,0.0,0.0,,,,,diandongdantongmansujuanyangji qianyinli(kN) 100 zhongxing,taiban,DDDTMSJYJ QYL(KN) 100 ZX,TB,XE01
+431,XE0014,电动单筒慢速卷扬机 牵引力(kN) 200 中型,台班,274.37,0.0,0.0,274.37,0.0,0.0,,,,,diandongdantongmansujuanyangji qianyinli(kN) 200 zhongxing,taiban,DDDTMSJYJ QYL(KN) 200 ZX,TB,XE01
+432,XE0015,电动单筒慢速卷扬机 牵引力(kN) 300 大型,台班,478.36,0.0,0.0,478.36,0.0,0.0,,,,,diandongdantongmansujuanyangji qianyinli(kN) 300 daxing,taiban,DDDTMSJYJ QYL(KN) 300 DX,TB,XE01
+433,XE0016,电动双筒慢速卷扬机 牵引力(kN) 30 中型,台班,56.21,0.0,0.0,56.21,0.0,0.0,,,,,diandongshuangtongmansujuanyangji qianyinli(kN) 30 zhongxing,taiban,DDSTMSJYJ QYL(KN) 30 ZX,TB,XE01
+434,XE0017,电动双筒慢速卷扬机 牵引力(kN) 50 中型,台班,77.58,0.0,0.0,77.58,0.0,0.0,,,,,diandongshuangtongmansujuanyangji qianyinli(kN) 50 zhongxing,taiban,DDSTMSJYJ QYL(KN) 50 ZX,TB,XE01
+435,XE0018,电动双筒慢速卷扬机 牵引力(kN) 80 中型,台班,127.53,0.0,0.0,127.53,0.0,0.0,,,,,diandongshuangtongmansujuanyangji qianyinli(kN) 80 zhongxing,taiban,DDSTMSJYJ QYL(KN) 80 ZX,TB,XE01
+436,XE0019,电动双筒慢速卷扬机 牵引力(kN) 100 中型,台班,168.1,0.0,0.0,168.1,0.0,0.0,,,,,diandongshuangtongmansujuanyangji qianyinli(kN) 100 zhongxing,taiban,DDSTMSJYJ QYL(KN) 100 ZX,TB,XE01
+437,XE0020,卷扬机带40m塔 牵引力(kN)  50 中型,台班,84.56,0.0,0.0,84.56,0.0,0.0,,,,,juanyangjidai40mta qianyinli(kN)  50 zhongxing,taiban,JYJD40MT QYL(KN)  50 ZX,TB,XE01
+438,XE0021,单笼施工电梯 提升质量(t) 1 提升高度(m) 75 大型 △,台班,173.1,0.0,0.0,173.1,0.0,0.0,,,,,danlongshigongdianti tishengzhiliang(t) 1 tishenggaodu(m) 75 daxing △,taiban,DLSGDT TSZL(T) 1 TSGD(M) 75 DX △,TB,XE01
+439,XE0022,单笼施工电梯 提升质量(t)  1提升高度(m) 100 大型  △,台班,192.31,0.0,0.0,192.31,0.0,0.0,,,,,danlongshigongdianti tishengzhiliang(t)  1tishenggaodu(m) 100 daxing  △,taiban,DLSGDT TSZL(T)  1TSGD(M) 100 DX  △,TB,XE01
+440,XE0023,单笼施工电梯 提升质量(t)  1提升高度(m) 130 大型 △,台班,224.6,0.0,0.0,224.6,0.0,0.0,,,,,danlongshigongdianti tishengzhiliang(t)  1tishenggaodu(m) 130 daxing △,taiban,DLSGDT TSZL(T)  1TSGD(M) 130 DX △,TB,XE01
+441,XE0024,双笼施工电梯 提升质量(t)  2×1提升高度(m) 50 中型 △,台班,143.6,0.0,0.0,143.6,0.0,0.0,,,,,shuanglongshigongdianti tishengzhiliang(t)  2×1tishenggaodu(m) 50 zhongxing △,taiban,SLSGDT TSZL(T)  2×1TSGD(M) 50 ZX △,TB,XE01
+442,XE0025,双笼施工电梯 提升质量(t)  2×1提升高度(m) 100 大型 △,台班,262.75,0.0,0.0,262.75,0.0,0.0,,,,,shuanglongshigongdianti tishengzhiliang(t)  2×1tishenggaodu(m) 100 daxing △,taiban,SLSGDT TSZL(T)  2×1TSGD(M) 100 DX △,TB,XE01
+443,XE0026,双笼施工电梯 提升质量(t)  2×1提升高度(m) 130 大型 △,台班,286.37,0.0,0.0,286.37,0.0,0.0,,,,,shuanglongshigongdianti tishengzhiliang(t)  2×1tishenggaodu(m) 130 daxing △,taiban,SLSGDT TSZL(T)  2×1TSGD(M) 130 DX △,TB,XE01
+444,XE0027,双笼施工电梯 提升质量(t)  2×1提升高度(m) 200 大型 △,台班,347.8,0.0,0.0,347.8,0.0,0.0,,,,,shuanglongshigongdianti tishengzhiliang(t)  2×1tishenggaodu(m) 200 daxing △,taiban,SLSGDT TSZL(T)  2×1TSGD(M) 200 DX △,TB,XE01
+445,XE0028,双笼施工电梯 提升质量(t)  2×1提升高度(m) 300 大型 △,台班,524.61,0.0,0.0,524.61,0.0,0.0,,,,,shuanglongshigongdianti tishengzhiliang(t)  2×1tishenggaodu(m) 300 daxing △,taiban,SLSGDT TSZL(T)  2×1TSGD(M) 300 DX △,TB,XE01
+446,XE0029,电动吊篮 提升质量(t) 0.5 中型,台班,42.47,0.0,0.0,42.47,0.0,0.0,,,,,diandongdiaolan tishengzhiliang(t) 0.5 zhongxing,taiban,DDDL TSZL(T) 0.5 ZX,TB,XE01
+447,XE0030,电动吊篮 提升质量(t) 0.63 中型,台班,50.21,0.0,0.0,50.21,0.0,0.0,,,,,diandongdiaolan tishengzhiliang(t) 0.63 zhongxing,taiban,DDDL TSZL(T) 0.63 ZX,TB,XE01
+448,XE0031,电动吊篮 提升质量(t) 0.8 中型,台班,60.92,0.0,0.0,60.92,0.0,0.0,,,,,diandongdiaolan tishengzhiliang(t) 0.8 zhongxing,taiban,DDDL TSZL(T) 0.8 ZX,TB,XE01
+449,XE0032,单速电动葫芦 提升质量(t) 2 中型 -,台班,32.92,0.0,0.0,32.92,0.0,0.0,,,,,dansudiandonghulu tishengzhiliang(t) 2 zhongxing -,taiban,DSDDHL TSZL(T) 2 ZX -,TB,XE01
+450,XE0033,单速电动葫芦 提升质量(t) 3 中型 -,台班,35.22,0.0,0.0,35.22,0.0,0.0,,,,,dansudiandonghulu tishengzhiliang(t) 3 zhongxing -,taiban,DSDDHL TSZL(T) 3 ZX -,TB,XE01
+451,XE0034,单速电动葫芦 提升质量(t) 5 中型 -,台班,42.41,0.0,0.0,42.41,0.0,0.0,,,,,dansudiandonghulu tishengzhiliang(t) 5 zhongxing -,taiban,DSDDHL TSZL(T) 5 ZX -,TB,XE01
+452,XE0035,双速电动葫芦 提升质量(t) 10 中型 -,台班,98.85,0.0,0.0,98.85,0.0,0.0,,,,,shuangsudiandonghulu tishengzhiliang(t) 10 zhongxing -,taiban,SSDDHL TSZL(T) 10 ZX -,TB,XE01
+453,XE0036,双速电动葫芦 提升质量(t) 20 中型 -,台班,185.57,0.0,0.0,185.57,0.0,0.0,,,,,shuangsudiandonghulu tishengzhiliang(t) 20 zhongxing -,taiban,SSDDHL TSZL(T) 20 ZX -,TB,XE01
+454,XE0037,双速电动葫芦 提升质量(t) 30 中型 -,台班,224.43,0.0,0.0,224.43,0.0,0.0,,,,,shuangsudiandonghulu tishengzhiliang(t) 30 zhongxing -,taiban,SSDDHL TSZL(T) 30 ZX -,TB,XE01
+455,XE0038,皮带运输机 带长×带宽(m)  10×0.5 中型,台班,79.59,0.0,0.0,79.59,0.0,0.0,,,,,pidaiyunshuji daizhang×daikuan(m)  10×0.5 zhongxing,taiban,PDYSJ DZ×DK(M)  10×0.5 ZX,TB,XE01
+456,XE0039,皮带运输机 带长×带宽(m) 15×0.5 中型,台班,89.19,0.0,0.0,89.19,0.0,0.0,,,,,pidaiyunshuji daizhang×daikuan(m) 15×0.5 zhongxing,taiban,PDYSJ DZ×DK(M) 15×0.5 ZX,TB,XE01
+457,XE0040,皮带运输机 带长×带宽(m) 20×0.5 中型,台班,111.29,0.0,0.0,111.29,0.0,0.0,,,,,pidaiyunshuji daizhang×daikuan(m) 20×0.5 zhongxing,taiban,PDYSJ DZ×DK(M) 20×0.5 ZX,TB,XE01
+458,XE0041,皮带运输机 带长×带宽(m) 30×0.5 中型,台班,125.23,0.0,0.0,125.23,0.0,0.0,,,,,pidaiyunshuji daizhang×daikuan(m) 30×0.5 zhongxing,taiban,PDYSJ DZ×DK(M) 30×0.5 ZX,TB,XE01
+459,XE0042,平台作业升降车 提升高度(m) 9 中型,台班,285.35,0.0,0.0,285.35,0.0,0.0,,,,,pingtaizuoyeshengjiangche tishenggaodu(m) 9 zhongxing,taiban,PTZYSJC TSGD(M) 9 ZX,TB,XE01
+460,XE0043,平台作业升降车 提升高度(m) 16 中型,台班,366.84,0.0,0.0,366.84,0.0,0.0,,,,,pingtaizuoyeshengjiangche tishenggaodu(m) 16 zhongxing,taiban,PTZYSJC TSGD(M) 16 ZX,TB,XE01
+461,XE0044,平台作业升降车 提升高度(m) 20 中型,台班,476.79,0.0,0.0,476.79,0.0,0.0,,,,,pingtaizuoyeshengjiangche tishenggaodu(m) 20 zhongxing,taiban,PTZYSJC TSGD(M) 20 ZX,TB,XE01
+462,XE0045,平台作业升降车 提升高度(m) 22 中型,台班,522.15,0.0,0.0,522.15,0.0,0.0,,,,,pingtaizuoyeshengjiangche tishenggaodu(m) 22 zhongxing,taiban,PTZYSJC TSGD(M) 22 ZX,TB,XE01
+463,XE0046,平台作业升降车 提升高度(m) 40 中型,台班,598.3,0.0,0.0,598.3,0.0,0.0,,,,,pingtaizuoyeshengjiangche tishenggaodu(m) 40 zhongxing,taiban,PTZYSJC TSGD(M) 40 ZX,TB,XE01
+464,XE0047,汽车式高空作业车 提升高度(m) 18 大型 -,台班,398.28,0.0,0.0,398.28,0.0,0.0,,,,,qicheshigaokongzuoyeche tishenggaodu(m) 18 daxing -,taiban,QCSGKZYC TSGD(M) 18 DX -,TB,XE01
+465,XE0048,汽车式高空作业车 提升高度(m) 21 大型 -,台班,595.55,0.0,0.0,595.55,0.0,0.0,,,,,qicheshigaokongzuoyeche tishenggaodu(m) 21 daxing -,taiban,QCSGKZYC TSGD(M) 21 DX -,TB,XE01
+466,XE0049,绿化高空修剪车 高度(m) 12 中型 -,台班,357.01,0.0,0.0,357.01,0.0,0.0,,,,,lvhuagaokongxiujianche gaodu(m) 12 zhongxing -,taiban,LHGKXJC GD(M) 12 ZX -,TB,XE01
+467,XE0050,绿化高空修剪车 高度(m) 20 大型 -,台班,579.74,0.0,0.0,579.74,0.0,0.0,,,,,lvhuagaokongxiujianche gaodu(m) 20 daxing -,taiban,LHGKXJC GD(M) 20 DX -,TB,XE01
+468,XE0051,升板设备 提升质量(t) 60 中型,台班,349.37,0.0,0.0,349.37,0.0,0.0,,,,,shengbanshebei tishengzhiliang(t) 60 zhongxing,taiban,SBSB TSZL(T) 60 ZX,TB,XE01
+469,XF0001, 涡浆式混凝土搅拌机 出料容量(L) 250 中型,台班,62.72,0.0,0.0,62.72,0.0,0.0,,,,, wojiangshihunningtujiaobanji chuliaorongliang(L) 250 zhongxing,taiban, WJSHNTJBJ CLRL(L) 250 ZX,TB,XF01
+470,XF0002, 涡浆式混凝土搅拌机 出料容量(L) 350 中型,台班,106.79,0.0,0.0,106.79,0.0,0.0,,,,, wojiangshihunningtujiaobanji chuliaorongliang(L) 350 zhongxing,taiban, WJSHNTJBJ CLRL(L) 350 ZX,TB,XF01
+471,XF0003, 涡浆式混凝土搅拌机 出料容量(L) 500 中型,台班,155.17,0.0,0.0,155.17,0.0,0.0,,,,, wojiangshihunningtujiaobanji chuliaorongliang(L) 500 zhongxing,taiban, WJSHNTJBJ CLRL(L) 500 ZX,TB,XF01
+472,XF0004, 涡浆式混凝土搅拌机 出料容量(L) 1000 中型,台班,280.03,0.0,0.0,280.03,0.0,0.0,,,,, wojiangshihunningtujiaobanji chuliaorongliang(L) 1000 zhongxing,taiban, WJSHNTJBJ CLRL(L) 1000 ZX,TB,XF01
+473,XF0005,双锥反转出料混凝土搅拌机 出料容量(L) 200 中型,台班,40.02,0.0,0.0,40.02,0.0,0.0,,,,,shuangzhuifanzhuanchuliaohunningtujiaobanji chuliaorongliang(L) 200 zhongxing,taiban,SZFZCLHNTJBJ CLRL(L) 200 ZX,TB,XF01
+474,XF0006,双锥反转出料混凝土搅拌机 出料容量(L) 350 中型,台班,64.11,0.0,0.0,64.11,0.0,0.0,,,,,shuangzhuifanzhuanchuliaohunningtujiaobanji chuliaorongliang(L) 350 zhongxing,taiban,SZFZCLHNTJBJ CLRL(L) 350 ZX,TB,XF01
+475,XF0007,双锥反转出料混凝土搅拌机 出料容量(L) 500 中型,台班,89.88,0.0,0.0,89.88,0.0,0.0,,,,,shuangzhuifanzhuanchuliaohunningtujiaobanji chuliaorongliang(L) 500 zhongxing,taiban,SZFZCLHNTJBJ CLRL(L) 500 ZX,TB,XF01
+476,XF0008,双锥反转出料混凝土搅拌机 出料容量(L) 750 中型,台班,138.72,0.0,0.0,138.72,0.0,0.0,,,,,shuangzhuifanzhuanchuliaohunningtujiaobanji chuliaorongliang(L) 750 zhongxing,taiban,SZFZCLHNTJBJ CLRL(L) 750 ZX,TB,XF01
+477,XF0009,双锥反转出料混凝土搅拌机 出料容量(L) 1000 中型,台班,172.92,0.0,0.0,172.92,0.0,0.0,,,,,shuangzhuifanzhuanchuliaohunningtujiaobanji chuliaorongliang(L) 1000 zhongxing,taiban,SZFZCLHNTJBJ CLRL(L) 1000 ZX,TB,XF01
+478,XF0010,双锥反转出料混凝土搅拌机 出料容量(L) 1500 中型,台班,180.09,0.0,0.0,180.09,0.0,0.0,,,,,shuangzhuifanzhuanchuliaohunningtujiaobanji chuliaorongliang(L) 1500 zhongxing,taiban,SZFZCLHNTJBJ CLRL(L) 1500 ZX,TB,XF01
+479,XF0011,单卧轴式混凝土搅拌机 出料容量(L) 150 中型,台班,52.36,0.0,0.0,52.36,0.0,0.0,,,,,danwozhoushihunningtujiaobanji chuliaorongliang(L) 150 zhongxing,taiban,DWZSHNTJBJ CLRL(L) 150 ZX,TB,XF01
+480,XF0012,单卧轴式混凝土搅拌机 出料容量(L) 250 中型,台班,74.58,0.0,0.0,74.58,0.0,0.0,,,,,danwozhoushihunningtujiaobanji chuliaorongliang(L) 250 zhongxing,taiban,DWZSHNTJBJ CLRL(L) 250 ZX,TB,XF01
+481,XF0013,单卧轴式混凝土搅拌机 出料容量(L) 350 中型,台班,94.19,0.0,0.0,94.19,0.0,0.0,,,,,danwozhoushihunningtujiaobanji chuliaorongliang(L) 350 zhongxing,taiban,DWZSHNTJBJ CLRL(L) 350 ZX,TB,XF01
+482,XF0014,双卧轴式混凝土搅拌机 出料容量(L) 350 中型,台班,129.99,0.0,0.0,129.99,0.0,0.0,,,,,shuangwozhoushihunningtujiaobanji chuliaorongliang(L) 350 zhongxing,taiban,SWZSHNTJBJ CLRL(L) 350 ZX,TB,XF01
+483,XF0015,双卧轴式混凝土搅拌机 出料容量(L) 500 中型,台班,158.68,0.0,0.0,158.68,0.0,0.0,,,,,shuangwozhoushihunningtujiaobanji chuliaorongliang(L) 500 zhongxing,taiban,SWZSHNTJBJ CLRL(L) 500 ZX,TB,XF01
+484,XF0016,双卧轴式混凝土搅拌机 出料容量(L) 800 中型,台班,243.46,0.0,0.0,243.46,0.0,0.0,,,,,shuangwozhoushihunningtujiaobanji chuliaorongliang(L) 800 zhongxing,taiban,SWZSHNTJBJ CLRL(L) 800 ZX,TB,XF01
+485,XF0017,双卧轴式混凝土搅拌机 出料容量(L) 1000 中型,台班,274.79,0.0,0.0,274.79,0.0,0.0,,,,,shuangwozhoushihunningtujiaobanji chuliaorongliang(L) 1000 zhongxing,taiban,SWZSHNTJBJ CLRL(L) 1000 ZX,TB,XF01
+486,XF0018,双卧轴式混凝土搅拌机 出料容量(L) 1500 中型,台班,355.67,0.0,0.0,355.67,0.0,0.0,,,,,shuangwozhoushihunningtujiaobanji chuliaorongliang(L) 1500 zhongxing,taiban,SWZSHNTJBJ CLRL(L) 1500 ZX,TB,XF01
+487,XF0019,混凝土搅拌站 生产率(m3/h) 15 大型,台班,367.86,0.0,0.0,367.86,0.0,0.0,,,,,hunningtujiaobanzhan shengchanlv(m3/h) 15 daxing,taiban,HNTJBZ SCL(M3/H) 15 DX,TB,XF01
+488,XF0020,混凝土搅拌站 生产率(m3/h) 25 大型,台班,489.82,0.0,0.0,489.82,0.0,0.0,,,,,hunningtujiaobanzhan shengchanlv(m3/h) 25 daxing,taiban,HNTJBZ SCL(M3/H) 25 DX,TB,XF01
+489,XF0021,混凝土搅拌站 生产率(m3/h) 45 大型,台班,719.3,0.0,0.0,719.3,0.0,0.0,,,,,hunningtujiaobanzhan shengchanlv(m3/h) 45 daxing,taiban,HNTJBZ SCL(M3/H) 45 DX,TB,XF01
+490,XF0022,混凝土搅拌站 生产率(m3/h) 50 大型,台班,828.18,0.0,0.0,828.18,0.0,0.0,,,,,hunningtujiaobanzhan shengchanlv(m3/h) 50 daxing,taiban,HNTJBZ SCL(M3/H) 50 DX,TB,XF01
+491,XF0023,混凝土搅拌站 生产率(m3/h) 60 大型,台班,1117.59,0.0,0.0,1117.59,0.0,0.0,,,,,hunningtujiaobanzhan shengchanlv(m3/h) 60 daxing,taiban,HNTJBZ SCL(M3/H) 60 DX,TB,XF01
+492,XF0024,混凝土搅拌输送车 搅动容量(m3) 4 大型,台班,671.23,0.0,0.0,671.23,0.0,0.0,,,,,hunningtujiaobanshusongche jiaodongrongliang(m3) 4 daxing,taiban,HNTJBSSC JDRL(M3) 4 DX,TB,XF01
+493,XF0025,混凝土搅拌输送车 搅动容量(m3) 5 大型,台班,793.51,0.0,0.0,793.51,0.0,0.0,,,,,hunningtujiaobanshusongche jiaodongrongliang(m3) 5 daxing,taiban,HNTJBSSC JDRL(M3) 5 DX,TB,XF01
+494,XF0026,混凝土搅拌输送车 搅动容量(m3) 6 大型,台班,1077.62,0.0,0.0,1077.62,0.0,0.0,,,,,hunningtujiaobanshusongche jiaodongrongliang(m3) 6 daxing,taiban,HNTJBSSC JDRL(M3) 6 DX,TB,XF01
+495,XF0027,混凝土搅拌输送车 搅动容量(m3) 7 大型,台班,1127.61,0.0,0.0,1127.61,0.0,0.0,,,,,hunningtujiaobanshusongche jiaodongrongliang(m3) 7 daxing,taiban,HNTJBSSC JDRL(M3) 7 DX,TB,XF01
+496,XF0028,混凝土搅拌输送车 搅动容量(m3) 8 大型,台班,1148.68,0.0,0.0,1148.68,0.0,0.0,,,,,hunningtujiaobanshusongche jiaodongrongliang(m3) 8 daxing,taiban,HNTJBSSC JDRL(M3) 8 DX,TB,XF01
+497,XF0029,混凝土搅拌输送车 搅动容量(m3) 10 大型,台班,1188.31,0.0,0.0,1188.31,0.0,0.0,,,,,hunningtujiaobanshusongche jiaodongrongliang(m3) 10 daxing,taiban,HNTJBSSC JDRL(M3) 10 DX,TB,XF01
+498,XF0030,混凝土搅拌输送车 搅动容量(m3) 12 大型,台班,1211.69,0.0,0.0,1211.69,0.0,0.0,,,,,hunningtujiaobanshusongche jiaodongrongliang(m3) 12 daxing,taiban,HNTJBSSC JDRL(M3) 12 DX,TB,XF01
+499,XF0031,混凝土搅拌输送车 搅动容量(m3) 14 大型,台班,1245.16,0.0,0.0,1245.16,0.0,0.0,,,,,hunningtujiaobanshusongche jiaodongrongliang(m3) 14 daxing,taiban,HNTJBSSC JDRL(M3) 14 DX,TB,XF01
+500,XF0032,混凝土搅拌输送车 搅动容量(m3) 16 大型,台班,1281.0,0.0,0.0,1281.0,0.0,0.0,,,,,hunningtujiaobanshusongche jiaodongrongliang(m3) 16 daxing,taiban,HNTJBSSC JDRL(M3) 16 DX,TB,XF01
+501,XF0033,混凝土输送泵车 输送量(m3/h) 20 大型,台班,768.96,0.0,0.0,768.96,0.0,0.0,,,,,hunningtushusongbengche shusongliang(m3/h) 20 daxing,taiban,HNTSSBC SSL(M3/H) 20 DX,TB,XF01
+502,XF0034,混凝土输送泵车 输送量(m3/h) 45 大型,台班,1062.82,0.0,0.0,1062.82,0.0,0.0,,,,,hunningtushusongbengche shusongliang(m3/h) 45 daxing,taiban,HNTSSBC SSL(M3/H) 45 DX,TB,XF01
+503,XF0035,混凝土输送泵车 输送量(m3/h) 70 大型,台班,1130.06,0.0,0.0,1130.06,0.0,0.0,,,,,hunningtushusongbengche shusongliang(m3/h) 70 daxing,taiban,HNTSSBC SSL(M3/H) 70 DX,TB,XF01
+504,XF0036,混凝土输送泵车 输送量(m3/h) 75 大型,台班,1294.77,0.0,0.0,1294.77,0.0,0.0,,,,,hunningtushusongbengche shusongliang(m3/h) 75 daxing,taiban,HNTSSBC SSL(M3/H) 75 DX,TB,XF01
+505,XF0037,混凝土输送泵车 输送量(m3/h) 85 大型,台班,1663.59,0.0,0.0,1663.59,0.0,0.0,,,,,hunningtushusongbengche shusongliang(m3/h) 85 daxing,taiban,HNTSSBC SSL(M3/H) 85 DX,TB,XF01
+506,XF0038,混凝土输送泵车 输送量(m3/h) 90 大型,台班,1903.67,0.0,0.0,1903.67,0.0,0.0,,,,,hunningtushusongbengche shusongliang(m3/h) 90 daxing,taiban,HNTSSBC SSL(M3/H) 90 DX,TB,XF01
+507,XF0039,混凝土输送泵车 输送量(m3/h) 100 大型,台班,1996.56,0.0,0.0,1996.56,0.0,0.0,,,,,hunningtushusongbengche shusongliang(m3/h) 100 daxing,taiban,HNTSSBC SSL(M3/H) 100 DX,TB,XF01
+508,XF0040,混凝土输送泵车 输送量(m3/h) 120 大型,台班,2150.89,0.0,0.0,2150.89,0.0,0.0,,,,,hunningtushusongbengche shusongliang(m3/h) 120 daxing,taiban,HNTSSBC SSL(M3/H) 120 DX,TB,XF01
+509,XF0041,混凝土输送泵车 输送量(m3/h) 140 大型,台班,2385.15,0.0,0.0,2385.15,0.0,0.0,,,,,hunningtushusongbengche shusongliang(m3/h) 140 daxing,taiban,HNTSSBC SSL(M3/H) 140 DX,TB,XF01
+510,XF0042,混凝土输送泵车 输送量(m3/h) 150 特型,台班,3522.24,0.0,0.0,3522.24,0.0,0.0,,,,,hunningtushusongbengche shusongliang(m3/h) 150 texing,taiban,HNTSSBC SSL(M3/H) 150 TX,TB,XF01
+511,XF0043,混凝土输送泵车 输送量(m3/h) 170 特型,台班,3694.15,0.0,0.0,3694.15,0.0,0.0,,,,,hunningtushusongbengche shusongliang(m3/h) 170 texing,taiban,HNTSSBC SSL(M3/H) 170 TX,TB,XF01
+512,XF0044,混凝土输送泵 输送量(m3/h) 8 中型,台班,276.81,0.0,0.0,276.81,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 8 zhongxing,taiban,HNTSSB SSL(M3/H) 8 ZX,TB,XF01
+513,XF0045,混凝土输送泵 输送量(m3/h) 15 中型,台班,343.71,0.0,0.0,343.71,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 15 zhongxing,taiban,HNTSSB SSL(M3/H) 15 ZX,TB,XF01
+514,XF0046,混凝土输送泵 输送量(m3/h) 30 大型,台班,496.14,0.0,0.0,496.14,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 30 daxing,taiban,HNTSSB SSL(M3/H) 30 DX,TB,XF01
+515,XF0047,混凝土输送泵 输送量(m3/h) 45 大型,台班,730.49,0.0,0.0,730.49,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 45 daxing,taiban,HNTSSB SSL(M3/H) 45 DX,TB,XF01
+516,XF0048,混凝土输送泵 输送量(m3/h) 60 大型,台班,858.2,0.0,0.0,858.2,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 60 daxing,taiban,HNTSSB SSL(M3/H) 60 DX,TB,XF01
+517,XF0049,混凝土输送泵 输送量(m3/h) 75 大型,台班,954.41,0.0,0.0,954.41,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 75 daxing,taiban,HNTSSB SSL(M3/H) 75 DX,TB,XF01
+518,XF0050,混凝土输送泵 输送量(m3/h) 80 大型,台班,1304.67,0.0,0.0,1304.67,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 80 daxing,taiban,HNTSSB SSL(M3/H) 80 DX,TB,XF01
+519,XF0051,混凝土输送泵 输送量(m3/h) 95 大型,台班,1345.99,0.0,0.0,1345.99,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 95 daxing,taiban,HNTSSB SSL(M3/H) 95 DX,TB,XF01
+520,XF0052,混凝土输送泵 输送量(m3/h) 105 大型,台班,1392.48,0.0,0.0,1392.48,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 105 daxing,taiban,HNTSSB SSL(M3/H) 105 DX,TB,XF01
+521,XF0053,混凝土输送泵 输送量(m3/h) 110 大型,台班,1422.38,0.0,0.0,1422.38,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 110 daxing,taiban,HNTSSB SSL(M3/H) 110 DX,TB,XF01
+522,XF0054,混凝土输送泵 输送量(m3/h) 120 大型,台班,1454.6,0.0,0.0,1454.6,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 120 daxing,taiban,HNTSSB SSL(M3/H) 120 DX,TB,XF01
+523,XF0055,混凝土输送泵 输送量(m3/h) 130 大型,台班,1594.24,0.0,0.0,1594.24,0.0,0.0,,,,,hunningtushusongbeng shusongliang(m3/h) 130 daxing,taiban,HNTSSB SSL(M3/H) 130 DX,TB,XF01
+524,XF0056,混凝土湿喷机 生产率(m3/h) 5 中型,台班,68.79,0.0,0.0,68.79,0.0,0.0,,,,,hunningtushipenji shengchanlv(m3/h) 5 zhongxing,taiban,HNTSPJ SCL(M3/H) 5 ZX,TB,XF01
+525,XF0057,灰浆搅拌机 拌筒容量(L) 200 中型,台班,21.86,0.0,0.0,21.86,0.0,0.0,,,,,huijiangjiaobanji bantongrongliang(L) 200 zhongxing,taiban,HJJBJ BTRL(L) 200 ZX,TB,XF01
+526,XF0058,灰浆搅拌机 拌筒容量(L) 400 中型,台班,28.68,0.0,0.0,28.68,0.0,0.0,,,,,huijiangjiaobanji bantongrongliang(L) 400 zhongxing,taiban,HJJBJ BTRL(L) 400 ZX,TB,XF01
+527,XF0059,石膏砂浆搅拌机 出料容量(L) 2000 中型,台班,235.24,0.0,0.0,235.24,0.0,0.0,,,,,shigaoshajiangjiaobanji chuliaorongliang(L) 2000 zhongxing,taiban,SGSJJBJ CLRL(L) 2000 ZX,TB,XF01
+528,XF0060,干混砂浆罐式搅拌机 公称储量(L) 20000 中型,台班,68.69,0.0,0.0,68.69,0.0,0.0,,,,,ganhunshajiangguanshijiaobanji gongchengchuliang(L) 20000 zhongxing,taiban,GHSJGSJBJ GCCL(L) 20000 ZX,TB,XF01
+529,XF0061,挤压式灰浆输送泵 输送量(m3/h) 3 中型,台班,55.86,0.0,0.0,55.86,0.0,0.0,,,,,jiyashihuijiangshusongbeng shusongliang(m3/h) 3 zhongxing,taiban,JYSHJSSB SSL(M3/H) 3 ZX,TB,XF01
+530,XF0062,挤压式灰浆输送泵 输送量(m3/h) 4 中型,台班,68.32,0.0,0.0,68.32,0.0,0.0,,,,,jiyashihuijiangshusongbeng shusongliang(m3/h) 4 zhongxing,taiban,JYSHJSSB SSL(M3/H) 4 ZX,TB,XF01
+531,XF0063,挤压式灰浆输送泵 输送量(m3/h) 5 中型,台班,78.14,0.0,0.0,78.14,0.0,0.0,,,,,jiyashihuijiangshusongbeng shusongliang(m3/h) 5 zhongxing,taiban,JYSHJSSB SSL(M3/H) 5 ZX,TB,XF01
+532,XF0064,挤压式灰浆输送泵 输送量(m3/h) 6 中型,台班,86.85,0.0,0.0,86.85,0.0,0.0,,,,,jiyashihuijiangshusongbeng shusongliang(m3/h) 6 zhongxing,taiban,JYSHJSSB SSL(M3/H) 6 ZX,TB,XF01
+533,XF0065,筛洗石子机 洗石量(m3/h) 10 中型,台班,37.49,0.0,0.0,37.49,0.0,0.0,,,,,shaixishiziji xishiliang(m3/h) 10 zhongxing,taiban,SXSZJ XSL(M3/H) 10 ZX,TB,XF01
+534,XF0066,筛砂机 生产率(m3/h) 10 中型,台班,35.09,0.0,0.0,35.09,0.0,0.0,,,,,shaishaji shengchanlv(m3/h) 10 zhongxing,taiban,SSJ SCL(M3/H) 10 ZX,TB,XF01
+535,XF0067,偏心式振动筛 生产率(m3/h) 16 中型,台班,34.92,0.0,0.0,34.92,0.0,0.0,,,,,pianxinshizhendongshai shengchanlv(m3/h) 16 zhongxing,taiban,PXSZDS SCL(M3/H) 16 ZX,TB,XF01
+536,XF0068,混凝土振动台 台面尺寸(m) 1.5×6 中型,台班,92.29,0.0,0.0,92.29,0.0,0.0,,,,,hunningtuzhendongtai taimianchicun(m) 1.5×6 zhongxing,taiban,HNTZDT TMCC(M) 1.5×6 ZX,TB,XF01
+537,XF0069,混凝土振动台 台面尺寸(m) 2.4×6.2 中型,台班,198.32,0.0,0.0,198.32,0.0,0.0,,,,,hunningtuzhendongtai taimianchicun(m) 2.4×6.2 zhongxing,taiban,HNTZDT TMCC(M) 2.4×6.2 ZX,TB,XF01
+538,XF0070,混凝土抹平机 功率(kW) 5.5 中型,台班,24.4,0.0,0.0,24.4,0.0,0.0,,,,,hunningtumopingji gonglv(kW) 5.5 zhongxing,taiban,HNTMPJ GL(KW) 5.5 ZX,TB,XF01
+539,XF0071,混凝土切缝机 功率(kW) 7.5 中型,台班,31.64,0.0,0.0,31.64,0.0,0.0,,,,,hunningtuqiefengji gonglv(kW) 7.5 zhongxing,taiban,HNTQFJ GL(KW) 7.5 ZX,TB,XF01
+540,XG0001,钢筋调直机 直径(mm) 14 中型,台班,36.16,0.0,0.0,36.16,0.0,0.0,,,,,gangjindiaozhiji zhijing(mm) 14 zhongxing,taiban,GJDZJ ZJ(MM) 14 ZX,TB,XG01
+541,XG0002,钢筋切断机 直径(mm) 40 中型,台班,42.82,0.0,0.0,42.82,0.0,0.0,,,,,gangjinqieduanji zhijing(mm) 40 zhongxing,taiban,GJQDJ ZJ(MM) 40 ZX,TB,XG01
+542,XG0003,钢筋切断机 直径(mm) 50 中型,台班,59.11,0.0,0.0,59.11,0.0,0.0,,,,,gangjinqieduanji zhijing(mm) 50 zhongxing,taiban,GJQDJ ZJ(MM) 50 ZX,TB,XG01
+543,XG0004,钢筋弯曲机 直径(mm) 40 中型,台班,25.77,0.0,0.0,25.77,0.0,0.0,,,,,gangjinwanquji zhijing(mm) 40 zhongxing,taiban,GJWQJ ZJ(MM) 40 ZX,TB,XG01
+544,XG0005,钢筋弯曲机 直径(mm) 50 中型,台班,28.86,0.0,0.0,28.86,0.0,0.0,,,,,gangjinwanquji zhijing(mm) 50 zhongxing,taiban,GJWQJ ZJ(MM) 50 ZX,TB,XG01
+545,XG0006,钢筋镦头机 直径(mm) 5 中型,台班,53.33,0.0,0.0,53.33,0.0,0.0,,,,,gangjinduntouji zhijing(mm) 5 zhongxing,taiban,GJDTJ ZJ(MM) 5 ZX,TB,XG01
+546,XG0007,预应力钢筋拉伸机 拉伸力(kN) 600 中型,台班,25.58,0.0,0.0,25.58,0.0,0.0,,,,,yuyingligangjinlashenji lashenli(kN) 600 zhongxing,taiban,YYLGJLSJ LSL(KN) 600 ZX,TB,XG01
+547,XG0008,预应力钢筋拉伸机 拉伸力(kN) 650 中型,台班,27.49,0.0,0.0,27.49,0.0,0.0,,,,,yuyingligangjinlashenji lashenli(kN) 650 zhongxing,taiban,YYLGJLSJ LSL(KN) 650 ZX,TB,XG01
+548,XG0009,预应力钢筋拉伸机 拉伸力(kN) 850 中型,台班,35.91,0.0,0.0,35.91,0.0,0.0,,,,,yuyingligangjinlashenji lashenli(kN) 850 zhongxing,taiban,YYLGJLSJ LSL(KN) 850 ZX,TB,XG01
+549,XG0010,预应力钢筋拉伸机 拉伸力(kN) 900 中型,台班,42.85,0.0,0.0,42.85,0.0,0.0,,,,,yuyingligangjinlashenji lashenli(kN) 900 zhongxing,taiban,YYLGJLSJ LSL(KN) 900 ZX,TB,XG01
+550,XG0011,预应力钢筋拉伸机 拉伸力(kN) 1000 中型,台班,49.59,0.0,0.0,49.59,0.0,0.0,,,,,yuyingligangjinlashenji lashenli(kN) 1000 zhongxing,taiban,YYLGJLSJ LSL(KN) 1000 ZX,TB,XG01
+551,XG0012,预应力钢筋拉伸机 拉伸力(kN) 1200 中型,台班,61.95,0.0,0.0,61.95,0.0,0.0,,,,,yuyingligangjinlashenji lashenli(kN) 1200 zhongxing,taiban,YYLGJLSJ LSL(KN) 1200 ZX,TB,XG01
+552,XG0013,预应力钢筋拉伸机 拉伸力(kN) 1500 中型,台班,66.68,0.0,0.0,66.68,0.0,0.0,,,,,yuyingligangjinlashenji lashenli(kN) 1500 zhongxing,taiban,YYLGJLSJ LSL(KN) 1500 ZX,TB,XG01
+553,XG0014,预应力钢筋拉伸机 拉伸力(kN) 2500 中型,台班,81.27,0.0,0.0,81.27,0.0,0.0,,,,,yuyingligangjinlashenji lashenli(kN) 2500 zhongxing,taiban,YYLGJLSJ LSL(KN) 2500 ZX,TB,XG01
+554,XG0015,预应力钢筋拉伸机 拉伸力(kN) 3000 中型,台班,110.12,0.0,0.0,110.12,0.0,0.0,,,,,yuyingligangjinlashenji lashenli(kN) 3000 zhongxing,taiban,YYLGJLSJ LSL(KN) 3000 ZX,TB,XG01
+555,XG0016,预应力钢筋拉伸机 拉伸力(kN) 4000 中型,台班,149.62,0.0,0.0,149.62,0.0,0.0,,,,,yuyingligangjinlashenji lashenli(kN) 4000 zhongxing,taiban,YYLGJLSJ LSL(KN) 4000 ZX,TB,XG01
+556,XG0017,预应力钢筋拉伸机 拉伸力(kN) 5000 中型,台班,197.4,0.0,0.0,197.4,0.0,0.0,,,,,yuyingligangjinlashenji lashenli(kN) 5000 zhongxing,taiban,YYLGJLSJ LSL(KN) 5000 ZX,TB,XG01
+557,XG0018,木工圆锯机 直径(mm) 500 中型,台班,26.81,0.0,0.0,26.81,0.0,0.0,,,,,mugongyuanjuji zhijing(mm) 500 zhongxing,taiban,MGYJJ ZJ(MM) 500 ZX,TB,XG01
+558,XG0019,木工圆锯机 直径(mm) 600 中型,台班,35.89,0.0,0.0,35.89,0.0,0.0,,,,,mugongyuanjuji zhijing(mm) 600 zhongxing,taiban,MGYJJ ZJ(MM) 600 ZX,TB,XG01
+559,XG0020,木工圆锯机 直径(mm) 1000 中型,台班,69.02,0.0,0.0,69.02,0.0,0.0,,,,,mugongyuanjuji zhijing(mm) 1000 zhongxing,taiban,MGYJJ ZJ(MM) 1000 ZX,TB,XG01
+560,XG0021,木工台式带锯机 锯轮直径(mm) 1250 中型 -,台班,207.54,0.0,0.0,207.54,0.0,0.0,,,,,mugongtaishidaijuji julunzhijing(mm) 1250 zhongxing -,taiban,MGTSDJJ JLZJ(MM) 1250 ZX -,TB,XG01
+561,XG0022,卧式带锯机 中型 -,台班,138.97,0.0,0.0,138.97,0.0,0.0,,,,,woshidaijuji zhongxing -,taiban,WSDJJ ZX -,TB,XG01
+562,XG0023,木工平刨床 刨削宽度(mm) 300 中型,台班,10.87,0.0,0.0,10.87,0.0,0.0,,,,,mugongpingbaochuang baoxuekuandu(mm) 300 zhongxing,taiban,MGPBC BXKD(MM) 300 ZX,TB,XG01
+563,XG0024,木工平刨床 刨削宽度(mm) 500 中型,台班,23.18,0.0,0.0,23.18,0.0,0.0,,,,,mugongpingbaochuang baoxuekuandu(mm) 500 zhongxing,taiban,MGPBC BXKD(MM) 500 ZX,TB,XG01
+564,XG0025,木工单面压刨床 刨削宽度(mm) 600 中型,台班,32.98,0.0,0.0,32.98,0.0,0.0,,,,,mugongdanmianyabaochuang baoxuekuandu(mm) 600 zhongxing,taiban,MGDMYBC BXKD(MM) 600 ZX,TB,XG01
+565,XG0026,木工双面压刨床 刨削宽度(mm) 600 中型,台班,54.36,0.0,0.0,54.36,0.0,0.0,,,,,mugongshuangmianyabaochuang baoxuekuandu(mm) 600 zhongxing,taiban,MGSMYBC BXKD(MM) 600 ZX,TB,XG01
+566,XG0027,木工三面压刨床 刨削宽度(mm) 400 中型,台班,63.52,0.0,0.0,63.52,0.0,0.0,,,,,mugongsanmianyabaochuang baoxuekuandu(mm) 400 zhongxing,taiban,MGSMYBC BXKD(MM) 400 ZX,TB,XG01
+567,XG0028,木工四面压刨床 刨削宽度(mm) 300 中型,台班,85.02,0.0,0.0,85.02,0.0,0.0,,,,,mugongsimianyabaochuang baoxuekuandu(mm) 300 zhongxing,taiban,MGSMYBC BXKD(MM) 300 ZX,TB,XG01
+568,XG0029,木工开榫机 榫头深度(mm) 160 中型,台班,49.67,0.0,0.0,49.67,0.0,0.0,,,,,mugongkaisunji suntoushendu(mm) 160 zhongxing,taiban,MGKSJ STSD(MM) 160 ZX,TB,XG01
+569,XG0030,木工打眼机 榫槽宽度(mm) 16 中型,台班,8.87,0.0,0.0,8.87,0.0,0.0,,,,,mugongdayanji suncaokuandu(mm) 16 zhongxing,taiban,MGDYJ SCKD(MM) 16 ZX,TB,XG01
+570,XG0031,木工榫槽机 榫槽深度(mm) 100 中型,台班,30.82,0.0,0.0,30.82,0.0,0.0,,,,,mugongsuncaoji suncaoshendu(mm) 100 zhongxing,taiban,MGSCJ SCSD(MM) 100 ZX,TB,XG01
+571,XG0032,木工裁口机 宽度(mm) 400 中型,台班,35.03,0.0,0.0,35.03,0.0,0.0,,,,,mugongcaikouji kuandu(mm) 400 zhongxing,taiban,MGCKJ KD(MM) 400 ZX,TB,XG01
+572,XG0033,普通车床 工件直径×工件长度(mm) 400×1000 中型,台班,37.32,0.0,0.0,37.32,0.0,0.0,,,,,putongchechuang gongjianzhijing×gongjianzhangdu(mm) 400×1000 zhongxing,taiban,PTCC GJZJ×GJZD(MM) 400×1000 ZX,TB,XG01
+573,XG0034,普通车床 工件直径×工件长度(mm) 400×2000 中型,台班,46.1,0.0,0.0,46.1,0.0,0.0,,,,,putongchechuang gongjianzhijing×gongjianzhangdu(mm) 400×2000 zhongxing,taiban,PTCC GJZJ×GJZD(MM) 400×2000 ZX,TB,XG01
+574,XG0035,普通车床 工件直径×工件长度(mm) 630×1400 中型,台班,63.13,0.0,0.0,63.13,0.0,0.0,,,,,putongchechuang gongjianzhijing×gongjianzhangdu(mm) 630×1400 zhongxing,taiban,PTCC GJZJ×GJZD(MM) 630×1400 ZX,TB,XG01
+575,XG0036,普通车床 工件直径×工件长度(mm) 630×2000 中型,台班,68.15,0.0,0.0,68.15,0.0,0.0,,,,,putongchechuang gongjianzhijing×gongjianzhangdu(mm) 630×2000 zhongxing,taiban,PTCC GJZJ×GJZD(MM) 630×2000 ZX,TB,XG01
+576,XG0037,普通车床 工件直径×工件长度(mm) 660×2000 中型,台班,106.59,0.0,0.0,106.59,0.0,0.0,,,,,putongchechuang gongjianzhijing×gongjianzhangdu(mm) 660×2000 zhongxing,taiban,PTCC GJZJ×GJZD(MM) 660×2000 ZX,TB,XG01
+577,XG0038,立式车床 直径(mm) 2250 中型,台班,101.15,0.0,0.0,101.15,0.0,0.0,,,,,lishichechuang zhijing(mm) 2250 zhongxing,taiban,LSCC ZJ(MM) 2250 ZX,TB,XG01
+578,XG0039,管子车床 中型,台班,37.03,0.0,0.0,37.03,0.0,0.0,,,,,guanzichechuang zhongxing,taiban,GZCC ZX,TB,XG01
+579,XG0040,外圆磨床 工件直径×工件长度(mm) 200×500 中型,台班,82.84,0.0,0.0,82.84,0.0,0.0,,,,,waiyuanmochuang gongjianzhijing×gongjianzhangdu(mm) 200×500 zhongxing,taiban,WYMC GJZJ×GJZD(MM) 200×500 ZX,TB,XG01
+580,XG0041,龙门刨床 刨削宽度×长度(mm) 1000×3000 大型,台班,180.3,0.0,0.0,180.3,0.0,0.0,,,,,longmenbaochuang baoxuekuandu×zhangdu(mm) 1000×3000 daxing,taiban,LMBC BXKD×ZD(MM) 1000×3000 DX,TB,XG01
+581,XG0042,龙门刨床 刨削宽度×长度(mm) 1000×4000 大型,台班,232.61,0.0,0.0,232.61,0.0,0.0,,,,,longmenbaochuang baoxuekuandu×zhangdu(mm) 1000×4000 daxing,taiban,LMBC BXKD×ZD(MM) 1000×4000 DX,TB,XG01
+582,XG0043,龙门刨床 刨削宽度×长度(mm) 1000×6000 大型,台班,378.59,0.0,0.0,378.59,0.0,0.0,,,,,longmenbaochuang baoxuekuandu×zhangdu(mm) 1000×6000 daxing,taiban,LMBC BXKD×ZD(MM) 1000×6000 DX,TB,XG01
+583,XG0044,牛头刨床 刨削长度(mm) 650 中型,台班,34.23,0.0,0.0,34.23,0.0,0.0,,,,,niutoubaochuang baoxuezhangdu(mm) 650 zhongxing,taiban,NTBC BXZD(MM) 650 ZX,TB,XG01
+584,XG0045,立式铣床 台宽×台长(mm) 320×1250 中型,台班,46.44,0.0,0.0,46.44,0.0,0.0,,,,,lishixianchuang taikuan×taizhang(mm) 320×1250 zhongxing,taiban,LSXC TK×TZ(MM) 320×1250 ZX,TB,XG01
+585,XG0046,立式铣床 台宽×台长(mm) 400×1250 中型,台班,75.51,0.0,0.0,75.51,0.0,0.0,,,,,lishixianchuang taikuan×taizhang(mm) 400×1250 zhongxing,taiban,LSXC TK×TZ(MM) 400×1250 ZX,TB,XG01
+586,XG0047,卧式铣床 台宽×台长(mm) 400×1250 中型,台班,52.43,0.0,0.0,52.43,0.0,0.0,,,,,woshixianchuang taikuan×taizhang(mm) 400×1250 zhongxing,taiban,WSXC TK×TZ(MM) 400×1250 ZX,TB,XG01
+587,XG0048,卧式铣床 台宽×台长(mm) 400×1600 中型,台班,63.08,0.0,0.0,63.08,0.0,0.0,,,,,woshixianchuang taikuan×taizhang(mm) 400×1600 zhongxing,taiban,WSXC TK×TZ(MM) 400×1600 ZX,TB,XG01
+588,XG0049,台式钻床 钻孔直径(mm) 16 中型,台班,4.54,0.0,0.0,4.54,0.0,0.0,,,,,taishizuanchuang zuankongzhijing(mm) 16 zhongxing,taiban,TSZC ZKZJ(MM) 16 ZX,TB,XG01
+589,XG0050,台式钻床 钻孔直径(mm) 25 中型,台班,5.85,0.0,0.0,5.85,0.0,0.0,,,,,taishizuanchuang zuankongzhijing(mm) 25 zhongxing,taiban,TSZC ZKZJ(MM) 25 ZX,TB,XG01
+590,XG0051,台式钻床 钻孔直径(mm) 35 中型,台班,10.23,0.0,0.0,10.23,0.0,0.0,,,,,taishizuanchuang zuankongzhijing(mm) 35 zhongxing,taiban,TSZC ZKZJ(MM) 35 ZX,TB,XG01
+591,XG0052,立式钻床 钻孔直径(mm) 25 中型,台班,6.35,0.0,0.0,6.35,0.0,0.0,,,,,lishizuanchuang zuankongzhijing(mm) 25 zhongxing,taiban,LSZC ZKZJ(MM) 25 ZX,TB,XG01
+592,XG0053,立式钻床 钻孔直径(mm) 35 中型,台班,10.22,0.0,0.0,10.22,0.0,0.0,,,,,lishizuanchuang zuankongzhijing(mm) 35 zhongxing,taiban,LSZC ZKZJ(MM) 35 ZX,TB,XG01
+593,XG0054,立式钻床 钻孔直径(mm) 50 中型,台班,18.93,0.0,0.0,18.93,0.0,0.0,,,,,lishizuanchuang zuankongzhijing(mm) 50 zhongxing,taiban,LSZC ZKZJ(MM) 50 ZX,TB,XG01
+594,XG0055,摇臂钻床 钻孔直径(mm) 25 中型,台班,9.14,0.0,0.0,9.14,0.0,0.0,,,,,yaobeizuanchuang zuankongzhijing(mm) 25 zhongxing,taiban,YBZC ZKZJ(MM) 25 ZX,TB,XG01
+595,XG0056,摇臂钻床 钻孔直径(mm) 50 中型,台班,22.14,0.0,0.0,22.14,0.0,0.0,,,,,yaobeizuanchuang zuankongzhijing(mm) 50 zhongxing,taiban,YBZC ZKZJ(MM) 50 ZX,TB,XG01
+596,XG0057,摇臂钻床 钻孔直径(mm) 63 中型,台班,43.2,0.0,0.0,43.2,0.0,0.0,,,,,yaobeizuanchuang zuankongzhijing(mm) 63 zhongxing,taiban,YBZC ZKZJ(MM) 63 ZX,TB,XG01
+597,XG0058,摇臂钻床 钻孔直径(mm) 80 中型,台班,73.06,0.0,0.0,73.06,0.0,0.0,,,,,yaobeizuanchuang zuankongzhijing(mm) 80 zhongxing,taiban,YBZC ZKZJ(MM) 80 ZX,TB,XG01
+598,XG0059,坐标镗车 工作台(mm) 800×1200 中型 -,台班,108.21,0.0,0.0,108.21,0.0,0.0,,,,,zuobiaotangche gongzuotai(mm) 800×1200 zhongxing -,taiban,ZBTC GZT(MM) 800×1200 ZX -,TB,XG01
+599,XG0060,锥形螺纹车丝机 直径(mm) 45 中型,台班,18.26,0.0,0.0,18.26,0.0,0.0,,,,,zhuixingluowenchesiji zhijing(mm) 45 zhongxing,taiban,ZXLWCSJ ZJ(MM) 45 ZX,TB,XG01
+600,XG0061,螺栓套丝机 直径(mm) 39 中型,台班,29.32,0.0,0.0,29.32,0.0,0.0,,,,,luoshuantaosiji zhijing(mm) 39 zhongxing,taiban,LSTSJ ZJ(MM) 39 ZX,TB,XG01
+601,XG0062,剪板机 厚度×宽度(mm) 6.3×2000 中型,台班,47.14,0.0,0.0,47.14,0.0,0.0,,,,,jianbanji houdu×kuandu(mm) 6.3×2000 zhongxing,taiban,JBJ HD×KD(MM) 6.3×2000 ZX,TB,XG01
+602,XG0063,剪板机 厚度×宽度(mm) 10×2500 中型,台班,79.41,0.0,0.0,79.41,0.0,0.0,,,,,jianbanji houdu×kuandu(mm) 10×2500 zhongxing,taiban,JBJ HD×KD(MM) 10×2500 ZX,TB,XG01
+603,XG0064,剪板机 厚度×宽度(mm) 13×2500 中型,台班,94.21,0.0,0.0,94.21,0.0,0.0,,,,,jianbanji houdu×kuandu(mm) 13×2500 zhongxing,taiban,JBJ HD×KD(MM) 13×2500 ZX,TB,XG01
+604,XG0065,剪板机 厚度×宽度(mm) 13×3000 中型,台班,101.27,0.0,0.0,101.27,0.0,0.0,,,,,jianbanji houdu×kuandu(mm) 13×3000 zhongxing,taiban,JBJ HD×KD(MM) 13×3000 ZX,TB,XG01
+605,XG0066,剪板机 厚度×宽度(mm) 16×2500 中型,台班,103.49,0.0,0.0,103.49,0.0,0.0,,,,,jianbanji houdu×kuandu(mm) 16×2500 zhongxing,taiban,JBJ HD×KD(MM) 16×2500 ZX,TB,XG01
+606,XG0067,剪板机 厚度×宽度(mm) 20×2000 中型,台班,123.32,0.0,0.0,123.32,0.0,0.0,,,,,jianbanji houdu×kuandu(mm) 20×2000 zhongxing,taiban,JBJ HD×KD(MM) 20×2000 ZX,TB,XG01
+607,XG0068,剪板机 厚度×宽度(mm) 20×2500 中型,台班,140.19,0.0,0.0,140.19,0.0,0.0,,,,,jianbanji houdu×kuandu(mm) 20×2500 zhongxing,taiban,JBJ HD×KD(MM) 20×2500 ZX,TB,XG01
+608,XG0069,剪板机 厚度×宽度(mm) 20×4000 大型,台班,249.24,0.0,0.0,249.24,0.0,0.0,,,,,jianbanji houdu×kuandu(mm) 20×4000 daxing,taiban,JBJ HD×KD(MM) 20×4000 DX,TB,XG01
+609,XG0070,剪板机 厚度×宽度(mm) 32×4000 大型,台班,406.37,0.0,0.0,406.37,0.0,0.0,,,,,jianbanji houdu×kuandu(mm) 32×4000 daxing,taiban,JBJ HD×KD(MM) 32×4000 DX,TB,XG01
+610,XG0071,剪板机 厚度×宽度(mm) 40×3100 大型,台班,440.86,0.0,0.0,440.86,0.0,0.0,,,,,jianbanji houdu×kuandu(mm) 40×3100 daxing,taiban,JBJ HD×KD(MM) 40×3100 DX,TB,XG01
+611,XG0072,板料校平机 厚度×宽度(mm) 10×2000 大型,台班,675.2,0.0,0.0,675.2,0.0,0.0,,,,,banliaoxiaopingji houdu×kuandu(mm) 10×2000 daxing,taiban,BLXPJ HD×KD(MM) 10×2000 DX,TB,XG01
+612,XG0073,板料校平机 厚度×宽度(mm) 16×2000 大型,台班,884.93,0.0,0.0,884.93,0.0,0.0,,,,,banliaoxiaopingji houdu×kuandu(mm) 16×2000 daxing,taiban,BLXPJ HD×KD(MM) 16×2000 DX,TB,XG01
+613,XG0074,板料校平机 厚度×宽度(mm) 16×2500 大型,台班,952.22,0.0,0.0,952.22,0.0,0.0,,,,,banliaoxiaopingji houdu×kuandu(mm) 16×2500 daxing,taiban,BLXPJ HD×KD(MM) 16×2500 DX,TB,XG01
+614,XG0075,卷板机 板厚×宽度(mm) 2×1600 中型,台班,39.47,0.0,0.0,39.47,0.0,0.0,,,,,juanbanji banhou×kuandu(mm) 2×1600 zhongxing,taiban,JBJ BH×KD(MM) 2×1600 ZX,TB,XG01
+615,XG0076,卷板机 板厚×宽度(mm) 20×2000 中型,台班,54.98,0.0,0.0,54.98,0.0,0.0,,,,,juanbanji banhou×kuandu(mm) 20×2000 zhongxing,taiban,JBJ BH×KD(MM) 20×2000 ZX,TB,XG01
+616,XG0077,卷板机 板厚×宽度(mm) 20×2500 中型,台班,85.14,0.0,0.0,85.14,0.0,0.0,,,,,juanbanji banhou×kuandu(mm) 20×2500 zhongxing,taiban,JBJ BH×KD(MM) 20×2500 ZX,TB,XG01
+617,XG0078,卷板机 板厚×宽度(mm) 20×3000 中型,台班,95.68,0.0,0.0,95.68,0.0,0.0,,,,,juanbanji banhou×kuandu(mm) 20×3000 zhongxing,taiban,JBJ BH×KD(MM) 20×3000 ZX,TB,XG01
+618,XG0079,卷板机 板厚×宽度(mm) 30×2000 大型,台班,161.43,0.0,0.0,161.43,0.0,0.0,,,,,juanbanji banhou×kuandu(mm) 30×2000 daxing,taiban,JBJ BH×KD(MM) 30×2000 DX,TB,XG01
+619,XG0080,卷板机 板厚×宽度(mm) 30×2500 大型,台班,201.24,0.0,0.0,201.24,0.0,0.0,,,,,juanbanji banhou×kuandu(mm) 30×2500 daxing,taiban,JBJ BH×KD(MM) 30×2500 DX,TB,XG01
+620,XG0081,卷板机 板厚×宽度(mm) 30×3000 大型,台班,274.28,0.0,0.0,274.28,0.0,0.0,,,,,juanbanji banhou×kuandu(mm) 30×3000 daxing,taiban,JBJ BH×KD(MM) 30×3000 DX,TB,XG01
+621,XG0082,卷板机 板厚×宽度(mm) 40×3500 大型,台班,336.06,0.0,0.0,336.06,0.0,0.0,,,,,juanbanji banhou×kuandu(mm) 40×3500 daxing,taiban,JBJ BH×KD(MM) 40×3500 DX,TB,XG01
+622,XG0083,卷板机 板厚×宽度(mm) 40×4000 大型,台班,723.27,0.0,0.0,723.27,0.0,0.0,,,,,juanbanji banhou×kuandu(mm) 40×4000 daxing,taiban,JBJ BH×KD(MM) 40×4000 DX,TB,XG01
+623,XG0084,卷板机 板厚×宽度(mm) 45×3500 大型,台班,807.08,0.0,0.0,807.08,0.0,0.0,,,,,juanbanji banhou×kuandu(mm) 45×3500 daxing,taiban,JBJ BH×KD(MM) 45×3500 DX,TB,XG01
+624,XG0085,卷板机 板厚×宽度(mm) 70×3000 大型,台班,892.53,0.0,0.0,892.53,0.0,0.0,,,,,juanbanji banhou×kuandu(mm) 70×3000 daxing,taiban,JBJ BH×KD(MM) 70×3000 DX,TB,XG01
+625,XG0086,联合冲剪机 板厚(mm) 16 中型,台班,74.51,0.0,0.0,74.51,0.0,0.0,,,,,lianhechongjianji banhou(mm) 16 zhongxing,taiban,LHCJJ BH(MM) 16 ZX,TB,XG01
+626,XG0087,联合冲剪机 板厚(mm) 30 中型,台班,97.84,0.0,0.0,97.84,0.0,0.0,,,,,lianhechongjianji banhou(mm) 30 zhongxing,taiban,LHCJJ BH(MM) 30 ZX,TB,XG01
+627,XG0088,刨边机 加工长度(mm) 9000 大型,台班,310.38,0.0,0.0,310.38,0.0,0.0,,,,,baobianji jiagongzhangdu(mm) 9000 daxing,taiban,BBJ JGZD(MM) 9000 DX,TB,XG01
+628,XG0089,刨边机 加工长度(mm) 12000 大型,台班,360.92,0.0,0.0,360.92,0.0,0.0,,,,,baobianji jiagongzhangdu(mm) 12000 daxing,taiban,BBJ JGZD(MM) 12000 DX,TB,XG01
+629,XG0090,折方机 厚度×宽度(mm) 1.5×2000 中型,台班,14.93,0.0,0.0,14.93,0.0,0.0,,,,,zhefangji houdu×kuandu(mm) 1.5×2000 zhongxing,taiban,ZFJ HD×KD(MM) 1.5×2000 ZX,TB,XG01
+630,XG0091,折方机 厚度×宽度(mm) 2×1000 中型,台班,11.21,0.0,0.0,11.21,0.0,0.0,,,,,zhefangji houdu×kuandu(mm) 2×1000 zhongxing,taiban,ZFJ HD×KD(MM) 2×1000 ZX,TB,XG01
+631,XG0092,折方机 厚度×宽度(mm) 2×1500 中型,台班,12.64,0.0,0.0,12.64,0.0,0.0,,,,,zhefangji houdu×kuandu(mm) 2×1500 zhongxing,taiban,ZFJ HD×KD(MM) 2×1500 ZX,TB,XG01
+632,XG0093,折方机 厚度×宽度(mm) 4×2000 中型,台班,32.93,0.0,0.0,32.93,0.0,0.0,,,,,zhefangji houdu×kuandu(mm) 4×2000 zhongxing,taiban,ZFJ HD×KD(MM) 4×2000 ZX,TB,XG01
+633,XG0094,扳边机 厚度×宽度(mm) 2×1500 中型,台班,18.33,0.0,0.0,18.33,0.0,0.0,,,,,banbianji houdu×kuandu(mm) 2×1500 zhongxing,taiban,BBJ HD×KD(MM) 2×1500 ZX,TB,XG01
+634,XG0095,咬口机 板厚(mm) 1.2 中型 -,台班,14.87,0.0,0.0,14.87,0.0,0.0,,,,,yaokouji banhou(mm) 1.2 zhongxing -,taiban,YKJ BH(MM) 1.2 ZX -,TB,XG01
+635,XG0096,咬口机 板厚(mm) 1.5 中型 -,台班,17.84,0.0,0.0,17.84,0.0,0.0,,,,,yaokouji banhou(mm) 1.5 zhongxing -,taiban,YKJ BH(MM) 1.5 ZX -,TB,XG01
+636,XG0097,坡口机 功率(kW) 2.2 中型,台班,32.21,0.0,0.0,32.21,0.0,0.0,,,,,pokouji gonglv(kW) 2.2 zhongxing,taiban,PKJ GL(KW) 2.2 ZX,TB,XG01
+637,XG0098,坡口机 功率(kW) 2.8 中型,台班,33.34,0.0,0.0,33.34,0.0,0.0,,,,,pokouji gonglv(kW) 2.8 zhongxing,taiban,PKJ GL(KW) 2.8 ZX,TB,XG01
+638,XG0099,开卷机 厚度(mm) 12 中型 -,台班,16.03,0.0,0.0,16.03,0.0,0.0,,,,,kaijuanji houdu(mm) 12 zhongxing -,taiban,KJJ HD(MM) 12 ZX -,TB,XG01
+639,XG0100,开孔机 开孔直径(mm) 200 中型 -,台班,15.17,0.0,0.0,15.17,0.0,0.0,,,,,kaikongji kaikongzhijing(mm) 200 zhongxing -,taiban,KKJ KKZJ(MM) 200 ZX -,TB,XG01
+640,XG0101,开孔机 开孔直径(mm) 400 中型 -,台班,18.66,0.0,0.0,18.66,0.0,0.0,,,,,kaikongji kaikongzhijing(mm) 400 zhongxing -,taiban,KKJ KKZJ(MM) 400 ZX -,TB,XG01
+641,XG0102,开孔机 开孔直径(mm) 600 中型 -,台班,20.43,0.0,0.0,20.43,0.0,0.0,,,,,kaikongji kaikongzhijing(mm) 600 zhongxing -,taiban,KKJ KKZJ(MM) 600 ZX -,TB,XG01
+642,XG0103,等离子切割机 电流(A) 400 中型,台班,242.82,0.0,0.0,242.82,0.0,0.0,,,,,dengliziqiegeji dianliu(A) 400 zhongxing,taiban,DLZQGJ DL(A) 400 ZX,TB,XG01
+643,XG0104,半自动切割机 厚度(mm) 100 中型,台班,95.31,0.0,0.0,95.31,0.0,0.0,,,,,banzidongqiegeji houdu(mm) 100 zhongxing,taiban,BZDQGJ HD(MM) 100 ZX,TB,XG01
+644,XG0105,自动仿形切割机 厚度(mm) 60 中型,台班,70.8,0.0,0.0,70.8,0.0,0.0,,,,,zidongfangxingqiegeji houdu(mm) 60 zhongxing,taiban,ZDFXQGJ HD(MM) 60 ZX,TB,XG01
+645,XG0106,弓锯床 锯料 直径(mm) 250 中型,台班,24.88,0.0,0.0,24.88,0.0,0.0,,,,,gongjuchuang juliao zhijing(mm) 250 zhongxing,taiban,GJC JL ZJ(MM) 250 ZX,TB,XG01
+646,XG0107,管子切断机 管径(mm) 60 中型,台班,17.21,0.0,0.0,17.21,0.0,0.0,,,,,guanziqieduanji guanjing(mm) 60 zhongxing,taiban,GZQDJ GJ(MM) 60 ZX,TB,XG01
+647,XG0108,管子切断机 管径(mm) 150 中型,台班,34.87,0.0,0.0,34.87,0.0,0.0,,,,,guanziqieduanji guanjing(mm) 150 zhongxing,taiban,GZQDJ GJ(MM) 150 ZX,TB,XG01
+648,XG0109,管子切断机 管径(mm) 250 中型,台班,45.28,0.0,0.0,45.28,0.0,0.0,,,,,guanziqieduanji guanjing(mm) 250 zhongxing,taiban,GZQDJ GJ(MM) 250 ZX,TB,XG01
+649,XG0110,管子切断机 管径(mm) 325 中型,台班,85.17,0.0,0.0,85.17,0.0,0.0,,,,,guanziqieduanji guanjing(mm) 325 zhongxing,taiban,GZQDJ GJ(MM) 325 ZX,TB,XG01
+650,XG0111,管子切断套丝机 管径(mm) 159 中型,台班,22.92,0.0,0.0,22.92,0.0,0.0,,,,,guanziqieduantaosiji guanjing(mm) 159 zhongxing,taiban,GZQDTSJ GJ(MM) 159 ZX,TB,XG01
+651,XG0112,型钢剪断机 剪断宽度(mm) 500 中型 -,台班,94.58,0.0,0.0,94.58,0.0,0.0,,,,,xinggangjianduanji jianduankuandu(mm) 500 zhongxing -,taiban,XGJDJ JDKD(MM) 500 ZX -,TB,XG01
+652,XG0113,校直机 中型 -,台班,30.93,0.0,0.0,30.93,0.0,0.0,,,,,xiaozhiji zhongxing -,taiban,XZJ ZX -,TB,XG01
+653,XG0114,型钢矫正机 厚度×宽度(mm) 60×800 中型,台班,68.64,0.0,0.0,68.64,0.0,0.0,,,,,xinggangjiaozhengji houdu×kuandu(mm) 60×800 zhongxing,taiban,XGJZJ HD×KD(MM) 60×800 ZX,TB,XG01
+654,XG0115,型钢组立机 厚度×宽度(mm) 60×800 中型,台班,59.29,0.0,0.0,59.29,0.0,0.0,,,,,xinggangzuliji houdu×kuandu(mm) 60×800 zhongxing,taiban,XGZLJ HD×KD(MM) 60×800 ZX,TB,XG01
+655,XG0116,中频加热处理机 功率(kW) 50 中型,台班,39.69,0.0,0.0,39.69,0.0,0.0,,,,,zhongpinjiarechuliji gonglv(kW) 50 zhongxing,taiban,ZPJRCLJ GL(KW) 50 ZX,TB,XG01
+656,XG0117,中频加热处理机 功率(kW) 100 中型,台班,99.01,0.0,0.0,99.01,0.0,0.0,,,,,zhongpinjiarechuliji gonglv(kW) 100 zhongxing,taiban,ZPJRCLJ GL(KW) 100 ZX,TB,XG01
+657,XG0118,中频感应炉 功率(kW) 250 中型,台班,44.49,0.0,0.0,44.49,0.0,0.0,,,,,zhongpinganyinglu gonglv(kW) 250 zhongxing,taiban,ZPGYL GL(KW) 250 ZX,TB,XG01
+658,XG0119,中频煨弯机 功率(kW) 160 中型,台班,75.16,0.0,0.0,75.16,0.0,0.0,,,,,zhongpinweiwanji gonglv(kW) 160 zhongxing,taiban,ZPWWJ GL(KW) 160 ZX,TB,XG01
+659,XG0120,中频煨弯机 功率(kW) 250 中型,台班,95.23,0.0,0.0,95.23,0.0,0.0,,,,,zhongpinweiwanji gonglv(kW) 250 zhongxing,taiban,ZPWWJ GL(KW) 250 ZX,TB,XG01
+660,XG0121,钢材电动煨弯机 弯曲直径(mm) 500以内 中型,台班,52.95,0.0,0.0,52.95,0.0,0.0,,,,,gangcaidiandongweiwanji wanquzhijing(mm) 500yinei zhongxing,taiban,GCDDWWJ WQZJ(MM) 500YN ZX,TB,XG01
+661,XG0122,钢材电动煨弯机 弯曲直径(mm) 500～1800 中型,台班,83.41,0.0,0.0,83.41,0.0,0.0,,,,,gangcaidiandongweiwanji wanquzhijing(mm) 500～1800 zhongxing,taiban,GCDDWWJ WQZJ(MM) 500～1800 ZX,TB,XG01
+662,XG0123,法兰卷圆机 L40×4 中型,台班,34.81,0.0,0.0,34.81,0.0,0.0,,,,,falanjuanyuanji L40×4 zhongxing,taiban,FLJYJ L40×4 ZX,TB,XG01
+663,XG0124,电动弯管机 管径(mm) 50 中型,台班,27.37,0.0,0.0,27.37,0.0,0.0,,,,,diandongwanguanji guanjing(mm) 50 zhongxing,taiban,DDWGJ GJ(MM) 50 ZX,TB,XG01
+664,XG0125,电动弯管机 管径(mm) 100 中型,台班,33.88,0.0,0.0,33.88,0.0,0.0,,,,,diandongwanguanji guanjing(mm) 100 zhongxing,taiban,DDWGJ GJ(MM) 100 ZX,TB,XG01
+665,XG0126,电动弯管机 管径(mm) 108 中型,台班,80.78,0.0,0.0,80.78,0.0,0.0,,,,,diandongwanguanji guanjing(mm) 108 zhongxing,taiban,DDWGJ GJ(MM) 108 ZX,TB,XG01
+666,XG0127,液压弯管机 管径(mm) 60 中型,台班,50.84,0.0,0.0,50.84,0.0,0.0,,,,,yeyawanguanji guanjing(mm) 60 zhongxing,taiban,YYWGJ GJ(MM) 60 ZX,TB,XG01
+667,XG0128,空气锤 锤体质量(kg) 75 中型 -,台班,32.15,0.0,0.0,32.15,0.0,0.0,,,,,kongqichui chuitizhiliang(kg) 75 zhongxing -,taiban,KQC CTZL(KG) 75 ZX -,TB,XG01
+668,XG0129,空气锤 锤体质量(kg) 150 中型 -,台班,68.57,0.0,0.0,68.57,0.0,0.0,,,,,kongqichui chuitizhiliang(kg) 150 zhongxing -,taiban,KQC CTZL(KG) 150 ZX -,TB,XG01
+669,XG0130,空气锤 锤体质量(kg) 400 中型 -,台班,170.27,0.0,0.0,170.27,0.0,0.0,,,,,kongqichui chuitizhiliang(kg) 400 zhongxing -,taiban,KQC CTZL(KG) 400 ZX -,TB,XG01
+670,XG0131,空气锤 锤体质量(kg) 750 大型 -,台班,256.22,0.0,0.0,256.22,0.0,0.0,,,,,kongqichui chuitizhiliang(kg) 750 daxing -,taiban,KQC CTZL(KG) 750 DX -,TB,XG01
+671,XG0132,空气锤 锤体质量(kg) 1000 大型 -,台班,290.41,0.0,0.0,290.41,0.0,0.0,,,,,kongqichui chuitizhiliang(kg) 1000 daxing -,taiban,KQC CTZL(KG) 1000 DX -,TB,XG01
+672,XG0133,摩擦压力机 压力(kN) 1600 中型,台班,85.24,0.0,0.0,85.24,0.0,0.0,,,,,mocayaliji yali(kN) 1600 zhongxing,taiban,MCYLJ YL(KN) 1600 ZX,TB,XG01
+673,XG0134,摩擦压力机 压力(kN) 3000 中型,台班,189.57,0.0,0.0,189.57,0.0,0.0,,,,,mocayaliji yali(kN) 3000 zhongxing,taiban,MCYLJ YL(KN) 3000 ZX,TB,XG01
+674,XG0135,开式可倾压力机 压力(kN) 630 中型,台班,50.6,0.0,0.0,50.6,0.0,0.0,,,,,kaishikeqingyaliji yali(kN) 630 zhongxing,taiban,KSKQYLJ YL(KN) 630 ZX,TB,XG01
+675,XG0136,开式可倾压力机 压力(kN) 800 中型,台班,72.62,0.0,0.0,72.62,0.0,0.0,,,,,kaishikeqingyaliji yali(kN) 800 zhongxing,taiban,KSKQYLJ YL(KN) 800 ZX,TB,XG01
+676,XG0137,开式可倾压力机 压力(kN) 1250 中型,台班,107.59,0.0,0.0,107.59,0.0,0.0,,,,,kaishikeqingyaliji yali(kN) 1250 zhongxing,taiban,KSKQYLJ YL(KN) 1250 ZX,TB,XG01
+677,XG0138,液压机 压力(kN) 500 中型,台班,141.94,0.0,0.0,141.94,0.0,0.0,,,,,yeyaji yali(kN) 500 zhongxing,taiban,YYJ YL(KN) 500 ZX,TB,XG01
+678,XG0139,液压机 压力(kN) 800 中型,台班,155.43,0.0,0.0,155.43,0.0,0.0,,,,,yeyaji yali(kN) 800 zhongxing,taiban,YYJ YL(KN) 800 ZX,TB,XG01
+679,XG0140,液压机 压力(kN) 1000 中型,台班,165.59,0.0,0.0,165.59,0.0,0.0,,,,,yeyaji yali(kN) 1000 zhongxing,taiban,YYJ YL(KN) 1000 ZX,TB,XG01
+680,XG0141,液压机 压力(kN) 1200 中型,台班,185.97,0.0,0.0,185.97,0.0,0.0,,,,,yeyaji yali(kN) 1200 zhongxing,taiban,YYJ YL(KN) 1200 ZX,TB,XG01
+681,XG0142,液压机 压力(kN) 2000 中型,台班,205.01,0.0,0.0,205.01,0.0,0.0,,,,,yeyaji yali(kN) 2000 zhongxing,taiban,YYJ YL(KN) 2000 ZX,TB,XG01
+682,XG0143,液压机 压力(kN) 5000 中型,台班,248.19,0.0,0.0,248.19,0.0,0.0,,,,,yeyaji yali(kN) 5000 zhongxing,taiban,YYJ YL(KN) 5000 ZX,TB,XG01
+683,XG0144,液压机 压力(kN) 8000 大型,台班,591.78,0.0,0.0,591.78,0.0,0.0,,,,,yeyaji yali(kN) 8000 daxing,taiban,YYJ YL(KN) 8000 DX,TB,XG01
+684,XG0145,液压机 压力(kN) 12000 大型,台班,904.15,0.0,0.0,904.15,0.0,0.0,,,,,yeyaji yali(kN) 12000 daxing,taiban,YYJ YL(KN) 12000 DX,TB,XG01
+685,XG0146,液压压接机 压力(t) 100 中型,台班,115.37,0.0,0.0,115.37,0.0,0.0,,,,,yeyayajieji yali(t) 100 zhongxing,taiban,YYYJJ YL(T) 100 ZX,TB,XG01
+686,XG0147,液压压接机 压力(t) 200 中型,台班,178.96,0.0,0.0,178.96,0.0,0.0,,,,,yeyayajieji yali(t) 200 zhongxing,taiban,YYYJJ YL(T) 200 ZX,TB,XG01
+687,XG0148,钢筋挤压连接机 直径(mm) 40 中型,台班,32.77,0.0,0.0,32.77,0.0,0.0,,,,,gangjinjiyalianjieji zhijing(mm) 40 zhongxing,taiban,GJJYLJJ ZJ(MM) 40 ZX,TB,XG01
+688,XG0149,风动锻钎机 中型,台班,25.46,0.0,0.0,25.46,0.0,0.0,,,,,fengdongduanqianji zhongxing,taiban,FDDQJ ZX,TB,XG01
+689,XG0150,液压锻钎机 功率(kW) 11 中型,台班,94.7,0.0,0.0,94.7,0.0,0.0,,,,,yeyaduanqianji gonglv(kW) 11 zhongxing,taiban,YYDQJ GL(KW) 11 ZX,TB,XG01
+690,XG0151,电动修钎机 中型,台班,116.21,0.0,0.0,116.21,0.0,0.0,,,,,diandongxiuqianji zhongxing,taiban,DDXQJ ZX,TB,XG01
+691,XG0152,磨砖机 功率(kW) 4 中型,台班,23.31,0.0,0.0,23.31,0.0,0.0,,,,,mozhuanji gonglv(kW) 4 zhongxing,taiban,MZJ GL(KW) 4 ZX,TB,XG01
+692,XG0153,磨砖机 功率(kW) 4.5 中型,台班,24.93,0.0,0.0,24.93,0.0,0.0,,,,,mozhuanji gonglv(kW) 4.5 zhongxing,taiban,MZJ GL(KW) 4.5 ZX,TB,XG01
+693,XG0154,切砖机 功率(kW) 1.7 中型,台班,22.4,0.0,0.0,22.4,0.0,0.0,,,,,qiezhuanji gonglv(kW) 1.7 zhongxing,taiban,QZJ GL(KW) 1.7 ZX,TB,XG01
+694,XG0155,切砖机 功率(kW) 2.2 中型,台班,26.11,0.0,0.0,26.11,0.0,0.0,,,,,qiezhuanji gonglv(kW) 2.2 zhongxing,taiban,QZJ GL(KW) 2.2 ZX,TB,XG01
+695,XG0156,切砖机 功率(kW)  2.8 中型,台班,28.57,0.0,0.0,28.57,0.0,0.0,,,,,qiezhuanji gonglv(kW)  2.8 zhongxing,taiban,QZJ GL(KW)  2.8 ZX,TB,XG01
+696,XG0157,切砖机 功率(kW) 5.5 中型,台班,29.62,0.0,0.0,29.62,0.0,0.0,,,,,qiezhuanji gonglv(kW) 5.5 zhongxing,taiban,QZJ GL(KW) 5.5 ZX,TB,XG01
+697,XG0158,钻砖机 功率(kW) 13 中型,台班,16.08,0.0,0.0,16.08,0.0,0.0,,,,,zuanzhuanji gonglv(kW) 13 zhongxing,taiban,ZZJ GL(KW) 13 ZX,TB,XG01
+698,XG0159,岩石切割机 功率(kW) 3 中型,台班,48.6,0.0,0.0,48.6,0.0,0.0,,,,,yanshiqiegeji gonglv(kW) 3 zhongxing,taiban,YSQGJ GL(KW) 3 ZX,TB,XG01
+699,XG0160,平面水磨石机 功率(kW) 3 中型,台班,21.84,0.0,0.0,21.84,0.0,0.0,,,,,pingmianshuimoshiji gonglv(kW) 3 zhongxing,taiban,PMSMSJ GL(KW) 3 ZX,TB,XG01
+700,XG0161,立面水磨石机 功率(kW) 1.1 中型,台班,22.98,0.0,0.0,22.98,0.0,0.0,,,,,limianshuimoshiji gonglv(kW) 1.1 zhongxing,taiban,LMSMSJ GL(KW) 1.1 ZX,TB,XG01
+701,XG0162,喷砂除锈机 能力(m3/min) 3 中型,台班,36.54,0.0,0.0,36.54,0.0,0.0,,,,,penshachuxiuji nengli(m3/min) 3 zhongxing,taiban,PSCXJ NL(M3/MIN) 3 ZX,TB,XG01
+702,XG0163,抛丸除锈机 直径(mm)219 大型,台班,283.63,0.0,0.0,283.63,0.0,0.0,,,,,paowanchuxiuji zhijing(mm)219 daxing,taiban,PWCXJ ZJ(MM)219 DX,TB,XG01
+703,XG0164,抛丸除锈机 直径(mm) 500 大型,台班,377.83,0.0,0.0,377.83,0.0,0.0,,,,,paowanchuxiuji zhijing(mm) 500 daxing,taiban,PWCXJ ZJ(MM) 500 DX,TB,XG01
+704,XG0165,抛丸除锈机 直径(mm) 1000 大型,台班,658.93,0.0,0.0,658.93,0.0,0.0,,,,,paowanchuxiuji zhijing(mm) 1000 daxing,taiban,PWCXJ ZJ(MM) 1000 DX,TB,XG01
+705,XG0166,涂料机 处理直径(mm) 300 中型,台班,26.86,0.0,0.0,26.86,0.0,0.0,,,,,tuliaoji chulizhijing(mm) 300 zhongxing,taiban,TLJ CLZJ(MM) 300 ZX,TB,XG01
+706,XG0167,涂料机 处理直径(mm) 1000 中型,台班,30.54,0.0,0.0,30.54,0.0,0.0,,,,,tuliaoji chulizhijing(mm) 1000 zhongxing,taiban,TLJ CLZJ(MM) 1000 ZX,TB,XG01
+707,XG0168,涂料机 处理直径(mm) 2000 中型,台班,32.82,0.0,0.0,32.82,0.0,0.0,,,,,tuliaoji chulizhijing(mm) 2000 zhongxing,taiban,TLJ CLZJ(MM) 2000 ZX,TB,XG01
+708,XG0169,涂料机 处理直径(mm) 3000 中型,台班,34.45,0.0,0.0,34.45,0.0,0.0,,,,,tuliaoji chulizhijing(mm) 3000 zhongxing,taiban,TLJ CLZJ(MM) 3000 ZX,TB,XG01
+709,XG0170,万能母线煨弯机 中型,台班,30.4,0.0,0.0,30.4,0.0,0.0,,,,,wannengmuxianweiwanji zhongxing,taiban,WNMXWWJ ZX,TB,XG01
+710,XG0171,封口机 中型,台班,37.64,0.0,0.0,37.64,0.0,0.0,,,,,fengkouji zhongxing,taiban,FKJ ZX,TB,XG01
+711,XG0172,对口器 直径(mm) 426 中型 -,台班,34.49,0.0,0.0,34.49,0.0,0.0,,,,,duikouqi zhijing(mm) 426 zhongxing -,taiban,DKQ ZJ(MM) 426 ZX -,TB,XG01
+712,XG0173,对口器 直径(mm) 529 中型 -,台班,36.51,0.0,0.0,36.51,0.0,0.0,,,,,duikouqi zhijing(mm) 529 zhongxing -,taiban,DKQ ZJ(MM) 529 ZX -,TB,XG01
+713,XG0174,对口器 直径(mm) 720 中型 -,台班,66.84,0.0,0.0,66.84,0.0,0.0,,,,,duikouqi zhijing(mm) 720 zhongxing -,taiban,DKQ ZJ(MM) 720 ZX -,TB,XG01
+714,XG0175,钢绞线横穿孔机 功率(kW) 40 大型,台班,380.66,0.0,0.0,380.66,0.0,0.0,,,,,gangjiaoxianhengchuankongji gonglv(kW) 40 daxing,taiban,GJXHCKJ GL(KW) 40 DX,TB,XG01
+715,XG0176,数控钢筋调直切断机 直径(mm) 1.8～3 中型,台班,42.26,0.0,0.0,42.26,0.0,0.0,,,,,shukonggangjindiaozhiqieduanji zhijing(mm) 1.8～3 zhongxing,taiban,SKGJDZQDJ ZJ(MM) 1.8～3 ZX,TB,XG01
+716,XG0177,数控钢筋调直切断机 直径(mm) 3～7 中型,台班,153.88,0.0,0.0,153.88,0.0,0.0,,,,,shukonggangjindiaozhiqieduanji zhijing(mm) 3～7 zhongxing,taiban,SKGJDZQDJ ZJ(MM) 3～7 ZX,TB,XG01
+717,XG0178,内切割机 中型 -,台班,33.46,0.0,0.0,33.46,0.0,0.0,,,,,neiqiegeji zhongxing -,taiban,NQGJ ZX -,TB,XG01
+718,XG0179,金刚石吸尘磨光机 功率(kW) 3.75 中型,台班,21.98,0.0,0.0,21.98,0.0,0.0,,,,,jingangshixichenmoguangji gonglv(kW) 3.75 zhongxing,taiban,JGSXCMGJ GL(KW) 3.75 ZX,TB,XG01
+719,XG0180,磨光机 功率(kW) 7.5 中型,台班,28.15,0.0,0.0,28.15,0.0,0.0,,,,,moguangji gonglv(kW) 7.5 zhongxing,taiban,MGJ GL(KW) 7.5 ZX,TB,XG01
+720,XH0001,电动单级离心清水泵 出口直径(mm) 50 中型,台班,29.8,0.0,0.0,29.8,0.0,0.0,,,,,diandongdanjilixinqingshuibeng chukouzhijing(mm) 50 zhongxing,taiban,DDDJLXQSB CKZJ(MM) 50 ZX,TB,XH01
+721,XH0002,电动单级离心清水泵 出口直径(mm) 100 中型,台班,36.83,0.0,0.0,36.83,0.0,0.0,,,,,diandongdanjilixinqingshuibeng chukouzhijing(mm) 100 zhongxing,taiban,DDDJLXQSB CKZJ(MM) 100 ZX,TB,XH01
+722,XH0003,电动单级离心清水泵 出口直径(mm) 150 中型,台班,61.9,0.0,0.0,61.9,0.0,0.0,,,,,diandongdanjilixinqingshuibeng chukouzhijing(mm) 150 zhongxing,taiban,DDDJLXQSB CKZJ(MM) 150 ZX,TB,XH01
+723,XH0004,电动单级离心清水泵 出口直径(mm) 200 中型,台班,95.19,0.0,0.0,95.19,0.0,0.0,,,,,diandongdanjilixinqingshuibeng chukouzhijing(mm) 200 zhongxing,taiban,DDDJLXQSB CKZJ(MM) 200 ZX,TB,XH01
+724,XH0005,电动单级离心清水泵 出口直径(mm) 250 中型,台班,149.0,0.0,0.0,149.0,0.0,0.0,,,,,diandongdanjilixinqingshuibeng chukouzhijing(mm) 250 zhongxing,taiban,DDDJLXQSB CKZJ(MM) 250 ZX,TB,XH01
+725,XH0006,内燃单级离心清水泵 出口直径(mm) 50 中型,台班,43.87,0.0,0.0,43.87,0.0,0.0,,,,,neirandanjilixinqingshuibeng chukouzhijing(mm) 50 zhongxing,taiban,NRDJLXQSB CKZJ(MM) 50 ZX,TB,XH01
+726,XH0007,内燃单级离心清水泵 出口直径(mm) 100 中型,台班,79.01,0.0,0.0,79.01,0.0,0.0,,,,,neirandanjilixinqingshuibeng chukouzhijing(mm) 100 zhongxing,taiban,NRDJLXQSB CKZJ(MM) 100 ZX,TB,XH01
+727,XH0008,内燃单级离心清水泵 出口直径(mm) 150 中型,台班,104.97,0.0,0.0,104.97,0.0,0.0,,,,,neirandanjilixinqingshuibeng chukouzhijing(mm) 150 zhongxing,taiban,NRDJLXQSB CKZJ(MM) 150 ZX,TB,XH01
+728,XH0009,内燃单级离心清水泵 出口直径(mm) 200 中型,台班,134.59,0.0,0.0,134.59,0.0,0.0,,,,,neirandanjilixinqingshuibeng chukouzhijing(mm) 200 zhongxing,taiban,NRDJLXQSB CKZJ(MM) 200 ZX,TB,XH01
+729,XH0010,内燃单级离心清水泵 出口直径(mm) 250 中型,台班,171.96,0.0,0.0,171.96,0.0,0.0,,,,,neirandanjilixinqingshuibeng chukouzhijing(mm) 250 zhongxing,taiban,NRDJLXQSB CKZJ(MM) 250 ZX,TB,XH01
+730,XH0011,电动多级离心清水泵 出口直径(mm) 50 中型,台班,55.16,0.0,0.0,55.16,0.0,0.0,,,,,diandongduojilixinqingshuibeng chukouzhijing(mm) 50 zhongxing,taiban,DDDJLXQSB CKZJ(MM) 50 ZX,TB,XH01
+731,XH0012,电动多级离心清水泵 出口直径(mm) 100 扬程(m) 120以下 中型,台班,172.24,0.0,0.0,172.24,0.0,0.0,,,,,diandongduojilixinqingshuibeng chukouzhijing(mm) 100 yangcheng(m) 120yixia zhongxing,taiban,DDDJLXQSB CKZJ(MM) 100 YC(M) 120YX ZX,TB,XH01
+732,XH0013,电动多级离心清水泵 出口直径(mm) 100 扬程(m) 120以上 中型,台班,244.07,0.0,0.0,244.07,0.0,0.0,,,,,diandongduojilixinqingshuibeng chukouzhijing(mm) 100 yangcheng(m) 120yishang zhongxing,taiban,DDDJLXQSB CKZJ(MM) 100 YC(M) 120YS ZX,TB,XH01
+733,XH0014,电动多级离心清水泵 出口直径(mm) 150 扬程(m) 180以下 中型,台班,293.86,0.0,0.0,293.86,0.0,0.0,,,,,diandongduojilixinqingshuibeng chukouzhijing(mm) 150 yangcheng(m) 180yixia zhongxing,taiban,DDDJLXQSB CKZJ(MM) 150 YC(M) 180YX ZX,TB,XH01
+734,XH0015,电动多级离心清水泵 出口直径(mm) 150 扬程(m) 180以上 中型,台班,320.82,0.0,0.0,320.82,0.0,0.0,,,,,diandongduojilixinqingshuibeng chukouzhijing(mm) 150 yangcheng(m) 180yishang zhongxing,taiban,DDDJLXQSB CKZJ(MM) 150 YC(M) 180YS ZX,TB,XH01
+735,XH0016,电动多级离心清水泵 出口直径(mm) 200 扬程(m) 280以下 中型,台班,361.53,0.0,0.0,361.53,0.0,0.0,,,,,diandongduojilixinqingshuibeng chukouzhijing(mm) 200 yangcheng(m) 280yixia zhongxing,taiban,DDDJLXQSB CKZJ(MM) 200 YC(M) 280YX ZX,TB,XH01
+736,XH0017,电动多级离心清水泵 出口直径(mm) 200 扬程(m) 280以上 中型,台班,403.36,0.0,0.0,403.36,0.0,0.0,,,,,diandongduojilixinqingshuibeng chukouzhijing(mm) 200 yangcheng(m) 280yishang zhongxing,taiban,DDDJLXQSB CKZJ(MM) 200 YC(M) 280YS ZX,TB,XH01
+737,XH0018,单级自吸水泵 出口直径(mm) 150 中型,台班,248.24,0.0,0.0,248.24,0.0,0.0,,,,,danjizixishuibeng chukouzhijing(mm) 150 zhongxing,taiban,DJZXSB CKZJ(MM) 150 ZX,TB,XH01
+738,XH0019,污水泵 出口直径(mm) 70 中型,台班,82.95,0.0,0.0,82.95,0.0,0.0,,,,,wushuibeng chukouzhijing(mm) 70 zhongxing,taiban,WSB CKZJ(MM) 70 ZX,TB,XH01
+739,XH0020,污水泵 出口直径(mm) 100 中型,台班,116.88,0.0,0.0,116.88,0.0,0.0,,,,,wushuibeng chukouzhijing(mm) 100 zhongxing,taiban,WSB CKZJ(MM) 100 ZX,TB,XH01
+740,XH0021,污水泵 出口直径(mm) 150 中型,台班,203.89,0.0,0.0,203.89,0.0,0.0,,,,,wushuibeng chukouzhijing(mm) 150 zhongxing,taiban,WSB CKZJ(MM) 150 ZX,TB,XH01
+741,XH0022,污水泵 出口直径(mm) 200 中型,台班,302.23,0.0,0.0,302.23,0.0,0.0,,,,,wushuibeng chukouzhijing(mm) 200 zhongxing,taiban,WSB CKZJ(MM) 200 ZX,TB,XH01
+742,XH0023,泥浆泵 出口直径(mm) 50 中型,台班,46.62,0.0,0.0,46.62,0.0,0.0,,,,,nijiangbeng chukouzhijing(mm) 50 zhongxing,taiban,NJB CKZJ(MM) 50 ZX,TB,XH01
+743,XH0024,泥浆泵 出口直径(mm) 100 中型,台班,220.55,0.0,0.0,220.55,0.0,0.0,,,,,nijiangbeng chukouzhijing(mm) 100 zhongxing,taiban,NJB CKZJ(MM) 100 ZX,TB,XH01
+744,XH0025,耐腐蚀泵 出口直径(mm) 40 中型,台班,37.9,0.0,0.0,37.9,0.0,0.0,,,,,naifushibeng chukouzhijing(mm) 40 zhongxing,taiban,NFSB CKZJ(MM) 40 ZX,TB,XH01
+745,XH0026,耐腐蚀泵 出口直径(mm) 50 中型,台班,52.69,0.0,0.0,52.69,0.0,0.0,,,,,naifushibeng chukouzhijing(mm) 50 zhongxing,taiban,NFSB CKZJ(MM) 50 ZX,TB,XH01
+746,XH0027,耐腐蚀泵 出口直径(mm) 80 中型,台班,128.39,0.0,0.0,128.39,0.0,0.0,,,,,naifushibeng chukouzhijing(mm) 80 zhongxing,taiban,NFSB CKZJ(MM) 80 ZX,TB,XH01
+747,XH0028,耐腐蚀泵 出口直径(mm) 100 中型,台班,192.93,0.0,0.0,192.93,0.0,0.0,,,,,naifushibeng chukouzhijing(mm) 100 zhongxing,taiban,NFSB CKZJ(MM) 100 ZX,TB,XH01
+748,XH0029,真空泵 抽气速度(m3/h) 204 中型,台班,63.53,0.0,0.0,63.53,0.0,0.0,,,,,zhenkongbeng chouqisudu(m3/h) 204 zhongxing,taiban,ZKB CQSD(M3/H) 204 ZX,TB,XH01
+749,XH0030,真空泵 抽气速度(m3/h) 660 中型,台班,120.55,0.0,0.0,120.55,0.0,0.0,,,,,zhenkongbeng chouqisudu(m3/h) 660 zhongxing,taiban,ZKB CQSD(M3/H) 660 ZX,TB,XH01
+750,XH0031,潜水泵 出口直径(mm) 50 中型,台班,25.37,0.0,0.0,25.37,0.0,0.0,,,,,qianshuibeng chukouzhijing(mm) 50 zhongxing,taiban,QSB CKZJ(MM) 50 ZX,TB,XH01
+751,XH0032,潜水泵 出口直径(mm) 100 中型,台班,30.85,0.0,0.0,30.85,0.0,0.0,,,,,qianshuibeng chukouzhijing(mm) 100 zhongxing,taiban,QSB CKZJ(MM) 100 ZX,TB,XH01
+752,XH0033,潜水泵 出口直径(mm) 150 中型,台班,57.9,0.0,0.0,57.9,0.0,0.0,,,,,qianshuibeng chukouzhijing(mm) 150 zhongxing,taiban,QSB CKZJ(MM) 150 ZX,TB,XH01
+753,XH0034,砂泵 出口直径(mm) 65 中型,台班,93.4,0.0,0.0,93.4,0.0,0.0,,,,,shabeng chukouzhijing(mm) 65 zhongxing,taiban,SB CKZJ(MM) 65 ZX,TB,XH01
+754,XH0035,砂泵 出口直径(mm) 100 中型,台班,135.12,0.0,0.0,135.12,0.0,0.0,,,,,shabeng chukouzhijing(mm) 100 zhongxing,taiban,SB CKZJ(MM) 100 ZX,TB,XH01
+755,XH0036,砂泵 出口直径(mm) 125 中型,台班,236.08,0.0,0.0,236.08,0.0,0.0,,,,,shabeng chukouzhijing(mm) 125 zhongxing,taiban,SB CKZJ(MM) 125 ZX,TB,XH01
+756,XH0037,高压油泵 压力(MPa) 50 中型,台班,120.29,0.0,0.0,120.29,0.0,0.0,,,,,gaoyayoubeng yali(MPa) 50 zhongxing,taiban,GYYB YL(MPA) 50 ZX,TB,XH01
+757,XH0038,高压油泵 压力(MPa) 80 中型,台班,188.96,0.0,0.0,188.96,0.0,0.0,,,,,gaoyayoubeng yali(MPa) 80 zhongxing,taiban,GYYB YL(MPA) 80 ZX,TB,XH01
+758,XH0039,齿轮油泵 流量(L/min) 2.5 中型,台班,88.12,0.0,0.0,88.12,0.0,0.0,,,,,chilunyoubeng liuliang(L/min) 2.5 zhongxing,taiban,CLYB LL(L/MIN) 2.5 ZX,TB,XH01
+759,XH0040,试压泵 压力(MPa) 2.5 中型,台班,15.8,0.0,0.0,15.8,0.0,0.0,,,,,shiyabeng yali(MPa) 2.5 zhongxing,taiban,SYB YL(MPA) 2.5 ZX,TB,XH01
+760,XH0041,试压泵 压力(MPa) 3 中型,台班,18.84,0.0,0.0,18.84,0.0,0.0,,,,,shiyabeng yali(MPa) 3 zhongxing,taiban,SYB YL(MPA) 3 ZX,TB,XH01
+761,XH0042,试压泵 压力(MPa) 4 中型,台班,19.3,0.0,0.0,19.3,0.0,0.0,,,,,shiyabeng yali(MPa) 4 zhongxing,taiban,SYB YL(MPA) 4 ZX,TB,XH01
+762,XH0043,试压泵 压力(MPa) 6 中型,台班,21.17,0.0,0.0,21.17,0.0,0.0,,,,,shiyabeng yali(MPa) 6 zhongxing,taiban,SYB YL(MPA) 6 ZX,TB,XH01
+763,XH0044,试压泵 压力(MPa) 10 中型,台班,22.82,0.0,0.0,22.82,0.0,0.0,,,,,shiyabeng yali(MPa) 10 zhongxing,taiban,SYB YL(MPA) 10 ZX,TB,XH01
+764,XH0045,试压泵 压力(MPa) 25 中型,台班,24.1,0.0,0.0,24.1,0.0,0.0,,,,,shiyabeng yali(MPa) 25 zhongxing,taiban,SYB YL(MPA) 25 ZX,TB,XH01
+765,XH0046,试压泵 压力(MPa) 30 中型,台班,24.55,0.0,0.0,24.55,0.0,0.0,,,,,shiyabeng yali(MPa) 30 zhongxing,taiban,SYB YL(MPA) 30 ZX,TB,XH01
+766,XH0047,试压泵 压力(MPa) 35 中型,台班,24.88,0.0,0.0,24.88,0.0,0.0,,,,,shiyabeng yali(MPa) 35 zhongxing,taiban,SYB YL(MPA) 35 ZX,TB,XH01
+767,XH0048,试压泵 压力(MPa) 60 中型,台班,26.16,0.0,0.0,26.16,0.0,0.0,,,,,shiyabeng yali(MPa) 60 zhongxing,taiban,SYB YL(MPA) 60 ZX,TB,XH01
+768,XH0049,试压泵 压力(MPa) 80 中型,台班,28.87,0.0,0.0,28.87,0.0,0.0,,,,,shiyabeng yali(MPa) 80 zhongxing,taiban,SYB YL(MPA) 80 ZX,TB,XH01
+769,XH0050,射流井点泵 最大抽吸深度(m) 9.5 中型,台班,65.67,0.0,0.0,65.67,0.0,0.0,,,,,sheliujingdianbeng zuidachouxishendu(m) 9.5 zhongxing,taiban,SLJDB ZDCXSD(M) 9.5 ZX,TB,XH01
+770,XH0051,液压注浆泵 ≤50L/min 中型,台班,92.63,0.0,0.0,92.63,0.0,0.0,,,,,yeyazhujiangbeng ≤50L/min zhongxing,taiban,YYZJB ≤50L/MIN ZX,TB,XH01
+771,XH0052,双液压注浆泵 PH2×5 中型,台班,331.29,0.0,0.0,331.29,0.0,0.0,,,,,shuangyeyazhujiangbeng PH2×5 zhongxing,taiban,SYYZJB PH2×5 ZX,TB,XH01
+772,XJ0001,交流弧焊机 容量(kV·A) 21 中型,台班,64.59,0.0,0.0,64.59,0.0,0.0,,,,,jiaoliuhuhanji rongliang(kV·A) 21 zhongxing,taiban,JLHHJ RL(KV·A) 21 ZX,TB,XJ01
+773,XJ0002,交流弧焊机 容量(kV·A) 32 中型,台班,94.72,0.0,0.0,94.72,0.0,0.0,,,,,jiaoliuhuhanji rongliang(kV·A) 32 zhongxing,taiban,JLHHJ RL(KV·A) 32 ZX,TB,XJ01
+774,XJ0003,交流弧焊机 容量(kV·A) 40 中型,台班,123.89,0.0,0.0,123.89,0.0,0.0,,,,,jiaoliuhuhanji rongliang(kV·A) 40 zhongxing,taiban,JLHHJ RL(KV·A) 40 ZX,TB,XJ01
+775,XJ0004,交流弧焊机 容量(kV·A) 42 中型,台班,132.36,0.0,0.0,132.36,0.0,0.0,,,,,jiaoliuhuhanji rongliang(kV·A) 42 zhongxing,taiban,JLHHJ RL(KV·A) 42 ZX,TB,XJ01
+776,XJ0005,交流弧焊机 容量(kV·A) 50 中型,台班,143.89,0.0,0.0,143.89,0.0,0.0,,,,,jiaoliuhuhanji rongliang(kV·A) 50 zhongxing,taiban,JLHHJ RL(KV·A) 50 ZX,TB,XJ01
+777,XJ0006,交流弧焊机 容量(kV·A) 80 中型,台班,193.17,0.0,0.0,193.17,0.0,0.0,,,,,jiaoliuhuhanji rongliang(kV·A) 80 zhongxing,taiban,JLHHJ RL(KV·A) 80 ZX,TB,XJ01
+778,XJ0007,硅整流弧焊机 容量(kV·A) 15 中型,台班,51.07,0.0,0.0,51.07,0.0,0.0,,,,,guizhengliuhuhanji rongliang(kV·A) 15 zhongxing,taiban,GZLHHJ RL(KV·A) 15 ZX,TB,XJ01
+779,XJ0008,硅整流弧焊机 容量(kV·A) 20 中型,台班,62.84,0.0,0.0,62.84,0.0,0.0,,,,,guizhengliuhuhanji rongliang(kV·A) 20 zhongxing,taiban,GZLHHJ RL(KV·A) 20 ZX,TB,XJ01
+780,XJ0009,硅整流弧焊机 容量(kV·A) 25 中型,台班,69.67,0.0,0.0,69.67,0.0,0.0,,,,,guizhengliuhuhanji rongliang(kV·A) 25 zhongxing,taiban,GZLHHJ RL(KV·A) 25 ZX,TB,XJ01
+781,XJ0010,多功能弧焊整流器  电流(A) 630 中型,台班,81.74,0.0,0.0,81.74,0.0,0.0,,,,,duogongnenghuhanzhengliuqi  dianliu(A) 630 zhongxing,taiban,DGNHHZLQ  DL(A) 630 ZX,TB,XJ01
+782,XJ0011,多功能弧焊整流器  电流(A) 1000 中型,台班,110.45,0.0,0.0,110.45,0.0,0.0,,,,,duogongnenghuhanzhengliuqi  dianliu(A) 1000 zhongxing,taiban,DGNHHZLQ  DL(A) 1000 ZX,TB,XJ01
+783,XJ0012,直流弧焊机 容量(kV·A) 10 中型,台班,46.87,0.0,0.0,46.87,0.0,0.0,,,,,zhiliuhuhanji rongliang(kV·A) 10 zhongxing,taiban,ZLHHJ RL(KV·A) 10 ZX,TB,XJ01
+784,XJ0013,直流弧焊机 容量(kV·A) 14 中型,台班,60.24,0.0,0.0,60.24,0.0,0.0,,,,,zhiliuhuhanji rongliang(kV·A) 14 zhongxing,taiban,ZLHHJ RL(KV·A) 14 ZX,TB,XJ01
+785,XJ0014,直流弧焊机 容量(kV·A) 20 中型,台班,80.13,0.0,0.0,80.13,0.0,0.0,,,,,zhiliuhuhanji rongliang(kV·A) 20 zhongxing,taiban,ZLHHJ RL(KV·A) 20 ZX,TB,XJ01
+786,XJ0015,直流弧焊机 容量(kV·A) 32 中型,台班,98.98,0.0,0.0,98.98,0.0,0.0,,,,,zhiliuhuhanji rongliang(kV·A) 32 zhongxing,taiban,ZLHHJ RL(KV·A) 32 ZX,TB,XJ01
+787,XJ0016,直流弧焊机 容量(kV·A) 40 中型,台班,104.66,0.0,0.0,104.66,0.0,0.0,,,,,zhiliuhuhanji rongliang(kV·A) 40 zhongxing,taiban,ZLHHJ RL(KV·A) 40 ZX,TB,XJ01
+788,XJ0017,汽油电焊机 电流(A) 160 中型,台班,278.1,0.0,0.0,278.1,0.0,0.0,,,,,qiyoudianhanji dianliu(A) 160 zhongxing,taiban,QYDHJ DL(A) 160 ZX,TB,XJ01
+789,XJ0018,汽油电焊机 电流(A) 300 中型,台班,314.08,0.0,0.0,314.08,0.0,0.0,,,,,qiyoudianhanji dianliu(A) 300 zhongxing,taiban,QYDHJ DL(A) 300 ZX,TB,XJ01
+790,XJ0019,柴油电焊机 电流(A) 500 中型,台班,283.88,0.0,0.0,283.88,0.0,0.0,,,,,chaiyoudianhanji dianliu(A) 500 zhongxing,taiban,CYDHJ DL(A) 500 ZX,TB,XJ01
+791,XJ0020,拖拉机驱动弧焊机 单弧 中型,台班,486.18,0.0,0.0,486.18,0.0,0.0,,,,,tuolajiqudonghuhanji danhu zhongxing,taiban,TLJQDHHJ DH ZX,TB,XJ01
+792,XJ0021,拖拉机驱动弧焊机 二弧 中型,台班,621.2,0.0,0.0,621.2,0.0,0.0,,,,,tuolajiqudonghuhanji erhu zhongxing,taiban,TLJQDHHJ EH ZX,TB,XJ01
+793,XJ0022,拖拉机驱动弧焊机 四弧 大型,台班,1060.06,0.0,0.0,1060.06,0.0,0.0,,,,,tuolajiqudonghuhanji sihu daxing,taiban,TLJQDHHJ SH DX,TB,XJ01
+794,XJ0023,点焊机 容量(kV·A) 50 中型,台班,105.56,0.0,0.0,105.56,0.0,0.0,,,,,dianhanji rongliang(kV·A) 50 zhongxing,taiban,DHJ RL(KV·A) 50 ZX,TB,XJ01
+795,XJ0024,点焊机 容量(kV·A) 75 中型,台班,149.77,0.0,0.0,149.77,0.0,0.0,,,,,dianhanji rongliang(kV·A) 75 zhongxing,taiban,DHJ RL(KV·A) 75 ZX,TB,XJ01
+796,XJ0025,点焊机 容量(kV·A) 100 中型,台班,200.85,0.0,0.0,200.85,0.0,0.0,,,,,dianhanji rongliang(kV·A) 100 zhongxing,taiban,DHJ RL(KV·A) 100 ZX,TB,XJ01
+797,XJ0026,多头点焊机 容量(kV·A) 6×35 中型,台班,310.04,0.0,0.0,310.04,0.0,0.0,,,,,duotoudianhanji rongliang(kV·A) 6×35 zhongxing,taiban,DTDHJ RL(KV·A) 6×35 ZX,TB,XJ01
+798,XJ0027,对焊机 容量(kV·A) 10 中型,台班,30.71,0.0,0.0,30.71,0.0,0.0,,,,,duihanji rongliang(kV·A) 10 zhongxing,taiban,DHJ RL(KV·A) 10 ZX,TB,XJ01
+799,XJ0028,对焊机 容量(kV·A) 25 中型,台班,53.1,0.0,0.0,53.1,0.0,0.0,,,,,duihanji rongliang(kV·A) 25 zhongxing,taiban,DHJ RL(KV·A) 25 ZX,TB,XJ01
+800,XJ0029,对焊机 容量(kV·A) 75 中型,台班,121.61,0.0,0.0,121.61,0.0,0.0,,,,,duihanji rongliang(kV·A) 75 zhongxing,taiban,DHJ RL(KV·A) 75 ZX,TB,XJ01
+801,XJ0030,对焊机 容量(kV·A) 150 中型,台班,126.31,0.0,0.0,126.31,0.0,0.0,,,,,duihanji rongliang(kV·A) 150 zhongxing,taiban,DHJ RL(KV·A) 150 ZX,TB,XJ01
+802,XJ0031,热熔对接焊机 直径(mm) 160 中型,台班,17.08,0.0,0.0,17.08,0.0,0.0,,,,,rerongduijiehanji zhijing(mm) 160 zhongxing,taiban,RRDJHJ ZJ(MM) 160 ZX,TB,XJ01
+803,XJ0032,热熔对接焊机 直径(mm) 250 中型,台班,20.4,0.0,0.0,20.4,0.0,0.0,,,,,rerongduijiehanji zhijing(mm) 250 zhongxing,taiban,RRDJHJ ZJ(MM) 250 ZX,TB,XJ01
+804,XJ0033,热熔对接焊机 直径(mm) 630 中型,台班,45.46,0.0,0.0,45.46,0.0,0.0,,,,,rerongduijiehanji zhijing(mm) 630 zhongxing,taiban,RRDJHJ ZJ(MM) 630 ZX,TB,XJ01
+805,XJ0034,热熔对接焊机 直径(mm) 800 中型,台班,53.84,0.0,0.0,53.84,0.0,0.0,,,,,rerongduijiehanji zhijing(mm) 800 zhongxing,taiban,RRDJHJ ZJ(MM) 800 ZX,TB,XJ01
+806,XJ0035,氩弧焊机 电流(A) 500 中型,台班,90.93,0.0,0.0,90.93,0.0,0.0,,,,,yahuhanji dianliu(A) 500 zhongxing,taiban,YHHJ DL(A) 500 ZX,TB,XJ01
+807,XJ0036,二氧化碳气体保护焊机 电流(A) 250 中型,台班,63.09,0.0,0.0,63.09,0.0,0.0,,,,,eryanghuatanqitibaohuhanji dianliu(A) 250 zhongxing,taiban,EYHTQTBHHJ DL(A) 250 ZX,TB,XJ01
+808,XJ0037,二氧化碳气体保护焊机 电流(A) 500 中型,台班,126.75,0.0,0.0,126.75,0.0,0.0,,,,,eryanghuatanqitibaohuhanji dianliu(A) 500 zhongxing,taiban,EYHTQTBHHJ DL(A) 500 ZX,TB,XJ01
+809,XJ0038,等离子弧焊机 电流(A) 300 中型,台班,231.11,0.0,0.0,231.11,0.0,0.0,,,,,denglizihuhanji dianliu(A) 300 zhongxing,taiban,DLZHHJ DL(A) 300 ZX,TB,XJ01
+810,XJ0039,自动埋弧焊机 电流(A) 500 中型,台班,114.24,0.0,0.0,114.24,0.0,0.0,,,,,zidongmaihuhanji dianliu(A) 500 zhongxing,taiban,ZDMHHJ DL(A) 500 ZX,TB,XJ01
+811,XJ0040,自动埋弧焊机 电流(A) 1200 中型,台班,200.36,0.0,0.0,200.36,0.0,0.0,,,,,zidongmaihuhanji dianliu(A) 1200 zhongxing,taiban,ZDMHHJ DL(A) 1200 ZX,TB,XJ01
+812,XJ0041,自动埋弧焊机 电流(A) 1500 中型,台班,281.63,0.0,0.0,281.63,0.0,0.0,,,,,zidongmaihuhanji dianliu(A) 1500 zhongxing,taiban,ZDMHHJ DL(A) 1500 ZX,TB,XJ01
+813,XJ0042,电渣焊机 电流(A) 1000 中型,台班,158.26,0.0,0.0,158.26,0.0,0.0,,,,,dianzhahanji dianliu(A) 1000 zhongxing,taiban,DZHJ DL(A) 1000 ZX,TB,XJ01
+814,XJ0043,缝焊机 容量 150kV·A 中型,台班,333.28,0.0,0.0,333.28,0.0,0.0,,,,,fenghanji rongliang 150kV·A zhongxing,taiban,FHJ RL 150KV·A ZX,TB,XJ01
+815,XJ0044,土工膜焊接机 厚度(mm) 8～160 中型,台班,35.34,0.0,0.0,35.34,0.0,0.0,,,,,tugongmohanjieji houdu(mm) 8～160 zhongxing,taiban,TGMHJJ HD(MM) 8～160 ZX,TB,XJ01
+816,XJ0045,电焊条烘干箱 容量(cm3) 45×35×45 中型,台班,16.91,0.0,0.0,16.91,0.0,0.0,,,,,dianhantiaohongganxiang rongliang(cm3) 45×35×45 zhongxing,taiban,DHTHGX RL(CM3) 45×35×45 ZX,TB,XJ01
+817,XJ0046,电焊条烘干箱 容量(cm3) 55×45×55 中型,台班,21.63,0.0,0.0,21.63,0.0,0.0,,,,,dianhantiaohongganxiang rongliang(cm3) 55×45×55 zhongxing,taiban,DHTHGX RL(CM3) 55×45×55 ZX,TB,XJ01
+818,XJ0047,电焊条烘干箱 容量(cm3) 60×50×75 中型,台班,26.72,0.0,0.0,26.72,0.0,0.0,,,,,dianhantiaohongganxiang rongliang(cm3) 60×50×75 zhongxing,taiban,DHTHGX RL(CM3) 60×50×75 ZX,TB,XJ01
+819,XJ0048,电焊条烘干箱 容量(cm3) 80×80×100 中型,台班,51.13,0.0,0.0,51.13,0.0,0.0,,,,,dianhantiaohongganxiang rongliang(cm3) 80×80×100 zhongxing,taiban,DHTHGX RL(CM3) 80×80×100 ZX,TB,XJ01
+820,XJ0049,电焊条烘干箱 容量(cm3) 75×105×135 中型,台班,72.13,0.0,0.0,72.13,0.0,0.0,,,,,dianhantiaohongganxiang rongliang(cm3) 75×105×135 zhongxing,taiban,DHTHGX RL(CM3) 75×105×135 ZX,TB,XJ01
+821,XK0001,汽油发电机组 功率(kW) 3 中型,台班,114.62,0.0,0.0,114.62,0.0,0.0,,,,,qiyoufadianjizu gonglv(kW) 3 zhongxing,taiban,QYFDJZ GL(KW) 3 ZX,TB,XK01
+822,XK0002,汽油发电机组 功率(kW) 6 中型,台班,165.51,0.0,0.0,165.51,0.0,0.0,,,,,qiyoufadianjizu gonglv(kW) 6 zhongxing,taiban,QYFDJZ GL(KW) 6 ZX,TB,XK01
+823,XK0003,汽油发电机组 功率(kW) 10 中型,台班,203.9,0.0,0.0,203.9,0.0,0.0,,,,,qiyoufadianjizu gonglv(kW) 10 zhongxing,taiban,QYFDJZ GL(KW) 10 ZX,TB,XK01
+824,XK0004,柴油发电机组 功率(kW) 30 中型,台班,401.15,0.0,0.0,401.15,0.0,0.0,,,,,chaiyoufadianjizu gonglv(kW) 30 zhongxing,taiban,CYFDJZ GL(KW) 30 ZX,TB,XK01
+825,XK0005,柴油发电机组 功率(kW) 50 中型,台班,574.38,0.0,0.0,574.38,0.0,0.0,,,,,chaiyoufadianjizu gonglv(kW) 50 zhongxing,taiban,CYFDJZ GL(KW) 50 ZX,TB,XK01
+826,XK0006,柴油发电机组 功率(kW) 60 中型,台班,587.11,0.0,0.0,587.11,0.0,0.0,,,,,chaiyoufadianjizu gonglv(kW) 60 zhongxing,taiban,CYFDJZ GL(KW) 60 ZX,TB,XK01
+827,XK0007,柴油发电机组 功率(kW) 75 中型,台班,590.59,0.0,0.0,590.59,0.0,0.0,,,,,chaiyoufadianjizu gonglv(kW) 75 zhongxing,taiban,CYFDJZ GL(KW) 75 ZX,TB,XK01
+828,XK0008,柴油发电机组 功率(kW) 90 中型,台班,832.12,0.0,0.0,832.12,0.0,0.0,,,,,chaiyoufadianjizu gonglv(kW) 90 zhongxing,taiban,CYFDJZ GL(KW) 90 ZX,TB,XK01
+829,XK0009,柴油发电机组 功率(kW) 100 中型,台班,911.25,0.0,0.0,911.25,0.0,0.0,,,,,chaiyoufadianjizu gonglv(kW) 100 zhongxing,taiban,CYFDJZ GL(KW) 100 ZX,TB,XK01
+830,XK0010,柴油发电机组 功率(kW) 120 中型,台班,1192.07,0.0,0.0,1192.07,0.0,0.0,,,,,chaiyoufadianjizu gonglv(kW) 120 zhongxing,taiban,CYFDJZ GL(KW) 120 ZX,TB,XK01
+831,XK0011,柴油发电机组 功率(kW) 150 中型,台班,1456.94,0.0,0.0,1456.94,0.0,0.0,,,,,chaiyoufadianjizu gonglv(kW) 150 zhongxing,taiban,CYFDJZ GL(KW) 150 ZX,TB,XK01
+832,XK0012,柴油发电机组 功率(kW) 200 中型,台班,1874.09,0.0,0.0,1874.09,0.0,0.0,,,,,chaiyoufadianjizu gonglv(kW) 200 zhongxing,taiban,CYFDJZ GL(KW) 200 ZX,TB,XK01
+833,XK0013,柴油发电机组 功率(kW) 300 大型,台班,2787.92,0.0,0.0,2787.92,0.0,0.0,,,,,chaiyoufadianjizu gonglv(kW) 300 daxing,taiban,CYFDJZ GL(KW) 300 DX,TB,XK01
+834,XK0014,柴油发电机组 功率(kW) 400 大型,台班,2840.14,0.0,0.0,2840.14,0.0,0.0,,,,,chaiyoufadianjizu gonglv(kW) 400 daxing,taiban,CYFDJZ GL(KW) 400 DX,TB,XK01
+835,XK0015,电动空气压缩机 排气量(m3/min) 0.3 中型,台班,32.0,0.0,0.0,32.0,0.0,0.0,,,,,diandongkongqiyasuoji paiqiliang(m3/min) 0.3 zhongxing,taiban,DDKQYSJ PQL(M3/MIN) 0.3 ZX,TB,XK01
+836,XK0016,电动空气压缩机 排气量(m3/min) 0.6 中型,台班,39.34,0.0,0.0,39.34,0.0,0.0,,,,,diandongkongqiyasuoji paiqiliang(m3/min) 0.6 zhongxing,taiban,DDKQYSJ PQL(M3/MIN) 0.6 ZX,TB,XK01
+837,XK0017,电动空气压缩机 排气量(m3/min) 1 中型,台班,54.01,0.0,0.0,54.01,0.0,0.0,,,,,diandongkongqiyasuoji paiqiliang(m3/min) 1 zhongxing,taiban,DDKQYSJ PQL(M3/MIN) 1 ZX,TB,XK01
+838,XK0018,电动空气压缩机 排气量(m3/min) 3 中型,台班,128.48,0.0,0.0,128.48,0.0,0.0,,,,,diandongkongqiyasuoji paiqiliang(m3/min) 3 zhongxing,taiban,DDKQYSJ PQL(M3/MIN) 3 ZX,TB,XK01
+839,XK0019,电动空气压缩机 排气量(m3/min) 6 中型,台班,227.88,0.0,0.0,227.88,0.0,0.0,,,,,diandongkongqiyasuoji paiqiliang(m3/min) 6 zhongxing,taiban,DDKQYSJ PQL(M3/MIN) 6 ZX,TB,XK01
+840,XK0020,电动空气压缩机 排气量(m3/min) 9 中型,台班,352.65,0.0,0.0,352.65,0.0,0.0,,,,,diandongkongqiyasuoji paiqiliang(m3/min) 9 zhongxing,taiban,DDKQYSJ PQL(M3/MIN) 9 ZX,TB,XK01
+841,XK0021,电动空气压缩机 排气量(m3/min) 10 中型,台班,395.5,0.0,0.0,395.5,0.0,0.0,,,,,diandongkongqiyasuoji paiqiliang(m3/min) 10 zhongxing,taiban,DDKQYSJ PQL(M3/MIN) 10 ZX,TB,XK01
+842,XK0022,电动空气压缩机 排气量(m3/min) 20 中型,台班,558.14,0.0,0.0,558.14,0.0,0.0,,,,,diandongkongqiyasuoji paiqiliang(m3/min) 20 zhongxing,taiban,DDKQYSJ PQL(M3/MIN) 20 ZX,TB,XK01
+843,XK0023,电动空气压缩机 排气量(m3/min) 40 大型,台班,767.03,0.0,0.0,767.03,0.0,0.0,,,,,diandongkongqiyasuoji paiqiliang(m3/min) 40 daxing,taiban,DDKQYSJ PQL(M3/MIN) 40 DX,TB,XK01
+844,XK0024,内燃空气压缩机 排气量(m3/min) 3 中型,台班,228.79,0.0,0.0,228.79,0.0,0.0,,,,,neirankongqiyasuoji paiqiliang(m3/min) 3 zhongxing,taiban,NRKQYSJ PQL(M3/MIN) 3 ZX,TB,XK01
+845,XK0025,内燃空气压缩机 排气量(m3/min) 6 中型,台班,329.5,0.0,0.0,329.5,0.0,0.0,,,,,neirankongqiyasuoji paiqiliang(m3/min) 6 zhongxing,taiban,NRKQYSJ PQL(M3/MIN) 6 ZX,TB,XK01
+846,XK0026,内燃空气压缩机 排气量(m3/min) 9 中型,台班,455.24,0.0,0.0,455.24,0.0,0.0,,,,,neirankongqiyasuoji paiqiliang(m3/min) 9 zhongxing,taiban,NRKQYSJ PQL(M3/MIN) 9 ZX,TB,XK01
+847,XK0027,内燃空气压缩机 排气量(m3/min) 12 中型,台班,567.54,0.0,0.0,567.54,0.0,0.0,,,,,neirankongqiyasuoji paiqiliang(m3/min) 12 zhongxing,taiban,NRKQYSJ PQL(M3/MIN) 12 ZX,TB,XK01
+848,XK0028,内燃空气压缩机 排气量(m3/min) 17 中型,台班,1289.15,0.0,0.0,1289.15,0.0,0.0,,,,,neirankongqiyasuoji paiqiliang(m3/min) 17 zhongxing,taiban,NRKQYSJ PQL(M3/MIN) 17 ZX,TB,XK01
+849,XK0029,内燃空气压缩机 排气量(m3/min) 30 大型,台班,2742.65,0.0,0.0,2742.65,0.0,0.0,,,,,neirankongqiyasuoji paiqiliang(m3/min) 30 daxing,taiban,NRKQYSJ PQL(M3/MIN) 30 DX,TB,XK01
+850,XK0030,内燃空气压缩机 排气量(m3/min) 40 大型,台班,3903.37,0.0,0.0,3903.37,0.0,0.0,,,,,neirankongqiyasuoji paiqiliang(m3/min) 40 daxing,taiban,NRKQYSJ PQL(M3/MIN) 40 DX,TB,XK01
+851,XK0031,无油空气压缩机 排气量(m3/min) 9 中型,台班,385.3,0.0,0.0,385.3,0.0,0.0,,,,,wuyoukongqiyasuoji paiqiliang(m3/min) 9 zhongxing,taiban,WYKQYSJ PQL(M3/MIN) 9 ZX,TB,XK01
+852,XK0032,无油空气压缩机 排气量(m3/min) 20 大型,台班,687.19,0.0,0.0,687.19,0.0,0.0,,,,,wuyoukongqiyasuoji paiqiliang(m3/min) 20 daxing,taiban,WYKQYSJ PQL(M3/MIN) 20 DX,TB,XK01
+853,XK0033,工业锅炉 蒸发量(t/h) 1 中型,台班,1003.26,0.0,0.0,1003.26,0.0,0.0,,,,,gongyeguolu zhengfaliang(t/h) 1 zhongxing,taiban,GYGL ZFL(T/H) 1 ZX,TB,XK01
+854,XK0034,工业锅炉 蒸发量(t/h) 2 中型,台班,1748.11,0.0,0.0,1748.11,0.0,0.0,,,,,gongyeguolu zhengfaliang(t/h) 2 zhongxing,taiban,GYGL ZFL(T/H) 2 ZX,TB,XK01
+855,XK0035,工业锅炉 蒸发量(t/h) 4 大型,台班,2252.35,0.0,0.0,2252.35,0.0,0.0,,,,,gongyeguolu zhengfaliang(t/h) 4 daxing,taiban,GYGL ZFL(T/H) 4 DX,TB,XK01
+856,XL0001,干式出土盾构掘进机 直径(mm) 3500 大型,台班,1025.8,0.0,0.0,1025.8,0.0,0.0,,,,,ganshichutudungoujuejinji zhijing(mm) 3500 daxing,taiban,GSCTDGJJJ ZJ(MM) 3500 DX,TB,XL01
+857,XL0002,干式出土盾构掘进机 直径(mm) 4000 特型,台班,1453.31,0.0,0.0,1453.31,0.0,0.0,,,,,ganshichutudungoujuejinji zhijing(mm) 4000 texing,taiban,GSCTDGJJJ ZJ(MM) 4000 TX,TB,XL01
+858,XL0003,干式出土盾构掘进机 直径(mm) 5000 特型,台班,1527.23,0.0,0.0,1527.23,0.0,0.0,,,,,ganshichutudungoujuejinji zhijing(mm) 5000 texing,taiban,GSCTDGJJJ ZJ(MM) 5000 TX,TB,XL01
+859,XL0004,干式出土盾构掘进机 直径(mm) 6000 特型,台班,1854.15,0.0,0.0,1854.15,0.0,0.0,,,,,ganshichutudungoujuejinji zhijing(mm) 6000 texing,taiban,GSCTDGJJJ ZJ(MM) 6000 TX,TB,XL01
+860,XL0005,干式出土盾构掘进机 直径(mm) 7000 特型,台班,2024.87,0.0,0.0,2024.87,0.0,0.0,,,,,ganshichutudungoujuejinji zhijing(mm) 7000 texing,taiban,GSCTDGJJJ ZJ(MM) 7000 TX,TB,XL01
+861,XL0006,干式出土盾构掘进机 直径(mm) 10000 特型,台班,3571.26,0.0,0.0,3571.26,0.0,0.0,,,,,ganshichutudungoujuejinji zhijing(mm) 10000 texing,taiban,GSCTDGJJJ ZJ(MM) 10000 TX,TB,XL01
+862,XL0007,干式出土盾构掘进机 直径(mm) 12000 特型,台班,4717.29,0.0,0.0,4717.29,0.0,0.0,,,,,ganshichutudungoujuejinji zhijing(mm) 12000 texing,taiban,GSCTDGJJJ ZJ(MM) 12000 TX,TB,XL01
+863,XL0008,水力出土盾构掘进机 直径(mm) 3500 大型,台班,1123.78,0.0,0.0,1123.78,0.0,0.0,,,,,shuilichutudungoujuejinji zhijing(mm) 3500 daxing,taiban,SLCTDGJJJ ZJ(MM) 3500 DX,TB,XL01
+864,XL0009,水力出土盾构掘进机 直径(mm) 5000 特型,台班,1572.79,0.0,0.0,1572.79,0.0,0.0,,,,,shuilichutudungoujuejinji zhijing(mm) 5000 texing,taiban,SLCTDGJJJ ZJ(MM) 5000 TX,TB,XL01
+865,XL0010,水力出土盾构掘进机 直径(mm) 6000 特型,台班,1930.13,0.0,0.0,1930.13,0.0,0.0,,,,,shuilichutudungoujuejinji zhijing(mm) 6000 texing,taiban,SLCTDGJJJ ZJ(MM) 6000 TX,TB,XL01
+866,XL0011,水力出土盾构掘进机 直径(mm) 7000 特型,台班,2047.17,0.0,0.0,2047.17,0.0,0.0,,,,,shuilichutudungoujuejinji zhijing(mm) 7000 texing,taiban,SLCTDGJJJ ZJ(MM) 7000 TX,TB,XL01
+867,XL0012,水力出土盾构掘进机 直径(mm) 10000 特型,台班,3710.95,0.0,0.0,3710.95,0.0,0.0,,,,,shuilichutudungoujuejinji zhijing(mm) 10000 texing,taiban,SLCTDGJJJ ZJ(MM) 10000 TX,TB,XL01
+868,XL0013,水力出土盾构掘进机 直径(mm) 12000 特型,台班,6147.57,0.0,0.0,6147.57,0.0,0.0,,,,,shuilichutudungoujuejinji zhijing(mm) 12000 texing,taiban,SLCTDGJJJ ZJ(MM) 12000 TX,TB,XL01
+869,XL0014,气压平衡式盾构掘进机 直径(mm) 3500 特型,台班,2061.76,0.0,0.0,2061.76,0.0,0.0,,,,,qiyapinghengshidungoujuejinji zhijing(mm) 3500 texing,taiban,QYPHSDGJJJ ZJ(MM) 3500 TX,TB,XL01
+870,XL0015,气压平衡式盾构掘进机 直径(mm) 5000 特型,台班,2339.22,0.0,0.0,2339.22,0.0,0.0,,,,,qiyapinghengshidungoujuejinji zhijing(mm) 5000 texing,taiban,QYPHSDGJJJ ZJ(MM) 5000 TX,TB,XL01
+871,XL0016,气压平衡式盾构掘进机 直径(mm) 7000 特型,台班,3138.26,0.0,0.0,3138.26,0.0,0.0,,,,,qiyapinghengshidungoujuejinji zhijing(mm) 7000 texing,taiban,QYPHSDGJJJ ZJ(MM) 7000 TX,TB,XL01
+872,XL0017,刀盘式干出土土压平衡盾构掘进机 直径(mm) 3500 特型,台班,1869.67,0.0,0.0,1869.67,0.0,0.0,,,,,daopanshiganchututuyapinghengdungoujuejinji zhijing(mm) 3500 texing,taiban,DPSGCTTYPHDGJJJ ZJ(MM) 3500 TX,TB,XL01
+873,XL0018,刀盘式干出土土压平衡盾构掘进机 直径(mm) 4000 特型,台班,1982.6,0.0,0.0,1982.6,0.0,0.0,,,,,daopanshiganchututuyapinghengdungoujuejinji zhijing(mm) 4000 texing,taiban,DPSGCTTYPHDGJJJ ZJ(MM) 4000 TX,TB,XL01
+874,XL0019,刀盘式干出土土压平衡盾构掘进机 直径(mm) 5000 特型,台班,3137.83,0.0,0.0,3137.83,0.0,0.0,,,,,daopanshiganchututuyapinghengdungoujuejinji zhijing(mm) 5000 texing,taiban,DPSGCTTYPHDGJJJ ZJ(MM) 5000 TX,TB,XL01
+875,XL0020,刀盘式干出土土压平衡盾构掘进机 直径(mm) 6000 特型,台班,3608.95,0.0,0.0,3608.95,0.0,0.0,,,,,daopanshiganchututuyapinghengdungoujuejinji zhijing(mm) 6000 texing,taiban,DPSGCTTYPHDGJJJ ZJ(MM) 6000 TX,TB,XL01
+876,XL0021,刀盘式干出土土压平衡盾构掘进机 直径(mm) 7000 特型,台班,3915.6,0.0,0.0,3915.6,0.0,0.0,,,,,daopanshiganchututuyapinghengdungoujuejinji zhijing(mm) 7000 texing,taiban,DPSGCTTYPHDGJJJ ZJ(MM) 7000 TX,TB,XL01
+877,XL0022,刀盘式干出土土压平衡盾构掘进机 直径(mm) 10000 特型,台班,9913.11,0.0,0.0,9913.11,0.0,0.0,,,,,daopanshiganchututuyapinghengdungoujuejinji zhijing(mm) 10000 texing,taiban,DPSGCTTYPHDGJJJ ZJ(MM) 10000 TX,TB,XL01
+878,XL0023,刀盘式干出土土压平衡盾构掘进机 直径(mm) 12000 特型,台班,12745.41,0.0,0.0,12745.41,0.0,0.0,,,,,daopanshiganchututuyapinghengdungoujuejinji zhijing(mm) 12000 texing,taiban,DPSGCTTYPHDGJJJ ZJ(MM) 12000 TX,TB,XL01
+879,XL0024,刀盘式干水力出土泥水平衡盾构掘进机 直径(mm) 3500 特型,台班,2132.0,0.0,0.0,2132.0,0.0,0.0,,,,,daopanshiganshuilichutunishuipinghengdungoujuejinji zhijing(mm) 3500 texing,taiban,DPSGSLCTNSPHDGJJJ ZJ(MM) 3500 TX,TB,XL01
+880,XL0025,刀盘式干水力出土泥水平衡盾构掘进机 直径(mm) 5000 特型,台班,3268.03,0.0,0.0,3268.03,0.0,0.0,,,,,daopanshiganshuilichutunishuipinghengdungoujuejinji zhijing(mm) 5000 texing,taiban,DPSGSLCTNSPHDGJJJ ZJ(MM) 5000 TX,TB,XL01
+881,XL0026,刀盘式干水力出土泥水平衡盾构掘进机 直径(mm) 6000 特型,台班,3681.87,0.0,0.0,3681.87,0.0,0.0,,,,,daopanshiganshuilichutunishuipinghengdungoujuejinji zhijing(mm) 6000 texing,taiban,DPSGSLCTNSPHDGJJJ ZJ(MM) 6000 TX,TB,XL01
+882,XL0027,刀盘式干水力出土泥水平衡盾构掘进机 直径(mm) 7000 特型,台班,4149.14,0.0,0.0,4149.14,0.0,0.0,,,,,daopanshiganshuilichutunishuipinghengdungoujuejinji zhijing(mm) 7000 texing,taiban,DPSGSLCTNSPHDGJJJ ZJ(MM) 7000 TX,TB,XL01
+883,XL0028,刀盘式干水力出土泥水平衡盾构掘进机 直径(mm) 10000 特型,台班,10608.91,0.0,0.0,10608.91,0.0,0.0,,,,,daopanshiganshuilichutunishuipinghengdungoujuejinji zhijing(mm) 10000 texing,taiban,DPSGSLCTNSPHDGJJJ ZJ(MM) 10000 TX,TB,XL01
+884,XL0029,刀盘式干水力出土泥水平衡盾构掘进机 直径(mm) 12000 特型,台班,13407.6,0.0,0.0,13407.6,0.0,0.0,,,,,daopanshiganshuilichutunishuipinghengdungoujuejinji zhijing(mm) 12000 texing,taiban,DPSGSLCTNSPHDGJJJ ZJ(MM) 12000 TX,TB,XL01
+885,XL0030,盾构同步压浆泵 D2.1m×7m 大型,台班,423.67,0.0,0.0,423.67,0.0,0.0,,,,,dungoutongbuyajiangbeng D2.1m×7m daxing,taiban,DGTBYJB D2.1M×7M DX,TB,XL01
+886,XL0031,盾构医疗闸设备 D2.1m×7m 中型,台班,178.75,0.0,0.0,178.75,0.0,0.0,,,,,dungouyiliaozhashebei D2.1m×7m zhongxing,taiban,DGYLZSB D2.1M×7M ZX,TB,XL01
+887,XL0032,垂直顶升设备 大型,台班,786.38,0.0,0.0,786.38,0.0,0.0,,,,,chuizhidingshengshebei daxing,taiban,CZDSSB DX,TB,XL01
+888,XL0033,履带式抓斗成槽机 槽宽 600 大型 -,台班,1738.88,0.0,0.0,1738.88,0.0,0.0,,,,,lvdaishizhuadouchengcaoji caokuan 600 daxing -,taiban,LDSZDCCJ CK 600 DX -,TB,XL01
+889,XL0034,履带式抓斗成槽机 槽宽 800 特型 -,台班,2620.93,0.0,0.0,2620.93,0.0,0.0,,,,,lvdaishizhuadouchengcaoji caokuan 800 texing -,taiban,LDSZDCCJ CK 800 TX -,TB,XL01
+890,XL0035,履带式抓斗成槽机 槽宽 1000 特型 -,台班,3281.13,0.0,0.0,3281.13,0.0,0.0,,,,,lvdaishizhuadouchengcaoji caokuan 1000 texing -,taiban,LDSZDCCJ CK 1000 TX -,TB,XL01
+891,XL0036,履带式抓斗成槽机 槽宽 1200 特型 -,台班,3885.58,0.0,0.0,3885.58,0.0,0.0,,,,,lvdaishizhuadouchengcaoji caokuan 1200 texing -,taiban,LDSZDCCJ CK 1200 TX -,TB,XL01
+892,XL0037,导杆式液压抓斗成槽机 特型 -,台班,3964.47,0.0,0.0,3964.47,0.0,0.0,,,,,daoganshiyeyazhuadouchengcaoji texing -,taiban,DGSYYZDCCJ TX -,TB,XL01
+893,XL0038,井架式液压抓斗成槽机 大型 -,台班,492.18,0.0,0.0,492.18,0.0,0.0,,,,,jingjiashiyeyazhuadouchengcaoji daxing -,taiban,JJSYYZDCCJ DX -,TB,XL01
+894,XL0039,超声波测壁机 中型,台班,93.98,0.0,0.0,93.98,0.0,0.0,,,,,chaoshengbocebiji zhongxing,taiban,CSBCBJ ZX,TB,XL01
+895,XL0040,泥浆制作循环设备 大型,台班,1189.83,0.0,0.0,1189.83,0.0,0.0,,,,,nijiangzhizuoxunhuanshebei daxing,taiban,NJZZXHSB DX,TB,XL01
+896,XL0041,锁口管顶升机 中型,台班,129.28,0.0,0.0,129.28,0.0,0.0,,,,,suokouguandingshengji zhongxing,taiban,SKGDSJ ZX,TB,XL01
+897,XL0042,潜水电钻75型 中型,台班,118.4,0.0,0.0,118.4,0.0,0.0,,,,,qianshuidianzuan75xing zhongxing,taiban,QSDZ75X ZX,TB,XL01
+898,XL0043,潜水电钻80型 中型,台班,144.57,0.0,0.0,144.57,0.0,0.0,,,,,qianshuidianzuan80xing zhongxing,taiban,QSDZ80X ZX,TB,XL01
+899,XL0044,工程地质液压钻机 中型,台班,277.82,0.0,0.0,277.82,0.0,0.0,,,,,gongchengdizhiyeyazuanji zhongxing,taiban,GCDZYYZJ ZX,TB,XL01
+900,XL0045,刀盘式土压平衡顶管掘进机 管径(mm) 1400 大型,台班,470.2,0.0,0.0,470.2,0.0,0.0,,,,,daopanshituyapinghengdingguanjuejinji guanjing(mm) 1400 daxing,taiban,DPSTYPHDGJJJ GJ(MM) 1400 DX,TB,XL01
+901,XL0046,刀盘式土压平衡顶管掘进机 管径(mm) 1650 大型,台班,481.48,0.0,0.0,481.48,0.0,0.0,,,,,daopanshituyapinghengdingguanjuejinji guanjing(mm) 1650 daxing,taiban,DPSTYPHDGJJJ GJ(MM) 1650 DX,TB,XL01
+902,XL0047,刀盘式土压平衡顶管掘进机 管径(mm) 1800 大型,台班,615.26,0.0,0.0,615.26,0.0,0.0,,,,,daopanshituyapinghengdingguanjuejinji guanjing(mm) 1800 daxing,taiban,DPSTYPHDGJJJ GJ(MM) 1800 DX,TB,XL01
+903,XL0048,刀盘式土压平衡顶管掘进机 管径(mm) 2000 大型,台班,687.52,0.0,0.0,687.52,0.0,0.0,,,,,daopanshituyapinghengdingguanjuejinji guanjing(mm) 2000 daxing,taiban,DPSTYPHDGJJJ GJ(MM) 2000 DX,TB,XL01
+904,XL0049,刀盘式土压平衡顶管掘进机 管径(mm) 2200 大型,台班,742.81,0.0,0.0,742.81,0.0,0.0,,,,,daopanshituyapinghengdingguanjuejinji guanjing(mm) 2200 daxing,taiban,DPSTYPHDGJJJ GJ(MM) 2200 DX,TB,XL01
+905,XL0050,刀盘式土压平衡顶管掘进机 管径(mm) 2400 特型,台班,1337.85,0.0,0.0,1337.85,0.0,0.0,,,,,daopanshituyapinghengdingguanjuejinji guanjing(mm) 2400 texing,taiban,DPSTYPHDGJJJ GJ(MM) 2400 TX,TB,XL01
+906,XL0051,刀盘式土压平衡顶管掘进机 管径(mm) 2460 特型,台班,1430.42,0.0,0.0,1430.42,0.0,0.0,,,,,daopanshituyapinghengdingguanjuejinji guanjing(mm) 2460 texing,taiban,DPSTYPHDGJJJ GJ(MM) 2460 TX,TB,XL01
+907,XL0052,刀盘式土压平衡顶管掘进机 管径(mm) 2600 特型,台班,1460.37,0.0,0.0,1460.37,0.0,0.0,,,,,daopanshituyapinghengdingguanjuejinji guanjing(mm) 2600 texing,taiban,DPSTYPHDGJJJ GJ(MM) 2600 TX,TB,XL01
+908,XL0053,刀盘式土压平衡顶管掘进机 管径(mm) 2800 特型,台班,1495.19,0.0,0.0,1495.19,0.0,0.0,,,,,daopanshituyapinghengdingguanjuejinji guanjing(mm) 2800 texing,taiban,DPSTYPHDGJJJ GJ(MM) 2800 TX,TB,XL01
+909,XL0054,刀盘式土压平衡顶管掘进机 管径(mm) 3000 特型,台班,1604.65,0.0,0.0,1604.65,0.0,0.0,,,,,daopanshituyapinghengdingguanjuejinji guanjing(mm) 3000 texing,taiban,DPSTYPHDGJJJ GJ(MM) 3000 TX,TB,XL01
+910,XL0055,刀盘式泥水平衡顶管掘进机 管径(mm) 600 大型,台班,412.76,0.0,0.0,412.76,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 600 daxing,taiban,DPSNSPHDGJJJ GJ(MM) 600 DX,TB,XL01
+911,XL0056,刀盘式泥水平衡顶管掘进机 管径(mm) 800 大型,台班,418.21,0.0,0.0,418.21,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 800 daxing,taiban,DPSNSPHDGJJJ GJ(MM) 800 DX,TB,XL01
+912,XL0057,刀盘式泥水平衡顶管掘进机 管径(mm) 1000 大型,台班,428.61,0.0,0.0,428.61,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 1000 daxing,taiban,DPSNSPHDGJJJ GJ(MM) 1000 DX,TB,XL01
+913,XL0058,刀盘式泥水平衡顶管掘进机 管径(mm) 1200 大型,台班,474.62,0.0,0.0,474.62,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 1200 daxing,taiban,DPSNSPHDGJJJ GJ(MM) 1200 DX,TB,XL01
+914,XL0059,刀盘式泥水平衡顶管掘进机 管径(mm) 1400 大型,台班,506.35,0.0,0.0,506.35,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 1400 daxing,taiban,DPSNSPHDGJJJ GJ(MM) 1400 DX,TB,XL01
+915,XL0060,刀盘式泥水平衡顶管掘进机 管径(mm) 1600 大型,台班,684.23,0.0,0.0,684.23,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 1600 daxing,taiban,DPSNSPHDGJJJ GJ(MM) 1600 DX,TB,XL01
+916,XL0061,刀盘式泥水平衡顶管掘进机 管径(mm) 1800 大型,台班,840.79,0.0,0.0,840.79,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 1800 daxing,taiban,DPSNSPHDGJJJ GJ(MM) 1800 DX,TB,XL01
+917,XL0062,刀盘式泥水平衡顶管掘进机 管径(mm) 2000 大型,台班,1065.22,0.0,0.0,1065.22,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 2000 daxing,taiban,DPSNSPHDGJJJ GJ(MM) 2000 DX,TB,XL01
+918,XL0063,刀盘式泥水平衡顶管掘进机 管径(mm) 2200 特型,台班,1337.85,0.0,0.0,1337.85,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 2200 texing,taiban,DPSNSPHDGJJJ GJ(MM) 2200 TX,TB,XL01
+919,XL0064,刀盘式泥水平衡顶管掘进机 管径(mm) 2400 特型,台班,1549.68,0.0,0.0,1549.68,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 2400 texing,taiban,DPSNSPHDGJJJ GJ(MM) 2400 TX,TB,XL01
+920,XL0065,刀盘式泥水平衡顶管掘进机 管径(mm) 2600 特型,台班,1783.24,0.0,0.0,1783.24,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 2600 texing,taiban,DPSNSPHDGJJJ GJ(MM) 2600 TX,TB,XL01
+921,XL0066,刀盘式泥水平衡顶管掘进机 管径(mm) 3000 特型,台班,1864.94,0.0,0.0,1864.94,0.0,0.0,,,,,daopanshinishuipinghengdingguanjuejinji guanjing(mm) 3000 texing,taiban,DPSNSPHDGJJJ GJ(MM) 3000 TX,TB,XL01
+922,XL0067,挤压法顶管设备 管径(mm) 1000 中型,台班,156.85,0.0,0.0,156.85,0.0,0.0,,,,,jiyafadingguanshebei guanjing(mm) 1000 zhongxing,taiban,JYFDGSB GJ(MM) 1000 ZX,TB,XL01
+923,XL0068,挤压法顶管设备 管径(mm) 1200 中型,台班,162.15,0.0,0.0,162.15,0.0,0.0,,,,,jiyafadingguanshebei guanjing(mm) 1200 zhongxing,taiban,JYFDGSB GJ(MM) 1200 ZX,TB,XL01
+924,XL0069,挤压法顶管设备 管径(mm) 1400 中型,台班,197.05,0.0,0.0,197.05,0.0,0.0,,,,,jiyafadingguanshebei guanjing(mm) 1400 zhongxing,taiban,JYFDGSB GJ(MM) 1400 ZX,TB,XL01
+925,XL0070,挤压法顶管设备 管径(mm) 1500 中型,台班,206.59,0.0,0.0,206.59,0.0,0.0,,,,,jiyafadingguanshebei guanjing(mm) 1500 zhongxing,taiban,JYFDGSB GJ(MM) 1500 ZX,TB,XL01
+926,XL0071,挤压法顶管设备 管径(mm) 1650 中型,台班,219.3,0.0,0.0,219.3,0.0,0.0,,,,,jiyafadingguanshebei guanjing(mm) 1650 zhongxing,taiban,JYFDGSB GJ(MM) 1650 ZX,TB,XL01
+927,XL0072,挤压法顶管设备 管径(mm) 1800 中型,台班,278.07,0.0,0.0,278.07,0.0,0.0,,,,,jiyafadingguanshebei guanjing(mm) 1800 zhongxing,taiban,JYFDGSB GJ(MM) 1800 ZX,TB,XL01
+928,XL0073,挤压法顶管设备 管径(mm) 2000 中型,台班,284.55,0.0,0.0,284.55,0.0,0.0,,,,,jiyafadingguanshebei guanjing(mm) 2000 zhongxing,taiban,JYFDGSB GJ(MM) 2000 ZX,TB,XL01
+929,XL0074,挤压法顶管设备 管径(mm) 2200 中型,台班,319.52,0.0,0.0,319.52,0.0,0.0,,,,,jiyafadingguanshebei guanjing(mm) 2200 zhongxing,taiban,JYFDGSB GJ(MM) 2200 ZX,TB,XL01
+930,XL0075,挤压法顶管设备 管径(mm) 2400 大型,台班,372.25,0.0,0.0,372.25,0.0,0.0,,,,,jiyafadingguanshebei guanjing(mm) 2400 daxing,taiban,JYFDGSB GJ(MM) 2400 DX,TB,XL01
+931,XL0076,遥控顶管掘进机 管径(mm) 800 大型,台班,1416.31,0.0,0.0,1416.31,0.0,0.0,,,,,yaokongdingguanjuejinji guanjing(mm) 800 daxing,taiban,YKDGJJJ GJ(MM) 800 DX,TB,XL01
+932,XL0077,遥控顶管掘进机 管径(mm) 1200 特型,台班,1526.87,0.0,0.0,1526.87,0.0,0.0,,,,,yaokongdingguanjuejinji guanjing(mm) 1200 texing,taiban,YKDGJJJ GJ(MM) 1200 TX,TB,XL01
+933,XL0078,遥控顶管掘进机 管径(mm) 1350 特型,台班,1656.33,0.0,0.0,1656.33,0.0,0.0,,,,,yaokongdingguanjuejinji guanjing(mm) 1350 texing,taiban,YKDGJJJ GJ(MM) 1350 TX,TB,XL01
+934,XL0079,遥控顶管掘进机 管径(mm) 1650 特型,台班,1772.15,0.0,0.0,1772.15,0.0,0.0,,,,,yaokongdingguanjuejinji guanjing(mm) 1650 texing,taiban,YKDGJJJ GJ(MM) 1650 TX,TB,XL01
+935,XL0080,遥控顶管掘进机 管径(mm) 1800 特型,台班,1936.74,0.0,0.0,1936.74,0.0,0.0,,,,,yaokongdingguanjuejinji guanjing(mm) 1800 texing,taiban,YKDGJJJ GJ(MM) 1800 TX,TB,XL01
+936,XL0081,人工挖土法顶管设备 管径(mm) 1200 中型,台班,142.38,0.0,0.0,142.38,0.0,0.0,,,,,rengongwatufadingguanshebei guanjing(mm) 1200 zhongxing,taiban,RGWTFDGSB GJ(MM) 1200 ZX,TB,XL01
+937,XL0082,人工挖土法顶管设备 管径(mm) 1650 中型,台班,187.51,0.0,0.0,187.51,0.0,0.0,,,,,rengongwatufadingguanshebei guanjing(mm) 1650 zhongxing,taiban,RGWTFDGSB GJ(MM) 1650 ZX,TB,XL01
+938,XL0083,人工挖土法顶管设备 管径(mm) 2000 中型,台班,229.43,0.0,0.0,229.43,0.0,0.0,,,,,rengongwatufadingguanshebei guanjing(mm) 2000 zhongxing,taiban,RGWTFDGSB GJ(MM) 2000 ZX,TB,XL01
+939,XL0084,人工挖土法顶管设备 管径(mm) 2640 中型,台班,231.45,0.0,0.0,231.45,0.0,0.0,,,,,rengongwatufadingguanshebei guanjing(mm) 2640 zhongxing,taiban,RGWTFDGSB GJ(MM) 2640 ZX,TB,XL01
+940,XL0085,液压柜(动力系统) 中型,台班,201.68,0.0,0.0,201.68,0.0,0.0,,,,,yeyaju(donglixitong) zhongxing,taiban,YYJ(DLXT) ZX,TB,XL01
+941,XL0086,悬臂式掘进机功率(kW)318 特型,台班,4982.47,0.0,0.0,4982.47,0.0,0.0,,,,,xuanbeishijuejinjigonglv(kW)318 texing,taiban,XBSJJJGL(KW)318 TX,TB,XL01
+942,XL0087,轨道车 功率(kW) 120 大型,台班,282.41,0.0,0.0,282.41,0.0,0.0,,,,,guidaoche gonglv(kW) 120 daxing,taiban,GDC GL(KW) 120 DX,TB,XL01
+943,XL0088,轨道车 功率(kW) 210 大型,台班,454.34,0.0,0.0,454.34,0.0,0.0,,,,,guidaoche gonglv(kW) 210 daxing,taiban,GDC GL(KW) 210 DX,TB,XL01
+944,XL0089,轨道车 功率(kW) 290 大型,台班,516.97,0.0,0.0,516.97,0.0,0.0,,,,,guidaoche gonglv(kW) 290 daxing,taiban,GDC GL(KW) 290 DX,TB,XL01
+945,XL0090,电力机车 大型,台班,1276.16,0.0,0.0,1276.16,0.0,0.0,,,,,dianlijiche daxing,taiban,DLJC DX,TB,XL01
+946,XL0091,动力稳定车 特型,台班,4356.84,0.0,0.0,4356.84,0.0,0.0,,,,,dongliwendingche texing,taiban,DLWDC TX,TB,XL01
+947,XL0092,配砟整形车 工作能力(m/h) 1200 特型,台班,1552.88,0.0,0.0,1552.88,0.0,0.0,,,,,peizhazhengxingche gongzuonengli(m/h) 1200 texing,taiban,PZZXC GZNL(M/H) 1200 TX,TB,XL01
+948,XL0093,起拔道捣固车 工作能力(m/h) 1100 特型,台班,5227.06,0.0,0.0,5227.06,0.0,0.0,,,,,qibadaodaoguche gongzuonengli(m/h) 1100 texing,taiban,QBDDGC GZNL(M/H) 1100 TX,TB,XL01
+949,XL0094,电气化安装作业车 大型,台班,898.05,0.0,0.0,898.05,0.0,0.0,,,,,dianqihuaanzhuangzuoyeche daxing,taiban,DQHAZZYC DX,TB,XL01
+950,XL0095,移动式焊轨机组 特型,台班,5127.48,0.0,0.0,5127.48,0.0,0.0,,,,,yidongshihanguijizu texing,taiban,YDSHGJZ TX,TB,XL01
+951,XL0096,工程平行定向水钻机 TY160 φ160mm 中型,台班,36.02,0.0,0.0,36.02,0.0,0.0,,,,,gongchengpingxingdingxiangshuizuanji TY160 φ160mm zhongxing,taiban,GCPXDXSZJ TY160 Φ160MM ZX,TB,XL01
+952,XM0001,轴流通风机 功率(kW) 7.5 中型,台班,44.99,0.0,0.0,44.99,0.0,0.0,,,,,zhouliutongfengji gonglv(kW) 7.5 zhongxing,taiban,ZLTFJ GL(KW) 7.5 ZX,TB,XM01
+953,XM0002,轴流通风机 功率(kW) 30 中型,台班,150.59,0.0,0.0,150.59,0.0,0.0,,,,,zhouliutongfengji gonglv(kW) 30 zhongxing,taiban,ZLTFJ GL(KW) 30 ZX,TB,XM01
+954,XM0003,轴流通风机 功率(kW) 100 中型,台班,465.64,0.0,0.0,465.64,0.0,0.0,,,,,zhouliutongfengji gonglv(kW) 100 zhongxing,taiban,ZLTFJ GL(KW) 100 ZX,TB,XM01
+955,XM0004,轴流通风机 功率(kW) 150 中型,台班,568.89,0.0,0.0,568.89,0.0,0.0,,,,,zhouliutongfengji gonglv(kW) 150 zhongxing,taiban,ZLTFJ GL(KW) 150 ZX,TB,XM01
+956,XM0005,轴流通风机 功率(kW) 220 中型,台班,602.16,0.0,0.0,602.16,0.0,0.0,,,,,zhouliutongfengji gonglv(kW) 220 zhongxing,taiban,ZLTFJ GL(KW) 220 ZX,TB,XM01
+957,XM0006,离心通风机 能力(m3/min) 1300 中型,台班,92.0,0.0,0.0,92.0,0.0,0.0,,,,,lixintongfengji nengli(m3/min) 1300 zhongxing,taiban,LXTFJ NL(M3/MIN) 1300 ZX,TB,XM01
+958,XM0007,离心通风机 能力(m3/min) 1800 中型,台班,148.9,0.0,0.0,148.9,0.0,0.0,,,,,lixintongfengji nengli(m3/min) 1800 zhongxing,taiban,LXTFJ NL(M3/MIN) 1800 ZX,TB,XM01
+959,XM0008,离心通风机 能力(m3/min) 2500 中型,台班,261.35,0.0,0.0,261.35,0.0,0.0,,,,,lixintongfengji nengli(m3/min) 2500 zhongxing,taiban,LXTFJ NL(M3/MIN) 2500 ZX,TB,XM01
+960,XM0009,离心通风机 能力(m3/min) 3200 中型,台班,483.96,0.0,0.0,483.96,0.0,0.0,,,,,lixintongfengji nengli(m3/min) 3200 zhongxing,taiban,LXTFJ NL(M3/MIN) 3200 ZX,TB,XM01
+961,XM0010,吹风机 能力(m3/min) 4 中型,台班,21.1,0.0,0.0,21.1,0.0,0.0,,,,,chuifengji nengli(m3/min) 4 zhongxing,taiban,CFJ NL(M3/MIN) 4 ZX,TB,XM01
+962,XM0011,鼓风机 能力(m3/min) 8 中型,台班,26.92,0.0,0.0,26.92,0.0,0.0,,,,,gufengji nengli(m3/min) 8 zhongxing,taiban,GFJ NL(M3/MIN) 8 ZX,TB,XM01
+963,XM0012,鼓风机 能力(m3/min) 18 中型,台班,42.41,0.0,0.0,42.41,0.0,0.0,,,,,gufengji nengli(m3/min) 18 zhongxing,taiban,GFJ NL(M3/MIN) 18 ZX,TB,XM01
+964,XM0013,鼓风机 能力(m3/min) 50 中型,台班,61.55,0.0,0.0,61.55,0.0,0.0,,,,,gufengji nengli(m3/min) 50 zhongxing,taiban,GFJ NL(M3/MIN) 50 ZX,TB,XM01
+965,XM0014,鼓风机 能力(m3/min) 129 中型,台班,75.05,0.0,0.0,75.05,0.0,0.0,,,,,gufengji nengli(m3/min) 129 zhongxing,taiban,GFJ NL(M3/MIN) 129 ZX,TB,XM01
+966,XM0015,鼓风机 能力(m3/min) 700 大型,台班,504.03,0.0,0.0,504.03,0.0,0.0,,,,,gufengji nengli(m3/min) 700 daxing,taiban,GFJ NL(M3/MIN) 700 DX,TB,XM01
+967,XM0016,反吸式除尘机 D2-FX1 中型,台班,74.41,0.0,0.0,74.41,0.0,0.0,,,,,fanxishichuchenji D2-FX1 zhongxing,taiban,FXSCCJ D2-FX1 ZX,TB,XM01
+968,XM0017,组合烘箱 中型,台班,137.01,0.0,0.0,137.01,0.0,0.0,,,,,zuhehongxiang zhongxing,taiban,ZHHX ZX,TB,XM01
+969,XM0018,箱式加热炉 功率(kW) 45 中型,台班,130.87,0.0,0.0,130.87,0.0,0.0,,,,,xiangshijiarelu gonglv(kW) 45 zhongxing,taiban,XSJRL GL(KW) 45 ZX,TB,XM01
+970,XM0019,箱式加热炉 功率(kW) 50 中型,台班,152.27,0.0,0.0,152.27,0.0,0.0,,,,,xiangshijiarelu gonglv(kW) 50 zhongxing,taiban,XSJRL GL(KW) 50 ZX,TB,XM01
+971,XM0020,箱式加热炉 功率(kW) 75 中型,台班,140.44,0.0,0.0,140.44,0.0,0.0,,,,,xiangshijiarelu gonglv(kW) 75 zhongxing,taiban,XSJRL GL(KW) 75 ZX,TB,XM01
+972,XM0021,硅整流充电机 90A/190V 中型,台班,74.31,0.0,0.0,74.31,0.0,0.0,,,,,guizhengliuchongdianji 90A/190V zhongxing,taiban,GZLCDJ 90A/190V ZX,TB,XM01
+973,XM0022,真空滤油机 能力(L/h) 6000 中型,台班,261.72,0.0,0.0,261.72,0.0,0.0,,,,,zhenkonglvyouji nengli(L/h) 6000 zhongxing,taiban,ZKLYJ NL(L/H) 6000 ZX,TB,XM01
+974,XM0023,潜水设备 中型,台班,88.94,0.0,0.0,88.94,0.0,0.0,,,,,0,0,0,0,XM01
+975,XM0024,潜水减压仓 中型,台班,165.83,0.0,0.0,165.83,0.0,0.0,,,,,0,0,0,0,XM01
+976,XM0025,通井机 功率(kW) 66 中型 -,台班,533.76,0.0,0.0,533.76,0.0,0.0,,,,,tongjingji gonglv(kW) 66 zhongxing -,taiban,TJJ GL(KW) 66 ZX -,TB,XM01
+977,XM0026,高压压风机车 功率(kW) 300 大型 -,台班,2875.84,0.0,0.0,2875.84,0.0,0.0,,,,,gaoyayafengjiche gonglv(kW) 300 daxing -,taiban,GYYFJC GL(KW) 300 DX -,TB,XM01
+978,XM0027,井点降水钻机 中型,台班,16.54,0.0,0.0,16.54,0.0,0.0,,,,,jingdianjiangshuizuanji zhongxing,taiban,JDJSZJ ZX,TB,XM01
+979,XM0028,长臂液压剪 中型 △,台班,1006.49,0.0,0.0,1006.49,0.0,0.0,,,,,zhangbeiyeyajian zhongxing △,taiban,ZBYYJ ZX △,TB,XM01
+980,XM0029,液压镐头机 中型 △,台班,926.48,0.0,0.0,926.48,0.0,0.0,,,,,yeyahaotouji zhongxing △,taiban,YYHTJ ZX △,TB,XM01
+981,XM0030,绿篱修剪机 中型 -,台班,65.45,0.0,0.0,65.45,0.0,0.0,,,,,lvlixiujianji zhongxing -,taiban,LLXJJ ZX -,TB,XM01
+982,XM0031,草坪修剪机 中型 -,台班,73.26,0.0,0.0,73.26,0.0,0.0,,,,,caopingxiujianji zhongxing -,taiban,CPXJJ ZX -,TB,XM01
+983,XM0032,杀虫车 载重质量 1.5t 中型 -,台班,215.26,0.0,0.0,215.26,0.0,0.0,,,,,shachongche zaizhongzhiliang 1.5t zhongxing -,taiban,SCC ZZZL 1.5T ZX -,TB,XM01
+984,XT0001,整平机器人 中型,台班,582.59,0.0,0.0,582.59,0.0,0.0,,,,,zhengpingjiqiren,taiban,ZPJQR,TB,XT01
+985,XT0002,抹平机器人 中型,台班,590.63,0.0,0.0,590.63,0.0,0.0,,,,,mopingjiqiren,taiban,MPJQR,TB,XT01
+986,XT0003,地坪研磨机器人 中型,台班,686.11,0.0,0.0,686.11,0.0,0.0,,,,,dipingyanmojiqiren,taiban,DPYMJQR,TB,XT01
+987,XT0004,地坪漆涂敷机器人 中型,台班,531.95,0.0,0.0,531.95,0.0,0.0,,,,,dipingqitufujiqiren,taiban,DPQTFJQR,TB,XT01
+988,XT0005,抹灰机器人 中型,台班,916.93,0.0,0.0,916.93,0.0,0.0,,,,,mohuijiqiren,taiban,MHJQR,TB,XT01
+989,XT0006,打磨机器人 中型,台班,704.79,0.0,0.0,704.79,0.0,0.0,,,,,damojiqiren,taiban,DMJQR,TB,XT01
+990,XT0007,喷涂机器人 中型,台班,844.1,0.0,0.0,844.1,0.0,0.0,,,,,pentujiqiren,taiban,PTJQR,TB,XT01
+991,XT0008,墙板安装机器人 中型,台班,517.98,0.0,0.0,517.98,0.0,0.0,,,,,qiangbananzhuangjiqiren,taiban,QBAZJQR,TB,XT01
