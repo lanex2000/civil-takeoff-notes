@@ -116,7 +116,7 @@ python tools/export_glb.py     --ifc "deliverables/ifc/$N-整栋.ifc" --out "del
 - **造价(现役, 两项目分账)**: deliverables/cost/PJ-A-三栋造价汇总.xlsx(1#/2#/3#) 与 PJ-B-两栋造价汇总.xlsx(8#/9#), 各含 汇总+分部分项明细; `tools/export_siwei_format.py` 按项目切开, 各自判据 各栋之和 = 本项目合计
 - 造价台账: 2026-12-09 已清出(旧口径, 五栋 20 本 ledger + 5 份 xlsx 走回收站, git 历史可追); 复算用第七章命令, 量改以 Neon IFC4 汇总表为准
 - 复算入口仍在: data/ub*-spec.json(建模源) + data/decode/*.csv + data/quota.db(定额) + tools/ 五段链
-- **计价软件库抽取件**: data/n10/(2026-12-09 从清单计价专家N10 只读抽出 33 张表, 6.6 MB, 索引见 data/n10/README.md) —— 含 土建/装饰/市政/园林/机械/装配/构筑物/修缮 八册定额子目与三册人材机、综合费率 zh_fl(含地市与工程类别)、国标清单库 qdzk_qdinfo/qddy、钢筋规则 tlgz_* 七表、材料分类与期价
+- **计价软件库抽取件**: data/n10/(2026-12-09 从清单计价专家N10 只读抽出 37 张表, 16.2 MB, 索引见 data/n10/README.md) —— 含 土建/装饰/市政/园林/机械/装配/构筑物/修缮 八册定额子目与三册人材机、综合费率 zh_fl(含地市与工程类别)、国标清单库 qdzk_qdinfo/qddy、钢筋规则 tlgz_* 七表、材料分类与期价、智能组价规则库(清单名→定额推荐 10 万条 / 参数配置 4 万条 / 关联词 5.8 千 / 定额-材料关联 5.9 千)
 - 造价: deliverables/cost/*.xlsx(分部分项/汇总/对账, 全原生公式)
 - 台账: data/qto-ledger-* -> boq-ledger-* -> priced-ledger-*
 

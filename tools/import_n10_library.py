@@ -53,6 +53,11 @@ PLAN = [
     ("CLMASTER.DB3", "dqb", None, "地区表"),
     ("CLMASTER.DB3", "qkb", None, "期价表"),
     ("BZCL_BASICS.DB3", "hydsj_standardmaterialchapter", None, "标准材料章节"),
+    # 智能组价规则库(QDZJ): 清单名/特征 -> 推荐定额 的查表数据, 非模型权重
+    ("QDZJ.DB3", "aizj_desp_csxx", None, "智能组价-清单名到定额推荐(10 万条)"),
+    ("QDZJ.DB3", "aizj_cspz_de", None, "智能组价-参数配置到定额"),
+    ("QDZJ.DB3", "aizj_glc", None, "智能组价-关联词表(同义/别名归一)"),
+    ("QDZJ.DB3", "de_sc25_clgx", None, "定额-材料关联(材料名/规格/单价/单位用量)"),
 ]
 
 
