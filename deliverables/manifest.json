@@ -97,6 +97,14 @@
    "read_with": "通用工具",
    "sha256": "ad51bed9f42acad8c1dd2e42085d495f03f191e6db67f1091a56ee662a060bc1",
    "desc": "PJ-B-两栋造价汇总.xlsx"
+  },
+  {
+   "path": "deliverables/cost/PJ-AB-五栋全口径造价表.xlsx",
+   "bytes": 21051,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "85a5c8b7dc4ec64abc8f9e9a5ee6096eb8305d4d38bb1968715ce938ea1b6f2b",
+   "desc": "PJ-AB-五栋全口径造价表.xlsx"
   }
  ]
 }
