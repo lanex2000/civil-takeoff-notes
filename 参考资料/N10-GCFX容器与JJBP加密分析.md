@@ -103,7 +103,25 @@
 - `LZMA2` 串 @9,862,719(全库唯一一处, 是否真用于 3003 未验)
 - 无 `DllRegisterServer` / `DllGetClassObject` / `IDispatch` / 任何命令行导出串 => 不能 COM 或 CLI 驱动导出
 
-## 7 推断的打包管线(推断, 非实测)
+### 6.1 调用链实测补充(2026-12-09 深夜)
+
+**TranUnzip 只是普通 zip 解包器**. `SharedInterface.dll` 里 `TranMiUtilAction::Unzip(QString, QString, QList<QString>&)` 的实现是:
+```c
+QLibrary::resolve(lib, "TranUnzip");
+QString::toUtf8(src); QString::toUtf8(dst);          // 两个路径转 UTF-8
+iVar2 = (*p_Var3)(&srcStr, &dstStr, &outList);       // {ptr,len} 结构 + char** 出参
+```
+按该约定实测调用(传入 `0/Tree` 与 `0/2/3003` 两个包内文件), Go 侧返回:
+```
+level=error msg="... zTranMi/tran.go:459 zip: not a valid zip file"
+```
+=> `TranUnzip` 走的是 Go `archive/zip`, **不是 JJBP 的解压入口**.
+
+**RWFile::ReadFileToData 这一层不解压**. 反编译 `dmz.dll 0x2ee180`: 拼 `%1/%2` 路径 → `QFile::open` → `QDataStream` → 直接投给目标的虚函数 `(*(vtable))(RWFile*, QDataStream&, HYObject*, 0, tableId)`. 压缩发生在其后由对象自身的读取实现完成.
+
+**加密层的归属需要改口径**: `HyEncrypt::DecryptJjb` 与 `SharedInterface::DecrtyptFileN10` 出现在 `ProjectWorks::DecrtyptFileBeforeCreateAudit`(**创建审核件前**)的路径上，先把一整个目录里的文件解密到另一个目录再读入, 配 `getSwapRowList`/`getSwapFieldIndex` 的 `qrand()` 随机换行. 这更像「招投标审核件防抄链」，与 JJBP 表体的 6.3:1 压缩不是同一条链. **JJBP 目前证据只支持"压缩", 未见真正加密密钥**.
+
+## 7 推断的打包管线(修订, 推断)
 
 1. 表对象(`TableBaseObject` / `JJB*Bean`)按 `QDataStream` 序列化
 2. `zTran` 侧压缩(自研 LZ 族, 见第 5 节排除面)
