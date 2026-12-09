@@ -75,14 +75,6 @@
    "desc": "1#厂房-Neon标杆版-V2.ifc"
   },
   {
-   "path": "deliverables/ifc/2#综合楼-Neon标杆版-V2.ifc",
-   "bytes": 562500,
-   "format": "IFC4",
-   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
-   "sha256": "3d1ffff5327581594ff9b109826cf103fc4aaf2a42b04eadc838c51b7ed291b3",
-   "desc": "2#综合楼-Neon标杆版-V2.ifc"
-  },
-  {
    "path": "deliverables/ifc/3#门卫室及设备用房-Neon标杆版-V2.ifc",
    "bytes": 150166,
    "format": "IFC4",
@@ -105,6 +97,14 @@
    "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
    "sha256": "1aa8c821d6aefa69ab87f324569ef5b3fbe7b783ad857e651b2ff054f20fe0a6",
    "desc": "9#门卫室-Neon标杆版-V2.ifc"
+  },
+  {
+   "path": "deliverables/ifc/2#综合楼-Neon标杆版-V3.ifc",
+   "bytes": 563699,
+   "format": "IFC4",
+   "read_with": "IfcOpenShell / FreeCAD / BlenderBIM",
+   "sha256": "a253d15b696258387bbdb7382f7a92b2c842a5e72da85dd7e77d6978be1aabbc",
+   "desc": "2#综合楼-Neon标杆版-V3.ifc"
   }
  ]
 }
