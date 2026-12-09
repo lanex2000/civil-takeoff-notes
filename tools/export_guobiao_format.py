@@ -111,6 +111,41 @@ def load_quota():
     return idx
 
 
+def load_market():
+    """2026 信息价: 仅钢筋/商品混凝土/加气块三项能对上, 其余仍用定额基价"""
+    p = os.path.join(HERE, "data", "market_prices.csv")
+    mk = {}
+    if not os.path.exists(p):
+        return mk
+    with io.open(p, encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            nm = r["材料名称"]
+            pr = float(r["2026市场信息价_除税(元)"] or 0)
+            if not pr:
+                continue
+            if "钢筋" in nm:
+                mk["钢筋"] = pr
+                mk["圆钢"] = pr
+                mk["螺纹钢"] = pr
+            elif "C30" in nm:
+                mk["C30"] = pr
+            elif "C20" in nm:
+                mk["C20"] = pr
+            elif "C15" in nm:
+                mk["C15"] = pr
+            elif "砌块" in nm:
+                mk["砌块"] = pr
+    return mk
+
+
+def market_price(name, market):
+    """按材料名匹配 2026 价, 未命中返回 None"""
+    for k, v in market.items():
+        if k in name:
+            return v
+    return None
+
+
 def load_clgx():
     """定额号 -> [(材料名, 规格, 单位, 单价, 单位用量)]"""
     idx = {}
@@ -387,7 +422,7 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
     return r + 1
 
 
-def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None):
+def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None):
     part_total = round(sum(float(d[6]) for d in rows), 2)
     part_only = round(sum(float(d[6]) for d in rows
                           if not QDBM.get(d[2], "").startswith("0117")), 2)
@@ -482,7 +517,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None):
             put(wsa, rr, 5, qty, RIGHT, fmt="0.000")
             put(wsa, rr, 6, price, RIGHT, fmt="0.00")
             for k, col in enumerate((7, 8, 9, 10, 11)):
-                put(wsa, rr, col, comps[k], RIGHT, fmt="0.00")
+                put(wsa, rr, col, comps[k], RIGHT, fmt="0.00") if comps[k] != "" else put(wsa, rr, col, "")
             rr += 1
         widths(wsa, {"A": 5, "B": 14, "C": 26, "D": 8, "E": 11, "F": 11,
                      "G": 13, "H": 13, "I": 13, "J": 12, "K": 12})
@@ -506,13 +541,17 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None):
         cuoshi_items.append((QDBM.get(d[2], ""), d[1], d[3], float(d[4]), float(d[5]),
                              [round(qv[k] / sc, 2) for k in (1, 3, 2, 4, 5)]))
     for u in rates.get("unit_priced", []):
-        rate, code = float(u.get("rate") or 0), str(u["code"])
+        rate, code, sub = float(u.get("rate") or 0), str(u["code"]), u.get("sub", "")
         if u.get("tiers"):
             tiers = sorted(u["tiers"], key=lambda x: float(x["max_eave_m"]))
-            rate = float(([t for t in tiers if eave <= float(t["max_eave_m"])] or tiers[-1:])[0]["rate"])
+            hit = [t for t in tiers if eave <= float(t["max_eave_m"])] or tiers[-1:]
+            rate, sub = float(hit[0]["rate"]), hit[0].get("sub", "")
         if code.isdigit() and len(code) == 9:
             code += "001"
-        cuoshi_items.append((code, u["name"], "m2", area, rate, [0.0] * 5))
+        qv = quota.get(sub, None)
+        comps = ([round(qv[k] / unit_scale(qv[0]), 2) for k in (1, 3, 2, 4, 5)]
+                 if qv else [""] * 5)   # 无定额拆分就留空, 不填 0
+        cuoshi_items.append((code, "%s（定额 %s）" % (u["name"], sub), "m2", area, rate, comps))
     analysis_sheet("F.2.2 措施项目综合单价分析(表-09)", "分部分项及单价措施项目综合单价分析表(措施部分)", cuoshi_items)
 
     # ---------- G.1 其他项目 ----------
@@ -556,19 +595,22 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None):
         sc = unit_scale(dw)
         units = float(d[4]) / sc
         for clmc, ggxh, cldw, dj, yl in (clgx or {}).get(d[2], []):
-            key = (clmc, cldw)
+            mk = market_price(clmc, market or {})
+            use = mk if mk else dj
+            key = (clmc, cldw, "2026信息价" if mk else "定额基价")
             e = mat.setdefault(key, [0.0, 0.0])
             e[0] += yl * units          # 数量
-            e[1] += yl * units * dj     # 金额
+            e[1] += yl * units * use    # 金额
     top = sorted(mat.items(), key=lambda x: -x[1][1])[:25]
     rr = 4
-    for i, ((clmc, cldw), (qty, amt)) in enumerate(top, 1):
+    for i, ((clmc, cldw, src), (qty, amt)) in enumerate(top, 1):
         put(ws7, rr, 1, i)
         put(ws7, rr, 2, clmc, LEFT)
         put(ws7, rr, 3, "综合")
         put(ws7, rr, 4, cldw)
         put(ws7, rr, 5, round(qty, 3), RIGHT, fmt="0.000")
-        put(ws7, rr, 6, "单价 %.2f 元/%s，合价 %.2f 元" % (amt / qty if qty else 0, cldw, amt), LEFT)
+        put(ws7, rr, 6, "单价 %.2f 元/%s，合价 %.2f 元（%s）" %
+            (amt / qty if qty else 0, cldw, amt, src), LEFT)
         rr += 1
     if not top:
         put(ws7, 4, 1, "")
@@ -720,6 +762,7 @@ def main():
                                     "单价措施(元)", "规费23%(元)", "税金9%(元)", "含税合计(元)")}
     quota = load_quota()
     clgx = load_clgx()
+    market = load_market()
     print("定额人机费索引 %d 条 | 定额-材料关联 %d 条定额" % (len(quota), len(clgx)))
     rc = 0
     os.makedirs(a.out_dir, exist_ok=True)
@@ -731,7 +774,7 @@ def main():
             SERIAL[b] = "(%d)" % bi  # 同名表用序号区分, 页名不带项目名
             rows = [d for d in detail if d and d[0] == b]
             info[b] = build_unit(wb, b, proj, float(meta[b][idx["建筑面积(m2)"]]), rows, rates,
-                                  quota, info, clgx)
+                                  quota, info, clgx, market)
         ws1 = wb.create_sheet("E.1 建设项目汇总(表-02)")
         banner(ws1, "建设项目招标控制价/投标报价汇总表", 8)
         ws1.merge_cells("A2:H2")
