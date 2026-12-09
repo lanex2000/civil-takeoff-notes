@@ -111,6 +111,19 @@ def load_quota():
     return idx
 
 
+def load_clgx():
+    """定额号 -> [(材料名, 规格, 单位, 单价, 单位用量)]"""
+    idx = {}
+    p = os.path.join(DE_DIR, "qdzj__de_sc25_clgx.csv")
+    if not os.path.exists(p):
+        return idx
+    with io.open(p, encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            idx.setdefault(r["debh"], []).append(
+                (r["clmc"], r["ggxh"], r["cldw"], float(r["dj"] or 0), float(r["yl"] or 0)))
+    return idx
+
+
 def unit_scale(u):
     u = (u or "").strip()
     for p, k in (("100", 100.0), ("10", 10.0)):
@@ -374,7 +387,7 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
     return r + 1
 
 
-def build_unit(wb, b, proj, area, rows, rates, quota, refs):
+def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None):
     part_total = round(sum(float(d[6]) for d in rows), 2)
     part_only = round(sum(float(d[6]) for d in rows
                           if not QDBM.get(d[2], "").startswith("0117")), 2)
@@ -446,35 +459,61 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
     put(ws2, r, 7, unit_sum, RIGHT, bold=True, fmt="0.00")
     unit_row = r
 
-    # ---------- F.2.1 综合单价分析 ----------
-    ws5 = wb.create_sheet(("F.2.1 综合单价分析表(表-09)" + SERIAL[b]))
-    banner(ws5, "分部分项工程综合单价分析表", 11)
-    ws5.merge_cells("A2:K2")
-    put(ws5, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
-    for col, text in ((1, "序号"), (2, "项目编码"), (3, "项目名称"), (4, "单位"), (5, "工程量"),
-                      (6, "综合单价"), (7, "人工费"), (8, "材料费"), (9, "机械费"),
-                      (10, "管理费"), (11, "利润")):
-        c = ws5.cell(row=3, column=col, value=text)
-        c.font = Font(name=FONT, size=10, bold=True)
-        c.alignment = CENTER
-        c.border = BOX
-    r5 = 4
-    for i, d in enumerate(rows, 1):
-        qv = quota.get(d[2], ("", 0.0, 0.0, 0.0, 0.0, 0.0))
-        dw, rgf, jxf, clf, glf, lr = qv
-        sc = unit_scale(dw)
-        qty = float(d[4])
-        put(ws5, r5, 1, i)
-        put(ws5, r5, 2, QDBM.get(d[2], ""), fmt="@")
-        put(ws5, r5, 3, d[1], LEFT)
-        put(ws5, r5, 4, d[3])
-        put(ws5, r5, 5, qty, RIGHT, fmt="0.000")
-        put(ws5, r5, 6, float(d[5]), RIGHT, fmt="0.00")
-        for col, v in ((7, rgf), (8, clf), (9, jxf), (10, glf), (11, lr)):
-            put(ws5, r5, col, round(qty * v / sc, 2) if v else 0.0, RIGHT, fmt="0.00")
-        r5 += 1
-    widths(ws5, {"A": 5, "B": 14, "C": 26, "D": 8, "E": 11, "F": 11,
-                 "G": 11, "H": 11, "I": 11, "J": 10, "K": 10})
+    # ---------- F.2.1 / F.2.2 综合单价分析(单价口径) ----------
+    def analysis_sheet(name, title, data_rows, with_quota=True):
+        wsa = wb.create_sheet((name + SERIAL[b])[:31])
+        banner(wsa, title, 11)
+        wsa.merge_cells("A2:K2")
+        put(wsa, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
+        for col, text in ((1, "序号"), (2, "项目编码"), (3, "项目名称"), (4, "单位"), (5, "工程量"),
+                          (6, "综合单价"), (7, "人工费(元/单位)"), (8, "材料费(元/单位)"),
+                          (9, "机械费(元/单位)"), (10, "管理费(元/单位)"), (11, "利润(元/单位)")):
+            c = wsa.cell(row=3, column=col, value=text)
+            c.font = Font(name=FONT, size=10, bold=True)
+            c.alignment = CENTER
+            c.border = BOX
+        rr = 4
+        for i, item in enumerate(data_rows, 1):
+            code, nm, unit, qty, price, comps = item
+            put(wsa, rr, 1, i)
+            put(wsa, rr, 2, code, fmt="@")
+            put(wsa, rr, 3, nm, LEFT)
+            put(wsa, rr, 4, unit)
+            put(wsa, rr, 5, qty, RIGHT, fmt="0.000")
+            put(wsa, rr, 6, price, RIGHT, fmt="0.00")
+            for k, col in enumerate((7, 8, 9, 10, 11)):
+                put(wsa, rr, col, comps[k], RIGHT, fmt="0.00")
+            rr += 1
+        widths(wsa, {"A": 5, "B": 14, "C": 26, "D": 8, "E": 11, "F": 11,
+                     "G": 13, "H": 13, "I": 13, "J": 12, "K": 12})
+        return wsa
+
+    part_items = []
+    for d in rows:
+        code = QDBM.get(d[2], "")
+        if code.startswith("0117"):
+            continue
+        qv = quota.get(d[2], ("", 0, 0, 0, 0, 0))
+        sc = unit_scale(qv[0])
+        part_items.append((code, d[1], d[3], float(d[4]), float(d[5]),
+                           [round(qv[k] / sc, 2) for k in (1, 3, 2, 4, 5)]))
+    analysis_sheet("F.2.1 综合单价分析表(表-09)", "分部分项工程综合单价分析表", part_items)
+
+    cuoshi_items = []
+    for d in cuoshi:
+        qv = quota.get(d[2], ("", 0, 0, 0, 0, 0))
+        sc = unit_scale(qv[0])
+        cuoshi_items.append((QDBM.get(d[2], ""), d[1], d[3], float(d[4]), float(d[5]),
+                             [round(qv[k] / sc, 2) for k in (1, 3, 2, 4, 5)]))
+    for u in rates.get("unit_priced", []):
+        rate, code = float(u.get("rate") or 0), str(u["code"])
+        if u.get("tiers"):
+            tiers = sorted(u["tiers"], key=lambda x: float(x["max_eave_m"]))
+            rate = float(([t for t in tiers if eave <= float(t["max_eave_m"])] or tiers[-1:])[0]["rate"])
+        if code.isdigit() and len(code) == 9:
+            code += "001"
+        cuoshi_items.append((code, u["name"], "m2", area, rate, [0.0] * 5))
+    analysis_sheet("F.2.2 措施项目综合单价分析(表-09)", "分部分项及单价措施项目综合单价分析表(措施部分)", cuoshi_items)
 
     # ---------- G.1 其他项目 ----------
     ws6 = wb.create_sheet(("G.1 其他项目清单与计价表(表-12)" + SERIAL[b]))
@@ -506,17 +545,34 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
     ws7.merge_cells("A2:F2")
     put(ws7, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
     for col, text in ((1, "序号"), (2, "材料名称"), (3, "规格型号"), (4, "单位"),
-                      (5, "数量"), (6, "备注")):
+                      (5, "数量"), (6, "单价与合价")):
         c = ws7.cell(row=3, column=col, value=text)
         c.font = Font(name=FONT, size=10, bold=True)
         c.alignment = CENTER
         c.border = BOX
-    put(ws7, 4, 1, "")
-    put(ws7, 4, 2, "（本表待接 N10 材料库后填充）", LEFT)
-    put(ws7, 4, 3, "")
-    put(ws7, 4, 4, "")
-    put(ws7, 4, 5, "")
-    put(ws7, 4, 6, "定额人材机表只给材料编码与用量, 名称规格在 N10 材料库, 尚未抽取", LEFT)
+    mat = {}
+    for d in rows:
+        dw = quota.get(d[2], ("",))[0]
+        sc = unit_scale(dw)
+        units = float(d[4]) / sc
+        for clmc, ggxh, cldw, dj, yl in (clgx or {}).get(d[2], []):
+            key = (clmc, cldw)
+            e = mat.setdefault(key, [0.0, 0.0])
+            e[0] += yl * units          # 数量
+            e[1] += yl * units * dj     # 金额
+    top = sorted(mat.items(), key=lambda x: -x[1][1])[:25]
+    rr = 4
+    for i, ((clmc, cldw), (qty, amt)) in enumerate(top, 1):
+        put(ws7, rr, 1, i)
+        put(ws7, rr, 2, clmc, LEFT)
+        put(ws7, rr, 3, "综合")
+        put(ws7, rr, 4, cldw)
+        put(ws7, rr, 5, round(qty, 3), RIGHT, fmt="0.000")
+        put(ws7, rr, 6, "单价 %.2f 元/%s，合价 %.2f 元" % (amt / qty if qty else 0, cldw, amt), LEFT)
+        rr += 1
+    if not top:
+        put(ws7, 4, 1, "")
+        put(ws7, 4, 2, "（本工程定额未关联材料）", LEFT)
     widths(ws7, {"A": 6, "B": 24, "C": 22, "D": 8, "E": 12, "F": 40})
 
     # ---------- F.4 总价措施 ----------
@@ -663,7 +719,8 @@ def main():
     idx = {k: hs.index(k) for k in ("建筑面积(m2)", "分部分项(元)", "总价措施6.35%(元)",
                                     "单价措施(元)", "规费23%(元)", "税金9%(元)", "含税合计(元)")}
     quota = load_quota()
-    print("定额人机费索引 %d 条" % len(quota))
+    clgx = load_clgx()
+    print("定额人机费索引 %d 条 | 定额-材料关联 %d 条定额" % (len(quota), len(clgx)))
     rc = 0
     os.makedirs(a.out_dir, exist_ok=True)
     for fn, blds, proj in PROJECTS:
@@ -673,7 +730,8 @@ def main():
         for bi, b in enumerate(blds, 1):
             SERIAL[b] = "(%d)" % bi  # 同名表用序号区分, 页名不带项目名
             rows = [d for d in detail if d and d[0] == b]
-            info[b] = build_unit(wb, b, proj, float(meta[b][idx["建筑面积(m2)"]]), rows, rates, quota, info)
+            info[b] = build_unit(wb, b, proj, float(meta[b][idx["建筑面积(m2)"]]), rows, rates,
+                                  quota, info, clgx)
         ws1 = wb.create_sheet("E.1 建设项目汇总(表-02)")
         banner(ws1, "建设项目招标控制价/投标报价汇总表", 8)
         ws1.merge_cells("A2:H2")
