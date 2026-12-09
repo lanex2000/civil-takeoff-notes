@@ -1572,17 +1572,19 @@ def main():
                 put(ws4b, rr, 4 + k, v, RIGHT, fmt="0.00")
             put(ws4b, rr, 8, tot, RIGHT, fmt="0.00", bold=True)
             rr += 1
-            # 防左右互搏: 补充列有值而正表已有同分部 -> 双计; 补充列清 0 而正表无该分部 -> 漏项
+            # 防左右互搏(判据): 逐个分部比对 —— 正表有该分部 且 E.4 对应补充列 > 0 才算重复;
+            # 补充列为 0 属正常并册态, 不判不报(大人 2026-12-09 定), 不再刷 INFO
             _fb = info[bb].get("fb", set())
-            for _col, _val, _code, _label in ((5, _earth, "0101", "土方"), (6, _win, "0108", "门窗"),
-                                              (7, _steel, "0106", "钢构彩钢")):
-                if _val and _code in _fb:
-                    print("[WARN][DUP] %s 的 E.4 %s 列 %.2f 与 F.1.1 %s 同时有量, 疑似双计"
-                          % (bb, _label, _val, _code))
-                    rc = 1
-                elif not _val and _code in _fb and _code != "0106":
-                    print("[INFO] %s E.4 %s 列已清 0, 正表已有 %s 分部行(并册到位)"
-                          % (bb, _label, _code))
+            _hits = []
+            for _code, _val, _label in (("0101", _earth, "补充土方"), ("0108", _win, "补充门窗"),
+                                        ("0106", _steel, "钢构彩钢地坪")):
+                if _val > 0 and _code in _fb:
+                    _hits.append("%s(正表 %s 分部 + E.4 %s %.2f)" % (_label, _code, _label, _val))
+            print("DUPCHK %s | 正表分部 %d 个 | E.4 补充 土方 %.2f / 门窗 %.2f / 钢构彩钢 %.2f | 重复命中: %s"
+                  % (bb, len(_fb), _earth, _win, _steel,
+                     ("; ".join(_hits) if _hits else "无")))
+            if _hits:
+                rc = 1
         put(ws4b, rr, 1, "")
         put(ws4b, rr, 2, "合　计", LEFT, bold=True)
         for col in range(3, 9):
