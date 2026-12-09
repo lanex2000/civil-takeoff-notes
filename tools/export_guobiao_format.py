@@ -53,6 +53,7 @@ QDBM = {
 LABOR_ADJ_RATE = 0.0547
 PILE_COUNT = {"1#厂房": 153}   # 有桩单体与桩数(1# 按结构图 70×2 + 13 = 153; 2# 已在 build_unit 内按五档桩径直录)
 PILE_D = {"1#厂房": 0.3}      # 桩半径, 1# φ600
+ADJ_SEEN = {}   # 本栋实测信息价调差(除税), F.3 逐行加总后回填, E.4 用之替旧快照
 # 067 全口径补充(元): (065毛坯, 2026信息价调差, 补充土方, 补充门窗幕墙, 1#钢构彩钢地坪)
 # 出处 参考资料/067-全口径补齐与信息价调差.md, 本表只搬不重算
 OVERVIEW = {
@@ -82,6 +83,7 @@ FEATURE = {
     "AE0098": "1.混凝土种类：现拌混凝土\n2.混凝土强度等级：C20\n3.散水宽度：按设计图纸\n4.做法：垫层与面层一次浇筑",
     "AE0106": "1.混凝土种类：现拌混凝土\n2.混凝土强度等级：C20\n3.台阶做法：按设计图纸\n4.面层：水泥砂浆抹面",
     "AD0085": "1.砌块品种：蒸压加气混凝土砌块 B06\n2.强度等级：A3.5\n3.砌筑砂浆：现拌混合砂浆\n4.墙体厚度：200mm 综合",
+    "AD0011": "1.砌块品种：烧结页岩多孔砖 MU10\n2.规格：240×115×90\n3.砌筑砂浆：现拌混合砂浆 M5\n4.墙体厚度：按设计图纸",
     "AK0008": "1.保温材料：加气混凝土块\n2.保温厚度：按设计图纸\n3.构造层次：保温层、找坡层、防水层、保护层\n4.部位：屋面",
     "AE0236": "1.钢筋种类：HRB400E、HPB300\n2.规格：φ8~φ25 综合\n3.连接方式：绑扎搭接、焊接\n4.部位：主体结构",
     "AE0014": "1.混凝土种类：现拌混凝土\n2.混凝土强度等级：C30\n3.构件类型：筏板、独立基础\n4.抗渗要求：水池部位 P6",
@@ -505,10 +507,24 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 d[6] = str(round(float(d[5]) * 57.76, 2))
                 d[7] = "桩 18.71 + 承台 25.75 + 独基 1.44 + DL1 11.86, 按结构图实配抽筋"
             elif "钢筋网" in nm:
+                # Φ6@250 单层双向 = 每 m2 两向各 4 根/m 共 8 m, 16.893 t 本就是单层量,
+                # 原清单名与特征写成「双层」才招质疑, 只改名与特征, 数量不动
                 d[1] = "地坪Φ6@250单层双向钢筋网"
-                d[4] = "8.445"
-                d[6] = str(round(float(d[5]) * 8.445, 2))
-                d[7] = "地坪 9511.72 m2 × 4 m/m2 × 0.222 kg/m, 单层双向"
+                d[7] = "地坪 9511.72 m2 × 8 m/m2 × 0.222 kg/m, 单层双向"
+            elif str(d[2]) == "AD0085":
+                # 1# 实图为 MU10 页岩多孔砖, 原挂加气混凝土砌块(529.73 元/m3)偏贵
+                qv = quota.get("AD0011")
+                if qv:
+                    sc = unit_scale(qv[0])
+                    d[1] = "MU10 页岩多孔砖墙(M5 混合砂浆)"
+                    d[2] = "AD0011"
+                    d[5] = str(round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2))
+                    d[6] = str(round(float(d[4]) * float(d[5]), 2))
+                    d[7] = "烧结多孔砖 240×115×90, 现拌混合砂浆; 实图未注明处均为 MU10 页岩多孔砖"
+                    if len(d) > 8:
+                        d[8] = "010401004001"
+                    else:
+                        d.append("010401004001")
         ONE = [
             ("010302003001", "机械旋挖成孔(干作业, φ600, 土层)", "AC0221", "m", 734.4,
              "153 根 × 6m 减入岩 183.6m; 图纸为干作业机械旋挖嵌岩桩"),
@@ -553,10 +569,16 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         # 单处 10.60×8.05 = 85.33 m2, 合计 170.66 m2 × 0.15m = 25.60 m3(Neon 055 实测)
         # 原按地坪面积 9546.95 m2 × 0.1m 列的 954.7 m3 属多列一层, 2026-12-09 删除
 
+        # 地面1 的 50 厚 C25 细石混凝土载体层: 金刚砂面层 28 元/m2 只含撒料收光, 不含这层砼
+        # 9546.95 m2 × 0.05m = 477.35 m3, 按楼地面垫层子目近似, 若走细石砼面层子目需换算
         qv = quota.get("AE0002")
         if qv:
             sc = unit_scale(qv[0])
             price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2)
+            rows.append([b, "地面1 的 50mm C25 细石混凝土载体层", "AE0002", "m3", "477.35",
+                         str(price), str(round(477.35 * price, 2)),
+                         "地坪 9546.95 m2 × 0.05m; 与 200 厚 C30 刚性地坪分层计列", "010507001001"])
+        if qv:
             rows.append([b, "卫生间地坪 150mm C20 细石混凝土垫层", "AE0002", "m3", "25.60",
                          str(price), str(round(25.60 * price, 2)),
                          "地面3 两处卫生间 170.66 m2 × 0.15m", "010507001001"])
@@ -959,6 +981,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         put(ws9, rr9, 7, adj, RIGHT, fmt="0.00")
         rr9 += 1
     adj_sum = round(adj_sum, 2)
+    ADJ_SEEN[b] = adj_sum   # E.4 全口径直接取本栋实测调差, 不再搬 067 旧快照
     put(ws9, rr9, 1, "")
     put(ws9, rr9, 2, "合　计(除税)", LEFT, bold=True)
     for c2 in (3, 4, 5, 6):
@@ -1174,12 +1197,13 @@ def main():
         rr = 4
         for i, bb in enumerate(blds, 1):
             ov = OVERVIEW[bb]
+            adj = ADJ_SEEN.get(bb, ov[1])   # 实测优先, 取不到才退回 067 快照
             base = info[bb]["total"]
-            tot = round(base + sum(ov[1:5]), 2)
+            tot = round(base + adj + sum(ov[2:5]), 2)
             put(ws4b, rr, 1, i)
             put(ws4b, rr, 2, bb, LEFT)
             put(ws4b, rr, 3, base, RIGHT, fmt="0.00")
-            for k, v in enumerate(ov[1:5]):
+            for k, v in enumerate((adj,) + ov[2:5]):
                 put(ws4b, rr, 4 + k, v, RIGHT, fmt="0.00")
             put(ws4b, rr, 8, tot, RIGHT, fmt="0.00", bold=True)
             rr += 1
