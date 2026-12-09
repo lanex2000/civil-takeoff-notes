@@ -624,6 +624,12 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     if not top:
         put(ws7, 4, 1, "")
         put(ws7, 4, 2, "（本工程定额未关联材料）", LEFT)
+    note_r = rr + 1
+    ws7.merge_cells(start_row=note_r, start_column=1, end_row=note_r, end_column=6)
+    put(ws7, note_r, 1,
+        "注：本表钢筋等主材已按 2026 信息价（3,180 元/t）列示，而 F.1.1 与 E.1 的总额仍按 2025 定额基价"
+        "（4,000 元/t）计算，两者存在 820 元/t 的价差；导入宏业 N10 或斯维尔后统一刷一遍南充 2026 期价即可完全对齐。",
+        LEFT)
     widths(ws7, {"A": 6, "B": 24, "C": 22, "D": 8, "E": 12, "F": 40})
 
     # ---------- F.4 总价措施 ----------
