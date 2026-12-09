@@ -1,7 +1,7 @@
 # 宏业N10 GCFX 容器与 JJBP 表加密压缩分析
 
 > 口径来源: 本机实测(2026-12-09 夜)｜样本: `四川优邦智能科技有限公司营山厂区项目.GCFX`(152 表) 与 `泰运荣达新型材料智能制造生产基地项目（±0以下审核清单）.GCFX`(153 表)
-> 一句话结论: `3003` 这类表既不是公用压缩格式, 也不是 AES 整块密文, 而是宏业自研的「序列化 → 压缩 → 行/字段换位」链路, 格式未公开; 软体也不暴露自动化导出入口.
+> 一句话结论: `3003` 等 JJBP 表体走「QDataStream 序列化 → 自研压缩 → AES(密钥运行期注入)」三层, 包体前两字节 `5A 75` 是 zZip 自有外层标记; 密钥与授权绑定, **纯离线自解不可行**, 正路是软件导出 Excel; 软体不暴露 COM/CLI 导出入口.
 
 ## 1 软体坐标
 
@@ -119,7 +119,7 @@ level=error msg="... zTranMi/tran.go:459 zip: not a valid zip file"
 
 **RWFile::ReadFileToData 这一层不解压**. 反编译 `dmz.dll 0x2ee180`: 拼 `%1/%2` 路径 → `QFile::open` → `QDataStream` → 直接投给目标的虚函数 `(*(vtable))(RWFile*, QDataStream&, HYObject*, 0, tableId)`. 压缩发生在其后由对象自身的读取实现完成.
 
-**加密层的归属需要改口径**: `HyEncrypt::DecryptJjb` 与 `SharedInterface::DecrtyptFileN10` 出现在 `ProjectWorks::DecrtyptFileBeforeCreateAudit`(**创建审核件前**)的路径上，先把一整个目录里的文件解密到另一个目录再读入, 配 `getSwapRowList`/`getSwapFieldIndex` 的 `qrand()` 随机换行. 这更像「招投标审核件防抄链」，与 JJBP 表体的 6.3:1 压缩不是同一条链. **JJBP 目前证据只支持"压缩", 未见真正加密密钥**.
+**加密层的归属需要改口径**: `HyEncrypt::DecryptJjb` 与 `SharedInterface::DecrtyptFileN10` 出现在 `ProjectWorks::DecrtyptFileBeforeCreateAudit`(**创建审核件前**)的路径上，先把一整个目录里的文件解密到另一个目录再读入, 配 `getSwapRowList`/`getSwapFieldIndex` 的 `qrand()` 随机换行. 这更像「招投标审核件防抄链」，与 JJBP 表体的 6.3:1 压缩不是同一条链. 其后的 6.3 节进一步坐实: 表体是压缩后再走 `zKit/zZip/crypt` 的 AES, 密钥运行期注入
 
 ### 6.2 Go 服务侧实测(补充)
 
@@ -153,8 +153,9 @@ zKit/Analysis/doWork.(*QStream).WriteJjbGclRec / WriteJjbNumberRec / WriteJjbTex
 | brotli | 起点 0–32 | 0 |
 | zstd | 起点 0–32 | 0 |
 
-两包 3003 的包体前两字节都是 `5A 75`(ASCII `Zu`), 像是 `zKit/zZip` 自研容器的标记;
-其后内容仍未解开. 目前未排除「自研 LZ 变体」与「压缩后再加扰」两种可能.
+两包 3003 的包体前两字节都是 `5A 75`(ASCII `Zu`).
+
+若整段是 AES 密文, 两个不同工程的包体撞上同两字节前缀的概率只有 **1/65536**; 而这两包出自不同项目、不同单体、长度各异, 却共有 `5A 75` —— 该前缀极可能是 `zKit/zZip` 的**未加密外层标记**, 真正的加密/压缩数据在 `Zu` 之后. 与 6.3 的 AES 层结论一致: 外层明文标记, 内层密文.
 
 ### 6.3 找到了真正的加密层(补充, 2026-12-10 00:40)
 
@@ -188,21 +189,23 @@ call runtime.newobject
 
 **结论**: 纯离线自解必须先拿到 `SetBookKey` 的调用方(在 C++ 侧或 Go 的锁模块里)所注入的密钥; 否则只能由软件自身在运行期解密.
 
-## 7 推断的打包管线(修订, 推断)
+## 7 打包管线(统一口径, 推断)
 
 1. 表对象(`TableBaseObject` / `JJB*Bean`)按 `QDataStream` 序列化
-2. `zTran` 侧压缩(自研 LZ 族, 见第 5 节排除面)
-3. `HyEncrypt` 按行/字段换位(Swap)做混淆
-4. 加 16 字节头落盘
+2. 压缩(自研 LZ 族; LZ4 block/frame、brotli、zstd、zlib、lzma 已全部排除, 见第 5 节)
+3. `zKit/zZip/crypt` 的 AES 加密, 密钥由 `SetBookKey` 运行期注入(见 6.3)
+4. 套 `5A 75` 外层标记 + 16 字节 `JJBP` 头落盘
 
-支持该推断的读数是: 头字段稳定、同名表偏移 14 跨包一致、压缩比稳定且熵接近 8. 反向读序应为 4 → 3 → 2.
+支持该链路的读数: 头字段稳定; 同名表偏移 14 跨包一致; 压缩比 0.154–0.171 且熵恒 8.0; 两包包体共有 `5A 75` 前缀(1/65536 概率反证外层未加密); Go 侧有完整 AES 实现与运行期密钥注入点.
+
+反向读序 4 → 3 → 2 → 1; 其中第 3 步需运行期密钥, **这是离线自解的死结**.
 
 ## 8 对项目的影响与处置
 
 - 分部分项明细只存在 `0\<N>\3003`(JJBP), **直读不可行**
 - 措施与总价措施在 `3004` / `3005`(UTF-16 记录)里, 可解出编码与文本, 数值段需按定长记录逐段切
 - 路线 A(推荐, 零逆向): N10 GUI → 报表模块勾表-08 / 表-11 → 导出 Excel → 走本仓套版脚本
-- 路线 B(硬解): 需定向逆向 `zTranN10.dll` 的 JJBP 读写函数. 本机无反编译器(仅 `E:\Dev\Tools\_toolchains\apk-re\jdk21` 的 JDK21), 需先装 Ghidra
+- 路线 B(硬解): 条件已具备(Ghidra 12.2 在 `D:\Ghidra`, 配套 JDK25 同目录; `zTranN10.dll` 已脱壳落盘 66.9 MB). 但 6.3 表明密钥运行期注入且与授权绑定, **硬解最多还原压缩层, 拿不到密钥**, 故路线 A 仍是正解
 
 ## 9 复现
 
@@ -222,7 +225,9 @@ print(b[:4], b[4:8].hex(" "), int.from_bytes(b[10:14], "little"), b[14:16].hex()
 ## 10 未验
 
 - 偏移 14 的确切语义(路径 CRC16 还是类型码)
-- `HyEncrypt` 是否在压缩之外另做 AES 加密(AES 符号在库内, 用途未定位)
-- `LZMA2` 串是否真对应 3003 编码
+- 压缩算法本身尚未还原(自研 LZ 族; 已排除 LZ4/brotli/zstd/zlib/lzma)
+- `SetBookKey` 的密钥注入方未追到底(运行期全局 `0x5ddc5000`–`0x5ddc5018`; 注入前有 `0x5ad13740` 布尔校验与 `0x4353`=`SC` 地区判定)
+- AES 模式与 IV 来源未定(包体长度 mod 16 散布 0/1/2/10/12/13/14, 已排除 ECB/CBC, 只剩流式或 GCM)
+- `HyEncrypt` 换位链与 JJBP 表体的关系(现有证据指向「审核件防抄」而非表体)
 - 换位粒度(字节级 / 记录级 / 字段级)
 - 工程密码对包体的影响(未做加密码样本对照)
