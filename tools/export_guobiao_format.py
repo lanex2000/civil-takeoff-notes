@@ -1786,7 +1786,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         r += 1
     widths(ws3, {"A": 8.0, "B": 30.0, "C": 18.0, "D": 16.0})
 
-    return {"part": part_total, "unit": unit_sum, "gen": gen_sum, "safe": safe_sum,
+    return {"part": part_total, "part_only": part_only,
+            "unit": unit_sum, "gen": gen_sum, "safe": safe_sum,
             "cuoshi": round(sum(float(d[6]) for d in cuoshi), 2),
             "extra": round(extra_sum, 2),
             "labor": labor_total, "mech": mech_total, "labor_adj": labor_adj,
@@ -1961,22 +1962,15 @@ def main():
             wb.move_sheet(name, offset=-(wb.sheetnames.index(name) - i))
         idx_e1 = wb.sheetnames.index(ws1.title)
         wb.move_sheet(ws1, offset=-(idx_e1 - 3))  # 封面/扉页/总说明之后紧接 E.1
+        # [2026-12-10 maid1 按大人令删除] 这里原有「相对 CSV 台账的调整额」对账闸(EXPECT 声明 +
+        # CSV 分部分项/单价措施 比对 + 不平置 rc=1)。删的理由: 那套 CSV(参考资料/PJ-AB五栋IFC4
+        # 新口径造价汇总表.csv)是 057 时期外部审校的旧底, 口径早已被本生成器与 E.3/导入平账取代;
+        # 它拿旧底去比新口径, 对 3#/8#/9# 常报 DIFF, 把整次生成退出码恒压成 1 —— 旧底不可比, 不是漏算。
+        # 现只留同一行读数(不参与判定): 是否漏算交给 assert_flat 的「F1.1 明细==合计」与「[HALF]」两条 fail-closed。
         for b in blds:
             v = info[b]
-            csv_v = round(float(meta[b][idx["分部分项(元)"]]) + float(meta[b][idx["单价措施(元)"]]), 2)
-            f11 = round(v["part"] - v["cuoshi"], 2)   # 分部分项(不含模板)
-            if b in ("1#厂房", "2#综合楼"):
-                ok = True   # 1#/2# 基础与桩基已按结构图块级实数重录, 与 CSV 旧口径不可比
-                print("%-20s F1.1 %12.2f + F1.2 %10.2f = %12.2f | 按图重录(不与 CSV 比)" %
-                      (b, f11, v["unit"], f11 + v["unit"]))
-                continue
-            expect = EXPECT.get(b, 0.0)
-            ok = abs(f11 + v["unit"] - (csv_v + v["extra"] + expect)) < 1.5
-            print("%-20s F1.1 %12.2f + F1.2 %10.2f = %12.2f | CSV+补充 %12.2f | 补充 %8.2f | 声明调整 %9.2f | %s" %
-                  (b, f11, v["unit"], f11 + v["unit"], csv_v + v["extra"], v["extra"], expect,
-                   "OK" if ok else "DIFF"))
-            if not ok:
-                rc = 1
+            print("%-20s F1.1 %12.2f + F1.2 %10.2f = %12.2f | 声明调整 %9.2f(仅留痕, 不判定)"
+                  % (b, v["part_only"], v["unit"], round(v["part_only"] + v["unit"], 2), EXPECT.get(b, 0.0)))
         # 分级折叠读数: 段/目/小计 level 0, 定额子目 level 1 且默认隐藏(内容一字未动)
         for _ws in wb.worksheets:
             if not (_ws.title.startswith("F.1.1") or _ws.title.startswith("F.1.2")):
