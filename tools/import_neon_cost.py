@@ -39,37 +39,75 @@ def read_sections(path):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--csv", default=os.path.join(HERE, "参考资料", "PJ-AB五栋IFC4新口径造价汇总表.csv"))
-    ap.add_argument("--out-xlsx", default=os.path.join(HERE, "deliverables", "cost",
-                                                       "PJ-AB-五栋造价汇总-Neon新口径.xlsx"))
+    ap.add_argument("--out-dir", default=os.path.join(HERE, "deliverables", "cost"))
+    ap.add_argument("--combined", action="store_true", help="额外出一份五栋合表(默认只出两个项目分表)")
     a = ap.parse_args()
     sections = read_sections(a.csv)
     if not sections:
         raise SystemExit("未切出任何段: %s" % a.csv)
-    wb = openpyxl.Workbook()
-    wb.remove(wb.active)
-    for title, rows in sections:
-        name = title.split("、", 1)[-1][:20] or "段"
-        ws = wb.create_sheet(name)
-        for r in rows:
-            ws.append(r)
-        for c in ws[1]:
-            c.font = Font(bold=True)
-        for col, w in zip("ABCDEFGHI", (22, 14, 14, 16, 14, 16, 16, 18, 14)):
-            ws.column_dimensions[col].width = w
-    os.makedirs(os.path.dirname(os.path.abspath(a.out_xlsx)), exist_ok=True)
-    wb.save(a.out_xlsx)
-    # 判据: 各栋含税合计之和 == 五栋总计
-    summ = sections[0][1]
-    head, body = summ[0], summ[1:]
-    i_total = head.index("含税合计(元)")
-    floors = [r for r in body if r and not r[0].endswith("合计") and not r[0].startswith("五栋")]
-    grand = [r for r in body if r and r[0].startswith("五栋")]
-    s = round(sum(float(r[i_total]) for r in floors), 2)
-    g = round(float(grand[0][i_total]), 2) if grand else None
-    print("各栋含税合计 %.2f | 表内五栋总计 %s | %s" % (s, g, "OK" if g is not None and abs(s - g) < 0.05 else "DIFF"))
-    print("页签", wb.sheetnames)
-    print("WRITTEN", a.out_xlsx)
-    return 0 if g is not None and abs(s - g) < 0.05 else 1
+    os.makedirs(a.out_dir, exist_ok=True)
+    rc = 0
+
+    def build(rows_by_section, out_path, keep, total_label):
+        """按项目出一份: 汇总只留本项目栋 + 本项目合计; 明细只留本项目栋"""
+        wb = openpyxl.Workbook()
+        wb.remove(wb.active)
+        names = ["汇总", "分部分项明细"]
+        for si, (title, rows) in enumerate(rows_by_section):
+            name = names[si] if si < len(names) else (title.split("、", 1)[-1][:20] or "段")
+            ws = wb.create_sheet(name)
+            if not rows:
+                continue
+            head, body = rows[0], rows[1:]
+            ws.append(head)
+            for r in body:
+                if not r:
+                    continue
+                b = r[0]
+                if b in keep or b == total_label:
+                    ws.append(r)
+            for c in ws[1]:
+                c.font = Font(bold=True)
+            for col, w in zip("ABCDEFGHI", (22, 14, 14, 16, 14, 16, 16, 18, 14)):
+                ws.column_dimensions[col].width = w
+        wb.save(out_path)
+        # 判据: 本项目各栋之和 == 本项目合计行
+        summ = rows_by_section[0][1]
+        head, body = summ[0], summ[1:]
+        i_total = head.index("含税合计(元)")
+        floors = [r for r in body if r and r[0] in keep]
+        tot = [r for r in body if r and r[0] == total_label]
+        s = round(sum(float(r[i_total]) for r in floors), 2)
+        g = round(float(tot[0][i_total]), 2) if tot else None
+        ok = g is not None and abs(s - g) < 0.05
+        print("%-6s 各栋合计 %.2f | 表内合计 %s | %s | 页签 %s" %
+              (total_label.replace(" 合计", ""), s, g, "OK" if ok else "DIFF", wb.sheetnames))
+        return 0 if ok else 1
+
+    PROJECTS = [
+        ("PJ-A-三栋造价汇总.xlsx", {"1#厂房", "2#综合楼", "3#门卫室及设备用房"}, "PJ-A合计"),
+        ("PJ-B-两栋造价汇总.xlsx", {"8#门卫室", "9#门卫室"}, "PJ-B合计"),
+    ]
+    for fn, keep, label in PROJECTS:
+        out = os.path.join(a.out_dir, fn)
+        rc |= build(sections, out, keep, label)
+        print("WRITTEN", out)
+
+    if a.combined:
+        out = os.path.join(a.out_dir, "PJ-AB-五栋造价汇总-合表.xlsx")
+        wb = openpyxl.Workbook()
+        wb.remove(wb.active)
+        for title, rows in sections:
+            ws = wb.create_sheet(title.split("、", 1)[-1][:20] or "段")
+            for r in rows:
+                ws.append(r)
+            for c in ws[1]:
+                c.font = Font(bold=True)
+            for col, w in zip("ABCDEFGHI", (22, 14, 14, 16, 14, 16, 16, 18, 14)):
+                ws.column_dimensions[col].width = w
+        wb.save(out)
+        print("WRITTEN", out)
+    return rc
 
 
 if __name__ == "__main__":
