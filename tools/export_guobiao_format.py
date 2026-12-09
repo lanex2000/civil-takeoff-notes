@@ -565,18 +565,17 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items, outline=False, hide=Fal
 IMPORT_HEAD = ["序号", "项目编码", "项目名称", "项目特征描述", "计量单位", "工程量", "综合单价", "合价"]
 
 
-def make_import_sheet(wb, ws_src, title):
+IMPORT_SETS = []   # [(栋名, 行数据)] — 总册不再塞导入表, 单独出一本导入簿
+
+
+def make_import_rows(ws_src):
     """导入版: 单行表头 + 清单行/子目行平铺, 供斯维尔「从 Excel 导入工程数据」
 
     斯维尔认列按位次, 参照件列序是 序号|项目编码|项目名称|项目特征描述|计量单位|工程量|综合单价|合价,
     与正式表(F.1.1)的 序号|编码|名称|工程量|单位|单价|合价|特征 不同, 所以必须另起一张而不是改原表
     无标题行、无合并、无分组、无隐藏行; 数值写死不算公式
     """
-    ws = wb.create_sheet(title)
-    for c, text in enumerate(IMPORT_HEAD, 1):
-        cell = ws.cell(row=1, column=c, value=text)
-        cell.font = Font(name=FONT, size=10, bold=True)
-    r = 2
+    out = []
     seq = 0
     for src in range(4, ws_src.max_row + 1):
         a = ws_src.cell(row=src, column=1).value or ""
@@ -593,11 +592,50 @@ def make_import_sheet(wb, ws_src, title):
                     ws_src.cell(row=src, column=6).value, ws_src.cell(row=src, column=7).value]
         else:
             continue   # 段行与小计行不进导入表(保持最小可用)
-        for c, v in enumerate(vals, 1):
-            ws.cell(row=r, column=c, value=v)
-        r += 1
-    widths(ws, {"A": 6, "B": 16, "C": 34, "D": 40, "E": 9, "F": 12, "G": 11, "H": 13})
-    return ws
+        out.append(vals)
+    return out
+
+
+def write_import_book(path, proj):
+    """单独一本导入簿: 首页说明 + 每栋一张, 供斯维尔「从 Excel 导入工程数据」逐表指定
+
+    不并进总册: 总册只放正式报表, 导入表列序与正式表不同(特征列位置), 混在一本里容易选错表
+    """
+    wb = openpyxl.Workbook()
+    ws = wb.active
+    ws.title = "说明"
+    lines = [
+        ("清单导入表", proj),
+        ("用途", "供斯维尔「从 Excel 导入工程数据」逐表导入, 每张表对应一个单位工程"),
+        ("表头列序", "序号 | 项目编码 | 项目名称 | 项目特征描述 | 计量单位 | 工程量 | 综合单价 | 合价"),
+        ("行结构", "清单行(12 位编码)在前, 其下紧跟该清单的定额子目行(6 位及以上定额号, 名称前加「定额 」)"),
+        ("导入方式", "斯维尔 → 从 Excel 导入工程数据 → 逐张工作表分别指定目标单位工程, 不要一次全选"),
+        ("", ""),
+        ("表名", "对应单位工程"),
+    ]
+    for t, b, _rows in IMPORT_SETS:
+        lines.append((t, b))
+    lines += [
+        ("", ""),
+        ("导入前必做", "① 把各单项工程的「所在地区」改回南充市营山县(项目级改了、三栋仍停在成都市市区)"),
+        ("导入前必做", "② 取费模板换成营山口径, 人工费调整 5.47%(现模板仍是成都口径 7.16%)"),
+        ("说明", "数值为算好的数, 不含公式; 本簿无合并单元格、无分组、无隐藏行"),
+    ]
+    for i, (k, v) in enumerate(lines, 1):
+        ws.cell(row=i, column=1, value=k).font = Font(name=FONT, size=10, bold=(i == 1 or not v))
+        ws.cell(row=i, column=2, value=v)
+    widths(ws, {"A": 16, "B": 96})
+    for title, _b, rows in IMPORT_SETS:
+        sh = wb.create_sheet(title)
+        for c, text in enumerate(IMPORT_HEAD, 1):
+            cell = sh.cell(row=1, column=c, value=text)
+            cell.font = Font(name=FONT, size=10, bold=True)
+        for r, vals in enumerate(rows, 2):
+            for c, v in enumerate(vals, 1):
+                sh.cell(row=r, column=c, value=v)
+        widths(sh, {"A": 6, "B": 16, "C": 34, "D": 40, "E": 9, "F": 12, "G": 11, "H": 13})
+    wb.save(path)
+    print("WRITTEN", path, len(wb.sheetnames), "页")
 
 
 def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None, qtymap=None, fenbu=None):
@@ -1577,8 +1615,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         put(ws3, r, 4, "" if no else "", RIGHT)
         r += 1
     widths(ws3, {"A": 8.0, "B": 30.0, "C": 18.0, "D": 16.0})
-    # 导入版工作表: 单行表头 + 清单/子目平铺, 供斯维尔从 Excel 导入(不动正式表)
-    make_import_sheet(wb, ws, ("导入-" + b)[:31])
+    # 导入用数据先攒着, 出完两本总册再单独写一本《五栋清单导入表》
+    IMPORT_SETS.append((("导入-" + b)[:31], b, make_import_rows(ws)))
 
     return {"part": part_total, "unit": unit_sum, "gen": gen_sum, "safe": safe_sum,
             "cuoshi": round(sum(float(d[6]) for d in cuoshi), 2),
@@ -1790,6 +1828,10 @@ def main():
         out = os.path.join(a.out_dir, fn)
         wb.save(out)
         print("WRITTEN", out, len(wb.sheetnames), "页")
+        # 导入簿按项目各出一本, 不跨项目混装(两项目分属不同合同/单位工程树)
+        if IMPORT_SETS:
+            write_import_book(os.path.join(a.out_dir, fn.replace("造价总册", "清单导入表")), proj)
+            del IMPORT_SETS[:]
     return rc
 
 
