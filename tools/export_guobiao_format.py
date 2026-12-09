@@ -20,11 +20,14 @@ from openpyxl.styles import Alignment, Border, Font, Side
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECTS = [
-    ("PJ-A-三栋造价汇总.xlsx", ["1#厂房", "2#综合楼", "3#门卫室及设备用房"], "PJ-A"),
-    ("PJ-B-两栋造价汇总.xlsx", ["8#门卫室", "9#门卫室"], "PJ-B"),
+    ("PJ-A-三栋造价总册.xlsx", ["1#厂房", "2#综合楼", "3#门卫室及设备用房"], "PJ-A"),
+    ("PJ-B-两栋造价总册.xlsx", ["8#门卫室", "9#门卫室"], "PJ-B"),
 ]
 EAVE = {"1#厂房": 12.0, "2#综合楼": 18.85, "3#门卫室及设备用房": 3.0,
         "8#门卫室": 3.8, "9#门卫室": 3.8}
+# 页名里用短名, 免得 31 字上限把表号或括号截掉(参照件同样有截断, 导入器按表号前缀识别)
+SHORT = {"1#厂房": "1#厂房", "2#综合楼": "2#综合楼", "3#门卫室及设备用房": "3#设备房",
+         "8#门卫室": "8#门卫室", "9#门卫室": "9#门卫室"}
 QDBM = {
     "AC0189": "010302001001", "AC0078": "010302003001",
     "AE0001": "010501001001", "AE0010": "010501003001", "AE0146": "011702001001",
@@ -139,7 +142,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
     labor_total, mech_total = round(labor_total, 2), round(mech_total, 2)
 
     # ---------- F.1.1 分部分项 ----------
-    ws = wb.create_sheet("F.1.1 " + b[:14])
+    ws = wb.create_sheet(("F.1.1 分部分项工程清单计价表(表-08)【%s】" % SHORT[b]))
     banner(ws, "分部分项工程清单与计价表", 11)
     ws.merge_cells("A2:E2")
     put(ws, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
@@ -159,7 +162,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
         put(ws, r, 1, i)
         put(ws, r, 2, QDBM.get(d[2], ""), fmt="@")
         put(ws, r, 3, d[1], LEFT)
-        put(ws, r, 4, d[7] if len(d) > 7 else "", LEFT)
+        put(ws, r, 4, "", LEFT)  # 特征描述留空: 内部口径不是清单特征
         put(ws, r, 5, d[3])
         put(ws, r, 6, float(d[4]), RIGHT, fmt="0.000")
         put(ws, r, 7, float(d[5]), RIGHT, fmt="0.00")
@@ -180,7 +183,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
                 "G": 8.1, "H": 10.5, "I": 9.3, "J": 9.3, "K": 8.6})
 
     # ---------- F.1.2 单价措施 ----------
-    ws2 = wb.create_sheet("F.1.2 " + b[:14])
+    ws2 = wb.create_sheet(("F.1.2 单价措施项目清单计价表(表-08)【%s】" % SHORT[b]))
     banner(ws2, "单价措施项目清单与计价表", 11)
     ws2.merge_cells("A2:F2")
     put(ws2, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
@@ -234,7 +237,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
                  "G": 9.0, "H": 9.4, "I": 10.0, "J": 10.1, "K": 9.9})
 
     # ---------- F.4 总价措施 ----------
-    ws4 = wb.create_sheet("F.4 " + b[:14])
+    ws4 = wb.create_sheet(("F.4 总价措施项目清单计价表(表-11)【%s】" % SHORT[b]))
     banner(ws4, "总价措施项目清单与计价表", 9)
     ws4.merge_cells("A2:D2")
     put(ws4, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
@@ -307,7 +310,26 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
     labor_adj = round(labor_total * LABOR_ADJ_RATE, 2)
     tax = round((part_total + unit_sum + gen_sum + labor_adj) * 0.09, 2)
     total_val = round(part_total + unit_sum + gen_sum + labor_adj + tax, 2)
-    ws3 = wb.create_sheet("E.3 " + b[:14])
+    ws2e = wb.create_sheet(("E.2 单项工程汇总(表-03)【%s】" % SHORT[b]))
+    banner(ws2e, "单项工程招标控制价/投标报价汇总表", 4)
+    ws2e.merge_cells("A2:D2")
+    put(ws2e, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
+    for col, text in ((1, "序号"), (2, "单位工程名称"), (3, "金额（元）"), (4, "其中：暂估价(元)")):
+        c = ws2e.cell(row=3, column=col, value=text)
+        c.font = Font(name=FONT, size=10, bold=True)
+        c.alignment = CENTER
+        c.border = BOX
+    put(ws2e, 4, 1, 1)
+    put(ws2e, 4, 2, b + "（±0.00 以上及以下）", LEFT)
+    put(ws2e, 4, 3, round(part_total + unit_sum + gen_sum
+                          + round(labor_total * LABOR_ADJ_RATE, 2)
+                          + round((part_total + unit_sum + gen_sum
+                                   + round(labor_total * LABOR_ADJ_RATE, 2)) * 0.09, 2), 2),
+        RIGHT, fmt="0.00")
+    put(ws2e, 4, 4, "")
+    widths(ws2e, {"A": 8, "B": 30, "C": 18, "D": 16})
+
+    ws3 = wb.create_sheet(("E.3 单位工程汇总(表-04-1)【%s】" % SHORT[b]))
     banner(ws3, "单位工程招标控制价/投标报价汇总表", 4)
     ws3.merge_cells("A2:D2")
     put(ws3, 2, 1, "工程名称：%s／%s   (适用于一般计税方法)" % (proj, b), LEFT)
@@ -367,7 +389,7 @@ def main():
         for b in blds:
             rows = [d for d in detail if d and d[0] == b]
             info[b] = build_unit(wb, b, proj, float(meta[b][idx["建筑面积(m2)"]]), rows, rates, quota, info)
-        ws1 = wb.create_sheet("E.1 建设项目汇总")
+        ws1 = wb.create_sheet("E.1 建设项目汇总(表-02)")
         banner(ws1, "建设项目招标控制价/投标报价汇总表", 8)
         ws1.merge_cells("A2:H2")
         put(ws1, 2, 1, "工程名称：%s" % proj, LEFT)
