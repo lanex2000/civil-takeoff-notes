@@ -201,9 +201,32 @@ def load_clgx():
     return idx
 
 
+def load_fenbu():
+    """058 并册数据件: 参考资料/分部-*.csv -> [(来源, 行)]; 单体写 '2#/3#/8#/9#' 表示多栋共担"""
+    out = []
+    for src, fn in (("0101", "分部-0101土石方.csv"), ("0108", "分部-0108门窗.csv"),
+                    ("0109", "分部-0109屋面防水.csv"), ("0111", "分部-0111装饰.csv")):
+        with io.open(os.path.join(HERE, "参考资料", fn), encoding="utf-8-sig") as fh:
+            out.extend((src, r) for r in csv.DictReader(fh))
+    return out
+
+
+# 058 0101: 有机械挖槽坑档就按机械(施组常规), 数据件里的人工档统一换 AA0022
+FENBU_MECH = {"AA0017": "AA0022", "AA0014": "AA0022", "AA0018": "AA0022", "AA0015": "AA0022"}
+# 0108: E.4 补充门窗幕墙(含税)按栋折成清单行后 E.4 该列清零; 1# 先扣 138.70 m2 天沟(走 0109)
+E4_WINDOW_MOVE = {"1#厂房": 719463.39 - 300.0 * 138.70,
+                  "2#综合楼": 553721.43, "3#门卫室及设备用房": 30024.23,
+                  "8#门卫室": 36003.65, "9#门卫室": 36003.65}
+E4_WINDOW_AREA = {"1#厂房": 1283.20, "2#综合楼": 895.165, "3#门卫室及设备用房": 54.665,
+                  "8#门卫室": 64.044, "9#门卫室": 64.044}
+# 1# 067 金刚砂 28 元/m2 那 9,547 m2 扣卫生间 170.66 m2 = 4,778.48 元(未税)
+E4_STEEL_CUT = {"1#厂房": 4778.48}
+
+
 def unit_scale(u):
     u = (u or "").strip()
-    for p, k in (("100", 100.0), ("10", 10.0)):
+    # 前缀必须长的先判: "1000m3" 若先命中 "100" 会把运土子目单价放大 10 倍
+    for p, k in (("1000", 1000.0), ("100", 100.0), ("10", 10.0)):
         if u.startswith(p):
             return k
     return 1.0
@@ -498,7 +521,7 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
     return r + 1
 
 
-def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None, qtymap=None):
+def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None, qtymap=None, fenbu=None):
     # 桩基附属(可推导): 凿桩头按 0.5m 桩头计体, 钢筋整理按每 10 根一组; 1# 78 根、2# 20 根
     # 1# 厂房基础与桩基: 按结构图块级实数重录(CT1B 70 + CT1A 13 + DJ1~5 共 11 = 94 座, 桩 153 根 φ600)
     if b == "1#厂房":
@@ -742,6 +765,120 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 delta += float(d[6]) - old
         EXPECT[b] = round(delta, 2)
 
+    # ---- 058 并册: 0101/0108/0109/0111~0115(数据件在 参考资料/分部-*.csv) ----
+    def _fb_add(nm, deb, unit, qty, qd, note):
+        price = 0.0
+        if deb:
+            qv = quota.get(deb)
+            if qv:
+                price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / unit_scale(qv[0]), 2)
+        amt = round(qty * price, 2)
+        rows.append([b, nm, deb, unit, "%.3f" % qty, str(price), str(amt), note, qd])
+        return amt
+
+    _fb_total = 0.0
+    for _src, _r in (fenbu or []):
+        # 数据件单体短名(如「3#门卫室」)与 spec 全名(「3#门卫室及设备用房」)要按前缀认, 不能等值比
+        _units = [x.strip() for x in _r["单体"].split("/") if x.strip()]
+        if not any(b.startswith(u) or u.startswith(b) for u in _units):
+            continue
+        _nm = _r["名称"].strip()
+        _deb = _r["定额号"].strip()
+        _qty = float(_r["数量"] or 0)
+        _qd = _r["清单码"].strip()
+        _note = _r["备注"].strip()
+        if _src == "0108":
+            continue   # 门窗整项由 E.4 折价生成, 数据件那几行是对账口径, 不另列项
+        if _src == "0109" and _nm.startswith("冲减") and b != "2#综合楼":
+            continue   # 四栋合计冲减只落一次, 挂 2# 并按 058 明细待拆
+        if _src == "0101" and _deb in FENBU_MECH:
+            _note = "%s; 定额改机械档 %s(挖掘机挖槽坑土方)" % (_note, FENBU_MECH[_deb])
+            _deb = FENBU_MECH[_deb]
+        if _src == "0101" and _nm.startswith("室内地坪超深"):
+            _note = "场平是否已挖至 -0.350 待拍板; " + _note
+        if _src == "0109" and _nm.startswith("3.0mm 304"):
+            # 库内无 304 天沟子目, 按市场综合价 300 元/m2(含税) 折除税; 同时 E.4 1# 门窗已扣同额
+            _price = round(300.0 / 1.09, 2)
+            _amt = round(_qty * _price, 2)
+            rows.append([b, _nm, "", "m2", "%.3f" % _qty, str(_price), str(_amt),
+                         "304 不锈钢天沟市场综合价 300 元/m2(含税折除税), 待询", "010902001"])
+            _fb_total += _amt
+            continue
+        _fb_total += _fb_add(_nm, _deb, _r["单位"].strip(), _qty, _qd, _note)
+
+    # 0108: E.4 补充门窗幕墙按栋折价(除税), 与 E.4 清零配对, 不重复计列
+    _w_area = E4_WINDOW_AREA.get(b)
+    if _w_area:
+        _w_price = round(E4_WINDOW_MOVE[b] / 1.09 / _w_area, 2)
+        _w_amt = round(_w_area * _w_price, 2)
+        rows.append([b, "门窗工程(图纸台账综合价)", "", "m2", "%.3f" % _w_area, str(_w_price), str(_w_amt),
+                     "市场综合价(除税), 由 E.4 补充门窗幕墙转入, 不重复计列", "010801001"])
+        _fb_total += _w_amt
+    EXPECT[b] = round(EXPECT.get(b, 0.0) + _fb_total, 2)
+
+    # 069 复核: 全套 AE0236(≤φ10) 偏高, 柱梁桩基多为 φ12~φ25; 无平法直径分布, 按 8:2 粗细分档
+    # 带肋档 AE0239(≤φ10) / AE0241(>φ16): 20% 细 + 80% 粗, 比例是假设, 待平法配筋表核
+    _rebar = [d for d in rows if str(d[2]) == "AE0236" and str(d[3]) == "t"]
+    _rebar_delta = 0.0
+    if _rebar:
+        _old_money = sum(float(d[6]) for d in _rebar)
+        rows[:] = [d for d in rows if d not in _rebar]
+        for d in _rebar:
+            q = float(d[4])
+            # 分档规则(069 追加三): 桩/柱/梁/承台主筋 >φ16 走带肋 AE0241, 板筋/箍筋/分布筋 φ12~16 走 AE0240,
+            # 零星与钢筋网 ≤φ10 走 AE0239; 主筋材质未逐根分, 全按 HRB400E 带肋, 比例为 55/35/10 假设
+            for debh, ratio, tag, why in (("AE0241", 0.55, ">φ16 主筋", "桩/柱/梁/承台主筋"),
+                                          ("AE0240", 0.35, "φ12~16", "板筋/箍筋/分布筋"),
+                                          ("AE0239", 0.10, "φ≤10", "零星及钢筋网")):
+                qv = quota.get(debh)
+                if not qv:
+                    continue
+                price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / unit_scale(qv[0]), 2)
+                qq = round(q * ratio, 3)
+                rows.append([d[0], "%s(%s %s)" % (d[1], tag, why), debh, "t", str(qq), str(price),
+                             str(round(qq * price, 2)),
+                             "%s; 分档比例 55/35/10 假设(无平法直径分布), 全按 HRB400E 带肋, 待配筋表核" % d[7],
+                             d[8] if len(d) > 8 else ""])
+        EXPECT[b] = round(EXPECT.get(b, 0.0) + round(sum(float(d[6]) for d in rows
+                       if str(d[2]) in ("AE0239", "AE0241")) - _old_money, 2), 2)
+
+    # ---- 069 追加二: 桩基配套(弃土外运/旋挖钻机进出场/桩头密封) + 3# 降水 + 止水钢板 + 钎探 ----
+    def _add2(nm, deb, unit, qty, qd, note):
+        qv = quota.get(deb) if deb else None
+        price = round(sum(qv[1:6]) / unit_scale(qv[0]), 2) if qv else 0.0
+        amt = round(qty * price, 2)
+        rows.append([b, nm, deb, unit, "%.3f" % qty, str(price), str(amt), note, qd])
+        return amt
+
+    _a2 = 0.0
+    if b == "1#厂房":
+        _a2 += _add2("旋挖钻孔弃土外运(含桩头废渣)", "AA0083", "m3", 259.56, "010103002",
+                     "钻孔弃土与桩头废渣清运; φ600 桩 153 根; 运距≤200m 待核")
+        _a2 += _add2("履带式旋挖钻机进场费", "AR0140", "台次", 1, "011705001001", "1 台次")
+        _a2 += _add2("履带式旋挖钻机一次安拆", "AR0155", "台次", 1, "011705001001", "1 台次")
+        _a2 += _add2("桩头防水密封", "", "根", 153, "010507004001", "定额缺项, 按根列数量单价待询")
+        _a2 += _add2("基底钎探", "AA0091", "m2", 262.08, "010102001",
+                     "CT1B 70×3.24 + CT1A 13×0.81 + 独基 11×2.25(独基尺寸按假设) = 262.08 m2, 待图核")
+    if b == "2#综合楼":
+        _a2 += _add2("旋挖钻孔弃土外运(含桩头废渣)", "AA0083", "m3", 107.73, "010103002",
+                     "钻孔弃土与桩头废渣清运; 20 根; 运距≤200m 待核")
+        _a2 += _add2("履带式旋挖钻机进场费", "AR0140", "台次", 1, "011705001001", "1 台次")
+        _a2 += _add2("履带式旋挖钻机一次安拆", "AR0155", "台次", 1, "011705001001", "1 台次")
+        _a2 += _add2("桩头防水密封", "", "根", 20, "010507004001", "定额缺项, 按根列数量单价待询")
+    if b == "3#门卫室及设备用房":
+        # 基坑深 2.85~2.95m, 明沟+集水井排水: 2 座砖砌集水井 + 2 套 × 30 天抽排(工期按基础施工估)
+        _a2 += _add2("基坑明沟集水井(干砖砌)", "AR0168", "座", 2, "011707002001", "深 2.85~2.95m 基坑两侧各 1 座")
+        _a2 += _add2("基坑集水井排水(2 套×30 天)", "AR0184", "套·天", 60, "011707002001",
+                     "按 2 套 × 30 天估, 依据基坑深 2.85~2.95m 与基础施工工期, 台班待施组核")
+        # 水池壁施工缝止水钢板: 延米取池壁周长 27.1024m, 板宽 0.3m
+        _a2 += _add2("水池壁施工缝 3mm 止水钢板", "AJ0165", "m", 27.102, "010904001001",
+                     "087 扫 s3_t3.dxf 水池大样明确标注; 延米取池壁周长 27.1024m, 板宽 0.3m(按 m 计)")
+        _a2 += _add2("基底钎探", "", "m2", 0.0, "010102001", "3# 独基底面积待图, 暂列 0 待图核")
+    if b in ("8#门卫室", "9#门卫室"):
+        _a2 += _add2("基底钎探", "AA0091", "m2", 9.62, "010102001",
+                     "独立基础 8.658 m3 ÷ 0.9m 高 = 9.62 m2 基底面积")
+    EXPECT[b] = round(EXPECT.get(b, 0.0) + _a2, 2)
+
     # 二次结构暂估(按规范原则): 混凝土取砌体体积 10%, 拆分 构造柱40/圈梁30/过梁20/压顶10;
     # 含钢按 100 kg/m3。依据 Neon 069 口径与川渝造价行规, 非逐点翻图
     extra_sum = 0.0
@@ -980,16 +1117,21 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             continue
         qv = quota.get(d[2], ("", 0, 0, 0, 0, 0))
         sc = unit_scale(qv[0])
-        part_items.append((code, d[1], d[3], float(d[4]), float(d[5]),
-                           [round(qv[k] / sc, 2) for k in (1, 3, 2, 4, 5)]))
+        # 市场价项(砖胎膜/栏杆)无定额子目, 五项全 0 会被当漏算; 按 人工35/材料55/机械3/管理5/利润2 拆并注待询
+        comps = ([round(qv[k] / sc, 2) for k in (1, 3, 2, 4, 5)] if qv[0]
+                 else [round(float(d[5]) * r, 2) for r in (0.35, 0.55, 0.03, 0.05, 0.02)])
+        part_items.append((code, d[1] if qv[0] else d[1] + "(市场综合价, 按 35/55/3/5/2 拆分待询)",
+                           d[3], float(d[4]), float(d[5]), comps))
     analysis_sheet("F.2.1 综合单价分析表(表-09)", "分部分项工程综合单价分析表", part_items)
 
     cuoshi_items = []
     for d in cuoshi:
         qv = quota.get(d[2], ("", 0, 0, 0, 0, 0))
         sc = unit_scale(qv[0])
-        cuoshi_items.append((QDBM.get(d[2], ""), d[1], d[3], float(d[4]), float(d[5]),
-                             [round(qv[k] / sc, 2) for k in (1, 3, 2, 4, 5)]))
+        comps = ([round(qv[k] / sc, 2) for k in (1, 3, 2, 4, 5)] if qv[0]
+                 else [round(float(d[5]) * r, 2) for r in (0.35, 0.55, 0.03, 0.05, 0.02)])
+        cuoshi_items.append((QDBM.get(d[2], ""), d[1] if qv[0] else d[1] + "(市场价, 按 35/55/3/5/2 拆分待询)",
+                             d[3], float(d[4]), float(d[5]), comps))
     for u in rates.get("unit_priced", []):
         rate, code, sub = float(u.get("rate") or 0), str(u["code"]), u.get("sub", "")
         if u.get("tiers"):
@@ -1085,6 +1227,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
            ("C20 商品混凝土", "C20", 381.0, 350.0, "m3"),
            ("C15 商品混凝土", "C15", 366.0, 330.0, "m3"),
            ("蒸压加气混凝土砌块", "蒸压加气混凝土砌块", 230.0, 255.0, "m3"),
+           # 页岩多孔砖无期价栏目, 市场价暂借加气块 230 元/m3(同策略), 定额材料价 178.70(AD0011 材料 1786.97/10m3), 待询
+           ("烧结页岩多孔砖(市场价暂估待询)", "页岩多孔砖", 230.0, 178.7, "m3"),
            ("热轧带肋钢筋", "钢筋", 3060.0, 3950.0, "t")]
     qd = (qtymap or {}).get(b, {})
     ws9 = wb.create_sheet(("F.3 信息价调差(官方期价)" + SERIAL[b])[:31])
@@ -1116,9 +1260,13 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 elif key == "C30" and ("C30" in nm or "刚性地坪" in nm or "散水" in nm
                                      or "短柱" in nm or "灌注桩混凝土" in nm) and "垫层" not in nm:
                     tot += float(d[4])
-                elif key == "C20" and ("C20" in nm or "台阶" in nm
-                                       or ("垫层" in nm and "C15" not in nm)):
-                    # 五栋基础垫层图纸全为 C20, 无标号的垫层行默认归 C20
+                elif key == "C20" and ("C20" in nm or "台阶" in nm or "散水" in nm
+                                       or "首层" in nm or "底板" in nm
+                                       or ("地坪" in nm and "刚性地坪" not in nm)
+                                       or ("垫层" in nm and "C15" not in nm)) \
+                        and "刚性地坪" not in nm:
+                    # 五栋基础垫层图纸全为 C20, 无标号的垫层行默认归 C20;
+                    # 散水/首层地坪/室内底板行名常不带「C20」字样(069 复核漏调 172.79 m3), 按行名特征并入
                     tot += float(d[4])
                 elif key == "C15" and "C15" in nm:
                     tot += float(d[4])
@@ -1126,9 +1274,12 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         elif key == "钢筋":
             q = round(sum(float(d[4]) for d in rows
                           if "钢筋" in str(d[1]) and str(d[3]) == "t"), 3)
+        elif key == "页岩多孔砖":
+            q = round(sum(float(d[4]) for d in rows
+                          if "页岩多孔砖" in str(d[1]) and str(d[3]) == "m3"), 3)
         else:
             q = round(sum(float(d[4]) for d in rows
-                          if "砌块" in str(d[1]) and str(d[3]) == "m3"), 3)
+                          if "砌块" in str(d[1]) and "页岩" not in str(d[1]) and str(d[3]) == "m3"), 3)
         if not q:
             continue
         adj = round(q * (off_price - base_price), 2)
@@ -1331,6 +1482,7 @@ def main():
     clgx = load_clgx()
     market = load_market()
     qtymap = load_qty()
+    fenbu = load_fenbu()
     print("定额人机费索引 %d 条 | 定额-材料关联 %d 条定额" % (len(quota), len(clgx)))
     rc = 0
     os.makedirs(a.out_dir, exist_ok=True)
@@ -1342,7 +1494,7 @@ def main():
             SERIAL[b] = "(%d)" % bi  # 同名表用序号区分, 页名不带项目名
             rows = [d for d in detail if d and d[0] == b]
             info[b] = build_unit(wb, b, proj, float(meta[b][idx["建筑面积(m2)"]]), rows, rates,
-                                  quota, info, clgx, market, qtymap)
+                                  quota, info, clgx, market, qtymap, fenbu)
         # ---------- E.4 全口径补充汇总(土方/门窗幕墙/1#钢构彩钢/信息价调差) ----------
         ws4b = wb.create_sheet("E.4 全口径补充汇总" + ("(%s)" % proj[-3:] if False else ""))
         banner(ws4b, "全口径补充汇总(土建毛坯 + 补充土方、门窗幕墙、钢结构彩钢地坪、信息价调差)", 8)
@@ -1358,14 +1510,17 @@ def main():
         rr = 4
         for i, bb in enumerate(blds, 1):
             ov = OVERVIEW[bb]
+            # 058 并册: 0108 门窗已进 E.1 分部分项, E.4 门窗列清零防双计; 1# 钢构彩钢扣金刚砂卫生间 170.66 m2
+            _win = 0.0
+            _steel = round(ov[4] - E4_STEEL_CUT.get(bb, 0.0), 2)
             # F.3 调差是除税口径, 加进含税总价前必须乘 1.09 增值税, 原来直接相加少算了税
             adj = round(ADJ_SEEN.get(bb, ov[1]) * 1.09, 2)   # 实测优先, 取不到才退回 067 快照
             base = info[bb]["total"]
-            tot = round(base + adj + sum(ov[2:5]), 2)
+            tot = round(base + adj + ov[2] + _win + _steel, 2)
             put(ws4b, rr, 1, i)
             put(ws4b, rr, 2, bb, LEFT)
             put(ws4b, rr, 3, base, RIGHT, fmt="0.00")
-            for k, v in enumerate((adj,) + ov[2:5]):
+            for k, v in enumerate((adj, ov[2], _win, _steel)):
                 put(ws4b, rr, 4 + k, v, RIGHT, fmt="0.00")
             put(ws4b, rr, 8, tot, RIGHT, fmt="0.00", bold=True)
             rr += 1

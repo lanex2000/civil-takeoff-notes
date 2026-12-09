@@ -6,8 +6,9 @@
         加 单价措施(脚手架按檐高分档/垂直运输) 与 总价措施(data/measure-rates.json 官方率),
         出 priced JSON 与原生数值 Excel
 入口: python -X utf8 tools/price_from_ifc.py --out-xlsx deliverables/cost/PJ-AB-五栋清单组价.xlsx
-判据: 每条清单项都能指到 CSV 的一行; 套不到定额的进缺价清单并计 0 元; 合计 = 分部分项+措施+规费+税
+判据: 每条清单项都能指到 CSV 的一行; 套不到定额的进缺价清单并计 0 元; 合计 = 分部分项+措施+地区人工费调整+税
 变更: 2026-12-09 建立. 起因: 模型与算量已改以 Neon 064 为准, 旧口径台账按令清出, 需按新量重算
+变更: 2026-12-09 规费 23% 改地区人工费调整 5.47%(2025 口径), 与 cost_audit/pricing_engine 同源; 依据 参考资料/089
 踩过: 定额单位多是 10m3/100m2, 折算按 单位系数 除, 不是乘; 面积类清单(地坪/屋面/门窗)必须取 CSV 的"截面/底面积累计"列
 """
 import argparse
@@ -21,7 +22,7 @@ import openpyxl
 from openpyxl.styles import Font
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REGULATORY_RATE = 0.23
+LABOR_ADJ_RATE = 0.0547   # 2025 口径: 地区人工费调整, 旧 23% 规费已清, 见 参考资料/089
 TAX_RATE = 0.09
 
 
@@ -188,7 +189,7 @@ def write_xlsx(items, meas, bld_area, out_path, missing):
         ws2.append([it["building"], it["boq_code"], it["boq_name"], it["feature"], it["unit"],
                     it["qty"], it["unit_price"], it["money"]])
     ws3 = wb.create_sheet("汇总")
-    ws3.append(["单体", "分部分项", "单价+总价措施", "小计", "规费(人工×23%)", "税金(9%)", "含税合计", "建筑面积", "单方"])
+    ws3.append(["单体", "分部分项", "单价+总价措施", "小计", "地区人工费调整(人工×5.47%)", "税金(9%)", "含税合计", "建筑面积", "单方"])
     for c in ws3[1]:
         c.font = Font(bold=True)
     tot = [0.0] * 6
@@ -196,7 +197,7 @@ def write_xlsx(items, meas, bld_area, out_path, missing):
         a = round(sum(i["money"] for i in items if i["building"] == bld), 2)
         b = round(sum(i["money"] for i in meas if i["building"] == bld), 2)
         labor = round(sum(i["labor_money"] for i in items if i["building"] == bld), 2)
-        fee = round(labor * REGULATORY_RATE, 2)
+        fee = round(labor * LABOR_ADJ_RATE, 2)
         tax = round((a + b + fee) * TAX_RATE, 2)
         total = round(a + b + fee + tax, 2)
         ws3.append([bld, a, b, round(a + b, 2), fee, tax, total, area, round(total / area, 2) if area else 0])

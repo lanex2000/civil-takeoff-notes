@@ -8,6 +8,7 @@
 踩过: 定额基价不含管理费与利润(实测 AE0001 3832.98=人工1041.35+材2763.91+机27.72), 组价必须加回两项
 踩过: 超高施工增加原在 make_deliverable_xlsx 里按"2# 一律加 4.97 元/m2"硬判, 2# 檐高实为 18.85m 未达 20m 阈值, 属多计; 现改由檐高规则判定
 踩过: 单价措施金额必须进 subtotal 才会被 9% 税金覆盖, 挂在 Excel 侧只加 money*1.09 是重复近似
+变更: 2026-12-09 规费 23% 改 2025 口径地区人工费调整 5.47%(规费并入综合单价), 与 cost_audit 同源; 依据 参考资料/089
 """
 import argparse
 import json
@@ -20,7 +21,7 @@ if TOOLS_DIR not in sys.path:
     sys.path.insert(0, TOOLS_DIR)
 import boq_mapper as bm
 
-REGULATORY_RATE = 0.23     # 规费 = 定额人工费 × 23% (assumed, 见 fee-rates.csv)
+LABOR_ADJ_RATE = 0.0547    # 地区人工费调整 = 定额人工费 × 5.47% (2025 口径: 规费并入综合单价; 旧 23% 无库内依据, 见 参考资料/089)
 TAX_RATE = 0.09            # 增值税 9% (实测)
 REBAR_KG_PER_M3 = 120.0    # 钢筋含钢量系数 assumed, 待平法解析替换
 REBAR_EXCLUDE_CATS = ("01基础-垫层",)  # 素混凝土垫层无筋, 不得计入含钢量基数
@@ -185,7 +186,7 @@ def main():
     items.extend(unit_items)
     subtotal = round(sum(i["money"] for i in items), 2)
     labor_total = round(sum(i["labor_money"] for i in items), 2)
-    fee = round(labor_total * REGULATORY_RATE, 2)
+    fee = round(labor_total * LABOR_ADJ_RATE, 2)
     tax = round((subtotal + fee) * TAX_RATE, 2)
     total = round(subtotal + fee + tax, 2)
     missing = [
@@ -198,8 +199,8 @@ def main():
     ]
     out = {"spec": boq.get("spec"), "year": str(a.year), "items": items,
            "gross_floor_area_m2": _area, "eave_height_m": _eave, "ultra_high_money": _uh_amt,
-           "subtotal": subtotal, "labor_total": labor_total, "regulatory_fee": fee,
-           "tax": tax, "total_incl_tax": total, "regulatory_rate": REGULATORY_RATE,
+           "subtotal": subtotal, "labor_total": labor_total, "regulatory_fee": fee,  # 键名沿用: make_deliverable_xlsx 按此取人工费调整额
+           "tax": tax, "total_incl_tax": total, "labor_adj_rate": LABOR_ADJ_RATE,
            "tax_rate": TAX_RATE, "missing_prices": missing,
            "price_basis": "2025 定额基价 + 管理费 + 利润 (商品/现拌按子目原文), 未做信息价调差"}
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
