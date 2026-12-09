@@ -1,6 +1,6 @@
 # 清单计价专家N10 库抽取件
 
-> 抽取 2026-12-09 09:41 | 来源目录 D:/清单计价专家N10/DATABASE | 只读连库, 不拷原始 .DB3(合计约 875 MB)
+> 抽取 2026-12-09 09:44 | 来源目录 D:/清单计价专家N10/DATABASE | 只读连库, 不拷原始 .DB3(合计约 875 MB)
 
 | 源库 | 表 | 内容 | 源行数 | 导出行数 | 上限 | 列数 | 大小 | 文件 |
 | --- | --- | --- | ---: | ---: | ---: | ---: | ---: | --- |
@@ -39,6 +39,10 @@
 | CLMASTER.DB3 | dqb | 地区表 | 312 | 312 | - | 7 | 22.7 KB | clmaster__dqb.csv |
 | CLMASTER.DB3 | qkb | 期价表 | 1394 | 1394 | - | 15 | 436.9 KB | clmaster__qkb.csv |
 | BZCL_BASICS.DB3 | hydsj_standardmaterialchapter | 标准材料章节 | 2104 | 2104 | - | 8 | 108.6 KB | bzcl_basics__hydsj_standardmaterialchapter.csv |
+| QDZJ.DB3 | aizj_desp_csxx | 智能组价-清单名到定额推荐(10 万条) | 102966 | 102966 | - | 11 | 6649.5 KB | qdzj__aizj_desp_csxx.csv |
+| QDZJ.DB3 | aizj_cspz_de | 智能组价-参数配置到定额 | 40212 | 40212 | - | 4 | 2329.6 KB | qdzj__aizj_cspz_de.csv |
+| QDZJ.DB3 | aizj_glc | 智能组价-关联词表(同义/别名归一) | 5790 | 5790 | - | 5 | 191.7 KB | qdzj__aizj_glc.csv |
+| QDZJ.DB3 | de_sc25_clgx | 定额-材料关联(材料名/规格/单价/单位用量) | 5972 | 5972 | - | 8 | 608.0 KB | qdzj__de_sc25_clgx.csv |
 
 ## 口径说明
 
@@ -48,4 +52,4 @@
 - 材料库只导分类/地区/期价与标准材料章节; 关键字表(47 万行)属软件检索词库, 未导。
 - 未导: QDZJ.DB3 的 AI 组价算法表(十万级行, 属软件内部算法数据)。
 
-合计约 6.6 MB。
+合计约 16.2 MB。
