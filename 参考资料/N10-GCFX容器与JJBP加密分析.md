@@ -156,6 +156,38 @@ zKit/Analysis/doWork.(*QStream).WriteJjbGclRec / WriteJjbNumberRec / WriteJjbTex
 两包 3003 的包体前两字节都是 `5A 75`(ASCII `Zu`), 像是 `zKit/zZip` 自研容器的标记;
 其后内容仍未解开. 目前未排除「自研 LZ 变体」与「压缩后再加扰」两种可能.
 
+### 6.3 找到了真正的加密层(补充, 2026-12-10 00:40)
+
+Go 侧 `zKit/zZip/crypt` 包一共 16 个函数, 全是加解密:
+
+```
+zKit/zZip/crypt.AESDecrypt        @0x5ad17d60
+zKit/zZip/crypt.AESEncrypt        @0x5ad17aa0
+zKit/zZip/crypt.AESKeyDecrypt     @0x5ad18000
+zKit/zZip/crypt.AESVerEncrypt     @0x5ad18340
+zKit/zZip/crypt.SetBookKey        @0x5ad18800
+zKit/zZip/crypt.strToUint8 / ReadCertLog / WriteCertLog / HttpEncrypt
+```
+
+反汇编 `SetBookKey`(`0x5ad18800`): 它把**调用方传进来的两段字节**逐字节 memcpy 进 Go 全局对象:
+
+```asm
+mov  rax, qword ptr [rsp+0x70]      ; 参数1 指针
+mov  rcx, qword ptr [rsp+0x80]      ; 参数2 长度
+...
+movzx esi, byte ptr [rdx+rbx]       ; 逐字节拷贝
+mov  byte ptr [rax+rbx], sil
+...
+lea  rax, [rip+0x1141a70]           ; 全局 key 对象
+call runtime.newobject
+```
+
+=> **密钥不是写死在二进制里的常量**, 而是运行期由调用方注入. 与前面的 `zKit/zLock`(锁模块) 并列, 指向「密钥跟授权走」
+
+这也解释了此前的全部负结果: 包体先压缩再 AES, 所以 zlib/lzma/LZ4/brotli/zstd 一个都解不开, 熵恒为 8.0
+
+**结论**: 纯离线自解必须先拿到 `SetBookKey` 的调用方(在 C++ 侧或 Go 的锁模块里)所注入的密钥; 否则只能由软件自身在运行期解密.
+
 ## 7 推断的打包管线(修订, 推断)
 
 1. 表对象(`TableBaseObject` / `JJB*Bean`)按 `QDataStream` 序列化
