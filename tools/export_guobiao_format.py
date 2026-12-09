@@ -159,6 +159,164 @@ def header_2tier(ws, labels):
             ws.cell(row=r, column=c).border = BOX
 
 
+
+
+DIGITS = "零壹贰叁肆伍陆柒捌玖"
+UNITS = ["", "拾", "佰", "仟"]
+BIG = ["", "万", "亿"]
+
+
+def rmb_upper(amount):
+    """金额转中文大写(元角分); 分组算法, 低组不足千位补零"""
+    digits = "零壹贰叁肆伍陆柒捌玖"
+    u1 = ["", "拾", "佰", "仟"]
+    u2 = ["", "万", "亿", "万亿"]
+    from decimal import Decimal, ROUND_HALF_UP
+    cents = int(Decimal(str(amount)).scaleb(2).quantize(Decimal("1"), rounding=ROUND_HALF_UP))
+    yuan, rest = divmod(cents, 100)
+    jiao, fen = divmod(rest, 10)
+
+    def sec(n):
+        out, zero = "", False
+        for pos in (3, 2, 1, 0):
+            d = (n // 10 ** pos) % 10
+            if d == 0:
+                if out:
+                    zero = True
+            else:
+                if zero:
+                    out += "零"
+                    zero = False
+                out += digits[d] + u1[pos]
+        return out
+
+    if yuan == 0:
+        head = "零"
+    else:
+        chunks, i, gap = [], 0, False
+        while yuan > 0:
+            n = yuan % 10000
+            yuan //= 10000
+            if n == 0:
+                gap = True
+            else:
+                chunks.append((i, n, gap))
+                gap = False
+            i += 1
+        head = ""
+        for i, n, gap in reversed(chunks):
+            if head and (n < 1000 or gap):
+                head += "零"
+            head += sec(n) + u2[i]
+    if jiao == 0 and fen == 0:
+        return head + "元整"
+    tail = ""
+    if jiao:
+        tail += digits[jiao] + "角"
+    if fen:
+        tail += ("零" if jiao == 0 else "") + digits[fen] + "分"
+    return head + "元" + tail
+
+
+def rmb_upper_OLD(amount):
+    """旧实现, 保留避免误用引用"""
+    if amount < 0:
+        return "负" + rmb_upper(-amount)
+    yuan = int(amount)
+    jiao = int(round((amount - yuan) * 10))
+    fen = int(round((amount - yuan) * 100)) % 10
+    if yuan == 0:
+        s = "零元"
+    else:
+        s, group, last_part = "", 0, None
+        while yuan > 0:
+            part = yuan % 10000
+            seg, pos, n = "", 0, part
+            while n > 0:
+                seg = DIGITS[n % 10] + UNITS[pos] + seg
+                n //= 10
+                pos += 1
+            seg = seg.replace("零零", "零").rstrip("零")
+            if seg:
+                if last_part is not None and 0 < last_part < 1000:
+                    s = "零" + s  # 低组不足千位, 高组与低组之间补零: 13万0334
+                s = seg + BIG[group] + s
+            last_part = part
+            yuan //= 10000
+            group += 1
+        s = s.replace("零零", "零").rstrip("零") + "元"
+    if jiao == 0 and fen == 0:
+        return s + "整"
+    tail = ""
+    if jiao:
+        tail += DIGITS[jiao] + "角"
+    if fen:
+        tail += DIGITS[fen] + "分"
+    return s + tail
+
+
+def add_covers(wb, proj, total):
+    """补封面(封-2)、扉页(扉-2)、总说明(表-01): 导入器认工程树靠这几页"""
+    ws = wb.create_sheet("B.2 工程项目招标控制价封面(封-2)")
+    ws["B1"] = proj
+    ws["A2"] = "招标控制价"
+    ws["A3"] = "招  标  人:"
+    ws["C4"] = "(单位盖章)"
+    ws["A5"] = "造价咨询人:"
+    ws["C6"] = "(单位盖章)"
+    ws["A8"] = "封-2"
+    ws["B1"].font = Font(name=FONT, size=16, bold=True)
+    ws["A2"].font = Font(name=FONT, size=26, bold=True)
+    for coord in ("A3", "A5"):
+        ws[coord].font = Font(name=FONT, size=12)
+    widths(ws, {"A": 14, "B": 30, "C": 16, "D": 14})
+
+    ws2 = wb.create_sheet("C.2 工程项目招标控制价扉页(扉-2)")
+    ws2["B1"] = proj
+    ws2["A2"] = "招标控制价"
+    ws2["A3"] = "招标控制价(小写):"
+    ws2["D3"] = "%.2f元" % total
+    ws2["A4"] = "(大写):"
+    ws2["D4"] = rmb_upper(total)
+    ws2["A6"] = "招　标　人:"
+    ws2["E6"] = "造价咨询人:"
+    ws2["C7"] = "(单位盖章)"
+    ws2["F7"] = "(单位盖章)"
+    ws2["A8"] = "法定代表人\n或其授权人:"
+    ws2["E8"] = "法定代表人\n或其授权人:"
+    ws2["C9"] = "(签字或盖章)"
+    ws2["F9"] = "(签字或盖章)"
+    ws2["A10"] = "编　制　人:"
+    ws2["E10"] = "复　核　人:"
+    ws2["C11"] = "(造价人员签字盖专用章)"
+    ws2["F11"] = "(一级造价工程师签字盖专用章)"
+    ws2["A12"] = "     编 制 时 间:"
+    ws2["E12"] = "复 核 时 间:"
+    ws2["A13"] = "扉-2"
+    ws2["B1"].font = Font(name=FONT, size=14, bold=True)
+    ws2["A2"].font = Font(name=FONT, size=20, bold=True)
+    widths(ws2, {"A": 16, "B": 12, "C": 18, "D": 22, "E": 14, "F": 20})
+
+    ws3 = wb.create_sheet("D 工程计价总说明(表-01)清单计价编制说明")
+    ws3["A1"] = "总 说 明"
+    ws3["A2"] = "工程名称：%s" % proj
+    ws3["A3"] = ("1.工程概况\n  建设规模：\n  工程特征：\n  计划工期：\n  合同工期：\n"
+                 "  实际工期：\n  施工现场及变化情况：\n  施工组织设计的特点：\n  自然地理条件：\n"
+                 "  环境保护要求：\n2.编制依据\n  《建设工程工程量清单计价规范》GB50500、《房屋建筑与装饰工程工程量计算规范》GB50854、"
+                 "四川省2025建设工程工程量清单计价定额及配套费用定额\n3.计价说明\n"
+                 "  工程量取自五栋 IFC4 模型实测净量；单价取四川2025定额（基价+管理费+利润）；"
+                 "总价措施按官方费率计取；税金按一般计税方法 9%\n4.其他说明\n  "
+                 "规费按 2024 国标取消，改为地区人工费调整 5.47%（营山县 建筑与装饰工程）")
+    ws3["A1"].font = Font(name=FONT, size=16, bold=True)
+    ws3["A2"].font = Font(name=FONT, size=11)
+    ws3["A3"].font = Font(name=FONT, size=10)
+    ws3["A3"].alignment = Alignment(horizontal="left", vertical="top", wrap_text=True)
+    ws3.row_dimensions[3].height = 260
+    widths(ws3, {"A": 100})
+    return ["B.2 工程项目招标控制价封面(封-2)", "C.2 工程项目招标控制价扉页(扉-2)",
+            "D 工程计价总说明(表-01)清单计价编制说明"]
+
+
 def build_unit(wb, b, proj, area, rows, rates, quota, refs):
     part_total = round(sum(float(d[6]) for d in rows), 2)
     eave = EAVE[b]
@@ -465,7 +623,12 @@ def main():
                 RIGHT, bold=True, fmt="0.00")
         put(ws1, r, 6, "")
         widths(ws1, {"A": 6, "B": 24, "C": 14, "D": 12, "E": 16, "F": 14, "G": 18, "H": 20})
-        wb.move_sheet(ws1, offset=-(len(wb.sheetnames) - 1))
+        total_all = round(sum(v["total"] for v in info.values()), 2)
+        cover_names = add_covers(wb, proj, total_all)
+        for i, name in enumerate(cover_names):
+            wb.move_sheet(name, offset=-(wb.sheetnames.index(name) - i))
+        idx_e1 = wb.sheetnames.index(ws1.title)
+        wb.move_sheet(ws1, offset=-(idx_e1 - 3))  # 封面/扉页/总说明之后紧接 E.1
         for b in blds:
             v = info[b]
             csv_v = round(float(meta[b][idx["分部分项(元)"]]) + float(meta[b][idx["单价措施(元)"]]), 2)
