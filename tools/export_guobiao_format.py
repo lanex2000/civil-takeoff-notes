@@ -43,6 +43,15 @@ QDBM = {
     "AD0085": "010402001001", "AK0008": "011001001001", "AE0236": "010515001001",
 }
 LABOR_ADJ_RATE = 0.0547
+# 067 全口径补充(元): (065毛坯, 2026信息价调差, 补充土方, 补充门窗幕墙, 1#钢构彩钢地坪)
+# 出处 参考资料/067-全口径补齐与信息价调差.md, 本表只搬不重算
+OVERVIEW = {
+    "1#厂房": (3286699.94, -219834.26, 28316.80, 719463.39, 4736289.91),
+    "2#综合楼": (2083507.52, -116512.89, 5377.74, 553721.43, 0.0),
+    "3#门卫室及设备用房": (351212.37, -26336.47, 13794.75, 30024.23, 0.0),
+    "8#门卫室": (68326.77, -4513.12, 632.23, 36003.65, 0.0),
+    "9#门卫室": (68326.77, -4513.12, 632.23, 36003.65, 0.0),
+}
 # 项目特征描述: 按 GB50500 清单规范编号分条(参照件即此写法), 每项 3~5 条
 FEATURE = {
     "AC0189": "1.桩类型：泥浆护壁回旋钻孔灌注桩\n2.桩径：φ800\n3.混凝土种类：水下商品混凝土 C30\n4.施工方法：回旋钻机成孔、导管灌注、桩顶浮浆凿除",
@@ -775,6 +784,40 @@ def main():
             rows = [d for d in detail if d and d[0] == b]
             info[b] = build_unit(wb, b, proj, float(meta[b][idx["建筑面积(m2)"]]), rows, rates,
                                   quota, info, clgx, market)
+        # ---------- E.4 全口径补充汇总(土方/门窗幕墙/1#钢构彩钢/信息价调差) ----------
+        ws4b = wb.create_sheet("E.4 全口径补充汇总" + ("(%s)" % proj[-3:] if False else ""))
+        banner(ws4b, "全口径补充汇总(土建毛坯 + 067 补充四项)", 8)
+        ws4b.merge_cells("A2:H2")
+        put(ws4b, 2, 1, "工程名称：%s" % proj, LEFT)
+        for col, text in ((1, "序号"), (2, "单体"), (3, "土建毛坯(本册)"),
+                          (4, "2026信息价调差"), (5, "补充土方"), (6, "补充门窗幕墙"),
+                          (7, "1#钢构彩钢地坪"), (8, "全口径含税合计")):
+            c = ws4b.cell(row=3, column=col, value=text)
+            c.font = Font(name=FONT, size=10, bold=True)
+            c.alignment = CENTER
+            c.border = BOX
+        rr = 4
+        for i, bb in enumerate(blds, 1):
+            ov = OVERVIEW[bb]
+            base = info[bb]["total"]
+            tot = round(base + sum(ov[1:5]), 2)
+            put(ws4b, rr, 1, i)
+            put(ws4b, rr, 2, bb, LEFT)
+            put(ws4b, rr, 3, base, RIGHT, fmt="0.00")
+            for k, v in enumerate(ov[1:5]):
+                put(ws4b, rr, 4 + k, v, RIGHT, fmt="0.00")
+            put(ws4b, rr, 8, tot, RIGHT, fmt="0.00", bold=True)
+            rr += 1
+        put(ws4b, rr, 1, "")
+        put(ws4b, rr, 2, "合　计", LEFT, bold=True)
+        for col in range(3, 9):
+            put(ws4b, rr, col, round(sum(ws4b.cell(row=x, column=col).value for x in range(4, rr)), 2),
+                RIGHT, bold=True, fmt="0.00")
+        put(ws4b, rr + 2, 1, "注：土建毛坯取本册 E.1 合计(规费已按 2024 国标取消, 改 5.47% 地区人工费调整); "
+                             "后四列取自 067 全口径测算, 未重算; 门窗幕墙与 1# 钢构为市场综合价。",
+            LEFT)
+        widths(ws4b, {"A": 6, "B": 24, "C": 16, "D": 16, "E": 14, "F": 16, "G": 18, "H": 18})
+
         ws1 = wb.create_sheet("E.1 建设项目汇总(表-02)")
         banner(ws1, "建设项目招标控制价/投标报价汇总表", 8)
         ws1.merge_cells("A2:H2")
