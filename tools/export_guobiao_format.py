@@ -446,12 +446,12 @@ def put_tree_head(ws, title, proj, b):
     ws.merge_cells("A2:E2")
     put(ws, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
     for col, text in ((1, "序号"), (2, "编码"), (3, "名称"), (4, "工程量"),
-                      (5, "单位"), (6, "单价"), (7, "合价")):
+                      (5, "单位"), (6, "单价"), (7, "合价"), (8, "项目特征描述")):
         c = ws.cell(row=3, column=col, value=text)
         c.font = Font(name=FONT, size=10, bold=True)
         c.alignment = CENTER
         c.border = BOX
-    widths(ws, {"A": 8, "B": 16, "C": 34, "D": 12, "E": 8, "F": 11, "G": 14})
+    widths(ws, {"A": 8, "B": 16, "C": 34, "D": 12, "E": 8, "F": 11, "G": 14, "H": 56})
 
 
 def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
@@ -472,6 +472,7 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
         put(ws, r, 5, unit)
         put(ws, r, 6, price, RIGHT, fmt="0.00")
         put(ws, r, 7, money, RIGHT, fmt="0.00")
+        put(ws, r, 8, item[8] if len(item) > 8 else "", LEFT)
         r += 1
         # 定额子目行: 斯维尔靠这一层取定额算价, 缺了就整列空白
         if len(item) > 7 and item[7]:
@@ -510,16 +511,34 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 d[6] = str(round(float(d[5]) * 57.76, 2))
                 d[7] = "桩 18.71 + 承台 25.75 + 独基 1.44 + DL1 11.86, 按结构图实配抽筋"
             elif "钢筋网" in nm:
-                # Φ6@250 单层双向 = 每 m2 两向各 4 根/m 共 8 m, 16.893 t 本就是单层量,
-                # 原清单名与特征写成「双层」才招质疑, 只改名与特征, 数量不动
+                # Φ6@250 单层双向 = 每 m2 两向各 4 根/m 共 8 m; 再扣卫生间 170.66 m2
                 d[1] = "地坪Φ6@250单层双向钢筋网"
-                d[7] = "地坪 9511.72 m2 × 8 m/m2 × 0.222 kg/m, 单层双向"
+                d[4] = "16.590"
+                d[6] = str(round(float(d[5]) * 16.590, 2))
+                d[7] = "地坪 9341.06 m2 × 8 m/m2 × 0.222 kg/m, 单层双向(扣卫生间)"
+            elif "混凝土短柱" in nm:
+                # 结构图《基础短柱平面布置图》实为 11 根(DZ1 500×650×3 + DZ2 1000×800×8 = 4.474 m3)
+                d[1] = "混凝土短柱(DZ1 3 根 + DZ2 8 根)"
+                d[4] = "4.474"
+                d[6] = str(round(float(d[5]) * 4.474, 2))
+                d[7] = "按图 11 根, 其余 83 座承台顶即 -0.400m 无短柱"
+            elif "刚性地坪" in nm:
+                # 卫生间 170.66 m2 不做金刚砂地面1, 从 200 厚 C30 里扣
+                d[4] = "1875.26"
+                d[6] = str(round(float(d[5]) * 1875.26, 2))
+                d[7] = "地坪 1909.39 - 卫生间 170.66 × 0.2 = 34.13"
+            elif "载体层" in nm:
+                d[4] = "468.82"
+                d[6] = str(round(float(d[5]) * 468.82, 2))
+                d[7] = "9546.95 - 170.66 = 9376.29 m2 × 0.05m"
             elif str(d[2]) == "AD0085":
                 # 1# 实图为 MU10 页岩多孔砖, 原挂加气混凝土砌块(529.73 元/m3)偏贵
                 qv = quota.get("AD0011")
                 if qv:
                     sc = unit_scale(qv[0])
                     d[1] = "MU10 页岩多孔砖墙(M5 混合砂浆)"
+                    d[4] = "386.764"   # IFC-V2 实测(内隔墙 279.028 + 矮挡墙 107.736), 原 342.09 为旧账
+                    d[6] = str(round(386.764 * float(d[5]), 2))
                     d[2] = "AD0011"
                     d[5] = str(round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2))
                     d[6] = str(round(float(d[4]) * float(d[5]), 2))
@@ -578,9 +597,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         if qv:
             sc = unit_scale(qv[0])
             price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2)
-            rows.append([b, "地面1 的 50mm C25 细石混凝土载体层", "AE0002", "m3", "477.35",
-                         str(price), str(round(477.35 * price, 2)),
-                         "地坪 9546.95 m2 × 0.05m; 与 200 厚 C30 刚性地坪分层计列", "011101001001"])
+            rows.append([b, "地面1 的 50mm C25 细石混凝土载体层", "AE0002", "m3", "468.82",
+                         str(price), str(round(468.82 * price, 2)),
+                         "(9546.95 - 卫生间 170.66) m2 × 0.05m = 468.82; 与 200 厚 C30 刚性地坪分层计列", "011101001001"])
         if qv:
             rows.append([b, "卫生间地坪 150mm C20 细石混凝土垫层", "AE0002", "m3", "25.60",
                          str(price), str(round(25.60 * price, 2)),
@@ -734,7 +753,22 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         sc = unit_scale(dw)
         labor_total += float(d[4]) * rgf / sc
         mech_total += float(d[4]) * jxf / sc
-    labor_total, mech_total = round(labor_total, 2), round(mech_total, 2)
+    # 单价措施(脚手架/垂直运输)按子目人材机比例折人工计入调差基数, 原只算分部分项人工
+    labor_extra = 0.0
+    for u in rates.get("unit_priced", []):
+        rate = float(u.get("rate") or 0)
+        if u.get("tiers"):
+            tiers = sorted(u["tiers"], key=lambda x: float(x["max_eave_m"]))
+            hit = [t for t in tiers if eave <= float(t["max_eave_m"])] or tiers[-1:]
+            rate = float(hit[0]["rate"])
+        qvv = quota.get(u.get("sub") or "")
+        if not qvv:
+            continue
+        s6 = sum(qvv[1:6])
+        if s6:
+            labor_extra += area * rate * qvv[1] / s6
+    labor_total = round(labor_total + labor_extra, 2)
+    mech_total = round(mech_total, 2)
 
     # ---------- F.1.1 分部分项(工程树: 段/目/小计) ----------
     ws = wb.create_sheet(("F.1.1 分部分项工程清单计价表(表-08)" + SERIAL[b]))
@@ -760,7 +794,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
                        round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
             items.append((seq, code_of(d), d[1], float(d[4]), d[3], float(d[5]),
-                          float(d[6]), sub))
+                          float(d[6]), sub, FEATURE.get(d[2], "")))
         r = emit_segment(ws, r, seg, fb_code or "-", fb_text, items)
     put(ws, r, 1, "")
     put(ws, r, 2, "")
@@ -786,7 +820,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
                    round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
         items.append((idx, code_of(d), d[1], float(d[4]), d[3], float(d[5]),
-                      float(d[6]), sub))
+                      float(d[6]), sub, FEATURE.get(d[2], "")))
     for u in rates.get("unit_priced", []):
         rate, sub = float(u.get("rate") or 0), u.get("sub", "")
         if u.get("tiers"):
@@ -947,7 +981,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     # 定额价: 2025 定额取定(见 data/market_prices.csv 的 2025 定额基价列)
     # C35 官方期价 434.00: 取 data/n10/matprice_nanchong_B_nanchong.csv 同档(电动拖式输送泵 六层及以下 砾石20mm), 较 C30 418.00 高 16.00
     # C35 定额基价 390.30: 川 2025 配合比表 de_sc25__fl_de.csv YA0011(C35 329.20) 较 YA0010(C30 313.91) 高 15.29, 对应 C30 375 + 15.29
+    # C25 无独立期价栏目, 取 C20(381) 与 C30(418) 中值 400, 定额按 C20 350 + 10 推得
     MAT = [("C35 商品混凝土", "C35", 434.0, 390.3, "m3"),
+           ("C25 商品混凝土", "C25", 400.0, 360.0, "m3"),
            ("C30 商品混凝土", "C30", 418.0, 375.0, "m3"),
            ("C20 商品混凝土", "C20", 381.0, 350.0, "m3"),
            ("C15 商品混凝土", "C15", 366.0, 330.0, "m3"),
@@ -966,7 +1002,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         c.border = BOX
     rr9, adj_sum = 4, 0.0
     for i, (label, key, off_price, base_price, unit) in enumerate(MAT, 1):
-        if key in ("C35", "C30", "C20", "C15"):
+        if key in ("C35", "C25", "C30", "C20", "C15"):
             # 按清单名称归类: 材质名里常缺等级(如「细石混凝土室内地坪」实为 C30),
             # 只按材质名匹配会漏掉地坪/散水/垫层, 这是 069 复核抓出的漏量点
             tot = 0.0
@@ -974,7 +1010,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 nm = str(d[1])
                 if str(d[3]) != "m3":
                     continue
-                if key == "C35" and "C35" in nm:
+                if key == "C25" and ("C25" in nm or "二次结构" in nm):
+                    # 二次结构暂估行名不带标号, 按图纸说明默认 C30 以外的 25 档归此(仅构造柱等小量)
+                    tot += float(d[4])
+                elif key == "C35" and "C35" in nm:
                     # 承台改 C35 后原先既不在 C30 也无 C35 行, 调差额会整块悬空
                     tot += float(d[4])
                 elif key == "C30" and ("C30" in nm or "刚性地坪" in nm or "散水" in nm
