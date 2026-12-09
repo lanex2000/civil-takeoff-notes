@@ -65,6 +65,7 @@ OVERVIEW = {
 # 项目特征描述: 按 GB50500 清单规范编号分条(参照件即此写法), 每项 3~5 条
 FEATURE = {
     "AC0189": "1.桩类型：泥浆护壁回旋钻孔灌注桩\n2.桩径：φ800\n3.混凝土种类：水下商品混凝土 C30\n4.施工方法：回旋钻机成孔、导管灌注、桩顶浮浆凿除",
+    "AC0292": "1.桩类型：干作业机械旋挖嵌岩灌注桩\n2.桩径：φ600\n3.混凝土种类：商品混凝土 C30\n4.施工方法：旋挖钻机干作业成孔、导管灌注、桩顶浮浆凿除\n5.嵌岩深度：不小于 1.2m",
     "AC0078": "1.成孔方式：回旋钻孔\n2.桩径：φ800\n3.孔深：按设计图纸\n4.泥浆外运及处置：投标人自行考虑",
     "AE0010": "1.混凝土种类：现拌混凝土\n2.混凝土强度等级：C30\n3.基础形式：独立基础（承台）\n4.垫层做法：C15 素混凝土垫层 100mm",
     "AE0146": "1.模板类型：组合钢模板\n2.支撑方式：钢管支撑\n3.支模部位：独立基础（承台）侧模",
@@ -499,7 +500,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
              "153 根 × 6m 减入岩 183.6m; 图纸为干作业机械旋挖嵌岩桩"),
             ("010302003001", "机械旋挖入岩(干作业, φ600, 中风化砂质泥岩)", "AC0246", "m", 183.6,
              "按入岩 1.2m/根 × 153 根计"),
-            ("010302001001", "灌注桩桩身混凝土(C30, φ600)", "AC0189", "m3", 259.56,
+            ("010302001001", "灌注桩桩身混凝土(C30, φ600)", "AC0292", "m3", 259.56,
              "153 根 × π×0.3²×6m"),
             ("010501005001", "承台 C35(CT1B 70 座 + CT1A 13 座)", "AE0010", "m3", 213.60,
              "CT1B 1.2×2.7×0.9×70 = 204.12; CT1A 0.9×0.9×0.9×13 = 9.48; 图纸承台 C35, 标号差走 F.3 期价"),
@@ -520,7 +521,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         ]
         for qd_code, nm, debh, unit, qty, note in ONE:
             if debh == "TAIMO":
-                price = 68.0   # 砖胎膜含砌筑抹灰综合价, 待询
+                # 砖胎膜按 AD0005 砖砌体 120mm 折算 63.82 元/m2 + 内侧 1:2.5 抹灰, 综合 92 元/m2
+                price = 92.0
                 rows.append([b, nm, "TAIMO", unit, str(qty), str(price),
                              str(round(qty * price, 2)), note, qd_code])
                 continue
@@ -531,13 +533,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2)
             rows.append([b, nm, debh, unit, str(qty), str(price),
                          str(round(qty * price, 2)), note, qd_code])
-        # 地坪垫层单列: 面积大, 与基础垫层分开便于核对
-        qv = quota.get("AE0001")
-        if qv:
-            sc = unit_scale(qv[0])
-            price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2)
-            rows.append([b, "地坪下 100mm 垫层 C20", "AE0001", "m3", "954.7", str(price),
-                         str(round(954.7 * price, 2)), "按地坪面积 9546.95 m2 × 0.1m; 图纸标 C20 素混凝土"])
+        # 1# 地坪无 100mm 垫层: 建施做法表 地面1(金刚砂刚性地面) 自上而下为
+        # 50 厚 C25 细石砼 + 200 厚 C30 细石砼 Φ6@250 单层双向 + 素土夯实, 中间不设混凝土垫层
+        # 仅地面3(卫生间/防滑地砖) 有 150 厚 C20 细石砼垫层, 面积待建施图量出后补列
+        # 原按地坪面积 9546.95 m2 × 0.1m 列的 954.7 m3 属多列一层, 2026-12-09 删除
 
     # 二次结构暂估(按规范原则): 混凝土取砌体体积 10%, 拆分 构造柱40/圈梁30/过梁20/压顶10;
     # 含钢按 100 kg/m3。依据 Neon 069 口径与川渝造价行规, 非逐点翻图
@@ -864,9 +863,11 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 if key == "C30" and ("C30" in nm or "刚性地坪" in nm or "散水" in nm
                                      or "短柱" in nm or "灌注桩混凝土" in nm) and "垫层" not in nm:
                     tot += float(d[4])
-                elif key == "C20" and ("C20" in nm or "台阶" in nm) and "垫层" not in nm:
+                elif key == "C20" and ("C20" in nm or "台阶" in nm
+                                       or ("垫层" in nm and "C15" not in nm)):
+                    # 五栋基础垫层图纸全为 C20, 无标号的垫层行默认归 C20
                     tot += float(d[4])
-                elif key == "C15" and ("C15" in nm or "垫层" in nm):
+                elif key == "C15" and "C15" in nm:
                     tot += float(d[4])
             q = round(tot, 3)
         elif key == "钢筋":
