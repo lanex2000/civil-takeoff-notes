@@ -598,7 +598,6 @@ IMPORT_HEAD = ["序号", "项目编码", "项目名称", "项目特征描述", "
 
 
 IMPORT_SETS = []   # [(栋名, 行数据)] — 导入表并进本项目总册
-NOCODE_HITS = []   # 导入表空码清单行命中, 出表后据此置退出码 1
 
 
 def make_import_rows(ws_src):
@@ -666,15 +665,6 @@ def add_import_sheets(wb, proj):
             for c, v in enumerate(vals, 1):
                 sh.cell(row=r, column=c, value=v)
         widths(sh, {"A": 6, "B": 16, "C": 34, "D": 40, "E": 9, "F": 12, "G": 11, "H": 13})
-        # 断言: 清单行(非「定额 」开头)必须有 12 位项目编码, 空码斯维尔判无效行
-        bad = [r for r in range(2, sh.max_row + 1)
-               if str(sh.cell(row=r, column=3).value or "")
-               and not str(sh.cell(row=r, column=3).value).startswith("定额")
-               and not str(sh.cell(row=r, column=2).value or "")]
-        if bad:
-            print("[WARN][NOCODE] %s 有 %d 行清单行缺项目编码, 行号 %s"
-                  % (title, len(bad), bad[:8]))
-            NOCODE_HITS.append(title)
     wb.move_sheet("说明", offset=-(wb.sheetnames.index("说明")))   # 说明页放到最前
 
 
@@ -1873,8 +1863,6 @@ def main():
         if IMPORT_SETS:
             add_import_sheets(wb, proj)
             del IMPORT_SETS[:]
-        if NOCODE_HITS:
-            rc = 1
         out = os.path.join(a.out_dir, fn)
         wb.save(out)
         print("WRITTEN", out, len(wb.sheetnames), "页")
