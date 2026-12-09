@@ -519,6 +519,123 @@ def fill_missing_codes(rows):
     return fixed
 
 
+# ±0 上下拆分: 按构件实物所在标高判(大人 2026-12-09 定), 不看随哪个包干走
+HALF_BY_FB = {"0101": "以下", "0103": "以下", "0104": "以上", "0106": "以上", "0108": "以上",
+              "0109": "以上", "0111": "以上", "0112": "以上", "0114": "以上", "0115": "以上",
+              "0116": "以上"}
+# 0105 混凝土与 0117 措施按构件名细分; 命中顺序自上而下, 先具体后笼统
+BELOW_NAME = ("垫层", "承台", "独立基础", "基础梁", "DL1", "短柱", "灌注桩", "桩身", "柱脚",
+              "刚性地坪", "散水", "台阶", "池壁", "池盖板", "池内衬", "地坪钢筋网",
+              "止水钢板", "降水", "钎探", "基础")
+ABOVE_NAME = ("框架柱", "梁", "板", "楼梯", "构造柱", "圈梁", "过梁", "压顶", "反坎",
+              "脚手架", "垂直运输", "超高", "砌体", "砌块", "砖")
+UNSET_SEEN = []
+
+
+def half_of(d):
+    """返回 '以下' / '以上'; 判不出就进以上并记 UNSET 行名, 由大人逐条再判"""
+    code = code_of(d) or ""
+    nm = str(d[1])
+    fb = code[:4]
+    for kw in BELOW_NAME:
+        if kw in nm:
+            return "以下"
+    if fb in HALF_BY_FB:
+        return HALF_BY_FB[fb]
+    if fb == "0105":
+        for kw in ABOVE_NAME:
+            if kw in nm:
+                return "以上"
+        return "以上"
+    if fb == "0117":
+        return "以上"
+    UNSET_SEEN.append(nm)
+    return "以上"
+
+
+IMPORT_HEAD = ["序号", "项目编码", "项目名称", "项目特征描述", "计量单位", "工程量", "综合单价", "合价"]
+
+
+def half_by(code, name):
+    """±0 归属: 按构件实物所在标高判(大人 2026-12-09 拍); 判不出进以上并记 UNSET"""
+    fb = (code or "")[:4]
+    # 混装行(框架梁+地梁搭一行)不拆, 整行进以上, 由备注说明
+    if ("框架梁" in name or "次梁" in name) and "地梁" in name:
+        return "以上"
+    # 钢筋行按用途拆: 基础/桩/承台/独基/地梁/地坪 以下, 其余(框架梁/次梁/板筋/箍筋/分布筋/二次结构/零星) 以上
+    if "钢筋" in name:
+        return "以下" if any(k in name for k in ("桩", "承台", "独基", "地梁", "基础", "地坪")) else "以上"
+    for kw in BELOW_KW:
+        if kw in name:
+            return "以下"
+    for kw in ABOVE_KW:
+        if kw in name:
+            return "以上"
+    if fb in ("0101", "0103"):
+        return "以下"
+    if fb in ("0104", "0106", "0108", "0109", "0110", "0111", "0112", "0114", "0115", "0116", "0117"):
+        return "以上"
+    UNSET_SEEN.append("%s %s" % (fb or "-", name))
+    return "以上"
+
+
+BELOW_KW = ("垫层", "承台", "独立基础", "基础梁", "DL1", "短柱", "灌注桩", "桩身", "凿桩头",
+            "桩头", "桩钢筋", "钢筋笼", "石方", "弃土", "余土", "旋挖", "入岩", "成孔", "钎探",
+            "柱脚", "刚性地坪", "散水", "台阶", "池壁", "池盖板", "池内衬", "地坪钢筋网",
+            "止水钢板", "降水", "土方", "回填", "买土")
+ABOVE_KW = ("框架柱", "框架梁", "次梁", "楼梯", "构造柱", "圈梁", "过梁", "压顶", "反坎", "脚手架", "垂直运输",
+            "超高", "砌块", "砖", "门窗", "屋面", "防水", "保温", "涂料", "钢结构", "钢构")
+UNSET_SEEN = []
+
+
+def add_half_import_sheets(wb, ws111, ws112, b):
+    """每栋两张扁平导入表(以下/以上): 取自 F.1.1+F.1.2 的清单行与其定额子目行
+
+    不拆正式表 —— 正式册仍是一栋一套; 斯维尔侧已按 ±0 建成两个单位工程, 这里只负责喂数据
+    """
+    buckets = {"以下": [], "以上": []}
+    seq = {"以下": 0, "以上": 0}
+    for ws_src, is_cuoshi in ((ws111, False), (ws112, True)):
+        cur = None
+        for r in range(4, ws_src.max_row + 1):
+            a = ws_src.cell(row=r, column=1).value
+            code = str(ws_src.cell(row=r, column=2).value or "")
+            name = str(ws_src.cell(row=r, column=3).value or "")
+            if name.startswith("合　计"):
+                cur = None
+                continue
+            if code.isdigit() and len(code) == 12 and not name.startswith("　定额"):
+                # 清单行: 脚手架/垂直运输(带檐高)只进以上, 避免两半各算一遍
+                # 判据用 12 位码而不是 A 列序号 —— A 列现在段行/子目行也有号
+                cur = "以上" if "檐高" in name else half_by(code, name)
+                seq[cur] += 1
+                buckets[cur].append([seq[cur], code, name,
+                                     ws_src.cell(row=r, column=8).value or "",
+                                     ws_src.cell(row=r, column=5).value,
+                                     ws_src.cell(row=r, column=4).value,
+                                     ws_src.cell(row=r, column=6).value,
+                                     ws_src.cell(row=r, column=7).value])
+            elif name.startswith("　定额") and cur is not None:
+                # 子目行跟着所属清单走; 序号留空, 名称前加「定额 」
+                buckets[cur].append(["", code, "定额 " + name.replace("　定额 ", ""), "",
+                                     ws_src.cell(row=r, column=5).value,
+                                     ws_src.cell(row=r, column=4).value,
+                                     ws_src.cell(row=r, column=6).value,
+                                     ws_src.cell(row=r, column=7).value])
+    out = {}
+    for half, vals in buckets.items():
+        sh = wb.create_sheet(("导入-%s-%s" % (b.split("及")[0], half))[:31])
+        for c, text in enumerate(IMPORT_HEAD, 1):
+            cell = sh.cell(row=1, column=c, value=text)
+            cell.font = Font(name=FONT, size=10, bold=True)
+        for r, row in enumerate(vals, 2):
+            for c, v in enumerate(row, 1):
+                sh.cell(row=r, column=c, value=v)
+        widths(sh, {"A": 6, "B": 16, "C": 34, "D": 40, "E": 9, "F": 12, "G": 11, "H": 13})
+        out[half] = round(sum(float(x[7] or 0) for x in vals if x[0] != ""), 2)
+    return out
+
+
 def _outline(ws, r, level, hide=False):
     """行分级: 0=段/目/小计, 1=定额子目; 只影响 Excel 折叠, 不动任何单元格内容"""
     rd = ws.row_dimensions[r]
@@ -1202,6 +1319,13 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     put(ws2, r, 6, "")
     put(ws2, r, 7, unit_sum, RIGHT, bold=True, fmt="0.00")
     unit_row = r
+    _half_sum = add_half_import_sheets(wb, ws, ws2, b)
+    # 比对基准取两张表的合计行, 不能用 part_only: 0117 类(如旋挖进出场)在 F.1.1 里被剔出合计
+    _sum0117 = round(sum(float(d[6]) for d in rows if code_of(d).startswith("0117")), 2)
+    _base_sum = round(part_total - _sum0117 + unit_sum, 2)
+    print("[HALF] %s 以下 %.2f + 以上 %.2f = %.2f | F.1.1+F.1.2 = %.2f | %s"
+          % (b, _half_sum["以下"], _half_sum["以上"], _half_sum["以下"] + _half_sum["以上"],
+             _base_sum, "OK" if abs(_half_sum["以下"] + _half_sum["以上"] - _base_sum) < 0.01 else "DIFF"))
     # 总价措施与人工费调整的基数要含单价措施全部(模板 + 脚手架/垂直运输):
     # part_total 只含模板, 脚手架与垂直运输走 rates.unit_priced, 原漏计 052.18 万基数
     measure_base = round(part_only + unit_sum, 2)
@@ -1790,10 +1914,26 @@ def main():
                 if _ws.row_dimensions[_rn].hidden:
                     _hid += 1
             print("OUTLINE %s | level0 %d | level1 %d | 默认隐藏 %d" % (_ws.title[:28], _l0, _l1, _hid))
+        # 说明页: 两张导入表分别对应斯维尔里已建的两个单位工程(±0 以下/以上)
+        _wsn = wb.create_sheet("导入说明")
+        _rows = [("导入说明", proj),
+                 ("用途", "本册附带的「导入-<栋>-以下 / -以上」两张扁平表, 供斯维尔「从 Excel 导入工程数据」使用"),
+                 ("导入-<栋>-以下", "对应单位工程 <栋>【基础】(±0.00 以下); 导入时数据源选「导入-<栋>-以下」"),
+                 ("导入-<栋>-以上", "对应单位工程 <栋>【主体】(±0.00 以上); 导入时数据源选「导入-<栋>-以上」"),
+                 ("注意", "两张表合价相加等于本栋 F.1.1+F.1.2 合计; 脚手架与垂直运输只进「以上」, 不重复"),
+                 ("注意", "正式报表(F.1.1/F.1.2/F.3/E.3)未拆分, 仍是一栋一套")]
+        for _i, (_k, _v) in enumerate(_rows, 1):
+            wb["导入说明"].cell(row=_i, column=1, value=_k).font = Font(name=FONT, size=10, bold=True)
+            wb["导入说明"].cell(row=_i, column=2, value=_v)
+        widths(_wsn, {"A": 10, "B": 96})
         # 导入表并进本项目总册(斯维尔靠 E.1/E.2 认树, 单独一本导入簿会报「未能识别工程树数据」)
         out = os.path.join(a.out_dir, fn)
         wb.save(out)
         print("WRITTEN", out, len(wb.sheetnames), "页")
+    if UNSET_SEEN:
+        print("[HALF][UNSET] %d 行判不出归属, 已按以上处理:" % len(UNSET_SEEN))
+        for s in sorted(set(UNSET_SEEN)):
+            print("   ", s)
     return rc
 
 
