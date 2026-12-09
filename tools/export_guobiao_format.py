@@ -39,6 +39,7 @@ QDBM = {
     "AE0066": "010505001001", "AE0179": "011702014001",
     "AE0002": "010507001001", "AE0098": "010507004001", "AE0106": "010507005001",
     "AE0144": "011702001001", "AE0147": "011702001001",
+    "AE0249": "010515001001", "AE0090": "010506001001", "AE0014": "010501004001",
     "AD0085": "010402001001", "AK0008": "011001001001", "AE0236": "010515001001",
 }
 LABOR_ADJ_RATE = 0.0547
@@ -431,7 +432,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
         mcode = str(u["code"])
         if mcode.isdigit() and len(mcode) == 9:
             mcode += "001"   # 9 位大类码补 3 位顺序码, 与 12 位清单码对齐
-        items.append((idx, mcode, "%s（檐高 %.2f m）" % (u["name"], eave), area, "m²", rate, amt))
+        items.append((idx, mcode, "%s（檐高 %.2f m）" % (u["name"], eave), area, "m2", rate, amt))
     r = emit_segment(ws2, r, 1, "0117", "措施项目", items)
     unit_sum = round(sum(x[6] for x in items), 2)
     put(ws2, r, 1, "")
@@ -494,7 +495,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
         amt = round(part_total * float(g["rate"]), 2)
         gen_sum += amt
         put(ws4, r, 1, i)
-        put(ws4, r, 2, g["code"], fmt="@")
+        gcode = str(g["code"])
+        if gcode.isdigit() and len(gcode) == 11:
+            gcode = "0" + gcode
+        put(ws4, r, 2, gcode, fmt="@")
         put(ws4, r, 3, g["name"], LEFT)
         put(ws4, r, 4, "税前建安工程造价（不含总价措施费）", LEFT)
         put(ws4, r, 5, round(float(g["rate"]) * 100, 4), RIGHT, fmt="0.00")
@@ -515,8 +519,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
 
     # ---------- E.3 单位工程汇总 ----------
     labor_adj = round(labor_total * LABOR_ADJ_RATE, 2)
-    tax = round((part_total + unit_sum + gen_sum + labor_adj) * 0.09, 2)
-    total_val = round(part_total + unit_sum + gen_sum + labor_adj + tax, 2)
+    # 税基与合计一律用 分部分项(不含模板) + 单价措施(含模板), 防模板重复
+    tax = round((part_only + unit_sum + gen_sum + labor_adj) * 0.09, 2)
+    total_val = round(part_only + unit_sum + gen_sum + labor_adj + tax, 2)
     ws2e = wb.create_sheet(("E.2 单项工程汇总(表-03)" + SERIAL[b]))
     banner(ws2e, "单项工程招标控制价/投标报价汇总表", 4)
     ws2e.merge_cells("A2:D2")
@@ -528,11 +533,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
         c.border = BOX
     put(ws2e, 4, 1, 1)
     put(ws2e, 4, 2, b + "（±0.00 以上及以下）", LEFT)
-    put(ws2e, 4, 3, round(part_total + unit_sum + gen_sum
-                          + round(labor_total * LABOR_ADJ_RATE, 2)
-                          + round((part_total + unit_sum + gen_sum
-                                   + round(labor_total * LABOR_ADJ_RATE, 2)) * 0.09, 2), 2),
-        RIGHT, fmt="0.00")
+    put(ws2e, 4, 3, total_val, RIGHT, fmt="0.00")
     put(ws2e, 4, 4, "")
     widths(ws2e, {"A": 8, "B": 30, "C": 18, "D": 16})
 
@@ -545,8 +546,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
         cell.font = Font(name=FONT, size=10, bold=True)
         cell.alignment = CENTER
         cell.border = BOX
-    lines = [("1", "分部分项及单价措施项目", round(part_total + unit_sum, 2)),
-             ("1.1", "分部分项工程", part_total),
+    lines = [("1", "分部分项及单价措施项目", round(part_only + unit_sum, 2)),
+             ("1.1", "分部分项工程", part_only),  # 模板已移入单价措施, 这里必须用拆出模板后的真值
              ("1.2", "单价措施项目", unit_sum),
              ("2", "总价措施项目", gen_sum),
              ("2.1", "其中：安全文明施工费", safe_sum),
