@@ -3,7 +3,8 @@
 
 做什么: 读 参考资料/PJ-AB五栋IFC4新口径造价汇总表.csv 与 data/measure-rates.json、data/n10 定额人机费,
         出 E.1 建设项目汇总 / 每栋 E.3 单位工程汇总 / F.1.1 分部分项 / F.1.2 单价措施 / F.4 总价措施
-入口: python -X utf8 tools/export_guobiao_format.py
+入口: python -X utf8 tools/export_guobiao_format.py [--collapse]
+      --collapse 只把子目行收起(查看版); 默认版子目行全部可见, 导入计价软件请用默认版
 判据: 每栋 F.1.1 + F.1.2 == CSV 分部分项+单价措施; E.3 合计 = 分部分项+单价措施+总价措施+地区人工费调整+税金
 变更: 2026-12-09 建立; 同日①改数值落盘 ②补人机费 ③规费改地区人工费调整 5.47% ④样式对齐参照件
 踩过: 样式必须逐项抄参照件: 宋体 10 号、四边 thin、表头三层合并(A3:A5 / G3:K3 / G4:G5 / I4:K4)、分部标题行只占 C 列
@@ -53,6 +54,7 @@ QDBM = {
 LABOR_ADJ_RATE = 0.0547
 PILE_COUNT = {"1#厂房": 153}   # 有桩单体与桩数(1# 按结构图 70×2 + 13 = 153; 2# 已在 build_unit 内按五档桩径直录)
 PILE_D = {"1#厂房": 0.3}      # 桩半径, 1# φ600
+COLLAPSE = False   # 默认不收起子目行: 恒可见; 只有 --collapse(查看版)才 hidden=True
 ADJ_SEEN = {}   # 本栋实测信息价调差(除税), F.3 逐行加总后回填, E.4 用之替旧快照
 # 057 外部审校调整声明: 本栋相对 CSV 台账的调整额(分部分项+单价措施口径), 由 build_unit 按实改行累加,
 # 供末尾 CSV 对账闸把「声明过的差」与「漏算的差」分开, 免得改了量还当自己全绿
@@ -449,6 +451,7 @@ def add_covers(wb, proj, total):
                  "  5.5 暂列金额按 分部分项+单价措施+总价措施 的 5% 计，可按招标文件调整\n"
                  "  5.6 大型机械进出场按常规施工组织暂定台次（有桩栋含履带吊与挖掘机，无桩栋仅挖掘机），施工组织确定后调整\n"
                  "  5.7 机械费未作指数调差：本册机械费取 2025 定额台班单价，未按机械费调整文件上浮\n"
+                 "  5.8 子目行为 Excel 分组，默认展开可见；加 --collapse 生成的查看版才会收起，导入请用默认版\n"
                  "  5.8 1# 厂房地面1（金刚砂刚性地面）按图分层计列：50mm C25 细石混凝土载体层 477.35 m3、"
                  "200mm C30 细石混凝土刚性地坪（Φ6@250 单层双向）、金刚砂面层 6kg/m2 分别计列；"
                  "金刚砂面层单价仅含撒料与收光，不含载体层混凝土，两者不重复\n"
@@ -484,8 +487,18 @@ def code_of(d):
     return QDBM.get(d[2], "")
 
 
+def _outline(ws, r, level, hide=False):
+    """行分级: 0=段/目/小计, 1=定额子目; 只影响 Excel 折叠, 不动任何单元格内容"""
+    rd = ws.row_dimensions[r]
+    rd.outlineLevel = level
+    if hide:
+        rd.hidden = True
+
+
 def put_tree_head(ws, title, proj, b):
     """工程树表头: 序号 | 编码 | 名称 | 工程量 | 单位 | 单价 | 合价"""
+    # 折叠按钮放在被折叠行上方(段/目行), 大人导入后默认只看到 F段/F目
+    ws.sheet_properties.outlinePr.summaryBelow = False
     banner(ws, title, 7)
     ws.merge_cells("A2:E2")
     put(ws, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
@@ -498,8 +511,12 @@ def put_tree_head(ws, title, proj, b):
     widths(ws, {"A": 8, "B": 16, "C": 34, "D": 12, "E": 8, "F": 11, "G": 14, "H": 56})
 
 
-def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
-    """一组: 段行 -> 目行 -> 小计; items=[(seq,code,name,qty,unit,price,money)]"""
+def emit_segment(ws, r, seg_no, fb_code, fb_text, items, outline=False, hide=False):
+    """一组: 段行 -> 目行 -> 小计; items=[(seq,code,name,qty,unit,price,money)]
+    outline=True 给定额子目行打 level 1(仅 F.1.1/F.1.2 两张表);
+    hide=True 才把 level 1 收起 —— 默认不隐藏, 免得按可见行取数的导入器丢掉定额层"""
+    if outline:
+        _outline(ws, r, 0)
     put(ws, r, 1, "F段%d" % seg_no)
     put(ws, r, 2, fb_code)
     put(ws, r, 3, fb_text, LEFT)
@@ -517,6 +534,8 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
         put(ws, r, 6, price, RIGHT, fmt="0.00")
         put(ws, r, 7, money, RIGHT, fmt="0.00")
         put(ws, r, 8, item[8] if len(item) > 8 else "", LEFT)
+        if outline:
+            _outline(ws, r, 0)
         r += 1
         # 定额子目行: 斯维尔靠这一层取定额算价, 缺了就整列空白
         if len(item) > 7 and item[7]:
@@ -528,7 +547,11 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
             put(ws, r, 5, dunit)
             put(ws, r, 6, dprice, RIGHT, fmt="0.00")
             put(ws, r, 7, round(dqty * dprice, 2), RIGHT, fmt="0.00")
+            if outline:
+                _outline(ws, r, 1, hide=hide)
             r += 1
+    if outline:
+        _outline(ws, r, 0)
     put(ws, r, 1, "F段%d" % seg_no)
     put(ws, r, 2, "")
     put(ws, r, 3, "小计", LEFT, bold=True)
@@ -1088,7 +1111,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                        round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
             items.append((seq, code_of(d), d[1], float(d[4]), d[3], float(d[5]),
                           float(d[6]), sub, FEATURE.get(d[2], "")))
-        r = emit_segment(ws, r, seg, fb_code or "-", fb_text, items)
+        r = emit_segment(ws, r, seg, fb_code or "-", fb_text, items, outline=True, hide=COLLAPSE)
     put(ws, r, 1, "")
     put(ws, r, 2, "")
     put(ws, r, 3, "合　计", LEFT, bold=True)
@@ -1126,7 +1149,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         if mcode.isdigit() and len(mcode) == 9:
             mcode += "001"   # 9 位大类码补 3 位顺序码, 与 12 位清单码对齐
         items.append((idx, mcode, "%s（檐高 %.2f m）" % (u["name"], eave), area, "m2", rate, amt))
-    r = emit_segment(ws2, r, 1, "0117", "措施项目", items)
+    r = emit_segment(ws2, r, 1, "0117", "措施项目", items, outline=True, hide=COLLAPSE)
     unit_sum = round(sum(x[6] for x in items), 2)
     put(ws2, r, 1, "")
     put(ws2, r, 2, "")
@@ -1530,7 +1553,11 @@ def main():
     ap.add_argument("--csv", default=os.path.join(HERE, "参考资料", "PJ-AB五栋IFC4新口径造价汇总表.csv"))
     ap.add_argument("--rates", default=os.path.join(HERE, "data", "measure-rates.json"))
     ap.add_argument("--out-dir", default=os.path.join(HERE, "deliverables", "cost"))
+    ap.add_argument("--collapse", action="store_true",
+                    help="查看版: 把 F.1.1/F.1.2 的定额子目行默认收起(仅 Excel 视图, 不影响内容)")
     a = ap.parse_args()
+    global COLLAPSE
+    COLLAPSE = bool(a.collapse)
     sections = read_sections(a.csv)
     hs = sections[0][1][0]
     meta = {r[0]: r for r in sections[0][1][1:] if r}
@@ -1703,6 +1730,22 @@ def main():
                    "OK" if ok else "DIFF"))
             if not ok:
                 rc = 1
+        # 分级折叠读数: 段/目/小计 level 0, 定额子目 level 1 且默认隐藏(内容一字未动)
+        for _ws in wb.worksheets:
+            if not (_ws.title.startswith("F.1.1") or _ws.title.startswith("F.1.2")):
+                continue
+            _l0 = _l1 = _hid = 0
+            for _rn in range(1, _ws.max_row + 1):
+                _lv = _ws.row_dimensions[_rn].outlineLevel
+                if _lv is None:
+                    continue
+                if _lv == 0:
+                    _l0 += 1
+                elif _lv == 1:
+                    _l1 += 1
+                if _ws.row_dimensions[_rn].hidden:
+                    _hid += 1
+            print("OUTLINE %s | level0 %d | level1 %d | 默认隐藏 %d" % (_ws.title[:28], _l0, _l1, _hid))
         out = os.path.join(a.out_dir, fn)
         wb.save(out)
         print("WRITTEN", out, len(wb.sheetnames), "页")
