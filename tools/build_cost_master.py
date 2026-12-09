@@ -116,21 +116,26 @@ def main():
     r = 4
     for i, b in enumerate(BLDS, 1):
         ov = OVERVIEW[b]
+        # 土建毛坯取本册计算值(规费已按 2024 国标取消, 改 5.47% 地区人工费调整),
+        # 不用 067 里带 23% 规费的旧毛坯, 否则同一册内两页口径打架(差 234,846.34)
+        base = per[b]["total"]
         put(ws, r, 1, i)
         put(ws, r, 2, b, LEFT)
         put(ws, r, 3, per[b]["area"], RIGHT, fmt="0.00")
-        for k, v in enumerate(ov[:5]):
-            put(ws, r, 4 + k, v, RIGHT, fmt="0.00")
-        put(ws, r, 9, ov[5], RIGHT, fmt="0.00", bold=True)
-        put(ws, r, 10, round(ov[5] / per[b]["area"], 2), RIGHT, fmt="0.00")
+        put(ws, r, 4, base, RIGHT, fmt="0.00")
+        for k, v in enumerate(ov[1:5]):
+            put(ws, r, 5 + k, v, RIGHT, fmt="0.00")
+        total_ov = round(base + sum(ov[1:5]), 2)
+        put(ws, r, 9, total_ov, RIGHT, fmt="0.00", bold=True)
+        put(ws, r, 10, round(total_ov / per[b]["area"], 2), RIGHT, fmt="0.00")
         r += 1
     put(ws, r, 1, "合　计", bold=True)
     put(ws, r, 2, a.tag, LEFT, bold=True)
     for col in (3, 4, 5, 6, 7, 8, 9):
         put(ws, r, col, round(sum(ws.cell(row=x, column=col).value for x in range(4, r)), 2),
             RIGHT, bold=True, fmt="0.00")
-    put(ws, r, 10, round(sum(ws.cell(row=x, column=col).value or 0 for x in range(4, r)) / 0 if False else
-                         sum(OVERVIEW[b][5] for b in BLDS) / sum(per[b]["area"] for b in BLDS), 2), RIGHT, fmt="0.00")
+    put(ws, r, 10, round(ws.cell(row=r, column=9).value / ws.cell(row=r, column=3).value, 2),
+        RIGHT, fmt="0.00")
     note_r = r + 2
     for txt in ["注 1：土建毛坯 065 与信息价调差按 2026 川东北除税行情（钢筋 3,180 元/t、C30 335、C20 315、C15 295、加气块 230），价差只计 9% 增值税。",
                 "注 2：本页为全口径（交钥匙前口径）；分部分项/措施/汇总三页为 065 土建毛坯分账口径，规费已按 2024 国标取消。",
@@ -258,7 +263,7 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     wb.save(a.out)
     grand = round(sum(per[b]["total"] for b in BLDS), 2)
-    ov_sum = round(sum(OVERVIEW[b][5] for b in BLDS), 2)
+    ov_sum = round(sum(per[b]["total"] + sum(OVERVIEW[b][1:5]) for b in BLDS), 2)
     ok = (abs(grand - a.expect) < 1.0) if a.expect else True
     print("页数 %d: %s" % (len(wb.sheetnames), ", ".join(wb.sheetnames)))
     print("分账含税合计 %.2f | 本册全口径合计 %.2f | 目标 %s | %s" %

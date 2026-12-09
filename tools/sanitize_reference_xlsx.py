@@ -16,10 +16,8 @@ import re
 import openpyxl
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DEFAULT_REPLACE = [
-    ("新型材料智能制造生产基地项目", "参照项目"),
-    ("泰运荣达", "参照"),
-]
+# 真实名一律由调用方通过 --replace 传入, 代码里不写死, 免得公开仓里留下来源项目名
+# 例: --replace "某项目全称=参照项目" --replace "某简称=参照"
 
 
 def value_rows(ws):
@@ -48,7 +46,9 @@ def main():
     ap.add_argument("--min-rows", type=int, default=4, help="有值行数 <= 该值的页视为无信息页")
     ap.add_argument("--replace", action="append", default=[], help="真实名=替换词, 可多次")
     a = ap.parse_args()
-    pairs = [tuple(x.split("=", 1)) for x in a.replace] or DEFAULT_REPLACE
+    if not a.replace:
+        raise SystemExit("必须用 --replace 给出脱敏对照(真实名=中性词), 代码内不内置真名")
+    pairs = [tuple(x.split("=", 1)) for x in a.replace]
     wb = openpyxl.load_workbook(a.src)
     total = len(wb.sheetnames)
     dropped = []
