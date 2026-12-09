@@ -4,6 +4,7 @@
 做什么: 读 参考资料/PJ-AB五栋IFC4新口径造价汇总表.csv(汇总段+明细段) 与 data/measure-rates.json,
         按 单体 出工作表: 分部分项 -> 总价措施 -> 单价措施 -> 合计; 列位与斯维尔清单模板一致
         (A 段/目序号, C 编码, D 名称, E 工程量或计算式, G 单位或费率, H 单价, I 合价, U 备注)
+导入口径: 分部分项段 C 列是 6 位 2025 定额子目号, 计价软件里请选「定额导入」; 措施段 C 列是 12 位国标清单码(文本格式, 防前导 0 被吞), 请选「清单导入」
 入口: python -X utf8 tools/export_siwei_format.py
 判据: 每栋 合计(公式) == 分部分项小计 + 总价措施小计 + 单价措施小计, 且与 CSV 汇总段该栋(分部分项+措施)对齐
 变更: 2026-12-09 建立; 同日 065 复核后修四条: 脱敏措辞、费率基数文案与实算统一、全表改原生公式并补项目合计行、措施编码补足 12 位
@@ -98,11 +99,11 @@ def main():
                         float(meta[b][idx["总价措施6.35%(元)"]]), float(meta[b][idx["单价措施(元)"]]),
                         float(meta[b][idx["规费23%(元)"]]), float(meta[b][idx["税金9%(元)"]]),
                         float(meta[b][idx["含税合计(元)"]]), None])
-            ws0.cell(row=r, column=9).value = "=H%d/B%d" % (r, r)
+            ws0.cell(row=r, column=9).value = "=ROUND(H%d/B%d,2)" % (r, r)
             r += 1
         first, last = 2, r - 1
         ws0.append(["项目合计"] + ["=SUM(%s%d:%s%d)" % (col, first, col, last) for col in "BCDEFGH"] + [None])
-        ws0.cell(row=r, column=9).value = "=H%d/B%d" % (r, r)
+        ws0.cell(row=r, column=9).value = "=ROUND(H%d/B%d,2)" % (r, r)
         for col, w in zip("ABCDEFGHI", (24, 14, 16, 16, 14, 12, 14, 18, 14)):
             ws0.column_dimensions[col].width = w
 
@@ -128,7 +129,7 @@ def main():
                 n += 1
                 emit(seq="C目%d" % n, code=d[2], name=d[1], qty=float(d[4]), unit=d[3],
                      price=float(d[5]), money=float(d[6]), note=d[7] if len(d) > 7 else "",
-                     formula="=E%d*H%d" % (ws.max_row + 1, ws.max_row + 1))
+                     formula="=ROUND(E%d*H%d,2)" % (ws.max_row + 1, ws.max_row + 1))
             sub_hi = ws.max_row
             sub_row = emit(seq="C段0", name="小计", formula="=SUM(I%d:I%d)" % (sub_lo, sub_hi))
             sub_total = round(sum(float(d[6]) for d in detail_rows if d and d[0] == b), 2)
@@ -174,7 +175,7 @@ def main():
                 n += 1
                 r1 = emit(seq="C目%d" % n, code=u["code"], name=u["name"], qty=area, unit="m2", price=rate,
                           note="檐高 %.2f m, 定额 %s" % (eave, sub))
-                ws.cell(row=r1, column=9).value = "=E%d*H%d" % (r1, r1)
+                ws.cell(row=r1, column=9).value = "=ROUND(E%d*H%d,2)" % (r1, r1)
                 sub_lines.append(r1)
                 emit(seq="C段2.%d" % si, name="小计", formula="=I%d" % r1)
             unit_hi = ws.max_row - 1
@@ -189,6 +190,9 @@ def main():
                 c.font = Font(bold=True)
             for col, w in zip("ACDEGHIU", (10, 16, 30, 12, 10, 12, 14, 26)):
                 ws.column_dimensions[col].width = w
+            # C 列存编码, 一律文本格式, 防导入时把措施码前导 0 吞掉
+            for r_ in range(1, ws.max_row + 1):
+                ws.cell(row=r_, column=3).number_format = "@"
 
             csv_grand = round(float(meta[b][idx["分部分项(元)"]]) + float(meta[b][idx["总价措施6.35%(元)"]])
                               + float(meta[b][idx["单价措施(元)"]]), 2)
