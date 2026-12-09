@@ -161,6 +161,22 @@ def market_price(name, market):
     return None
 
 
+def load_qty():
+    """五栋 IFC 实测净量: 单体 -> 材质 -> 净体积"""
+    p = os.path.join(HERE, "参考资料", "PJ-AB五栋IFC4精确算量汇总表.csv")
+    out = {}
+    if not os.path.exists(p):
+        return out
+    with io.open(p, encoding="utf-8-sig") as fh:
+        for r in csv.DictReader(fh):
+            b, mat = r["单体"], r["材质名称"]
+            vol = float(r["实测净体积(m3)"] or 0)
+            area = float(r["截面/底面积累计(m2)"] or 0)
+            d = out.setdefault(b, {})
+            d[mat] = d.get(mat, 0.0) + (vol if vol else area)
+    return out
+
+
 def load_clgx():
     """定额号 -> [(材料名, 规格, 单位, 单价, 单位用量)]"""
     idx = {}
@@ -448,7 +464,7 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
     return r + 1
 
 
-def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None):
+def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None, qtymap=None):
     # 桩基附属(可推导): 凿桩头按 0.5m 桩头计体, 钢筋整理按每 10 根一组; 1# 78 根、2# 20 根
     # 二次结构暂估(按规范原则): 混凝土取砌体体积 10%, 拆分 构造柱40/圈梁30/过梁20/压顶10;
     # 含钢按 100 kg/m3。依据 Neon 069 口径与川渝造价行规, 非逐点翻图
@@ -734,6 +750,58 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     if not top:
         put(ws7, 4, 1, "")
         put(ws7, 4, 2, "（本工程定额未关联材料）", LEFT)
+    # ---------- F.3 信息价调差(官方期价口径) ----------
+    # 官方价: 南充 2026 期价库(电动拖式泵 C30 418 / C20 381 / C15 366, HRB400E 3,060, 加气块 230)
+    # 定额价: 2025 定额取定(见 data/market_prices.csv 的 2025 定额基价列)
+    MAT = [("C30 商品混凝土", "C30", 418.0, 375.0, "m3"),
+           ("C20 商品混凝土", "C20", 381.0, 350.0, "m3"),
+           ("C15 商品混凝土", "C15", 366.0, 330.0, "m3"),
+           ("蒸压加气混凝土砌块", "蒸压加气混凝土砌块", 230.0, 255.0, "m3"),
+           ("热轧带肋钢筋", "钢筋", 3060.0, 3950.0, "t")]
+    qd = (qtymap or {}).get(b, {})
+    ws9 = wb.create_sheet(("F.3 信息价调差(官方期价)" + SERIAL[b])[:31])
+    banner(ws9, "主材信息价调差表(南充 2026 期价口径)", 7)
+    ws9.merge_cells("A2:G2")
+    put(ws9, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
+    for col, text in ((1, "序号"), (2, "材料"), (3, "单位"), (4, "用量"),
+                      (5, "定额价"), (6, "2026官方价"), (7, "调差额(除税)")):
+        c = ws9.cell(row=3, column=col, value=text)
+        c.font = Font(name=FONT, size=10, bold=True)
+        c.alignment = CENTER
+        c.border = BOX
+    rr9, adj_sum = 4, 0.0
+    for i, (label, key, off_price, base_price, unit) in enumerate(MAT, 1):
+        if key in ("C30", "C20", "C15"):
+            q = round(sum(v for m, v in qd.items() if key in m and "混凝土" in m), 3)
+        elif key == "钢筋":
+            q = round(sum(float(d[4]) for d in rows
+                          if "钢筋" in str(d[1]) and str(d[3]) == "t"), 3)
+        else:
+            q = round(sum(v for m, v in qd.items() if "砌块" in m), 3)
+        if not q:
+            continue
+        adj = round(q * (off_price - base_price), 2)
+        adj_sum += adj
+        put(ws9, rr9, 1, i)
+        put(ws9, rr9, 2, label, LEFT)
+        put(ws9, rr9, 3, unit)
+        put(ws9, rr9, 4, q, RIGHT, fmt="0.000")
+        put(ws9, rr9, 5, base_price, RIGHT, fmt="0.00")
+        put(ws9, rr9, 6, off_price, RIGHT, fmt="0.00")
+        put(ws9, rr9, 7, adj, RIGHT, fmt="0.00")
+        rr9 += 1
+    adj_sum = round(adj_sum, 2)
+    put(ws9, rr9, 1, "")
+    put(ws9, rr9, 2, "合　计(除税)", LEFT, bold=True)
+    for c2 in (3, 4, 5, 6):
+        put(ws9, rr9, c2, "")
+    put(ws9, rr9, 7, adj_sum, RIGHT, bold=True, fmt="0.00")
+    ws9.merge_cells(start_row=rr9 + 2, start_column=1, end_row=rr9 + 2, end_column=7)
+    put(ws9, rr9 + 2, 1, "注：官方价取南充 2026 期价库(电动拖式泵混凝土与 HRB400E 钢筋, 营山栏目); "
+                         "定额价取 2025 四川定额。仅计 9%% 增值税外的价差, 不加管理费利润。"
+                         "此页为对照口径, 未并入 E.3 合计。" % (), LEFT)
+    widths(ws9, {"A": 5, "B": 22, "C": 8, "D": 12, "E": 12, "F": 14, "G": 16})
+
     # ---------- U.1 需评审主要材料(取主材金额前 10) ----------
     ws8 = wb.create_sheet(("U.1 需评审主要材料表" + SERIAL[b])[:31])
     banner(ws8, "需要评审的主要材料(工程设备)表", 6)
@@ -910,6 +978,7 @@ def main():
     quota = load_quota()
     clgx = load_clgx()
     market = load_market()
+    qtymap = load_qty()
     print("定额人机费索引 %d 条 | 定额-材料关联 %d 条定额" % (len(quota), len(clgx)))
     rc = 0
     os.makedirs(a.out_dir, exist_ok=True)
@@ -921,7 +990,7 @@ def main():
             SERIAL[b] = "(%d)" % bi  # 同名表用序号区分, 页名不带项目名
             rows = [d for d in detail if d and d[0] == b]
             info[b] = build_unit(wb, b, proj, float(meta[b][idx["建筑面积(m2)"]]), rows, rates,
-                                  quota, info, clgx, market)
+                                  quota, info, clgx, market, qtymap)
         # ---------- E.4 全口径补充汇总(土方/门窗幕墙/1#钢构彩钢/信息价调差) ----------
         ws4b = wb.create_sheet("E.4 全口径补充汇总" + ("(%s)" % proj[-3:] if False else ""))
         banner(ws4b, "全口径补充汇总(土建毛坯 + 067 补充四项)", 8)
