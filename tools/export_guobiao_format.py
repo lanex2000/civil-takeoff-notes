@@ -220,7 +220,9 @@ E4_WINDOW_MOVE = {"1#厂房": 719463.39 - 300.0 * 138.70,
 E4_WINDOW_AREA = {"1#厂房": 1283.20, "2#综合楼": 895.165, "3#门卫室及设备用房": 54.665,
                   "8#门卫室": 64.044, "9#门卫室": 64.044}
 # 1# 067 金刚砂 28 元/m2 那 9,547 m2 扣卫生间 170.66 m2 = 4,778.48 元(未税)
-E4_STEEL_CUT = {"1#厂房": 4778.48}
+# 1# 该列 4,736,289.91 里含金刚砂 28 元/m2(9,547 m2 = 267,316.00); 正表 AL0010 已按 9,376.34 计,
+# 本列只留纯钢构+彩钢围护, 整笔剥离防双计
+E4_STEEL_CUT = {"1#厂房": 267316.00}
 
 
 def unit_scale(u):
@@ -449,10 +451,12 @@ def add_covers(wb, proj, total):
             "D 工程计价总说明(表-01)清单计价编制说明"]
 
 
-FBMC = {"0101": "土石方工程", "0103": "桩基工程", "0104": "砌筑工程",
-        "0105": "混凝土及钢筋混凝土工程", "0106": "金属结构工程", "0107": "门窗工程",
-        "0109": "屋面及防水工程", "0110": "保温、隔热、防腐工程", "0111": "楼地面装饰工程",
-        "0112": "墙柱面装饰工程", "0114": "油漆涂料裱糊工程", "0117": "措施项目"}
+FBMC = {"0101": "土石方工程", "0102": "地基处理与边坡支护工程", "0103": "桩基工程",
+        "0104": "砌筑工程", "0105": "混凝土及钢筋混凝土工程", "0106": "金属结构工程",
+        "0107": "门窗工程", "0108": "门窗工程", "0109": "屋面及防水工程",
+        "0110": "保温、隔热、防腐工程", "0111": "楼地面装饰工程", "0112": "墙柱面装饰工程",
+        "0113": "天棚工程", "0114": "油漆涂料裱糊工程", "0115": "其他装饰工程",
+        "0116": "拆除工程", "0117": "措施项目"}
 
 
 def fb_name(code):
@@ -796,13 +800,21 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 continue
             _qty = 9376.34
             _note = "地面1 净面积 9,547.00 - 卫生间 170.66 = 9,376.34; 已含 4 间分隔室 471.01, 不重列; " + _note
-        if _src == "0109" and _nm.startswith("冲减") and b != "2#综合楼":
-            continue   # 四栋合计冲减只落一次, 挂 2# 并按 058 明细待拆
+        if _src == "0109" and _nm.startswith("冲减"):
+            continue   # 负冲减行不列(四栋账被集中到一栋, 且负数量斯维尔报错); 改按栋删原 AK0008 行
         if _src == "0101" and _deb in FENBU_MECH:
             _note = "%s; 定额改机械档 %s(挖掘机挖槽坑土方)" % (_note, FENBU_MECH[_deb])
             _deb = FENBU_MECH[_deb]
         if _src == "0101" and _nm.startswith("室内地坪超深"):
             _note = "场平是否已挖至 -0.350 待拍板; " + _note
+        if _src == "0101" and ("余土弃置" in _nm or "旋挖钻孔弃土" in _nm):
+            # 定额 AA0083 只含 200m 装运 1.90 元/m3, 外运综合口径不够; 改 PJ-C 参考 11.77 元/m3
+            _price = 11.77
+            _amt = round(_qty * _price, 2)
+            rows.append([b, _nm, "", "m3", "%.3f" % _qty, str(_price), str(_amt),
+                         "PJ-C 参考价 11.77 元/m3(含装车与场外运输), 待询; " + _note, _qd])
+            _fb_total += _amt
+            continue
         if _src == "0109" and _nm.startswith("3.0mm 304"):
             # 库内无 304 天沟子目, 按市场综合价 300 元/m2(含税) 折除税; 同时 E.4 1# 门窗已扣同额
             _price = round(300.0 / 1.09, 2)
@@ -812,6 +824,14 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             _fb_total += _amt
             continue
         _fb_total += _fb_add(_nm, _deb, _r["单位"].strip(), _qty, _qd, _note)
+
+    # 058 3.1: 2#/3#/8#/9# 原「屋面保温防水构造层 AK0008 炉渣砼」按 058 第三节拆回保温与防水层,
+    # 原行整行删除(不再用跨栋负数量冲减; 1# 不在 130.796 m3 口径内, 保留)
+    if b in ("2#综合楼", "3#门卫室及设备用房", "8#门卫室", "9#门卫室"):
+        _drop = [d for d in rows if str(d[2]) == "AK0008"]
+        if _drop:
+            rows[:] = [d for d in rows if d not in _drop]
+            EXPECT[b] = round(EXPECT.get(b, 0.0) - sum(float(d[6]) for d in _drop), 2)
 
     # 0108: E.4 补充门窗幕墙按栋折价(除税), 与 E.4 清零配对, 不重复计列
     _w_area = E4_WINDOW_AREA.get(b)
@@ -1486,7 +1506,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             "cuoshi": round(sum(float(d[6]) for d in cuoshi), 2),
             "extra": round(extra_sum, 2),
             "labor": labor_total, "mech": mech_total, "labor_adj": labor_adj,
-            "tax": tax, "total": total_val}
+            "tax": tax, "total": total_val,
+            # 分部覆盖位: E.4 断言用, 不能只看函数输入
+            "fb": {code_of(d)[:4] for d in rows if code_of(d)}}
 
 
 def main():
@@ -1537,18 +1559,30 @@ def main():
             ov = OVERVIEW[bb]
             # 058 并册: 0108 门窗已进 E.1 分部分项, E.4 门窗列清零防双计; 1# 钢构彩钢扣金刚砂卫生间 170.66 m2
             _win = 0.0
+            _earth = 0.0   # 0101 土方已全进 F.1.1, 本列清零防双计
             _steel = round(ov[4] - E4_STEEL_CUT.get(bb, 0.0), 2)
             # F.3 调差是除税口径, 加进含税总价前必须乘 1.09 增值税, 原来直接相加少算了税
             adj = round(ADJ_SEEN.get(bb, ov[1]) * 1.09, 2)   # 实测优先, 取不到才退回 067 快照
             base = info[bb]["total"]
-            tot = round(base + adj + ov[2] + _win + _steel, 2)
+            tot = round(base + adj + _earth + _win + _steel, 2)
             put(ws4b, rr, 1, i)
             put(ws4b, rr, 2, bb, LEFT)
             put(ws4b, rr, 3, base, RIGHT, fmt="0.00")
-            for k, v in enumerate((adj, ov[2], _win, _steel)):
+            for k, v in enumerate((adj, _earth, _win, _steel)):
                 put(ws4b, rr, 4 + k, v, RIGHT, fmt="0.00")
             put(ws4b, rr, 8, tot, RIGHT, fmt="0.00", bold=True)
             rr += 1
+            # 防左右互搏: 补充列有值而正表已有同分部 -> 双计; 补充列清 0 而正表无该分部 -> 漏项
+            _fb = info[bb].get("fb", set())
+            for _col, _val, _code, _label in ((5, _earth, "0101", "土方"), (6, _win, "0108", "门窗"),
+                                              (7, _steel, "0106", "钢构彩钢")):
+                if _val and _code in _fb:
+                    print("[WARN][DUP] %s 的 E.4 %s 列 %.2f 与 F.1.1 %s 同时有量, 疑似双计"
+                          % (bb, _label, _val, _code))
+                    rc = 1
+                elif not _val and _code in _fb and _code != "0106":
+                    print("[INFO] %s E.4 %s 列已清 0, 正表已有 %s 分部行(并册到位)"
+                          % (bb, _label, _code))
         put(ws4b, rr, 1, "")
         put(ws4b, rr, 2, "合　计", LEFT, bold=True)
         for col in range(3, 9):
