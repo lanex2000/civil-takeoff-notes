@@ -45,11 +45,14 @@ QDBM = {
     "AE0042": "010503005001", "AE0108": "010507005001",   # 过梁 / 压顶
     "MARKET-RAIL": "011503001001",   # 金属扶手、栏杆(市场价项)
     "TAIMO": "011702001001",   # 砖胎膜(按基础模板清单列项)
+    "AE0034": "010503002001",  # 基础梁 现拌混凝土 -> 010503002 基础梁
+    "AE0158": "011702001001",  # 基础梁 复合模板 -> 011702001 基础
     "AE0249": "010515001001", "AE0090": "010506001001", "AE0014": "010501004001",
     "AD0085": "010402001001", "AK0008": "011001001001", "AE0236": "010515001001",
 }
 LABOR_ADJ_RATE = 0.0547
-PILE_COUNT = {"1#厂房": 78, "2#综合楼": 20}   # 有桩单体与桩数
+PILE_COUNT = {"1#厂房": 153, "2#综合楼": 20}   # 有桩单体与桩数(1# 按结构图 70×2 + 13 = 153)
+PILE_D = {"1#厂房": 0.3, "2#综合楼": 0.4}        # 桩半径: 1# φ600, 2# 台账仍 φ800 待按图重录
 # 067 全口径补充(元): (065毛坯, 2026信息价调差, 补充土方, 补充门窗幕墙, 1#钢构彩钢地坪)
 # 出处 参考资料/067-全口径补齐与信息价调差.md, 本表只搬不重算
 OVERVIEW = {
@@ -424,6 +427,13 @@ def fb_name(code):
     return FBMC.get((code or "")[:4], "其他工程")
 
 
+def code_of(d):
+    """清单编码: 行内第 9 位优先(承台与独基同定额但要分列清单码), 否则按定额号查 QDBM"""
+    if len(d) > 8 and d[8]:
+        return d[8]
+    return QDBM.get(d[2], "")
+
+
 def put_tree_head(ws, title, proj, b):
     """工程树表头: 序号 | 编码 | 名称 | 工程量 | 单位 | 单价 | 合价"""
     banner(ws, title, 7)
@@ -491,7 +501,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
              "按入岩 1.2m/根 × 153 根计"),
             ("010302001001", "灌注桩桩身混凝土(C30, φ600)", "AC0189", "m3", 259.56,
              "153 根 × π×0.3²×6m"),
-            ("010501003001", "承台 C35(CT1B 70 座 + CT1A 13 座)", "AE0010", "m3", 213.60,
+            ("010501005001", "承台 C35(CT1B 70 座 + CT1A 13 座)", "AE0010", "m3", 213.60,
              "CT1B 1.2×2.7×0.9×70 = 204.12; CT1A 0.9×0.9×0.9×13 = 9.48; 图纸承台 C35, 标号差走 F.3 期价"),
             ("010501003001", "独立基础 C30(DJ-1~DJ-5 共 11 座)", "AE0010", "m3", 22.20,
              "DJ-1 3座1.2×1.2×0.5 / DJ-2 1座1.6×1.6×0.5 / DJ-3 2座1.8×1.8×0.5 / DJ-4 1座2.0×2.0×0.5 / DJ-5 4座2.6×2.6×0.5"),
@@ -512,7 +522,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             if debh == "TAIMO":
                 price = 68.0   # 砖胎膜含砌筑抹灰综合价, 待询
                 rows.append([b, nm, "TAIMO", unit, str(qty), str(price),
-                             str(round(qty * price, 2)), note])
+                             str(round(qty * price, 2)), note, qd_code])
                 continue
             qv = quota.get(debh)
             if not qv:
@@ -520,8 +530,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             sc = unit_scale(qv[0])
             price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2)
             rows.append([b, nm, debh, unit, str(qty), str(price),
-                         str(round(qty * price, 2)), note])
-        # 地坪垫层保留原 C15 口径(不属基础垫层)
+                         str(round(qty * price, 2)), note, qd_code])
+        # 地坪垫层单列: 面积大, 与基础垫层分开便于核对
         qv = quota.get("AE0001")
         if qv:
             sc = unit_scale(qv[0])
@@ -591,9 +601,11 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     PILE_N = PILE_COUNT
     if b in PILE_N:
         n = PILE_N[b]
-        head_m3 = round(n * 3.14159265 * 0.4 ** 2 * 0.5, 3)   # φ800 x 0.5m
+        pr = PILE_D.get(b, 0.4)
+        head_m3 = round(n * 3.14159265 * pr ** 2 * 0.5, 3)   # 桩头按 0.5m 高计
         for debh, name, unit, qty, note in (
-                ("AC0068", "凿桩头(灌注桩, φ800×0.5m)", "m3", head_m3, "按桩数 %.0f 根 × π×0.4²×0.5m 推" % n),
+                ("AC0068", "凿桩头(灌注桩, φ%0.f×0.5m)" % (pr * 2000), "m3", head_m3,
+                 "按桩数 %.0f 根 × π×%.1f²×0.5m 推" % (n, pr)),
                 ("AC0069", "桩头钢筋整理", "根", float(n), "按桩数 %.0f 根计, 定额 10 根/单位折算单价" % n)):
             qv = quota.get(debh)
             if not qv:
@@ -623,7 +635,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     put_tree_head(ws, "分部分项工程清单与计价表", proj, b)
     groups, cuoshi = {}, []
     for d in rows:
-        code = QDBM.get(d[2], "")
+        code = code_of(d)
         if code.startswith("0117"):
             cuoshi.append(d)   # 模板属单价措施, 走 F.1.2
             continue
@@ -641,7 +653,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 # 定额行单价按定额单位计(不除单位系数), 合价才与清单行一致
                 sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
                        round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
-            items.append((seq, QDBM.get(d[2], ""), d[1], float(d[4]), d[3], float(d[5]),
+            items.append((seq, code_of(d), d[1], float(d[4]), d[3], float(d[5]),
                           float(d[6]), sub))
         r = emit_segment(ws, r, seg, fb_code or "-", fb_text, items)
     put(ws, r, 1, "")
@@ -666,7 +678,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         if qv[0]:
             sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
                    round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2))
-        items.append((idx, QDBM.get(d[2], ""), d[1], float(d[4]), d[3], float(d[5]),
+        items.append((idx, code_of(d), d[1], float(d[4]), d[3], float(d[5]),
                       float(d[6]), sub))
     for u in rates.get("unit_priced", []):
         rate, sub = float(u.get("rate") or 0), u.get("sub", "")
@@ -722,7 +734,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
 
     part_items = []
     for d in rows:
-        code = QDBM.get(d[2], "")
+        code = code_of(d)
         if code.startswith("0117"):
             continue
         qv = quota.get(d[2], ("", 0, 0, 0, 0, 0))
