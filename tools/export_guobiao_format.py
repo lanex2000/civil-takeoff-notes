@@ -1577,11 +1577,13 @@ def main():
             _fb = info[bb].get("fb", set())
             _hits = []
             for _code, _val, _label in (("0101", _earth, "补充土方"), ("0108", _win, "补充门窗"),
+                                        # 0106 单列: 钢构还在 E.4 打包时正表无 0106, 不报;
+                                        # 一旦钢构拆进 F.1.1(出现 0106 清单行), 该列有值就必须炸, 否则又是左右两算
                                         ("0106", _steel, "钢构彩钢地坪")):
                 if _val > 0 and _code in _fb:
                     _hits.append("%s(正表 %s 分部 + E.4 %s %.2f)" % (_label, _code, _label, _val))
-            print("DUPCHK %s | 正表分部 %d 个 | E.4 补充 土方 %.2f / 门窗 %.2f / 钢构彩钢 %.2f | 重复命中: %s"
-                  % (bb, len(_fb), _earth, _win, _steel,
+            print("DUPCHK %s | 正表分部 %s | E.4 补充 土方 %.2f / 门窗 %.2f / 钢构彩钢 %.2f | 重复命中: %s"
+                  % (bb, ",".join(sorted(_fb)) or "无", _earth, _win, _steel,
                      ("; ".join(_hits) if _hits else "无")))
             if _hits:
                 rc = 1
