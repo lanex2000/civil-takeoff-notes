@@ -875,7 +875,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     # ---------- F.3 信息价调差(官方期价口径) ----------
     # 官方价: 南充 2026 期价库(电动拖式泵 C30 418 / C20 381 / C15 366, HRB400E 3,060, 加气块 230)
     # 定额价: 2025 定额取定(见 data/market_prices.csv 的 2025 定额基价列)
-    MAT = [("C30 商品混凝土", "C30", 418.0, 375.0, "m3"),
+    # C35 无独立期价栏目, 按 C30 上调一档(定额 +20 / 期价 +25 元每 m3)推得, 待南充期价核实
+    MAT = [("C35 商品混凝土", "C35", 443.0, 395.0, "m3"),
+           ("C30 商品混凝土", "C30", 418.0, 375.0, "m3"),
            ("C20 商品混凝土", "C20", 381.0, 350.0, "m3"),
            ("C15 商品混凝土", "C15", 366.0, 330.0, "m3"),
            ("蒸压加气混凝土砌块", "蒸压加气混凝土砌块", 230.0, 255.0, "m3"),
@@ -893,7 +895,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         c.border = BOX
     rr9, adj_sum = 4, 0.0
     for i, (label, key, off_price, base_price, unit) in enumerate(MAT, 1):
-        if key in ("C30", "C20", "C15"):
+        if key in ("C35", "C30", "C20", "C15"):
             # 按清单名称归类: 材质名里常缺等级(如「细石混凝土室内地坪」实为 C30),
             # 只按材质名匹配会漏掉地坪/散水/垫层, 这是 069 复核抓出的漏量点
             tot = 0.0
@@ -901,7 +903,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 nm = str(d[1])
                 if str(d[3]) != "m3":
                     continue
-                if key == "C30" and ("C30" in nm or "刚性地坪" in nm or "散水" in nm
+                if key == "C35" and "C35" in nm:
+                    # 承台改 C35 后原先既不在 C30 也无 C35 行, 调差额会整块悬空
+                    tot += float(d[4])
+                elif key == "C30" and ("C30" in nm or "刚性地坪" in nm or "散水" in nm
                                      or "短柱" in nm or "灌注桩混凝土" in nm) and "垫层" not in nm:
                     tot += float(d[4])
                 elif key == "C20" and ("C20" in nm or "台阶" in nm
