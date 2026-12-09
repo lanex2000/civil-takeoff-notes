@@ -54,6 +54,9 @@ LABOR_ADJ_RATE = 0.0547
 PILE_COUNT = {"1#厂房": 153}   # 有桩单体与桩数(1# 按结构图 70×2 + 13 = 153; 2# 已在 build_unit 内按五档桩径直录)
 PILE_D = {"1#厂房": 0.3}      # 桩半径, 1# φ600
 ADJ_SEEN = {}   # 本栋实测信息价调差(除税), F.3 逐行加总后回填, E.4 用之替旧快照
+# 057 外部审校调整声明: 本栋相对 CSV 台账的调整额(分部分项+单价措施口径), 由 build_unit 按实改行累加,
+# 供末尾 CSV 对账闸把「声明过的差」与「漏算的差」分开, 免得改了量还当自己全绿
+EXPECT = {}
 # 067 全口径补充(元): (065毛坯, 2026信息价调差, 补充土方, 补充门窗幕墙, 1#钢构彩钢地坪)
 # 出处 参考资料/067-全口径补齐与信息价调差.md, 本表只搬不重算
 OVERVIEW = {
@@ -646,10 +649,100 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             rows.append([b, nm, debh, unit, str(qty), str(price),
                          str(round(qty * price, 2)), note, qd_code])
 
+    if b == "2#综合楼":
+        # 057 P0-02(外部审校): 图纸总说明为多层钢筋混凝土框架结构, 11.4 电梯井道砖砌+四角构造柱,
+        # 全图无剪力墙且钢筋表剪力墙 0t; 旧 CSV 的 246.901 m3 剪力墙 + 2,469.01 m2 双面模板系模型误判
+        SEMI = ("核心筒剪力墙", "剪力墙双面模板")
+        rows[:] = [d for d in rows if not any(k in str(d[1]) for k in SEMI)]
+        qv = quota.get("AD0011")
+        if qv:
+            sc = unit_scale(qv[0])
+            price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2)
+            rows.append([b, "MU10 页岩多孔砖墙", "AD0011", "m3", "246.901", str(price),
+                         str(round(246.901 * price, 2)),
+                         "原「核心筒剪力墙」246.901 m3 改按砌体计列; 图纸多层钢筋砼框架, 无剪力墙",
+                         "010401004001"])
+        # 057 P0-03: 框架梁 IFC-V3 实测 240.472 m3, CSV 记 180.998, 补差 59.474(矩形梁现拌混凝土 AE0036)
+        qv = quota.get("AE0036")
+        if qv:
+            sc = unit_scale(qv[0])
+            price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2)
+            rows.append([b, "框架梁 C30(补差)", "AE0036", "m3", "59.474", str(price),
+                         str(round(59.474 * price, 2)),
+                         "IFC-V3 实测 240.472 - CSV 180.998 = 59.474; 挂矩形梁现拌混凝土子目",
+                         "010503002001"])
+        # 057 P0-04: 钢筋 64.60 -> 75.84 t(板筋实测差 8.74 + 楼梯筋 2.50); P0-05: 首层室内底板按图 150mm
+        for d in rows:
+            nm = str(d[1])
+            if "主体钢筋" in nm:
+                d[1] = "主体钢筋(平法台账+实测补差)"
+                d[4] = "75.840"
+                d[6] = str(round(float(d[5]) * 75.840, 2))
+                d[7] = "平法台账 64.60 + 板筋实测差 8.74 + 楼梯筋 2.50 = 75.84 t"
+            elif "首层室内混凝土底板" in nm:
+                d[4] = "72.296"
+                d[6] = str(round(float(d[5]) * 72.296, 2))
+                d[7] = "按图 150mm 厚: 原 400mm 计 192.796 m3, 减 120.5 = 72.296"
+
+    if b == "3#门卫室及设备用房":
+        # B1: 消防水池壁按闭环表有效水深 3.30m(原 5.15m 按池深满算), 51.782 -> 28.864 m3
+        # 模板双面 = 2×体积/0.25, 必须随墙高同比缩, 否则留下 5.15m 高的旧模板量
+        delta = 0.0
+        for d in rows:
+            nm = str(d[1])
+            if "消防水池抗渗剪力墙" in nm:
+                old = float(d[6])
+                d[4] = "28.864"
+                d[6] = str(round(float(d[5]) * 28.864, 2))
+                d[7] = "按水池闭环表有效水深 3.30m: 原 5.15m 计 51.782 m3, 减 22.918"
+                delta += float(d[6]) - old
+            elif "水池池壁双面模板" in nm:
+                old = float(d[6])
+                # 实测口径在 data/ub3s-formwork.csv: 直形墙模板(水池) 165.32 m2 = SCQ1 四段 L=27.1024 × 双面 × 3.05m
+                # 该表用 3.05m 高, 与池壁 5.15m 通高不一致, 两数据打架, 先按既有实测列并挂待核
+                d[4] = "165.320"
+                d[6] = str(round(float(d[5]) * 165.320, 2))
+                d[7] = "按 data/ub3s-formwork.csv 实测: SCQ1 四段 L=27.1024 × 双面 × 3.05m; 高度与 5.15m 通高不一致待水施核"
+                delta += float(d[6]) - old
+        # B2: 刚性地坪下 100mm C20 垫层 8.883 m3 + 双层双向 Φ8@200 钢筋网 0.702 t
+        for debh, nm, unit, qty, note, qd in (
+                ("AE0002", "刚性地坪下 100mm C20 垫层", "m3", 8.883,
+                 "首层刚性地坪 88.83 m2 × 0.1m", "010404001001"),
+                ("AE0236", "地坪钢筋网 Φ8@200 双层双向", "t", 0.702,
+                 "88.83 m2 × 双层双向 Φ8@200 含搭接", "010515001001")):
+            qv = quota.get(debh)
+            if not qv:
+                continue
+            sc = unit_scale(qv[0])
+            price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2)
+            amt = round(qty * price, 2)
+            delta += amt
+            rows.append([b, nm, debh, unit, str(qty), str(price), str(amt), note, qd])
+        EXPECT[b] = round(delta, 2)
+
+    if b in ("8#门卫室", "9#门卫室"):
+        # B3: 框架梁 6.154 -> 7.356 m3(实测补差 1.202), 梁模板同比如 55.386 -> 66.205 m2
+        delta = 0.0
+        for d in rows:
+            nm = str(d[1])
+            old = float(d[6])
+            if nm.startswith("框架梁C30"):
+                d[4] = "7.356"
+                d[6] = str(round(float(d[5]) * 7.356, 2))
+                d[7] = "IFC 实测补差: 6.154 + 1.202 = 7.356"
+                delta += float(d[6]) - old
+            elif nm == "梁模板":
+                d[4] = "66.205"
+                d[6] = str(round(float(d[5]) * 66.205, 2))
+                d[7] = "随梁量同比: 55.386 × 7.356/6.154 = 66.205"
+                delta += float(d[6]) - old
+        EXPECT[b] = round(delta, 2)
+
     # 二次结构暂估(按规范原则): 混凝土取砌体体积 10%, 拆分 构造柱40/圈梁30/过梁20/压顶10;
     # 含钢按 100 kg/m3。依据 Neon 069 口径与川渝造价行规, 非逐点翻图
     extra_sum = 0.0
-    MASONRY = {"1#厂房": 342.09, "2#综合楼": 346.751, "3#门卫室及设备用房": 35.815,
+    # 2# 基数 346.751 + 新增砌体 246.901 = 593.652 (057 P0-02 改类后砌体变多, 二次结构跟着走)
+    MASONRY = {"1#厂房": 342.09, "2#综合楼": 593.652, "3#门卫室及设备用房": 35.815,
                "8#门卫室": 8.443, "9#门卫室": 8.443}
     if b in MASONRY:
         qty_all = round(MASONRY[b] * 0.10, 3)
@@ -1350,9 +1443,10 @@ def main():
                 print("%-20s F1.1 %12.2f + F1.2 %10.2f = %12.2f | 按图重录(不与 CSV 比)" %
                       (b, f11, v["unit"], f11 + v["unit"]))
                 continue
-            ok = abs(f11 + v["unit"] - (csv_v + v["extra"])) < 1.5
-            print("%-20s F1.1 %12.2f + F1.2 %10.2f = %12.2f | CSV+补充 %12.2f | 补充 %8.2f | %s" %
-                  (b, f11, v["unit"], f11 + v["unit"], csv_v + v["extra"], v["extra"],
+            expect = EXPECT.get(b, 0.0)
+            ok = abs(f11 + v["unit"] - (csv_v + v["extra"] + expect)) < 1.5
+            print("%-20s F1.1 %12.2f + F1.2 %10.2f = %12.2f | CSV+补充 %12.2f | 补充 %8.2f | 声明调整 %9.2f | %s" %
+                  (b, f11, v["unit"], f11 + v["unit"], csv_v + v["extra"], v["extra"], expect,
                    "OK" if ok else "DIFF"))
             if not ok:
                 rc = 1
