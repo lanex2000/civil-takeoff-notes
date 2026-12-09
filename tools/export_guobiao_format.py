@@ -692,9 +692,11 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             nm = str(d[1])
             if "消防水池抗渗剪力墙" in nm:
                 old = float(d[6])
-                d[4] = "28.864"
-                d[6] = str(round(float(d[5]) * 28.864, 2))
-                d[7] = "按水池闭环表有效水深 3.30m: 原 5.15m 计 51.782 m3, 减 22.918"
+                # 087 复核推翻 3.30m: s3_t3.dxf 527 条 TEXT + 232 条块内文字 + 190 个 DIM 里只有基础底 -2900、
+                # 梁顶板面 3000、筏板 500; 「3300」4 处全在 S-DIM_AXIS 轴距, 与池壁无关, 池壁按通高 5.15m 计
+                d[4] = "51.782"
+                d[6] = str(round(float(d[5]) * 51.782, 2))
+                d[7] = "池壁通高 5.15m(筏板顶 -2.400~池顶 2.750), 51.782 m3; 池顶板底 2.750 待水施剖面核, 若接屋面板底 2.880 则改 5.28 / 53.09"
                 delta += float(d[6]) - old
             elif "水池池壁双面模板" in nm:
                 old = float(d[6])
@@ -727,9 +729,11 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             nm = str(d[1])
             old = float(d[6])
             if nm.startswith("框架梁C30"):
-                d[4] = "7.356"
-                d[6] = str(round(float(d[5]) * 7.356, 2))
-                d[7] = "IFC 实测补差: 6.154 + 1.202 = 7.356"
+                # 087 复核: 图面一层 10 段 + 屋面 10 段, 总长 73.80m 毛量 7.156, 扣 6 根 400×400 柱 0.56 后净 6.60;
+                # 旧数 7.356 已超毛量 7.156, 明显不成立
+                d[4] = "6.600"
+                d[6] = str(round(float(d[5]) * 6.600, 2))
+                d[7] = "图面 20 段总长 73.80m 毛量 7.156 - 扣 6 根 400×400 柱 0.56 = 6.60 净"
                 delta += float(d[6]) - old
             elif nm == "梁模板":
                 d[4] = "66.205"
