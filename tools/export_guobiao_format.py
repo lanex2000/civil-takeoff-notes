@@ -543,22 +543,28 @@ def put_tree_head(ws, title, proj, b):
     widths(ws, {"A": 8, "B": 16, "C": 34, "D": 12, "E": 8, "F": 11, "G": 14, "H": 56})
 
 
-def emit_segment(ws, r, seg_no, fb_code, fb_text, items, outline=False, hide=False):
-    """一组: 段行 -> 目行 -> 小计; items=[(seq,code,name,qty,unit,price,money)]
+def emit_segment(ws, r, seq_no, fb_code, fb_text, items, outline=False, hide=False):
+    """一组: 段行 -> 清单行(下挂定额子目行) -> 小计; items=[(seq,code,name,qty,unit,price,money)]
+
+    斯维尔「从 Excel 导入」按列位认行: A 列出现「F段N/F目N」会落进「未识别」列并判无效行,
+    所以 A 列改成纯数字连续编号(段行/清单行/子目行/小计行一律给号), 其余列一列不动
     outline=True 给定额子目行打 level 1(仅 F.1.1/F.1.2 两张表);
-    hide=True 才把 level 1 收起 —— 默认不隐藏, 免得按可见行取数的导入器丢掉定额层"""
+    hide=True 才把 level 1 收起 —— 默认不隐藏, 免得按可见行取数的导入器丢掉定额层
+    返回 (下一行号, 下一个可用序号)
+    """
     if outline:
         _outline(ws, r, 0)
-    put(ws, r, 1, "F段%d" % seg_no)
+    seq_no += 1
+    put(ws, r, 1, seq_no)
     put(ws, r, 2, fb_code)
     put(ws, r, 3, fb_text, LEFT)
     for c in (4, 5, 6, 7):
         put(ws, r, c, "")
     r += 1
-    lo = r
     for item in items:
-        seq, code, name, qty, unit, price, money = item[:7]
-        put(ws, r, 1, "F目%d" % seq)
+        seq_no += 1
+        code, name, qty, unit, price, money = item[1:7]
+        put(ws, r, 1, seq_no)
         put(ws, r, 2, code, fmt="@")
         put(ws, r, 3, name, LEFT)
         put(ws, r, 4, qty, RIGHT, fmt="0.000")
@@ -572,7 +578,8 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items, outline=False, hide=Fal
         # 定额子目行: 斯维尔靠这一层取定额算价, 缺了就整列空白
         if len(item) > 7 and item[7]:
             dno, dname, dqty, dunit, dprice = item[7]
-            put(ws, r, 1, "")
+            seq_no += 1
+            put(ws, r, 1, seq_no)
             put(ws, r, 2, dno, fmt="@")
             put(ws, r, 3, "　定额 " + dname, LEFT)
             put(ws, r, 4, dqty, RIGHT, fmt="0.000")
@@ -584,88 +591,15 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items, outline=False, hide=Fal
             r += 1
     if outline:
         _outline(ws, r, 0)
-    put(ws, r, 1, "F段%d" % seg_no)
+    seq_no += 1
+    put(ws, r, 1, seq_no)
     put(ws, r, 2, "")
     put(ws, r, 3, "小计", LEFT, bold=True)
     put(ws, r, 4, "")
     put(ws, r, 5, "")
     put(ws, r, 6, "")
     put(ws, r, 7, round(sum(x[6] for x in items), 2), RIGHT, bold=True, fmt="0.00")
-    return r + 1
-
-
-IMPORT_HEAD = ["序号", "项目编码", "项目名称", "项目特征描述", "计量单位", "工程量", "综合单价", "合价"]
-
-
-IMPORT_SETS = []   # [(栋名, 行数据)] — 导入表并进本项目总册
-
-
-def make_import_rows(ws_src):
-    """导入版: 单行表头 + 清单行/子目行平铺, 供斯维尔「从 Excel 导入工程数据」
-
-    斯维尔认列按位次, 参照件列序是 序号|项目编码|项目名称|项目特征描述|计量单位|工程量|综合单价|合价,
-    与正式表(F.1.1)的 序号|编码|名称|工程量|单位|单价|合价|特征 不同, 所以必须另起一张而不是改原表
-    无标题行、无合并、无分组、无隐藏行; 数值写死不算公式
-    """
-    out = []
-    seq = 0
-    for src in range(4, ws_src.max_row + 1):
-        a = ws_src.cell(row=src, column=1).value or ""
-        code = ws_src.cell(row=src, column=2).value
-        name = ws_src.cell(row=src, column=3).value or ""
-        if str(a).startswith("F目"):
-            seq += 1
-            vals = [seq, code, name, ws_src.cell(row=src, column=8).value,
-                    ws_src.cell(row=src, column=5).value, ws_src.cell(row=src, column=4).value,
-                    ws_src.cell(row=src, column=6).value, ws_src.cell(row=src, column=7).value]
-        elif str(name).startswith("　定额"):
-            vals = ["", code, "定额 " + str(name).replace("　定额 ", ""), "",
-                    ws_src.cell(row=src, column=5).value, ws_src.cell(row=src, column=4).value,
-                    ws_src.cell(row=src, column=6).value, ws_src.cell(row=src, column=7).value]
-        else:
-            continue   # 段行与小计行不进导入表(保持最小可用)
-        out.append(vals)
-    return out
-
-
-def add_import_sheets(wb, proj):
-    """把导入表并进本项目总册: 斯维尔要先从 E.1/E.2 认工程树, 再选数据源表
-
-    单独一本导入簿没有 E.1/E.2, 导入时报「未能识别工程树数据」, 所以导入表必须跟总册同簿;
-    说明页放最前, 写清数据源请选「导入-N#」而不是 F.1.1(列序不同: 特征列在单位/工程量之前)
-    """
-    ws = wb.create_sheet("说明")
-    lines = [
-        ("清单导入表", proj),
-        ("用途", "供斯维尔「从 Excel 导入工程数据」逐表导入, 每张表对应一个单位工程"),
-        ("表头列序", "序号 | 项目编码 | 项目名称 | 项目特征描述 | 计量单位 | 工程量 | 综合单价 | 合价"),
-        ("行结构", "清单行(12 位编码)在前, 其下紧跟该清单的定额子目行(6 位及以上定额号, 名称前加「定额 」)"),
-        ("导入方式", "斯维尔 → 从 Excel 导入工程数据 → 由 E.1/E.2 认工程树 → 数据源逐表选「导入-N#」"),
-        ("", ""),
-        ("表名", "对应单位工程"),
-    ]
-    for t, b, _rows in IMPORT_SETS:
-        lines.append((t, b))
-    lines += [
-        ("", ""),
-        ("导入前必做", "① 把各单项工程的「所在地区」改回南充市营山县(项目级改了、三栋仍停在成都市市区)"),
-        ("导入前必做", "② 取费模板换成营山口径, 人工费调整 5.47%(现模板仍是成都口径 7.16%)"),
-        ("说明", "数值为算好的数, 不含公式; 本簿无合并单元格、无分组、无隐藏行"),
-    ]
-    for i, (k, v) in enumerate(lines, 1):
-        ws.cell(row=i, column=1, value=k).font = Font(name=FONT, size=10, bold=(i == 1 or not v))
-        ws.cell(row=i, column=2, value=v)
-    widths(ws, {"A": 16, "B": 96})
-    for title, _b, rows in IMPORT_SETS:
-        sh = wb.create_sheet(title)
-        for c, text in enumerate(IMPORT_HEAD, 1):
-            cell = sh.cell(row=1, column=c, value=text)
-            cell.font = Font(name=FONT, size=10, bold=True)
-        for r, vals in enumerate(rows, 2):
-            for c, v in enumerate(vals, 1):
-                sh.cell(row=r, column=c, value=v)
-        widths(sh, {"A": 6, "B": 16, "C": 34, "D": 40, "E": 9, "F": 12, "G": 11, "H": 13})
-    wb.move_sheet("说明", offset=-(wb.sheetnames.index("说明")))   # 说明页放到最前
+    return r + 1, seq_no
 
 
 def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None, qtymap=None, fenbu=None):
@@ -1211,7 +1145,6 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         seg += 1
         items = []
         for d in ds:
-            seq += 1
             qv = quota.get(d[2], ("", 0.0, 0.0, 0.0, 0.0, 0.0, ""))
             sc = unit_scale(qv[0])
             sub = None
@@ -1219,9 +1152,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 # 定额行单价按定额单位计(不除单位系数), 合价才与清单行一致
                 sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
                        round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
-            items.append((seq, code_of(d), d[1], float(d[4]), d[3], float(d[5]),
+            items.append((len(items) + 1, code_of(d), d[1], float(d[4]), d[3], float(d[5]),
                           float(d[6]), sub, FEATURE.get(d[2], "")))
-        r = emit_segment(ws, r, seg, fb_code or "-", fb_text, items, outline=True, hide=COLLAPSE)
+        r, seq = emit_segment(ws, r, seq, fb_code or "-", fb_text, items, outline=True, hide=COLLAPSE)
     put(ws, r, 1, "")
     put(ws, r, 2, "")
     put(ws, r, 3, "合　计", LEFT, bold=True)
@@ -1259,7 +1192,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         if mcode.isdigit() and len(mcode) == 9:
             mcode += "001"   # 9 位大类码补 3 位顺序码, 与 12 位清单码对齐
         items.append((idx, mcode, "%s（檐高 %.2f m）" % (u["name"], eave), area, "m2", rate, amt))
-    r = emit_segment(ws2, r, 1, "0117", "措施项目", items, outline=True, hide=COLLAPSE)
+    r, _ = emit_segment(ws2, r, 0, "0117", "措施项目", items, outline=True, hide=COLLAPSE)
     unit_sum = round(sum(x[6] for x in items), 2)
     put(ws2, r, 1, "")
     put(ws2, r, 2, "")
@@ -1649,8 +1582,6 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         put(ws3, r, 4, "" if no else "", RIGHT)
         r += 1
     widths(ws3, {"A": 8.0, "B": 30.0, "C": 18.0, "D": 16.0})
-    # 导入用数据先攒着, 出完两本总册再单独写一本《五栋清单导入表》
-    IMPORT_SETS.append((("导入-" + b)[:31], b, make_import_rows(ws)))
 
     return {"part": part_total, "unit": unit_sum, "gen": gen_sum, "safe": safe_sum,
             "cuoshi": round(sum(float(d[6]) for d in cuoshi), 2),
@@ -1860,9 +1791,6 @@ def main():
                     _hid += 1
             print("OUTLINE %s | level0 %d | level1 %d | 默认隐藏 %d" % (_ws.title[:28], _l0, _l1, _hid))
         # 导入表并进本项目总册(斯维尔靠 E.1/E.2 认树, 单独一本导入簿会报「未能识别工程树数据」)
-        if IMPORT_SETS:
-            add_import_sheets(wb, proj)
-            del IMPORT_SETS[:]
         out = os.path.join(a.out_dir, fn)
         wb.save(out)
         print("WRITTEN", out, len(wb.sheetnames), "页")
