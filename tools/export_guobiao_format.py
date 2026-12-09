@@ -20,8 +20,8 @@ from openpyxl.styles import Alignment, Border, Font, Side
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 PROJECTS = [
-    ("PJ-A-三栋造价总册.xlsx", ["1#厂房", "2#综合楼", "3#门卫室及设备用房"], "PJ-A营山厂区"),
-    ("PJ-B-两栋造价总册.xlsx", ["8#门卫室", "9#门卫室"], "PJ-B门卫室"),
+    ("PJ-A营山厂区-三栋造价总册.xlsx", ["1#厂房", "2#综合楼", "3#门卫室及设备用房"], "PJ-A营山厂区"),
+    ("PJ-B门卫室-两栋造价总册.xlsx", ["8#门卫室", "9#门卫室"], "PJ-B门卫室"),
 ]
 EAVE = {"1#厂房": 12.0, "2#综合楼": 18.85, "3#门卫室及设备用房": 3.0,
         "8#门卫室": 3.8, "9#门卫室": 3.8}

@@ -83,20 +83,20 @@
    "desc": "zd_struct.dxf"
   },
   {
-   "path": "deliverables/cost/PJ-A-三栋造价总册.xlsx",
+   "path": "deliverables/cost/PJ-A营山厂区-三栋造价总册.xlsx",
    "bytes": 36377,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "16df54170c1f8269e835fd502aa324661c1e0a1e93a07a3b4976385aac474bc5",
-   "desc": "PJ-A-三栋造价总册.xlsx"
+   "sha256": "9a7995e77a1b2a1e9258d0e0a03114813bc536b5ce9486b8d3c319f747871954",
+   "desc": "PJ-A营山厂区-三栋造价总册.xlsx"
   },
   {
-   "path": "deliverables/cost/PJ-B-两栋造价总册.xlsx",
+   "path": "deliverables/cost/PJ-B门卫室-两栋造价总册.xlsx",
    "bytes": 26205,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "7d1754ac8ef7f8a1b89fc1c60e61f17a28163f1f6ab7cbaf3cd03bbd11398aa0",
-   "desc": "PJ-B-两栋造价总册.xlsx"
+   "sha256": "0e80959d7e236d3eadae67ff3da2b19f80669663960e6e53ea73b78687b26ba8",
+   "desc": "PJ-B门卫室-两栋造价总册.xlsx"
   }
  ]
 }
