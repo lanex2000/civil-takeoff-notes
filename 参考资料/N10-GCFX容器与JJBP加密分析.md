@@ -121,6 +121,41 @@ level=error msg="... zTranMi/tran.go:459 zip: not a valid zip file"
 
 **加密层的归属需要改口径**: `HyEncrypt::DecryptJjb` 与 `SharedInterface::DecrtyptFileN10` 出现在 `ProjectWorks::DecrtyptFileBeforeCreateAudit`(**创建审核件前**)的路径上，先把一整个目录里的文件解密到另一个目录再读入, 配 `getSwapRowList`/`getSwapFieldIndex` 的 `qrand()` 随机换行. 这更像「招投标审核件防抄链」，与 JJBP 表体的 6.3:1 压缩不是同一条链. **JJBP 目前证据只支持"压缩", 未见真正加密密钥**.
 
+### 6.2 Go 服务侧实测(补充)
+
+`zTranN10.dll` 是 **Go 1.15 编译 + UPX 壳** 的 cgo 动态库, 主模块 `zKit/ztranmi`, 含 49,439 个函数名(可从 pclntab 全量导出).
+
+**导出接口只做 zip**: `main.TranZip` / `main.TranUnzip` / `main.TranUnzipSingle` / `main.TranZipBack` / `main.TranUnzipBack` 全部经 `archive/zip` 实现. 实测把 `0/2/3003` 喂给 `TranUnzip` 与 `TranUnzipSingle`(三种第三参数都试过) 一律返回:
+```
+zTranMi/tran.go:459 / :500  zip: not a valid zip file
+```
+=> 这组接口是「导入/云端包」用的解包器, **不是 JJBP 表体的解压入口**.
+
+**Go 侧同时有 JJB 表解析器**:
+```
+zKit/Analysis/doWork.(*JJBDxjxJccAcfMxBean).readObject
+zKit/Analysis/doWork.(*JJBDxjxJccAcfMxBean).ReadN10JJBBaseDataItem
+zKit/Analysis/doWork.(*QStream).WriteJjbGclRec / WriteJjbNumberRec / WriteJjbTextRec
+```
+可复用, 但它读的是已解压的 QDataStream 流.
+
+**依赖清单**(126 个模块)里与压缩相关的:
+`github.com/andybalholm/brotli v1.0.4`、`github.com/klauspost/compress v1.15.0`(含 zstd)、
+`github.com/golang/snappy v0.0.2`、`github.com/klauspost/pgzip v1.2.5`、`github.com/pierrec/lz4/v4 v4.1.2`、
+`github.com/ulikunitz/xz`、`github.com/mholt/archiver/v3`、`zKit/zZip`(自研)
+
+**逐库实测结果(判据同前: 解出内容须出现 12 位清单码或汉字)**:
+
+| 编码 | 试法 | 结果 |
+| --- | --- | --- |
+| LZ4 block | 起点 0–32, 指定 uncompressed_size | 0 |
+| LZ4 frame | 起点 0–32 | 0 |
+| brotli | 起点 0–32 | 0 |
+| zstd | 起点 0–32 | 0 |
+
+两包 3003 的包体前两字节都是 `5A 75`(ASCII `Zu`), 像是 `zKit/zZip` 自研容器的标记;
+其后内容仍未解开. 目前未排除「自研 LZ 变体」与「压缩后再加扰」两种可能.
+
 ## 7 推断的打包管线(修订, 推断)
 
 1. 表对象(`TableBaseObject` / `JJB*Bean`)按 `QDataStream` 序列化
