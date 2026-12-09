@@ -106,7 +106,8 @@ def load_quota():
             continue
         with io.open(p, encoding="utf-8-sig") as fh:
             for r in csv.DictReader(fh):
-                idx[r["debh"]] = (r["dw"], float(r["rgf"] or 0), float(r["jxf"] or 0))
+                idx[r["debh"]] = (r["dw"], float(r["rgf"] or 0), float(r["jxf"] or 0),
+                                  float(r["clf"] or 0), float(r["glf"] or 0), float(r["lr"] or 0))
     return idx
 
 
@@ -380,7 +381,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
     eave = EAVE[b]
     labor_total = mech_total = 0.0
     for d in rows:
-        dw, rgf, jxf = quota.get(d[2], ("", 0.0, 0.0))
+        qv = quota.get(d[2], ("", 0.0, 0.0, 0.0, 0.0, 0.0))
+        dw, rgf, jxf = qv[0], qv[1], qv[2]
         sc = unit_scale(dw)
         labor_total += float(d[4]) * rgf / sc
         mech_total += float(d[4]) * jxf / sc
@@ -443,6 +445,79 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs):
     put(ws2, r, 6, "")
     put(ws2, r, 7, unit_sum, RIGHT, bold=True, fmt="0.00")
     unit_row = r
+
+    # ---------- F.2.1 综合单价分析 ----------
+    ws5 = wb.create_sheet(("F.2.1 综合单价分析表(表-09)" + SERIAL[b]))
+    banner(ws5, "分部分项工程综合单价分析表", 11)
+    ws5.merge_cells("A2:K2")
+    put(ws5, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
+    for col, text in ((1, "序号"), (2, "项目编码"), (3, "项目名称"), (4, "单位"), (5, "工程量"),
+                      (6, "综合单价"), (7, "人工费"), (8, "材料费"), (9, "机械费"),
+                      (10, "管理费"), (11, "利润")):
+        c = ws5.cell(row=3, column=col, value=text)
+        c.font = Font(name=FONT, size=10, bold=True)
+        c.alignment = CENTER
+        c.border = BOX
+    r5 = 4
+    for i, d in enumerate(rows, 1):
+        qv = quota.get(d[2], ("", 0.0, 0.0, 0.0, 0.0, 0.0))
+        dw, rgf, jxf, clf, glf, lr = qv
+        sc = unit_scale(dw)
+        qty = float(d[4])
+        put(ws5, r5, 1, i)
+        put(ws5, r5, 2, QDBM.get(d[2], ""), fmt="@")
+        put(ws5, r5, 3, d[1], LEFT)
+        put(ws5, r5, 4, d[3])
+        put(ws5, r5, 5, qty, RIGHT, fmt="0.000")
+        put(ws5, r5, 6, float(d[5]), RIGHT, fmt="0.00")
+        for col, v in ((7, rgf), (8, clf), (9, jxf), (10, glf), (11, lr)):
+            put(ws5, r5, col, round(qty * v / sc, 2) if v else 0.0, RIGHT, fmt="0.00")
+        r5 += 1
+    widths(ws5, {"A": 5, "B": 14, "C": 26, "D": 8, "E": 11, "F": 11,
+                 "G": 11, "H": 11, "I": 11, "J": 10, "K": 10})
+
+    # ---------- G.1 其他项目 ----------
+    ws6 = wb.create_sheet(("G.1 其他项目清单与计价表(表-12)" + SERIAL[b]))
+    banner(ws6, "其他项目清单与计价汇总表", 5)
+    ws6.merge_cells("A2:E2")
+    put(ws6, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
+    for col, text in ((1, "序号"), (2, "项目名称"), (3, "金额(元)"), (4, "结算金额(元)"), (5, "备注")):
+        c = ws6.cell(row=3, column=col, value=text)
+        c.font = Font(name=FONT, size=10, bold=True)
+        c.alignment = CENTER
+        c.border = BOX
+    for i, (name, note) in enumerate([("暂列金额", "按合同约定，本次未列"), ("专业工程暂估价", "本次无"),
+                                      ("计日工", "本次无"), ("总承包服务费", "本次无")], 1):
+        put(ws6, 4 + i - 1, 1, i)
+        put(ws6, 4 + i - 1, 2, name, LEFT)
+        put(ws6, 4 + i - 1, 3, 0.0, RIGHT, fmt="0.00")
+        put(ws6, 4 + i - 1, 4, 0.0, RIGHT, fmt="0.00")
+        put(ws6, 4 + i - 1, 5, note, LEFT)
+    put(ws6, 8, 1, "")
+    put(ws6, 8, 2, "合　计", LEFT, bold=True)
+    put(ws6, 8, 3, 0.0, RIGHT, bold=True, fmt="0.00")
+    put(ws6, 8, 4, 0.0, RIGHT, fmt="0.00")
+    put(ws6, 8, 5, "")
+    widths(ws6, {"A": 6, "B": 26, "C": 14, "D": 14, "E": 24})
+
+    # ---------- K.2 承包人提供主要材料 ----------
+    ws7 = wb.create_sheet(("K.2 承包人提供主要材料表(表-20)" + SERIAL[b]))
+    banner(ws7, "承包人提供主要材料和工程设备一览表", 6)
+    ws7.merge_cells("A2:F2")
+    put(ws7, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
+    for col, text in ((1, "序号"), (2, "材料名称"), (3, "规格型号"), (4, "单位"),
+                      (5, "数量"), (6, "备注")):
+        c = ws7.cell(row=3, column=col, value=text)
+        c.font = Font(name=FONT, size=10, bold=True)
+        c.alignment = CENTER
+        c.border = BOX
+    put(ws7, 4, 1, "")
+    put(ws7, 4, 2, "（本表待接 N10 材料库后填充）", LEFT)
+    put(ws7, 4, 3, "")
+    put(ws7, 4, 4, "")
+    put(ws7, 4, 5, "")
+    put(ws7, 4, 6, "定额人材机表只给材料编码与用量, 名称规格在 N10 材料库, 尚未抽取", LEFT)
+    widths(ws7, {"A": 6, "B": 24, "C": 22, "D": 8, "E": 12, "F": 40})
 
     # ---------- F.4 总价措施 ----------
     ws4 = wb.create_sheet(("F.4 总价措施项目清单计价表(表-11)" + SERIAL[b]))
