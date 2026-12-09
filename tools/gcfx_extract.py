@@ -1,25 +1,49 @@
 # -*- coding: utf-8 -*-
-"""gcfx_extract.py — 从广联达云计价 .GCFX 工程包抽取清单表
-做什么: GCFX 是 zip 容器, 内含 0\\0\\<表号> 与 fj\\zk\\0\\<表号> 若干私有二进制表;
-        主清单表 fj/zk/0/3 用 UTF-16LE 存键值对序列, 按 bh(清单编码) 切记录即可还原
-入口: python gcfx_extract.py --gcfx <工程.GCFX> --out <清单.csv>
-判据: 抽出的 bh 为 12 位清单编码; 合价 hj 可累加; 记录数稳定
-变更: 2026-12-08 建立, 起因: 需要对照外部审核清单的清单粒度与措施费口径
-踩过: 表是键值对不是定长结构; 直接按列宽切会错位; 必须按 KEY 白名单两两取
+"""gcfx_extract.py — 从计价软件云工程包 .GCFX 抽取清单/配置(双结构)
+
+做什么: GCFX 是 zip 容器, 本工具认两套结构
+        A 宏业/广联达: 主清单表 fj/zk/0/3, UTF-16LE 键值对序列, 按 bh 切记录 -> 逐条清单
+        B 斯维尔:       分部分项明细表 0/[2-4]/3003 是 JJBP 压缩二进制(魔数 4A4A4250, 熵 8.00,
+                        zlib 与 lzma 直解均失败), **未解**; 只读两层:
+                        工程配置 0/0/1001(键值对) 与 单价措施费率行 0/2/3004
+入口: python gcfx_extract.py --gcfx <工程.GCFX> --out <结果.csv>
+判据: 宏业 -> bh 为 12 位清单编码且 hj 可累加; 斯维尔 -> 只出配置行与费率行, 清单三列(工程量/单价/合价)必须为空
+变更: 2026-12-08 建立(宏业); 2026-12-09 加斯维尔识别, 按收窄口径只读配置与费率, 清单不读
+踩过: 宏业表是键值对不是定长结构, 按列宽切会错位;
+      斯维尔 3004 里的 12 位码是 0116xx 措施编码, 早期版本把它当清单行导出是错的口径, 已改为费率行
 """
 import argparse
 import csv
 import io
-import os
 import re
 import zipfile
 
+# ---- A 宏业/广联达 ----
 KEY = {"bh", "xh", "dbname", "dj", "dw", "gcl", "hj", "iszb", "mbid", "sjgcl", "ysbh",
        "zdyxsw", "zyname", "xmmc", "xmtz", "gznr", "dwgc", "clmc", "clxh"}
 MAIN_TABLE = "fj/zk/0/3"
 
+# ---- B 斯维尔 ----
+SIWEI_CFG = "0/0/1001"      # 工程配置: 工程名称/所在地区/编制人...
+SIWEI_MARK = "所在地区"      # 认出斯维尔包的标志串
+SIWEI_RATE = "0/2/3004"     # 单价措施表: 费率行(措施编码 + 名称 + 费率)
+SIWEI_JJBP = ("0/2/3003", "0/3/3003", "0/4/3003", "0/0/1005")
+JJBP_MAGIC = b"JJBP"
+CFG_KEYS = ("工程名称", "所在地区", "编制人", "复核人", "编制单位", "工程造价咨询人")
+CTRL = r"[\x00-\x1f]"
+RUN = r"[^\x00-\x1f]{1,40}"
+NUM_RE = re.compile(r"-?\d+(\.\d+)?")
+# 措施费率行: [12 位措施编码][9 位父码][名称][费率], 各段之间隔着 2 字节长度前缀
+RATE_RE = re.compile(r"(\d{12})[^\x20-\x7e\u4e00-\u9fa5]{1,4}(\d{9})"
+                     r"[^\x20-\x7e\u4e00-\u9fa5]{1,4}([\u4e00-\u9fa5（）()]{2,24})"
+                     r"[^\x20-\x7e\u4e00-\u9fa5]{1,4}([0-9.]+%)")
 
+FIELDS = ["bh", "xmmc", "dw", "gcl", "dj", "hj", "dwgc", "gznr"]
+
+
+# ---------- A 宏业 ----------
 def parse_table(raw):
+    """A 宏业: UTF-16LE 键值对流 -> 记录列表"""
     tokens = [t for t in re.split(r"[\x00-\x1f\ufffd]+", raw.decode("utf-16-le", "ignore")) if t]
     recs, cur, i = [], {}, 0
     while i < len(tokens) - 1:
@@ -39,7 +63,6 @@ def parse_table(raw):
             i += 1
     if cur:
         recs.append(cur)
-    # 只保留有 12 位清单编码、且单价/合价为数字、单位没被串位(dw=='dw')的记录
     good = []
     for r in recs:
         if not re.fullmatch(r"\d{12}", r.get("bh", "")):
@@ -63,28 +86,96 @@ def _plausible(key, val):
     return True
 
 
+# ---------- B 斯维尔 ----------
+def _val_around(s, key):
+    """配置值是裸文本: 有的写在键前(所在地区), 有的写在键后(工程名称), 两边都试"""
+    i = s.find(key)
+    if i < 0:
+        return ""
+    m_after = re.search(RUN, s[i + len(key):])
+    if m_after and m_after.group(0) != key:
+        return m_after.group(0)
+    m_before = re.search(RUN + r"$", s[:i])
+    return m_before.group(0) if m_before and m_before.group(0) != key else ""
+
+
+def parse_siwei_config(raw):
+    s = raw.decode("utf-16-le", "ignore")
+    out = []
+    for k in CFG_KEYS:
+        v = _val_around(s, k)
+        if v:
+            out.append({"bh": "", "xmmc": k, "dw": "", "gcl": "", "dj": "", "hj": "",
+                        "dwgc": "工程配置", "gznr": v})
+    return out
+
+
+def parse_siwei_rates(raw):
+    """措施费率行: 只出 编码/名称/费率, 工程量与单价合价列一律留空(不是清单明细)"""
+    s = raw.decode("utf-16-le", "ignore")
+    out = []
+    for code, _parent, name, rate in RATE_RE.findall(s):
+        out.append({"bh": code, "xmmc": name, "dw": "%", "gcl": "",
+                    "dj": rate.rstrip("%"), "hj": "", "dwgc": "单价措施费率(非清单)",
+                    "gznr": "费率 %s, 并列独立不计基数" % rate})
+    return out
+
+
+def _by_base(z, base):
+    """斯维尔多单位包会把表放在 1/0/1001 这类带前缀目录里, 不能只认 0/0/1001"""
+    return [n for n in z.namelist() if n.replace("\\", "/").rsplit("/", 1)[-1] == base]
+
+
+def detect(z):
+    """先试宏业, 再试斯维尔; 都不认就报错并列包内表"""
+    names = [n.replace("\\", "/") for n in z.namelist()]
+    if MAIN_TABLE in names:
+        recs = parse_table(z.read(MAIN_TABLE))
+        if recs:
+            return "宏业/广联达(fj/zk/0/3 键值对)", MAIN_TABLE, recs
+    # 斯维尔: 认「1001 里有 所在地区 串」, 或包内存在 JJBP 压缩表(清单明细专用封装)
+    # 早期/精简包 1001 里没有「所在地区」, 退一步认「工程名称」这个必有键
+    cfg = next((n for n in _by_base(z, "1001")
+                if SIWEI_MARK in z.read(n).decode("utf-16-le", "ignore")), None)
+    if cfg is None:
+        cfg = next((n for n in _by_base(z, "1001")
+                    if "工程名称" in z.read(n).decode("utf-16-le", "ignore")), None)
+    if cfg is None and any(z.read(n)[:4] == JJBP_MAGIC for n in z.namelist()
+                           if n.replace("\\", "/").rsplit("/", 1)[-1] in ("3003", "1005")):
+        cfg = (_by_base(z, "1001") or [None])[0]
+    if cfg:
+        rows = parse_siwei_config(z.read(cfg))
+        best, best_n = None, 0
+        for n in _by_base(z, "3004"):
+            c = len(RATE_RE.findall(z.read(n).decode("utf-16-le", "ignore")))
+            if c > best_n:
+                best, best_n = n, c
+        if best:
+            rows += parse_siwei_rates(z.read(best))
+        return ("斯维尔(仅配置与措施费率; 清单明细 JJBP 压缩未解)",
+                cfg + ("+" + best if best else ""), rows)
+    raise SystemExit("两套结构都没认出; 包内表(前 40): %s" % ", ".join(sorted(names)[:40]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--gcfx", required=True)
     ap.add_argument("--out", required=True)
-    ap.add_argument("--table", default=MAIN_TABLE)
     a = ap.parse_args()
-
-    # zip 内条目名既可能是 / 也可能是 \\, 统一归一化后再匹配
-    want = a.table.replace("\\", "/")
     with zipfile.ZipFile(a.gcfx) as z:
-        hit = [n for n in z.namelist() if n.replace("\\", "/") == want]
-        if not hit:
-            raise SystemExit("包内找不到清单表 %s" % want)
-        raw = z.read(hit[0])
-    recs = parse_table(raw)
-    total = sum(float(r["hj"]) for r in recs if re.fullmatch(r"-?\d+(\.\d+)?", r.get("hj", "")))
+        struct, table, recs = detect(z)
+        jjbp = [n for n in z.namelist()
+                if n.replace("\\", "/") in SIWEI_JJBP and z.read(n)[:4] == JJBP_MAGIC]
+    total = sum(float(r["hj"]) for r in recs if NUM_RE.fullmatch(r.get("hj", "") or ""))
     with io.open(a.out, "w", encoding="utf-8-sig", newline="") as fh:
-        w = csv.DictWriter(fh, fieldnames=["bh", "xmmc", "dw", "gcl", "dj", "hj", "dwgc", "gznr"])
+        w = csv.DictWriter(fh, fieldnames=FIELDS)
         w.writeheader()
         for r in recs:
-            w.writerow({k: r.get(k, "") for k in w.fieldnames})
-    print("清单 %d 条 | 合价合计 %.2f | -> %s" % (len(recs), total, a.out))
+            w.writerow({k: r.get(k, "") for k in FIELDS})
+    print("结构 %s | 表 %s | 行 %d | 合价合计 %.2f | -> %s" % (struct, table, len(recs), total, a.out))
+    if jjbp:
+        print("清单明细未解: %s 为 JJBP 压缩(魔数 4A4A4250, 熵 8.00, zlib/lzma 直解失败)"
+              % ", ".join(jjbp))
 
 
 if __name__ == "__main__":
