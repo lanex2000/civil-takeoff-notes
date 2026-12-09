@@ -40,6 +40,8 @@ QDBM = {
     "AE0002": "010507001001", "AE0098": "010507004001", "AE0106": "010507005001",
     "AE0144": "011702001001", "AE0147": "011702001001",
     "AC0068": "010302006001", "AC0069": "010302006002",   # 凿桩头 / 桩头钢筋整理
+    "AE0026": "010502002001", "AE0040": "010503004001",   # 构造柱 / 圈梁
+    "AE0042": "010503005001", "AE0108": "010507005001",   # 过梁 / 压顶
     "AE0249": "010515001001", "AE0090": "010506001001", "AE0014": "010501004001",
     "AD0085": "010402001001", "AK0008": "011001001001", "AE0236": "010515001001",
 }
@@ -434,8 +436,40 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
 
 def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None):
     # 桩基附属(可推导): 凿桩头按 0.5m 桩头计体, 钢筋整理按每 10 根一组; 1# 78 根、2# 20 根
-    PILE_N = {"1#厂房": 78, "2#综合楼": 20}
+    # 二次结构暂估(按规范原则): 混凝土取砌体体积 10%, 拆分 构造柱40/圈梁30/过梁20/压顶10;
+    # 含钢按 100 kg/m3。依据 Neon 069 口径与川渝造价行规, 非逐点翻图
     extra_sum = 0.0
+    MASONRY = {"1#厂房": 342.09, "2#综合楼": 346.751, "3#门卫室及设备用房": 35.815,
+               "8#门卫室": 8.443, "9#门卫室": 8.443}
+    if b in MASONRY:
+        qty_all = round(MASONRY[b] * 0.10, 3)
+        for code, debh, name, ratio in (
+                ("010502002001", "AE0026", "构造柱(二次结构暂估)", 0.40),
+                ("010503004001", "AE0040", "圈梁(二次结构暂估)", 0.30),
+                ("010503005001", "AE0042", "过梁(二次结构暂估)", 0.20),
+                ("010507003001", "AE0108", "压顶(二次结构暂估)", 0.10)):
+            qv = quota.get(debh)
+            if not qv:
+                continue
+            sc = unit_scale(qv[0])
+            price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2)
+            qty = round(qty_all * ratio, 3)
+            amt = round(qty * price, 2)
+            extra_sum += amt
+            rows.append([b, name, debh, "m3", str(qty), str(price), str(amt),
+                         "按砌体 %.2f m3 × 10%% × %d%% 暂估" % (MASONRY[b], ratio * 100)])
+        # 二次结构钢筋 100 kg/m3
+        qv = quota.get("AE0236")
+        if qv:
+            bar_t = round(qty_all * 0.10, 3)
+            sc = unit_scale(qv[0])
+            price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2)
+            bar_amt = round(bar_t * price, 2)
+            extra_sum += bar_amt
+            rows.append([b, "二次结构钢筋(暂估)", "AE0236", "t", str(bar_t), str(price),
+                         str(bar_amt), "二次结构混凝土 %.3f m3 × 100 kg/m3 暂估" % qty_all])
+
+    PILE_N = {"1#厂房": 78, "2#综合楼": 20}
     if b in PILE_N:
         n = PILE_N[b]
         head_m3 = round(n * 3.14159265 * 0.4 ** 2 * 0.5, 3)   # φ800 x 0.5m
@@ -450,6 +484,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             price = round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2)
             amt = round(qty * price, 2)
             extra_sum += amt
+            extra_sum = round(extra_sum, 2)
             rows.append([b, name, debh, unit, str(qty), str(price), str(amt), note])
     part_total = round(sum(float(d[6]) for d in rows), 2)
     part_only = round(sum(float(d[6]) for d in rows
@@ -861,8 +896,10 @@ def main():
             put(ws4b, rr, col, round(sum(ws4b.cell(row=x, column=col).value for x in range(4, rr)), 2),
                 RIGHT, bold=True, fmt="0.00")
         put(ws4b, rr + 2, 1, "注 1：土建毛坯取本册 E.1 合计(规费已按 2024 国标取消, 改 5.47% 地区人工费调整); "
-                             "后四列取自 067 全口径测算, 未重算; 门窗幕墙与 1# 钢构为市场综合价。",
-            LEFT)
+                             "后四列取自 067 全口径测算, 未重算; 门窗幕墙与 1# 钢构为市场综合价。", LEFT)
+        put(ws4b, rr + 4, 1, "注 3：二次结构(构造柱/圈梁/过梁/压顶)按规范原则暂估 — 混凝土取砌体体积 10%, "
+                             "拆分 40/30/20/10, 含钢 100 kg/m3; 桩基附属按桩数推(凿桩头 0.5m, 钢筋整理按根)。"
+                             "两项均需按图复核后调整。", LEFT)
         if "卓达" in proj:
             put(ws4b, rr + 3, 1, "注 2：卓达 8#/9# 门窗已在「补充门窗幕墙」内打包(各 36,003.65 元, 含 M1224 门 1 樘/栋 × 2.88 m2); "
                                  "其余窗型无门窗表, 待补后按型号重算。", LEFT)
