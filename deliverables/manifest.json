@@ -83,12 +83,20 @@
    "desc": "zd_struct.dxf"
   },
   {
-   "path": "deliverables/cost/PJ-AB-五栋造价汇总-Neon新口径.xlsx",
-   "bytes": 10994,
+   "path": "deliverables/cost/PJ-A-三栋造价汇总.xlsx",
+   "bytes": 9512,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "f79035f3b822a20dbbc970db9a07cb0921fd9b797a0237b2918ca00c30ab76c9",
-   "desc": "PJ-AB-五栋造价汇总-Neon新口径.xlsx"
+   "sha256": "0fa6b1a9361091f1a2b11a7afc0040054797fb6df293d3ae8faf994bbbc1cee9",
+   "desc": "PJ-A-三栋造价汇总.xlsx"
+  },
+  {
+   "path": "deliverables/cost/PJ-B-两栋造价汇总.xlsx",
+   "bytes": 7644,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "5fde29c4353021009006e1df04c0a8b9a9152b5dac59b21a25d316457ea5b648",
+   "desc": "PJ-B-两栋造价汇总.xlsx"
   }
  ]
 }
