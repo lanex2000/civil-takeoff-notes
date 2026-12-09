@@ -432,6 +432,23 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
 
 
 def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None):
+    # 桩基附属(可推导): 凿桩头按 0.5m 桩头计体, 钢筋整理按每 10 根一组; 1# 78 根、2# 20 根
+    PILE_N = {"1#厂房": 78, "2#综合楼": 20}
+    extra_sum = 0.0
+    if b in PILE_N:
+        n = PILE_N[b]
+        head_m3 = round(n * 3.14159265 * 0.4 ** 2 * 0.5, 3)   # φ800 x 0.5m
+        for debh, name, unit, qty, note in (
+                ("AC0068", "凿桩头(灌注桩, φ800×0.5m)", "m3", head_m3, "按桩数 %.0f 根 × π×0.4²×0.5m 推" % n),
+                ("AC0069", "桩头钢筋整理", "10根", round(n / 10.0, 2), "按桩数 %.0f 根 ÷ 10 推" % n)):
+            qv = quota.get(debh)
+            if not qv:
+                continue
+            sc = unit_scale(qv[0])
+            price = round((qv[1] + qv[3] + qv[4] + qv[5]) / sc, 2)  # 人工+材料+管理+利润
+            amt = round(qty * price, 2)
+            extra_sum += amt
+            rows.append([b, name, debh, unit, str(qty), str(price), str(amt), note])
     part_total = round(sum(float(d[6]) for d in rows), 2)
     part_only = round(sum(float(d[6]) for d in rows
                           if not QDBM.get(d[2], "").startswith("0117")), 2)
@@ -624,6 +641,27 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     if not top:
         put(ws7, 4, 1, "")
         put(ws7, 4, 2, "（本工程定额未关联材料）", LEFT)
+    # ---------- U.1 需评审主要材料(取主材金额前 10) ----------
+    ws8 = wb.create_sheet(("U.1 需评审主要材料表" + SERIAL[b])[:31])
+    banner(ws8, "需要评审的主要材料(工程设备)表", 6)
+    ws8.merge_cells("A2:F2")
+    put(ws8, 2, 1, "工程名称：%s／%s" % (proj, b), LEFT)
+    for col, text in ((1, "序号"), (2, "材料名称"), (3, "规格型号"), (4, "单位"), (5, "数量"), (6, "单价来源")):
+        c = ws8.cell(row=3, column=col, value=text)
+        c.font = Font(name=FONT, size=10, bold=True)
+        c.alignment = CENTER
+        c.border = BOX
+    ur = 4
+    for i, ((clmc, cldw, src), (qty, amt)) in enumerate(top[:10], 1):
+        put(ws8, ur, 1, i)
+        put(ws8, ur, 2, clmc, LEFT)
+        put(ws8, ur, 3, "综合")
+        put(ws8, ur, 4, cldw)
+        put(ws8, ur, 5, round(qty, 3), RIGHT, fmt="0.000")
+        put(ws8, ur, 6, "%s，单价 %.2f 元/%s" % (src, amt / qty if qty else 0, cldw), LEFT)
+        ur += 1
+    widths(ws8, {"A": 6, "B": 26, "C": 12, "D": 8, "E": 12, "F": 34})
+
     note_r = rr + 1
     ws7.merge_cells(start_row=note_r, start_column=1, end_row=note_r, end_column=6)
     put(ws7, note_r, 1,
@@ -757,6 +795,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     widths(ws3, {"A": 8.0, "B": 30.0, "C": 18.0, "D": 16.0})
     return {"part": part_total, "unit": unit_sum, "gen": gen_sum, "safe": safe_sum,
             "cuoshi": round(sum(float(d[6]) for d in cuoshi), 2),
+            "extra": round(extra_sum, 2),
             "labor": labor_total, "mech": mech_total, "labor_adj": labor_adj,
             "tax": tax, "total": total_val}
 
@@ -819,9 +858,11 @@ def main():
         for col in range(3, 9):
             put(ws4b, rr, col, round(sum(ws4b.cell(row=x, column=col).value for x in range(4, rr)), 2),
                 RIGHT, bold=True, fmt="0.00")
-        put(ws4b, rr + 2, 1, "注：土建毛坯取本册 E.1 合计(规费已按 2024 国标取消, 改 5.47% 地区人工费调整); "
+        put(ws4b, rr + 2, 1, "注 1：土建毛坯取本册 E.1 合计(规费已按 2024 国标取消, 改 5.47% 地区人工费调整); "
                              "后四列取自 067 全口径测算, 未重算; 门窗幕墙与 1# 钢构为市场综合价。",
             LEFT)
+        put(ws4b, rr + 3, 1, "注 2：卓达 8#/9# 门窗已在「补充门窗幕墙」内打包(各 36,003.65 元, 含 M1224 门 1 樘/栋 × 2.88 m2); "
+                             "其余窗型无门窗表, 待补后按型号重算。", LEFT)
         widths(ws4b, {"A": 6, "B": 24, "C": 16, "D": 16, "E": 14, "F": 16, "G": 18, "H": 18})
 
         ws1 = wb.create_sheet("E.1 建设项目汇总(表-02)")
@@ -880,9 +921,10 @@ def main():
             v = info[b]
             csv_v = round(float(meta[b][idx["分部分项(元)"]]) + float(meta[b][idx["单价措施(元)"]]), 2)
             f11 = round(v["part"] - v["cuoshi"], 2)   # 分部分项(不含模板)
-            ok = abs(f11 + v["unit"] - csv_v) < 1.5
-            print("%-20s F1.1 %12.2f + F1.2 %10.2f = %12.2f | CSV %12.2f | %s" %
-                  (b, f11, v["unit"], f11 + v["unit"], csv_v, "OK" if ok else "DIFF"))
+            ok = abs(f11 + v["unit"] - (csv_v + v["extra"])) < 1.5
+            print("%-20s F1.1 %12.2f + F1.2 %10.2f = %12.2f | CSV+补充 %12.2f | 补充 %8.2f | %s" %
+                  (b, f11, v["unit"], f11 + v["unit"], csv_v + v["extra"], v["extra"],
+                   "OK" if ok else "DIFF"))
             if not ok:
                 rc = 1
         out = os.path.join(a.out_dir, fn)
