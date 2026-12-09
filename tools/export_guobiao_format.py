@@ -636,6 +636,55 @@ def add_half_import_sheets(wb, ws111, ws112, b):
     return out
 
 
+def apply_zero_price(rows, b):
+    """092 零价项处置: 拿到定额就套, 拿不到就单价留 0 并在备注写清待询项(不编号瞎填)"""
+    def pick(kw, extra=None):
+        return [d for d in rows if kw in str(d[1]) and (extra is None or extra in str(d[1]))]
+
+    def setp(d, price, note):
+        q = float(d[4])
+        d[5] = str(price)
+        d[6] = str(round(q * price, 2))
+        d[7] = note
+
+    # 1 桩头防水密封: 借 AJ0136, 面积按 πr²×根数
+    for d in pick("桩头防水密封"):
+        r_mm = 600.0 if b.startswith("1#") else 800.0
+        roots = float(d[4])
+        area = round(3.141592653589793 * (r_mm / 2000.0) ** 2 * roots, 3)
+        d[3] = "m2"
+        d[4] = "%.3f" % area
+        setp(d, 21.0667, "借 AJ0136 墙面砂浆防水一层; 桩头直径 φ%d 按台账推, 面积 πr²×%d 根 = %.3f m2, 待设计确认"
+             % (r_mm, roots, area))
+    # 2 缺土外购: 单价保留 0, 写待询
+    for d in pick("缺土外购"):
+        d[7] = "买土需询价: 土源 / 松方或天然方 / 运距与压实, 单价暂列 0 待询"
+    # 3 基底钎探(3# 数量 0 -> 126.23)
+    for d in pick("基底钎探"):
+        if float(d[4]) == 0:
+            d[2] = "AA0091"
+            d[4] = "126.230"
+            setp(d, 4.7262, "基底面积 126.23 m2 = 筏板 97.03 + 4 独基 29.20, 套 AA0091")
+    # 4/5 3# 平屋面找平与防水、水池盖板防水
+    for d in rows:
+        nm = str(d[1])
+        if b.startswith("3#") and ("平屋面" in nm or "水池盖板" in nm) and float(d[5] or 0) == 0:
+            setp(d, 39.932, "找平 AL0041 19.3861 + JS 防水 AJ0046 及 AJ0047×5 = 39.9320 元/m2")
+        elif b.startswith("3#") and ("池内衬" in nm or "水池内衬" in nm) and float(d[5] or 0) == 0:
+            setp(d, 21.0667, "借 AJ0136 墙面砂浆防水; 若设计为渗透结晶可换 AJ0051")
+        elif ("AR002" in str(d[2]) or "保温" in nm) and abs(float(d[4]) - 49.68) < 0.01 and float(d[5] or 0) == 0:
+            d[2] = "AK0026"
+            setp(d, 16.4539, "聚苯乙烯板 50mm 干铺; 材料待做法表, 改岩棉用 AK0039")
+    # 8 8#/9# 装修与外墙四行: 数量单价仍 0, 备注写可套定额号
+    NOTES = {"室内装修做法": "待做法表与深化分界面积; 可套 AL0001(楼地面) / AM0001(墙面) / AN0001(天棚), 面积待深化",
+             "干挂": "待做法表与深化分界面积; 可套 AM0198(干挂石材) / AM0200(铝单板) / AM0415(铝方通)"}
+    for d in rows:
+        if float(d[5] or 0) == 0 and float(d[4] or 0) == 0:
+            for kw, nt in NOTES.items():
+                if kw in str(d[1]):
+                    d[7] = nt
+
+
 def _outline(ws, r, level, hide=False):
     """行分级: 0=段/目/小计, 1=定额子目; 只影响 Excel 折叠, 不动任何单元格内容"""
     rd = ws.row_dimensions[r]
@@ -1202,6 +1251,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         nm = str(d[1])
         if "垫层" in nm and "C15" in nm:
             d[1] = nm.replace("C15", "C20")
+    apply_zero_price(rows, b)
+
     # 补码必须在 12 位编号之前: 空码行先认到 9 位前缀, 才能进下面 base+"%03d" 的展开
     _nofix = fill_missing_codes(rows)
     if _nofix:
