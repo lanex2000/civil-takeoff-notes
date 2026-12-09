@@ -84,18 +84,18 @@
   },
   {
    "path": "deliverables/cost/PJ-A-三栋造价汇总.xlsx",
-   "bytes": 14716,
+   "bytes": 14871,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "2f6113d8b753b10a046566430e76081cc08960a5655373a69f039e742f4dd38c",
+   "sha256": "52b67f9923b0c60feb6a95e02ac0251a0dfda6609a0779336f9bab4de420c1e7",
    "desc": "PJ-A-三栋造价汇总.xlsx"
   },
   {
    "path": "deliverables/cost/PJ-B-两栋造价汇总.xlsx",
-   "bytes": 10873,
+   "bytes": 11048,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "f7148305ab17289bffce92b70a3d7255b4e322ec3d63788f3b6531f3406802ce",
+   "sha256": "8bd36ad1d3576c1d47c048ab6b8f5f338306cfd2bd1d1eade0b79b60b6929936",
    "desc": "PJ-B-两栋造价汇总.xlsx"
   }
  ]
