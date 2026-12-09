@@ -29,7 +29,8 @@ SIWEI_MARK = "所在地区"      # 认出斯维尔包的标志串
 SIWEI_RATE = "0/2/3004"     # 单价措施表: 费率行(措施编码 + 名称 + 费率)
 SIWEI_JJBP = ("0/2/3003", "0/3/3003", "0/4/3003", "0/0/1005")
 JJBP_MAGIC = b"JJBP"
-CFG_KEYS = ("工程名称", "所在地区", "编制人", "复核人", "编制单位", "工程造价咨询人")
+# 只留有把握的键: 招标人/发包人这类在包里常把别名写成值(如 "(招标人)"), 读出来是噪声
+CFG_KEYS = ("工程名称", "所在地区", "标段", "施工单位", "工程规模", "编制人", "复核人")
 CTRL = r"[\x00-\x1f]"
 RUN = r"[^\x00-\x1f]{1,40}"
 NUM_RE = re.compile(r"-?\d+(\.\d+)?")
@@ -99,15 +100,59 @@ def _val_around(s, key):
     return m_before.group(0) if m_before and m_before.group(0) != key else ""
 
 
-def parse_siwei_config(raw):
+def parse_cfg_dict(raw):
     s = raw.decode("utf-16-le", "ignore")
-    out = []
+    out = {}
     for k in CFG_KEYS:
         v = _val_around(s, k)
-        if v:
-            out.append({"bh": "", "xmmc": k, "dw": "", "gcl": "", "dj": "", "hj": "",
-                        "dwgc": "工程配置", "gznr": v})
+        if v and not v.startswith("(") and v not in CFG_KEYS:   # 见 CFG_KEYS 注释: 别名噪声不要
+            out[k] = v
     return out
+
+
+def parse_siwei_config(raw):
+    out = []
+    for k, v in parse_cfg_dict(raw).items():
+        out.append({"bh": "", "xmmc": k, "dw": "", "gcl": "", "dj": "", "hj": "",
+                    "dwgc": "工程配置", "gznr": v})
+    return out
+
+
+def parse_siwei_units(z, cfg_name, proj, rate=""):
+    """单项工程配置(*/3001): 逐栋读所在地区等, 与项目级逐项比对, 不一致就留痕
+
+    踩过的坑: 只看项目级 0/0/1001 会漏 —— 项目级改成营山, 底下三栋的 3001 还停在成都市区
+    """
+    base = "/".join(cfg_name.replace("\\", "/").split("/")[:-1])   # 0/0
+    prefix = base.rsplit("/", 1)[0] if "/" in base else ""
+    out, warns = [], []
+    for n in z.namelist():
+        nn = n.replace("\\", "/")
+        if nn.rsplit("/", 1)[-1] != "3001":
+            continue
+        cfg = parse_cfg_dict(z.read(n))
+        if not cfg:
+            continue
+        reg = cfg.get("所在地区", "")
+        diffs = [k for k, v in cfg.items() if k in proj and proj[k] != v]
+        note = "所在地区=%s" % (reg or "未读到")
+        if rate:
+            note += "; 取费模板人工费调整=%s" % rate
+        if diffs:
+            note += "; 与项目级不一致: " + ", ".join("%s(项目级=%s)" % (k, proj[k]) for k in diffs)
+            out.append({"bh": "", "xmmc": "单体配置 %s" % nn, "dw": "", "gcl": "", "dj": "",
+                        "hj": "", "dwgc": "工程配置(单体)", "gznr": note})
+        else:
+            out.append({"bh": "", "xmmc": "单体配置 %s" % nn, "dw": "", "gcl": "", "dj": "",
+                        "hj": "", "dwgc": "工程配置(单体)", "gznr": note + "; 与项目级一致"})
+        if "所在地区" in diffs:
+            warns.append("[WARN][REGION] %s 所在地区=%s, 项目级=%s"
+                         % (nn, reg, proj.get("所在地区", "")))
+        for k in diffs:
+            if k != "所在地区":
+                warns.append("[WARN][CFG] %s 的 %s=%s, 项目级=%s"
+                             % (nn, k, cfg[k], proj[k]))
+    return out, warns, prefix
 
 
 def parse_siwei_rates(raw):
@@ -144,7 +189,20 @@ def detect(z):
                            if n.replace("\\", "/").rsplit("/", 1)[-1] in ("3003", "1005")):
         cfg = (_by_base(z, "1001") or [None])[0]
     if cfg:
+        proj = parse_cfg_dict(z.read(cfg))
         rows = parse_siwei_config(z.read(cfg))
+        rate = ""
+        for n in _by_base(z, "1003"):
+            m = re.search(r"人工费调整.{0,80}?(\d+\.\d+)%",
+                          z.read(n).decode("utf-16-le", "ignore"), re.S)
+            if m:
+                rate = m.group(1) + "%"
+                break
+        unit_rows, warns, _pre = parse_siwei_units(z, cfg, proj, rate)
+        rows += unit_rows
+        if rate:
+            rows.append({"bh": "", "xmmc": "取费模板", "dw": "", "gcl": "", "dj": rate, "hj": "",
+                         "dwgc": "取费模板", "gznr": "人工费调整 A.2 = %s(模板口径)" % rate})
         best, best_n = None, 0
         for n in _by_base(z, "3004"):
             c = len(RATE_RE.findall(z.read(n).decode("utf-16-le", "ignore")))
@@ -152,6 +210,8 @@ def detect(z):
                 best, best_n = n, c
         if best:
             rows += parse_siwei_rates(z.read(best))
+        for w in warns:
+            print(w)
         return ("斯维尔(仅配置与措施费率; 清单明细 JJBP 压缩未解)",
                 cfg + ("+" + best if best else ""), rows)
     raise SystemExit("两套结构都没认出; 包内表(前 40): %s" % ", ".join(sorted(names)[:40]))
