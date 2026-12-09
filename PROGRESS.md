@@ -205,6 +205,9 @@ python tools/export_glb.py     --ifc "deliverables/ifc/$N-整栋.ifc" --out "del
 
 > 原件文字与数字一字未改, 仅按本仓文字口径把全角句号与全角括号转为半角
 
+大人令 2026-12-09: **任意信息都推仓库** —— 对话里得出的结论、审校往来、问答与拍板项一律落仓, 不留桌面散件也不留在会话里.
+据此 `信箱/` 已从工作根迁入本仓(旧路径留目录联接), 往来件自此随仓提交.
+
 ### 9.4 工具与命令
 
 - 建模: `tools/build_1s_spec.py`(1# 由 CSV 生成 spec)、`tools/build_2s_slabs.py`(2# 整层大板)、`tools/apply_pending_items.py`(桩基/挡墙/待补清单)
