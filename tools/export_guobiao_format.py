@@ -487,6 +487,38 @@ def code_of(d):
     return QDBM.get(d[2], "")
 
 
+# 按名称兜底认清单码: 追加/打包行常常没有定额号, QDBM 查不到就落空码, 斯维尔判无效行
+CODE_BY_NAME = (("钢筋", "010515001"), ("缺土外购", "010103001"), ("反坎", "010507007"),
+                ("室内装修做法", "011101001"), ("干挂石材", "011206001"))
+CODE_BY_DEB = {"AE0239": "010515001", "AE0240": "010515001", "AE0241": "010515001"}
+
+
+def fill_missing_codes(rows):
+    """补齐清单码的空行(判据: 导入表里不允许出现空码清单行)
+
+    踩过的坑: 按直径分档新加的钢筋行 AE0239/0240/0241 不在 QDBM 里, 出表后项目编码为空,
+    斯维尔导入直接判无效行 —— 这类必须出表前拦住, 不能靠人眼
+    """
+    fixed = 0
+    for d in rows:
+        if code_of(d):
+            continue
+        code9 = CODE_BY_DEB.get(str(d[2]))
+        if not code9:
+            for kw, c in CODE_BY_NAME:
+                if kw in str(d[1]):
+                    code9 = c
+                    break
+        if not code9:
+            continue
+        if len(d) > 8:
+            d[8] = code9
+        else:
+            d.append(code9)
+        fixed += 1
+    return fixed
+
+
 def _outline(ws, r, level, hide=False):
     """行分级: 0=段/目/小计, 1=定额子目; 只影响 Excel 折叠, 不动任何单元格内容"""
     rd = ws.row_dimensions[r]
@@ -565,7 +597,8 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items, outline=False, hide=Fal
 IMPORT_HEAD = ["序号", "项目编码", "项目名称", "项目特征描述", "计量单位", "工程量", "综合单价", "合价"]
 
 
-IMPORT_SETS = []   # [(栋名, 行数据)] — 总册不再塞导入表, 单独出一本导入簿
+IMPORT_SETS = []   # [(栋名, 行数据)] — 导入表并进本项目总册
+NOCODE_HITS = []   # 导入表空码清单行命中, 出表后据此置退出码 1
 
 
 def make_import_rows(ws_src):
@@ -633,6 +666,15 @@ def add_import_sheets(wb, proj):
             for c, v in enumerate(vals, 1):
                 sh.cell(row=r, column=c, value=v)
         widths(sh, {"A": 6, "B": 16, "C": 34, "D": 40, "E": 9, "F": 12, "G": 11, "H": 13})
+        # 断言: 清单行(非「定额 」开头)必须有 12 位项目编码, 空码斯维尔判无效行
+        bad = [r for r in range(2, sh.max_row + 1)
+               if str(sh.cell(row=r, column=3).value or "")
+               and not str(sh.cell(row=r, column=3).value).startswith("定额")
+               and not str(sh.cell(row=r, column=2).value or "")]
+        if bad:
+            print("[WARN][NOCODE] %s 有 %d 行清单行缺项目编码, 行号 %s"
+                  % (title, len(bad), bad[:8]))
+            NOCODE_HITS.append(title)
     wb.move_sheet("说明", offset=-(wb.sheetnames.index("说明")))   # 说明页放到最前
 
 
@@ -1119,6 +1161,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         nm = str(d[1])
         if "垫层" in nm and "C15" in nm:
             d[1] = nm.replace("C15", "C20")
+    # 补码必须在 12 位编号之前: 空码行先认到 9 位前缀, 才能进下面 base+"%03d" 的展开
+    _nofix = fill_missing_codes(rows)
+    if _nofix:
+        print("[INFO][CODE] %s 补清单码 %d 行" % (b, _nofix))
     seen = {}
     for d in rows:
         code = d[8] if len(d) > 8 and d[8] else QDBM.get(d[2], "")
@@ -1827,6 +1873,8 @@ def main():
         if IMPORT_SETS:
             add_import_sheets(wb, proj)
             del IMPORT_SETS[:]
+        if NOCODE_HITS:
+            rc = 1
         out = os.path.join(a.out_dir, fn)
         wb.save(out)
         print("WRITTEN", out, len(wb.sheetnames), "页")
