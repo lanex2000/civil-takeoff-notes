@@ -83,12 +83,20 @@
    "desc": "zd_struct.dxf"
   },
   {
-   "path": "deliverables/cost/PJ-AB-五栋造价总册.xlsx",
-   "bytes": 19426,
+   "path": "deliverables/cost/PJ-A-三栋造价总册.xlsx",
+   "bytes": 16605,
    "format": "BIN",
    "read_with": "通用工具",
-   "sha256": "8a862058b39d1b9c2d9fd7aa5da4f66c134e3aaa1b9ae7202c2e7315dc71d0fb",
-   "desc": "PJ-AB-五栋造价总册.xlsx"
+   "sha256": "4f220149d6ddcf0141882aa07721b532ffb0f58e321bb3f44a65208d682112a1",
+   "desc": "PJ-A-三栋造价总册.xlsx"
+  },
+  {
+   "path": "deliverables/cost/PJ-B-两栋造价总册.xlsx",
+   "bytes": 13329,
+   "format": "BIN",
+   "read_with": "通用工具",
+   "sha256": "c6194e43fa10d20d25ae06a58772106f3a7638a6aa465fadc4d5d4c81a431298",
+   "desc": "PJ-B-两栋造价总册.xlsx"
   }
  ]
 }

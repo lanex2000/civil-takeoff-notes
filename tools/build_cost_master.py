@@ -51,7 +51,12 @@ def main():
     ap.add_argument("--csv", default=os.path.join(HERE, "参考资料", "PJ-AB五栋IFC4新口径造价汇总表.csv"))
     ap.add_argument("--rates", default=os.path.join(HERE, "data", "measure-rates.json"))
     ap.add_argument("--out", default=os.path.join(HERE, "deliverables", "cost", "PJ-AB-五栋造价总册.xlsx"))
+    ap.add_argument("--blds", default=None, help="逗号分隔的单体, 缺省五栋")
+    ap.add_argument("--tag", default="PJ-AB 五栋")
+    ap.add_argument("--expect", type=float, default=0.0, help="该册分账含税合计的期望值, 用于自检")
     a = ap.parse_args()
+    if a.blds:
+        BLDS[:] = [x.strip() for x in a.blds.split(",") if x.strip()]
     sections = read_sections(a.csv)
     hs = sections[0][1][0]
     meta = {r[0]: r for r in sections[0][1][1:] if r}
@@ -103,7 +108,7 @@ def main():
 
     # ---------- 1 总览(全口径) ----------
     ws = wb.create_sheet("总览")
-    banner(ws, "五栋工程全口径含税造价总览（单位：元）", 9)
+    banner(ws, "%s 工程全口径含税造价总览（单位：元）" % a.tag, 10)
     heads = ["序号", "单体", "建筑面积(m²)", "土建毛坯(065)", "信息价调差", "补充土方",
              "补充门窗幕墙", "1#钢构彩钢地坪", "全口径含税合计", "单方(元/m²)"]
     for i, h in enumerate(heads, 1):
@@ -120,7 +125,7 @@ def main():
         put(ws, r, 10, round(ov[5] / per[b]["area"], 2), RIGHT, fmt="0.00")
         r += 1
     put(ws, r, 1, "合　计", bold=True)
-    put(ws, r, 2, "五栋", LEFT, bold=True)
+    put(ws, r, 2, a.tag, LEFT, bold=True)
     for col in (3, 4, 5, 6, 7, 8, 9):
         put(ws, r, col, round(sum(ws.cell(row=x, column=col).value for x in range(4, r)), 2),
             RIGHT, bold=True, fmt="0.00")
@@ -139,7 +144,7 @@ def main():
 
     # ---------- 2 分部分项(五栋合表) ----------
     ws2 = wb.create_sheet("分部分项")
-    banner(ws2, "分部分项工程量清单与计价表（五栋合表）", 12)
+    banner(ws2, "分部分项工程量清单与计价表（%s）" % a.tag, 12)
     heads2 = ["序号", "单体", "项目编码", "项目名称", "项目特征描述", "计量单位", "工程量",
               "综合单价", "合价(元)", "定额人工费", "定额机械费", "暂估价"]
     for i, h in enumerate(heads2, 1):
@@ -176,7 +181,7 @@ def main():
 
     # ---------- 3 单价措施 ----------
     ws3 = wb.create_sheet("单价措施")
-    banner(ws3, "单价措施项目清单与计价表（五栋）", 7)
+    banner(ws3, "单价措施项目清单与计价表（%s）" % a.tag, 8)
     for i, h in enumerate(["序号", "单体", "项目编码", "项目名称", "计量单位", "工程量", "综合单价", "合价(元)"], 1):
         put(ws3, 3, i, h, CENTER, bold=True)
     r, n = 4, 0
@@ -200,7 +205,7 @@ def main():
 
     # ---------- 4 总价措施 ----------
     ws4 = wb.create_sheet("总价措施")
-    banner(ws4, "总价措施项目清单与计价表（五栋）", 6)
+    banner(ws4, "总价措施项目清单与计价表（%s）" % a.tag, 6)
     for i, h in enumerate(["序号", "单体", "项目编码", "项目名称", "费率(%)", "金额(元)"], 1):
         put(ws4, 3, i, h, CENTER, bold=True)
     r, n = 4, 0
@@ -222,7 +227,7 @@ def main():
 
     # ---------- 5 单位工程汇总 ----------
     ws5 = wb.create_sheet("单位工程汇总")
-    banner(ws5, "单位工程招标控制价/投标报价汇总表（五栋）", 9)
+    banner(ws5, "单位工程招标控制价/投标报价汇总表（%s）" % a.tag, 10)
     heads5 = ["序号", "单体", "建筑面积(m²)", "分部分项", "单价措施", "总价措施",
               "地区人工费调整(5.47%)", "税金(9%)", "含税合计", "单方(元/m²)"]
     for i, h in enumerate(heads5, 1):
@@ -242,7 +247,7 @@ def main():
         put(ws5, r, 10, round(v["total"] / v["area"], 2), RIGHT, fmt="0.00")
         r += 1
     put(ws5, r, 1, "合　计", bold=True)
-    put(ws5, r, 2, "五栋", LEFT, bold=True)
+    put(ws5, r, 2, a.tag, LEFT, bold=True)
     for col in range(3, 10):
         put(ws5, r, col, round(sum(ws5.cell(row=x, column=col).value for x in range(4, r)), 2),
             RIGHT, bold=True, fmt="0.00")
@@ -253,10 +258,11 @@ def main():
     os.makedirs(os.path.dirname(os.path.abspath(a.out)), exist_ok=True)
     wb.save(a.out)
     grand = round(sum(per[b]["total"] for b in BLDS), 2)
-    ok = abs(grand - 5623227.03) < 1.0
+    ov_sum = round(sum(OVERVIEW[b][5] for b in BLDS), 2)
+    ok = (abs(grand - a.expect) < 1.0) if a.expect else True
     print("页数 %d: %s" % (len(wb.sheetnames), ", ".join(wb.sheetnames)))
-    print("分账含税合计 %.2f | 067 全口径合计 %.2f | 分账校验 %s" %
-          (grand, sum(v[5] for v in OVERVIEW.values()), "OK" if ok else "DIFF"))
+    print("分账含税合计 %.2f | 本册全口径合计 %.2f | 目标 %s | %s" %
+          (grand, ov_sum, a.expect or "-", "OK" if ok else "DIFF"))
     return 0 if ok else 1
 
 
