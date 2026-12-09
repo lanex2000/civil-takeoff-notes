@@ -562,6 +562,44 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items, outline=False, hide=Fal
     return r + 1
 
 
+IMPORT_HEAD = ["序号", "项目编码", "项目名称", "项目特征描述", "计量单位", "工程量", "综合单价", "合价"]
+
+
+def make_import_sheet(wb, ws_src, title):
+    """导入版: 单行表头 + 清单行/子目行平铺, 供斯维尔「从 Excel 导入工程数据」
+
+    斯维尔认列按位次, 参照件列序是 序号|项目编码|项目名称|项目特征描述|计量单位|工程量|综合单价|合价,
+    与正式表(F.1.1)的 序号|编码|名称|工程量|单位|单价|合价|特征 不同, 所以必须另起一张而不是改原表
+    无标题行、无合并、无分组、无隐藏行; 数值写死不算公式
+    """
+    ws = wb.create_sheet(title)
+    for c, text in enumerate(IMPORT_HEAD, 1):
+        cell = ws.cell(row=1, column=c, value=text)
+        cell.font = Font(name=FONT, size=10, bold=True)
+    r = 2
+    seq = 0
+    for src in range(4, ws_src.max_row + 1):
+        a = ws_src.cell(row=src, column=1).value or ""
+        code = ws_src.cell(row=src, column=2).value
+        name = ws_src.cell(row=src, column=3).value or ""
+        if str(a).startswith("F目"):
+            seq += 1
+            vals = [seq, code, name, ws_src.cell(row=src, column=8).value,
+                    ws_src.cell(row=src, column=5).value, ws_src.cell(row=src, column=4).value,
+                    ws_src.cell(row=src, column=6).value, ws_src.cell(row=src, column=7).value]
+        elif str(name).startswith("　定额"):
+            vals = ["", code, "定额 " + str(name).replace("　定额 ", ""), "",
+                    ws_src.cell(row=src, column=5).value, ws_src.cell(row=src, column=4).value,
+                    ws_src.cell(row=src, column=6).value, ws_src.cell(row=src, column=7).value]
+        else:
+            continue   # 段行与小计行不进导入表(保持最小可用)
+        for c, v in enumerate(vals, 1):
+            ws.cell(row=r, column=c, value=v)
+        r += 1
+    widths(ws, {"A": 6, "B": 16, "C": 34, "D": 40, "E": 9, "F": 12, "G": 11, "H": 13})
+    return ws
+
+
 def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=None, qtymap=None, fenbu=None):
     # 桩基附属(可推导): 凿桩头按 0.5m 桩头计体, 钢筋整理按每 10 根一组; 1# 78 根、2# 20 根
     # 1# 厂房基础与桩基: 按结构图块级实数重录(CT1B 70 + CT1A 13 + DJ1~5 共 11 = 94 座, 桩 153 根 φ600)
@@ -1539,6 +1577,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         put(ws3, r, 4, "" if no else "", RIGHT)
         r += 1
     widths(ws3, {"A": 8.0, "B": 30.0, "C": 18.0, "D": 16.0})
+    # 导入版工作表: 单行表头 + 清单/子目平铺, 供斯维尔从 Excel 导入(不动正式表)
+    make_import_sheet(wb, ws, ("导入-" + b)[:31])
+
     return {"part": part_total, "unit": unit_sum, "gen": gen_sum, "safe": safe_sum,
             "cuoshi": round(sum(float(d[6]) for d in cuoshi), 2),
             "extra": round(extra_sum, 2),
