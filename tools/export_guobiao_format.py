@@ -122,7 +122,8 @@ def load_quota():
         with io.open(p, encoding="utf-8-sig") as fh:
             for r in csv.DictReader(fh):
                 idx[r["debh"]] = (r["dw"], float(r["rgf"] or 0), float(r["jxf"] or 0),
-                                  float(r["clf"] or 0), float(r["glf"] or 0), float(r["lr"] or 0))
+                                  float(r["clf"] or 0), float(r["glf"] or 0), float(r["lr"] or 0),
+                                  r.get("xmmc", ""))
     return idx
 
 
@@ -445,7 +446,8 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
         put(ws, r, c, "")
     r += 1
     lo = r
-    for seq, code, name, qty, unit, price, money in items:
+    for item in items:
+        seq, code, name, qty, unit, price, money = item[:7]
         put(ws, r, 1, "F目%d" % seq)
         put(ws, r, 2, code, fmt="@")
         put(ws, r, 3, name, LEFT)
@@ -454,6 +456,17 @@ def emit_segment(ws, r, seg_no, fb_code, fb_text, items):
         put(ws, r, 6, price, RIGHT, fmt="0.00")
         put(ws, r, 7, money, RIGHT, fmt="0.00")
         r += 1
+        # 定额子目行: 斯维尔靠这一层取定额算价, 缺了就整列空白
+        if len(item) > 7 and item[7]:
+            dno, dname, dqty, dunit, dprice = item[7]
+            put(ws, r, 1, "")
+            put(ws, r, 2, dno, fmt="@")
+            put(ws, r, 3, "　定额 " + dname, LEFT)
+            put(ws, r, 4, dqty, RIGHT, fmt="0.000")
+            put(ws, r, 5, dunit)
+            put(ws, r, 6, dprice, RIGHT, fmt="0.00")
+            put(ws, r, 7, round(dqty * dprice, 2), RIGHT, fmt="0.00")
+            r += 1
     put(ws, r, 1, "F段%d" % seg_no)
     put(ws, r, 2, "")
     put(ws, r, 3, "小计", LEFT, bold=True)
@@ -556,7 +569,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     eave = EAVE[b]
     labor_total = mech_total = 0.0
     for d in rows:
-        qv = quota.get(d[2], ("", 0.0, 0.0, 0.0, 0.0, 0.0))
+        qv = quota.get(d[2], ("", 0.0, 0.0, 0.0, 0.0, 0.0, ""))
         dw, rgf, jxf = qv[0], qv[1], qv[2]
         sc = unit_scale(dw)
         labor_total += float(d[4]) * rgf / sc
@@ -579,7 +592,15 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         items = []
         for d in ds:
             seq += 1
-            items.append((seq, QDBM.get(d[2], ""), d[1], float(d[4]), d[3], float(d[5]), float(d[6])))
+            qv = quota.get(d[2], ("", 0.0, 0.0, 0.0, 0.0, 0.0, ""))
+            sc = unit_scale(qv[0])
+            sub = None
+            if qv[0]:
+                # 定额行单价按定额单位计(不除单位系数), 合价才与清单行一致
+                sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
+                       round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
+            items.append((seq, QDBM.get(d[2], ""), d[1], float(d[4]), d[3], float(d[5]),
+                          float(d[6]), sub))
         r = emit_segment(ws, r, seg, fb_code or "-", fb_text, items)
     put(ws, r, 1, "")
     put(ws, r, 2, "")
@@ -597,7 +618,14 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     items = []
     for d in cuoshi:
         idx += 1
-        items.append((idx, QDBM.get(d[2], ""), d[1], float(d[4]), d[3], float(d[5]), float(d[6])))
+        qv = quota.get(d[2], ("", 0.0, 0.0, 0.0, 0.0, 0.0, ""))
+        sc = unit_scale(qv[0])
+        sub = None
+        if qv[0]:
+            sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
+                   round((qv[1] + qv[2] + qv[3] + qv[4] + qv[5]) / sc, 2))
+        items.append((idx, QDBM.get(d[2], ""), d[1], float(d[4]), d[3], float(d[5]),
+                      float(d[6]), sub))
     for u in rates.get("unit_priced", []):
         rate, sub = float(u.get("rate") or 0), u.get("sub", "")
         if u.get("tiers"):
