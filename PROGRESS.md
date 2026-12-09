@@ -96,17 +96,11 @@
 
 ## 七、复现命令
 
-```bash
-python tools/quota_db.py --decode-dir data/decode --out data/quota.db --years 2021,2025 --n10-db "D:/清单计价专家N10/DATABASE/DE_SC25.DB3"
+现役五段式与出册命令见 `README.md` §六, 本节不再重复
 
-T=2s; N="2#综合楼"
-python tools/ifc_compiler.py   --spec data/ub$T-spec.json --out "deliverables/ifc/$N-整栋.ifc"
-python tools/qto_engine.py     --spec data/ub$T-spec.json --out data/qto-ledger-$T.json
-python tools/boq_mapper.py     --qto data/qto-ledger-$T.json --rules data/mapping_rules.json --quota data/quota.db --year 2025 --out data/boq-ledger-$T.json
-python tools/pricing_engine.py --boq data/boq-ledger-$T.json --quota data/quota.db --year 2025 --out data/priced-ledger-$T.json
-python tools/cost_audit.py     --spec data/ub$T-spec.json --priced data/priced-ledger-$T.json --qto data/qto-ledger-$T.json --boq data/boq-ledger-$T.json --baseline data/ub$T-cost-baseline.json --out-xlsx "deliverables/cost/$N-清单组价.xlsx"
-python tools/export_glb.py     --ifc "deliverables/ifc/$N-整栋.ifc" --out "deliverables/glb/$N.glb"
-```
+旧值见 git 历史 PROGRESS.md(旧 §七 命令块, 含已退役的 N10 本机库路径)
+
+> 来源 PROGRESS.md 旧 §七(命令块逐字保留在 git 历史, 含已退役的 N10 本机库路径)
 
 ## 八、产物索引
 
