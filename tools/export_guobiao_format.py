@@ -57,8 +57,22 @@ ADJ_SEEN = {}   # 本栋实测信息价调差(除税), F.3 逐行加总后回填
 # 057 外部审校调整声明: 本栋相对 CSV 台账的调整额(分部分项+单价措施口径), 由 build_unit 按实改行累加,
 # 供末尾 CSV 对账闸把「声明过的差」与「漏算的差」分开, 免得改了量还当自己全绿
 EXPECT = {}
+# E.4 补充列打包了什么(真源): 该列是前期打包快照, 正表一旦并入其中任一分部,
+# 本列必须对同口径金额清零或剥离, 否则就是左右两算(已踩 6 次: 模板 57.75 万/2# 栏杆/屋面构造层与檀条/
+# 地面1 四层未扣卫生间 3.04 万/天沟两边计/金刚砂 26.25 万 + 补充土方 4.88 万)
+PACK_MAP = {"补充土方": ("0101",),
+            "补充门窗幕墙": ("0108",),
+            "1#钢构彩钢地坪": ("0106", "0111", "0110")}
+# 已剥离进正表的分部: 列里不再含该分部, 断言不再按它报重
+PACK_STRIPPED = {"1#厂房": {"1#钢构彩钢地坪": {"0111"}}}
+# 材料级轻量比对: 材料 -> 所属分部(据 PACK_MAP 反查可能在哪个补充列里)
+MAT_DIV = {"混凝土": "0105", "钢筋": "0105", "金刚砂": "0111", "砖": "0104"}
+MAT_KW = {"混凝土": (("混凝土", "砼"), "m3"), "钢筋": (("钢筋",), "t"),
+          "金刚砂": (("金刚砂",), "m2"), "砖": (("多孔砖", "砌块"), "m3")}
+
 # 067 全口径补充(元): (065毛坯, 2026信息价调差, 补充土方, 补充门窗幕墙, 1#钢构彩钢地坪)
 # 出处 参考资料/067-全口径补齐与信息价调差.md, 本表只搬不重算
+# 口径约定: 本表只放尚未并入正表的补充, 并入即清零, 由 PACK_MAP + 断言把关
 OVERVIEW = {
     "1#厂房": (3286699.94, -219834.26, 28316.80, 719463.39, 4736289.91),
     "2#综合楼": (2083507.52, -116512.89, 5377.74, 553721.43, 0.0),
@@ -1575,16 +1589,33 @@ def main():
             # 防左右互搏(判据): 逐个分部比对 —— 正表有该分部 且 E.4 对应补充列 > 0 才算重复;
             # 补充列为 0 属正常并册态, 不判不报(大人 2026-12-09 定), 不再刷 INFO
             _fb = info[bb].get("fb", set())
+            _cols = {"补充土方": _earth, "补充门窗幕墙": _win, "1#钢构彩钢地坪": _steel}
+            _strip = PACK_STRIPPED.get(bb, {})
             _hits = []
-            for _code, _val, _label in (("0101", _earth, "补充土方"), ("0108", _win, "补充门窗"),
-                                        # 0106 单列: 钢构还在 E.4 打包时正表无 0106, 不报;
-                                        # 一旦钢构拆进 F.1.1(出现 0106 清单行), 该列有值就必须炸, 否则又是左右两算
-                                        ("0106", _steel, "钢构彩钢地坪")):
-                if _val > 0 and _code in _fb:
-                    _hits.append("%s(正表 %s 分部 + E.4 %s %.2f)" % (_label, _code, _label, _val))
-            print("DUPCHK %s | 正表分部 %s | E.4 补充 土方 %.2f / 门窗 %.2f / 钢构彩钢 %.2f | 重复命中: %s"
-                  % (bb, ",".join(sorted(_fb)) or "无", _earth, _win, _steel,
-                     ("; ".join(_hits) if _hits else "无")))
+            # 2.1 列级: 该列 > 0 且 PACK_MAP 里任一分部已进正表 -> 双计
+            for _col, _val in _cols.items():
+                _lost = [c for c in PACK_MAP[_col] if c in _fb and c not in _strip.get(_col, set())]
+                if _val > 0 and _lost:
+                    _hits.append("列[%s]=%.2f 已并入正表的分部 %s" % (_col, _val, ",".join(_lost)))
+            # 2.2 材料级(轻量): 正表有该材料量, 而含它所在分部的补充列仍 > 0
+            _mhits = []
+            for _mat, (_kws, _unit) in MAT_KW.items():
+                _amt = round(sum(float(d[6]) for d in rows
+                                 if str(d[3]) == _unit and any(k in str(d[1]) for k in _kws)), 2)
+                if not _amt:
+                    continue
+                for _col, _val in _cols.items():
+                    if _val <= 0 or MAT_DIV[_mat] not in PACK_MAP[_col]:
+                        continue
+                    if MAT_DIV[_mat] in _strip.get(_col, set()):
+                        continue   # 该分部已从列里剥离
+                    _mhits.append("%s 正表 %.2f / 列[%s] %.2f" % (_mat, _amt, _col, _val))
+            print("DUPCHK %s | 正表分部 %s | E.4 调差 %.2f / 土方 %.2f / 门窗 %.2f / 钢构彩钢 %.2f | 列级命中: %s | 材料级命中: %s"
+                  % (bb, ",".join(sorted(_fb)) or "无", adj, _earth, _win, _steel,
+                     ("; ".join(_hits) if _hits else "无"),
+                     ("; ".join(_mhits) if _mhits else "无")))
+            if _mhits:
+                print("[WARN][DUP-MAT] %s 材料级疑似双计: %s" % (bb, "; ".join(_mhits)))
             if _hits:
                 rc = 1
         put(ws4b, rr, 1, "")
