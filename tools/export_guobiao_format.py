@@ -1766,6 +1766,25 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     unit_sum = round(sum(float(d[6]) for d in rows if (code_of(d) or "").startswith("0117")), 2)
     part_total = round(part_only + unit_sum, 2)
 
+    # 2026-12-10: 导出「清单行 -> 定额」映射, 作为标号审计与日后核价的公共源(审计脚本与本次共用)
+    import json as _json
+    _map = []
+    for _d in rows:
+        _qc = _qor.get(id(_d)) or str(_d[2] or "")
+        _qv = quota.get(_qc) or ()
+        _map.append(dict(bld=b, code=str(_d[2]), name=str(_d[1]), quota_code=str(_qc),
+                         quota_unit=str(_qv[0]) if _qv else "", quota_qty=None,
+                         list_unit=str(_d[3]), qty=_d[4], price=_d[5], amt=_d[6]))
+    _mp = os.path.join(HERE, "data", "quota-of-row.json")
+    _old = []
+    if os.path.exists(_mp):
+        try:
+            _old = _json.load(open(_mp, encoding="utf-8"))
+        except (OSError, ValueError):
+            _old = []
+    _old = [_x for _x in _old if _x.get("bld") != b] + _map
+    _json.dump(_old, open(_mp, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
     # ---------- F.1.1 分部分项(工程树: 段/目/小计) ----------
     ws = wb.create_sheet(("F.1.1 分部分项工程清单计价表(表-08)" + SERIAL[b]))
     put_tree_head(ws, "分部分项工程清单与计价表", proj, b)
