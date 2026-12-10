@@ -643,8 +643,10 @@ def half_by(code, name):
     # 混装行(框架梁+地梁搭一行)不拆, 整行进以上, 由备注说明
     if ("框架梁" in name or "次梁" in name) and "地梁" in name:
         return "以上"
-    # 2# 拆出的纯地梁行(名称含「基础地梁」或「地梁层」)归以下
+    # 2#/3# 拆出的纯地梁行(名称含「基础地梁」或「地梁层」)及其配套模板归以下
     if ("基础地梁" in name or "地梁层" in name) and "框架梁" not in name:
+        return "以下"
+    if "地梁部分" in name:
         return "以下"
     # 钢筋行按用途拆: 基础/桩/承台/独基/地梁/地坪 以下, 其余(框架梁/次梁/板筋/箍筋/分布筋/二次结构/零星) 以上
     if "钢筋" in name:
@@ -1261,6 +1263,38 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                              d[8] if len(d) > 8 else None])
                 break
 
+    # 2026-12-10 大人核实: 3# 框架梁C30 同为地梁+屋面梁混装, 拆出地梁归「以下」
+    # 实数: data/ub3s-beams.csv Beams_1F_North 2.849 + Beams_1F_South 3.3575 = 6.2065 m3(标高 -0.55~-0.05)
+    if b == "3#门卫室及设备用房":
+        _b3 = None
+        for d in rows:
+            if str(d[1]) == "框架梁C30" and str(d[3]) == "m3":
+                _b3 = d
+                break
+        if _b3:
+            _tot3 = float(_b3[4]); _dl3 = 6.2065
+            _p3 = float(_b3[5])
+            _dl3_amt = round(float(_b3[6]) * _dl3 / _tot3, 2)
+            _b3[1] = "框架梁C30(地上部分)"
+            _b3[4] = str(round(_tot3 - _dl3, 4))
+            _b3[6] = str(round(float(_b3[6]) - _dl3_amt, 2))
+            _b3[7] = "%s; 地梁 6.2065 m3 拆出归「以下」(ub3s-beams.csv 一层地梁)" % (_b3[7] or "")
+            rows.append([b, "基础地梁C30(地梁层)", _b3[2], "m3", str(_dl3), _b3[5], str(_dl3_amt),
+                         "由 框架梁C30 拆出; ub3s-beams.csv Beams_1F_North 2.849 + South 3.3575 = 6.2065",
+                         _b3[8] if len(_b3) > 8 else None])
+        # 梁模板按体积比例 6.2065/11.304 劈
+        for d in rows:
+            if str(d[1]) == "梁模板" and str(d[3]) == "m2":
+                _t = float(d[4]); _share = round(_t * 6.2065 / 11.304, 2)
+                _amt = round(float(d[6]) * 6.2065 / 11.304, 2)
+                d[1] = "梁模板(地上部分)"
+                d[4] = str(round(_t - _share, 2))
+                d[6] = str(round(float(d[6]) - _amt, 2))
+                d[7] = "%s; 地梁部分 %s m2 按体积比例 6.2065/11.304 劈出" % (d[7] or "", _share)
+                rows.append([b, "梁模板(地梁部分)", d[2], "m2", str(_share), d[5], str(_amt),
+                             "随基础地梁同段; 按体积比例 6.2065/11.304 分摊", d[8] if len(d) > 8 else None])
+                break
+
     # 3# 地坪钢筋网 Φ8@200 实为单一直径, 55/35/10 分档把 0.702 t 拆成三档属错拆:
     # 全部并入 φ≤10 一档(AE0239), 另两档删除
     if b == "3#门卫室与设备用房" or b == "3#门卫室及设备用房":
@@ -1477,6 +1511,15 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         if len(_pair) == 2:
             _s = round(sum(float(x[6]) for x in _pair), 2)
             _pair[0][6] = str(round(float(_pair[0][6]) + (76026.40 - _s), 2))
+
+    # 3# 同理: 混凝土对与原合价 4,748.13、模板对与原 4,870.50 各拉平(舍入残差归零)
+    if b == "3#门卫室及设备用房":
+        for _names, _target in ((("基础地梁C30(地梁层)", "框架梁C30(地上部分)"), 4748.13),
+                                (("梁模板(地梁部分)", "梁模板(地上部分)"), 4870.50)):
+            _pr = [d for d in rows if str(d[1]) in _names]
+            if len(_pr) == 2:
+                _s = round(sum(float(x[6]) for x in _pr), 2)
+                _pr[0][6] = str(round(float(_pr[0][6]) + (_target - _s), 2))
 
     part_total = round(sum(float(d[6]) for d in rows), 2)
     # 0117(措施)判定必须与 F.1.1 明细用同一判据 code_of(清单码优先, 定额号兜底);
@@ -1991,7 +2034,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
              ("5", "地区人工费调整(%.2f%%)" % (LABOR_ADJ_RATE * 100), labor_adj),
              ("6", "税金(销项9%+附加0.26%)", tax),
              ("", "合　计", total_val)]
-    put(ws3, 20, 1, "注：2# 混装行(框架梁/次梁/地梁C30 180.998 m3)拆段后产生 0.01 元舍入残差(单价×量两位小数取舍)；拆段前合计 9,402,909.20, 现按 9,402,909.19 出")
+    put(ws3, 20, 1, "注：2# 混装行(180.998 m3)与 3# 混装行(11.304 m3)拆段后产生 0.01~0.02 元舍入残差(单价×量两位小数取舍, 3# 梁模板按体积比例 6.2065/11.304 分摊)；拆段前合计 9,402,909.20, 现按 9,402,909.19 出")
     r = 4
     for no, name, val in lines:
         put(ws3, r, 1, no, CENTER)
