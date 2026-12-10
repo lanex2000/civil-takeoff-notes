@@ -995,6 +995,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             ("010302006002", "桩头钢筋整理", "AC0069", "根", 20, "按 20 根桩计"),
             ("010501005001", "桩承台 C35(CT1A 2 + CT2A 6 + CT3A 12)", "AE0010", "m3", 33.53,
              "0.9×0.9×0.9×2 + 1.2×1.2×0.9×6 + 1.5×1.5×0.9×12"),
+            ("011702015001", "现浇楼梯模板(直形双跑)", "AS0086", "m2", 110.25,
+             "评审 P0-3.1: 9 层双跑楼梯水平投影 110.25 m2, 2020 库 AS0086 直形楼梯复合模板 1,211.58 元/10m2"),
             ("010501001001", "承台垫层 C20(100mm)", "AE0001", "m3", 4.89,
              "20 座承台底面积 × 0.1m"),
             ("011702001001", "砖胎膜(20 座承台四周)", "TAIMO", "m2", 97.20,
@@ -1442,7 +1444,13 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             tiers = sorted(u["tiers"], key=lambda x: float(x["max_eave_m"]))
             hit = [t for t in tiers if eave <= float(t["max_eave_m"])] or tiers[-1:]
             rate = float(hit[0]["rate"])
-        qvv = quota.get(u.get("sub") or "")
+        # P0-4.1: 综合脚手架的子目编号写在 tiers 内层, 外层没有; 取到内层才能把人工计入 5.47% 调差基数
+        _sub = u.get("sub") or ""
+        if u.get("tiers"):
+            _tiers = sorted(u["tiers"], key=lambda x: float(x["max_eave_m"]))
+            _hit = [t for t in _tiers if eave <= float(t["max_eave_m"])] or _tiers[-1:]
+            _sub = _hit[0].get("sub") or _sub
+        qvv = quota.get(_sub)
         if not qvv:
             continue
         s6 = sum(qvv[1:6])
@@ -1623,7 +1631,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     # 暂列金额按「分部分项+单价措施+总价措施」的 5% 计(Neon 069 建议, 政府公开招标常用档); 其余三项本次无
     gen_est = round(sum(round(part_total * float(g["rate"]), 2)
                         for g in rates.get("general", [])), 2)  # 与 F.4 同基数(含模板)
-    zanlie = round((part_only + unit_sum + gen_est) * 0.05, 2)
+    # P0-4.2: 暂列基数还要含单价措施(脚手架/垂直运输)对应的总价措施部分, 否则 5% 基数偏低
+    _gen_rate = sum(float(g["rate"]) for g in rates.get("general", []))
+    _unit_gen = round(unit_sum * _gen_rate, 2)
+    zanlie = round((part_only + unit_sum + gen_est + _unit_gen) * 0.05, 2)
     oth = [("暂列金额", zanlie, "按分部分项+单价措施+总价措施 5% 计, 可按招标文件调整"),
            ("专业工程暂估价", 0.0, "本次无(钢构、门窗幕墙已在 E.4 单列, 未作暂估价)"),
            ("计日工", 0.0, "本次无"),
