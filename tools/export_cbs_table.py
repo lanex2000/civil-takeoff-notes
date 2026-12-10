@@ -41,21 +41,10 @@ def _uniq(seq):
     return out
 
 
-def is12(v):
-    s = "" if v is None else str(v).strip()
-    return len(s) == 12 and s.isdigit()
+from lib_xlsx import is12, seg_map   # 取数函数单一真源(2026-12-10 收编)
 
 
-def seg_map(wb, short):
-    out = {}
-    for half in ("以下", "以上"):
-        for n in wb.sheetnames:
-            if n.startswith("导入-") and n.endswith("-" + half) and short in n:
-                ws = wb[n]
-                for r in range(2, ws.max_row + 1):
-                    if is12(ws.cell(r, 2).value):
-                        out[str(ws.cell(r, 2).value).strip()] = "±0" + half
-    return out
+
 
 
 def parse(wb, sfx):

@@ -48,3 +48,21 @@ def head8(ws, title, cap):
         cell.fill = HFILL
         cell.border = BOX
         cell.alignment = Alignment(horizontal="center")
+
+def is12(v):
+    """12 位清单编码判定(全仓单一真源)"""
+    s = "" if v is None else str(v).strip()
+    return len(s) == 12 and s.isdigit()
+
+
+def seg_map(wb, short):
+    """清单编码 -> ±0 段; 按 导入-<栋>-<段> 页扫 12 位行"""
+    out = {}
+    for half in ("以下", "以上"):
+        for n in wb.sheetnames:
+            if n.startswith("导入-") and n.endswith("-" + half) and short in n:
+                ws = wb[n]
+                for r in range(2, ws.max_row + 1):
+                    if is12(ws.cell(r, 2).value):
+                        out[str(ws.cell(r, 2).value).strip()] = "±0" + half
+    return out
