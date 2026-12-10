@@ -602,10 +602,18 @@ ABOVE_NAME = ("框架柱", "梁", "板", "楼梯", "构造柱", "圈梁", "过�
 UNSET_SEEN = []
 
 
+# 2026-12-10 大人令: 按专业归段, 只搬分部不改量价
+#   1# 基础地梁复合模板 654.23 m2 随基础地梁混凝土归「以下」
+#   3# 消防水池抗渗剪力墙 51.782 m3 与池壁模板/止水/内衬防水同段归「以下」
+FORCE_BELOW_CODE = ("011702001003", "010504001001")
+
+
 def half_of(d):
     """返回 '以下' / '以上'; 判不出就进以上并记 UNSET 行名, 由大人逐条再判"""
     code = code_of(d) or ""
     nm = str(d[1])
+    if code in FORCE_BELOW_CODE:
+        return "以下"
     fb = code[:4]
     for kw in BELOW_NAME:
         if kw in nm:
@@ -629,6 +637,9 @@ IMPORT_HEAD = ["序号", "项目编码", "项目名称", "项目特征描述", "
 def half_by(code, name):
     """±0 归属: 按构件实物所在标高判(大人 2026-12-09 拍); 判不出进以上并记 UNSET"""
     fb = (code or "")[:4]
+    # 2026-12-10 大人令: 按专业归段(只搬分部不改量价)
+    if (code or "") in FORCE_BELOW_CODE:
+        return "以下"
     # 混装行(框架梁+地梁搭一行)不拆, 整行进以上, 由备注说明
     if ("框架梁" in name or "次梁" in name) and "地梁" in name:
         return "以上"
@@ -1229,6 +1240,24 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 d[6] = str(round(float(d[4]) * float(d[5]), 2))
                 d[7] = "%s; 桩筋按隐蔽记录实配: %s" % (d[7] or "", _rb_note)
 
+    # 2026-12-10 大人令: 2# 框架梁/次梁/地梁C30 混在一行且整条落「以上」,
+    # 按 IFC 骨架实测(data/ub2s-skeleton-summary.csv: 一层地梁 31.7165 m3)把地梁拆到「以下」
+    if b == "2#综合楼":
+        for d in rows:
+            if str(d[1]) == "框架梁/次梁/地梁C30":
+                _tot = float(d[4]); _dl = 31.7165
+                _up = round(_tot - _dl, 3)
+                _dl_amt = round(_dl * float(d[5]), 2)
+                d[1] = "框架梁/次梁C30(地上部分)"
+                d[4] = str(_up)
+                d[6] = str(round(float(d[6]) - _dl_amt, 2))   # 差额保额, 两行相加等于原值
+                d[7] = "%s; 地梁 31.7165 m3 已拆出归「以下」(IFC 骨架实测)" % (d[7] or "")
+                rows.append([b, "基础地梁C30(地梁层)", d[2], d[3], str(_dl), d[5],
+                             str(_dl_amt),
+                             "由 框架梁/次梁/地梁C30 拆出; 量取 data/ub2s-skeleton-summary.csv 一层地梁 31.7165 m3",
+                             d[8] if len(d) > 8 else None])
+                break
+
     # 3# 地坪钢筋网 Φ8@200 实为单一直径, 55/35/10 分档把 0.702 t 拆成三档属错拆:
     # 全部并入 φ≤10 一档(AE0239), 另两档删除
     if b == "3#门卫室与设备用房" or b == "3#门卫室及设备用房":
@@ -1438,6 +1467,13 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         d[5] = str(round(((_q["rgf"] or 0) + (_q["clf"] or 0) + (_q["jxf"] or 0)
                           + (_q["glf"] or 0) + (_q["lr"] or 0)) / _sc, 2))
         d[6] = str(round(float(d[4]) * float(d[5]), 2))
+
+    # 换号改价后 2# 地梁两行的 单价×量 会各留舍入残差, 这里把合计拉回原值 76,026.40(总额铁定不变)
+    if b == "2#综合楼":
+        _pair = [d for d in rows if str(d[1]) in ("框架梁/次梁C30(地上部分)", "基础地梁C30(地梁层)")]
+        if len(_pair) == 2:
+            _s = round(sum(float(x[6]) for x in _pair), 2)
+            _pair[0][6] = str(round(float(_pair[0][6]) + (76026.40 - _s), 2))
 
     part_total = round(sum(float(d[6]) for d in rows), 2)
     # 0117(措施)判定必须与 F.1.1 明细用同一判据 code_of(清单码优先, 定额号兜底);
