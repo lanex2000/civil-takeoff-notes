@@ -1412,7 +1412,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         _q = DE_QUOTA.get(_nc)
         if not _q:
             continue   # 库内无对应子目(成品栏杆): 定额号清空, 单价保留原市场综合价
-        quota[_nc] = (_q["dw"], _q["rgf"] or 0, _q["clf"] or 0, _q["jxf"] or 0,
+        # 与 load_quota 同序: (单位, 人工, 机械, 材料, 管理, 利润, 定额名) —— 材料/机械曾写反
+        quota[_nc] = (_q["dw"], _q["rgf"] or 0, _q["jxf"] or 0, _q["clf"] or 0,
                       _q["glf"] or 0, _q["lr"] or 0, _q.get("name", ""))
         _sc = unit_scale(_q["dw"])
         d[5] = str(round(((_q["rgf"] or 0) + (_q["clf"] or 0) + (_q["jxf"] or 0)
@@ -1952,7 +1953,7 @@ def main():
     quota = load_quota()
     # 20 版定额预注册: 新号直接可从 quota 取价(jj+glf+lr 折算到定额单位), 与 data/n10 索引同构
     for _c, _q in DE_QUOTA.items():
-        quota[_c] = (_q["dw"], _q["rgf"] or 0, _q["clf"] or 0, _q["jxf"] or 0,
+        quota[_c] = (_q["dw"], _q["rgf"] or 0, _q["jxf"] or 0, _q["clf"] or 0,
                      _q["glf"] or 0, _q["lr"] or 0, _q.get("name", ""))
     clgx = load_clgx()
     market = load_market()
