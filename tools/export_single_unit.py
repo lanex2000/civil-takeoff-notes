@@ -188,7 +188,7 @@ def build(src, out_dir):
                 for c, v in enumerate([no, nm, val], 1):
                     cell = s5.cell(rr, c, v); cell.font = Font(name=FONT, size=10); cell.border = BOX
                 s5.cell(rr, 3).number_format = "#,##0.00"; rr += 1
-            s5.cell(rr + 1, 1, "注：取费按本单体以下/以上清单金额比例分摊, 非软件分段计算; 规费单列 1.73%(泰运荣安营山同城审定件实测)")
+            s5.cell(rr + 1, 1, "注：本例取费按清单金额比例分摊, 非软件分段计算结果; 规费单列 1.73%(泰运荣安营山同城审定件实测)")
             s5.cell(rr + 1, 1).font = Font(name=FONT, size=9)
             # 6 F.1.1
             ws11 = out.create_sheet(("F.1.1 分部分项工程清单计价表(表-08)【%s】" % label)[:31])
