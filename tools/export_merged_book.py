@@ -14,12 +14,52 @@ import os
 import openpyxl
 from openpyxl.styles import Alignment, Font, PatternFill
 
+import export_import_with_quota as Q
 import export_single_unit as S
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FONT = S.FONT
 BOX = S.BOX
 HFILL = S.HFILL
+
+
+def detail_with_quota(ws, title, label, rows, qmap):
+    """总册式 8 列明细页: 清单行下紧跟定额子行(定额号/名称/单位/量/价), 合计只累加清单行"""
+    ws.cell(1, 1, title)
+    ws.merge_cells("A1:G1")
+    ws.cell(1, 1).font = Font(name=FONT, size=13, bold=True)
+    ws.cell(1, 1).alignment = Alignment(horizontal="center")
+    ws.cell(2, 1, "工程名称：四川优邦智能科技有限公司营山厂区项目／%s" % label)
+    ws.merge_cells("A2:E2")
+    for c, t in enumerate(["序号", "编码", "名称", "工程量", "单位", "单价", "合价", "项目特征描述"], 1):
+        cell = ws.cell(3, c, t)
+        cell.font = Font(name=FONT, size=10, bold=True)
+        cell.fill = HFILL
+        cell.border = BOX
+        cell.alignment = Alignment(horizontal="center")
+    r = 4
+    total = 0.0
+    for x in rows:
+        for c, v in enumerate([x[0], x[1], x[2], x[5], x[4], x[6], x[7], x[3]], 1):
+            cell = ws.cell(r, c, v)
+            cell.font = Font(name=FONT, size=10)
+            cell.border = BOX
+        ws.cell(r, 2).number_format = "@"
+        ws.cell(r, 7).number_format = "#,##0.00"
+        total += float(x[7] or 0)
+        r += 1
+        for sb in qmap.get((x[1], str(x[2])), []):
+            for c, v in enumerate([None, sb["deb"], sb["nm"], sb["qty"], sb["unit"], sb["price"], sb["amt"], None], 1):
+                cell = ws.cell(r, c, v)
+                cell.font = Font(name=FONT, size=9)
+                cell.border = BOX
+            ws.cell(r, 7).number_format = "#,##0.00"
+            r += 1
+    ws.cell(r, 3, "合　计").font = Font(name=FONT, size=10, bold=True)
+    ws.cell(r, 7, round(total, 2)).number_format = "#,##0.00"
+    for col, w in zip("ABCDEFGH", [6, 15, 34, 11, 8, 11, 13, 44]):
+        ws.column_dimensions[col].width = w
+    return round(total, 2)
 
 
 def txt_sheet(ws, lines, width=120):
@@ -79,11 +119,12 @@ def build(src, out_dir):
         p12 = round(sum(y[7] or 0 for y in rows if y[1].startswith("0117")), 2)
         cap = "（%d）%s-±0%s" % (n, x["short"], x["half"])
         # F.1.1
+        _qmap = Q.parse_quota(wb, x["sfx"])   # 定额子目按 (清单码, 名称) 取总册同编码行下的定额行
         w11 = merged.create_sheet("F.1.1 分部分项工程清单计价表(表-08)(%d)" % n)
-        t11 = S.detail_page(w11, "分部分项工程清单与计价表", cap, [y for y in rows if not y[1].startswith("0117")], "分部%s")
+        t11 = detail_with_quota(w11, "分部分项工程清单与计价表", cap, [y for y in rows if not y[1].startswith("0117")], _qmap)
         # F.1.2
         w12 = merged.create_sheet("F.1.2 单价措施项目清单计价表(表-08)(%d)" % n)
-        t12 = S.detail_page(w12, "单价措施项目清单与计价表", cap, [y for y in rows if y[1].startswith("0117")], "分部%s")
+        t12 = detail_with_quota(w12, "单价措施项目清单与计价表", cap, [y for y in rows if y[1].startswith("0117")], _qmap)
         if abs(round(t11 + t12, 2) - round(p11 + p12, 2)) > 0.01:
             raise SystemExit("[FAIL][MERGE] %s F.1.1+F.1.2 %.2f != E.3 第1项 %.2f" % (cap, t11 + t12, p11 + p12))
         print("[CHECK][MERGE] (%d) %s F.1.1 %.2f + F.1.2 %.2f = %.2f" % (n, cap, t11, t12, t11 + t12))
