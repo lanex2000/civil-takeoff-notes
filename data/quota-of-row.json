@@ -265,18 +265,6 @@
  },
  {
   "bld": "1#厂房",
-  "code": "AA0003",
-  "name": "室内地坪超深开挖",
-  "quota_code": "AA0003",
-  "quota_unit": "100m3",
-  "quota_qty": null,
-  "list_unit": "m3",
-  "qty": "1902.340",
-  "price": "7.21",
-  "amt": "13715.87"
- },
- {
-  "bld": "1#厂房",
   "code": "AA0083",
   "name": "基础回填土方",
   "quota_code": "AA0083",
@@ -554,18 +542,6 @@
  {
   "bld": "1#厂房",
   "code": "",
-  "name": "桩头防水密封",
-  "quota_code": "",
-  "quota_unit": "",
-  "quota_qty": null,
-  "list_unit": "m2",
-  "qty": "43.260",
-  "price": "21.0667",
-  "amt": "911.35"
- },
- {
-  "bld": "1#厂房",
-  "code": "",
   "name": "入岩桩石方弃置",
   "quota_code": "",
   "quota_unit": "",
@@ -622,18 +598,6 @@
   "qty": "3333.750",
   "price": "10.3",
   "amt": "34337.62"
- },
- {
-  "bld": "1#厂房",
-  "code": "AA0096",
-  "name": "基底钎探",
-  "quota_code": "AA0096",
-  "quota_unit": "100m2",
-  "quota_qty": null,
-  "list_unit": "m2",
-  "qty": "262.080",
-  "price": "4.52",
-  "amt": "1184.6"
  },
  {
   "bld": "1#厂房",
@@ -1117,18 +1081,6 @@
  },
  {
   "bld": "2#综合楼",
-  "code": "",
-  "name": "缺土外购(买土)",
-  "quota_code": "",
-  "quota_unit": "",
-  "quota_qty": null,
-  "list_unit": "m3",
-  "qty": "10.020",
-  "price": "25.0",
-  "amt": "250.5"
- },
- {
-  "bld": "2#综合楼",
   "code": "AK0040",
   "name": "干铺岩棉板 90mm",
   "quota_code": "AK0040",
@@ -1330,18 +1282,6 @@
   "qty": "1.000",
   "price": "3912.48",
   "amt": "3912.48"
- },
- {
-  "bld": "2#综合楼",
-  "code": "",
-  "name": "桩头防水密封",
-  "quota_code": "",
-  "quota_unit": "",
-  "quota_qty": null,
-  "list_unit": "m2",
-  "qty": "32.990",
-  "price": "21.0667",
-  "amt": "694.99"
  },
  {
   "bld": "2#综合楼",
@@ -1717,30 +1657,6 @@
  },
  {
   "bld": "3#门卫室及设备用房",
-  "code": "AA0015",
-  "name": "挖沟槽土方",
-  "quota_code": "AA0015",
-  "quota_unit": "100m3",
-  "quota_qty": null,
-  "list_unit": "m3",
-  "qty": "1.720",
-  "price": "12.1",
-  "amt": "20.81"
- },
- {
-  "bld": "3#门卫室及设备用房",
-  "code": "AA0003",
-  "name": "室内地坪超深开挖",
-  "quota_code": "AA0003",
-  "quota_unit": "100m3",
-  "quota_qty": null,
-  "list_unit": "m3",
-  "qty": "5.620",
-  "price": "7.21",
-  "amt": "40.52"
- },
- {
-  "bld": "3#门卫室及设备用房",
   "code": "AA0083",
   "name": "基础回填土方",
   "quota_code": "AA0083",
@@ -1798,18 +1714,6 @@
   "qty": "185.690",
   "price": "21.0667",
   "amt": "3911.88"
- },
- {
-  "bld": "3#门卫室及设备用房",
-  "code": "AE0113",
-  "name": "C20 反坎",
-  "quota_code": "AE0113",
-  "quota_unit": "10m3",
-  "quota_qty": null,
-  "list_unit": "m3",
-  "qty": "0.196",
-  "price": "508.61",
-  "amt": "99.69"
  },
  {
   "bld": "3#门卫室及设备用房",
@@ -1942,18 +1846,6 @@
   "qty": "27.102",
   "price": "61.59",
   "amt": "1669.21"
- },
- {
-  "bld": "3#门卫室及设备用房",
-  "code": "AA0096",
-  "name": "基底钎探",
-  "quota_code": "AA0096",
-  "quota_unit": "100m2",
-  "quota_qty": null,
-  "list_unit": "m2",
-  "qty": "126.230",
-  "price": "4.52",
-  "amt": "570.56"
  },
  {
   "bld": "3#门卫室及设备用房",
@@ -2281,18 +2173,6 @@
  },
  {
   "bld": "8#门卫室",
-  "code": "AE0113",
-  "name": "卫生间 C20 反坎",
-  "quota_code": "AE0113",
-  "quota_unit": "10m3",
-  "quota_qty": null,
-  "list_unit": "m3",
-  "qty": "0.159",
-  "price": "508.61",
-  "amt": "80.87"
- },
- {
-  "bld": "8#门卫室",
   "code": "",
   "name": "室内装修做法(地面/墙面/顶棚)",
   "quota_code": "",
@@ -2362,18 +2242,6 @@
   "qty": "0.308",
   "price": "5771.07",
   "amt": "1777.49"
- },
- {
-  "bld": "8#门卫室",
-  "code": "AA0096",
-  "name": "基底钎探",
-  "quota_code": "AA0096",
-  "quota_unit": "100m2",
-  "quota_qty": null,
-  "list_unit": "m2",
-  "qty": "9.620",
-  "price": "4.52",
-  "amt": "43.48"
  },
  {
   "bld": "8#门卫室",
@@ -2701,18 +2569,6 @@
  },
  {
   "bld": "9#门卫室",
-  "code": "AE0113",
-  "name": "卫生间 C20 反坎",
-  "quota_code": "AE0113",
-  "quota_unit": "10m3",
-  "quota_qty": null,
-  "list_unit": "m3",
-  "qty": "0.159",
-  "price": "508.61",
-  "amt": "80.87"
- },
- {
-  "bld": "9#门卫室",
   "code": "",
   "name": "室内装修做法(地面/墙面/顶棚)",
   "quota_code": "",
@@ -2782,18 +2638,6 @@
   "qty": "0.308",
   "price": "5771.07",
   "amt": "1777.49"
- },
- {
-  "bld": "9#门卫室",
-  "code": "AA0096",
-  "name": "基底钎探",
-  "quota_code": "AA0096",
-  "quota_unit": "100m2",
-  "quota_qty": null,
-  "list_unit": "m2",
-  "qty": "9.620",
-  "price": "4.52",
-  "amt": "43.48"
  },
  {
   "bld": "9#门卫室",

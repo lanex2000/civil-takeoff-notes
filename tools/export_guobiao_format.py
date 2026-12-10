@@ -583,7 +583,8 @@ def add_covers(wb, proj, total):
                  "  9.1 旧口径: 规费 = 税前造价 x 1.73%(已废; 该 1.73% 系由泰运荣达审定件反算的比值, 非法定费率, 对人工密集度不同的单体必然失真)\n"
                  "  9.2 新口径: 规费 = 定额人工费 x 17.5%(四川 2020 计价定额口径, 建筑类 17~19% 为常规区间; 三栋统一费率)\n"
                  "  9.3 三栋规费前后: 1# 162,180.70 → 162,082.03(-98.67); 2# 46,021.44 → 89,892.21(+43,870.77); 3# 5,807.18 → 11,003.95(+5,196.77)\n"
-                 "  9.4 2#、3# 增额系旧口径对人工密集单体少算所致, 非虚增; 1# 基本中性说明其原口径最接近正确值")
+                 "  9.4 2#、3# 增额系旧口径对人工密集单体少算所致, 非虚增; 1# 基本中性说明其原口径最接近正确值"
+                 "  9.5 规费基数为全部定额子目的定额人工费(含金属结构 MB 章); 市场价与审查定价项虽按审定单价计价, 其定额人工费仍计入基数; F.2.1 的人材机拆分为同类工程构成估算, 仅作分析展示, 不作为规费基数")
     ws3["A1"].font = Font(name=FONT, size=16, bold=True)
     ws3["A2"].font = Font(name=FONT, size=11)
     ws3["A3"].font = Font(name=FONT, size=10)
@@ -604,6 +605,22 @@ FBMC = {"0101": "土石方工程", "0102": "地基处理与边坡支护工程", 
 
 def fb_name(code):
     return FBMC.get((code or "")[:4], "其他工程")
+
+
+def _mk_split(name, price):
+    """市场价项人材机构成拆分(非定额测定值): 钢构 10/82/8, 彩钢 12/74/14, 门窗 15/75/10, 螺栓 20/70/10, 其他 35/55/3
+    人工这部分不计入规费基数(规费基数是定额人工费)"""
+    if any(k in name for k in ("螺栓",)):
+        r = (0.20, 0.70, 0.10, 0.05, 0.02)
+    elif any(k in name for k in ("彩钢", "压型板")):
+        r = (0.12, 0.74, 0.14, 0.05, 0.02)
+    elif any(k in name for k in ("门窗",)):
+        r = (0.15, 0.75, 0.10, 0.05, 0.02)
+    elif any(k in name for k in ("刚架", "钢柱", "钢梁", "檩条", "支撑", "吊车梁", "抗风柱", "天沟", "防腐", "钢构")):
+        r = (0.10, 0.82, 0.08, 0.05, 0.02)
+    else:
+        r = (0.35, 0.55, 0.03, 0.05, 0.02)
+    return [round(price * x, 2) for x in r]
 
 
 def code_of(d):
@@ -1944,9 +1961,11 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         qv = quota.get(d[2], ("", 0, 0, 0, 0, 0))
         sc = unit_scale(qv[0])
         # 市场价项(砖胎膜/栏杆)无定额子目, 五项全 0 会被当漏算; 按 人工35/材料55/机械3/管理5/利润2 拆并注暂估价, 待认价后调整
+        # 2026-12-10 大人令: 市场价项按真实构成拆(钢结构10/82/8, 彩钢12/74/14, 门窗15/75/10, 螺栓20/70/10)
+        # 这类项无定额人工费, 其人工已含于综合单价, 不计入规费基数
         comps = ([round(qv[k] / sc, 2) for k in (1, 3, 2, 4, 5)] if qv[0]
-                 else [round(float(d[5]) * r, 2) for r in (0.35, 0.55, 0.03, 0.05, 0.02)])
-        part_items.append((code, d[1] if qv[0] else d[1] + "(市场综合价, 按 35/55/3/5/2 拆分暂估价, 待认价后调整)",
+                 else _mk_split(str(d[1]), float(d[5])))
+        part_items.append((code, d[1] if qv[0] else d[1] + "(市场综合价, 人材机按同类工程构成拆分, 不计入规费基数)",
                            d[3], float(d[4]), float(d[5]), comps))
     analysis_sheet("F.2.1 综合单价分析表(表-09)", "分部分项工程综合单价分析表", part_items)
 
@@ -1955,8 +1974,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         qv = quota.get(d[2], ("", 0, 0, 0, 0, 0))
         sc = unit_scale(qv[0])
         comps = ([round(qv[k] / sc, 2) for k in (1, 3, 2, 4, 5)] if qv[0]
-                 else [round(float(d[5]) * r, 2) for r in (0.35, 0.55, 0.03, 0.05, 0.02)])
-        cuoshi_items.append((QDBM.get(d[2], ""), d[1] if qv[0] else d[1] + "(市场价, 按 35/55/3/5/2 拆分暂估价, 待认价后调整)",
+                 else _mk_split(str(d[1]), float(d[5])))
+        cuoshi_items.append((QDBM.get(d[2], ""), d[1] if qv[0] else d[1] + "(市场价, 人材机按同类工程构成拆分)",
                              d[3], float(d[4]), float(d[5]), comps))
     for u in rates.get("unit_priced", []):
         rate, code, sub = float(u.get("rate") or 0), str(u["code"]), u.get("sub", "")
