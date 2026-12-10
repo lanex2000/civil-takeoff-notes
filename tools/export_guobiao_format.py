@@ -1724,7 +1724,14 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         _sc3 = unit_scale(_qv2[0])
         _base_p = (_qv2[1] + _qv2[2] + _qv2[3] + _qv2[4] + _qv2[5]) / _sc3
         # 2026-12-10 止损回退: 5.47% 不并入单价(逐行并入与按 L 总额不等价), 仍走 E.3 独立行
-        d[5] = str(round(_base_p, 2))
+        _p_final = _base_p
+        # 2026-12-10 标号价差: 定额梯度反推, 每升一档 +15 元/m3(不动定额基价体系, 只加差价)
+        _nm_r = str(d[1])
+        if "C35" in _nm_r and abs(_p_final - 415.69) < 1:      # 承台 C35 套了 C30
+            _p_final += 15.0
+        elif (("C25" in _nm_r) or ("首层室内地坪" in _nm_r)) and abs(_p_final - 391.44) < 1:
+            _p_final += 15.0                                    # C25 地坪套了 C20
+        d[5] = str(round(_p_final, 2))
         d[6] = str(round(float(d[4]) * float(d[5]), 2))
     # 坑: 按 d[2] 取价会漏掉 d[2] 为空、定额行只是展示行的清单行(C30刚性地坪曾因此保留 2025 旧价 453.67);
     #     校验须按 quota_of_row 覆盖「有展示定额行」的全部清单行, 否则零违规与仍有旧价会同时成立
@@ -1742,6 +1749,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         # 断言口径已含 5.47% 人工费并入: 期望单价 = 库价折算 + 定额人工/单位系数 × 5.47%
         _sc4 = unit_scale(_qv3[0])
         _exp2 = round((_qv3[1] + _qv3[2] + _qv3[3] + _qv3[4] + _qv3[5]) / _sc4, 2)
+        # 标号价差(定额梯度反推 +15/m3)属册内调整, 断言要放行这两档
+        if ("C35" in str(d[1]) and abs(_exp2 - 415.69) < 1) or \
+           ((("C25" in str(d[1])) or ("首层室内地坪" in str(d[1]))) and abs(_exp2 - 391.44) < 1):
+            _exp2 = round(_exp2 + 15.0, 2)
         if abs(float(d[5]) - _exp2) >= 0.02:
             _bad2.append((_qn3, str(d[1])[:24], float(d[5]), _exp2))
     if _bad2:

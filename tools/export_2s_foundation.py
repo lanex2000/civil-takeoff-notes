@@ -277,6 +277,7 @@ if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--src", default=os.path.join(HERE, "deliverables", "cost",
                                                   "四川优邦智能科技有限公司营山厂区项目-六单位工程合订本.xlsx"))
-    ap.add_argument("--out", default="C:/Users/LANE/Desktop/2#综合楼-基础部分工程量.xlsx")
+    # 只写仓内; 桌面件由大人点名再拷(2026-12-10 定规矩, 不许脚本直接落桌面)
+    ap.add_argument("--out", default=os.path.join(HERE, "deliverables", "cost", "2#综合楼-基础部分工程量.xlsx"))
     a = ap.parse_args()
     build(a.src, a.out)
