@@ -45,7 +45,16 @@ def build(src, out_dir):
     segs = []
     for bld, sfx in C.BUILDS:
         short = bld.split("及")[0]
-        segmap = C.seg_map(master, short)
+        # 键用 (编码, 名称): 2# 拆出的两行共用 010503002001, 只按编码会互相覆盖(踩过)
+        segmap2 = {}
+        for half in ("以下", "以上"):
+            for sn in master.sheetnames:
+                if sn.startswith("导入-") and sn.endswith("-" + half) and short in sn:
+                    ws_i = master[sn]
+                    for r in range(2, ws_i.max_row + 1):
+                        c2 = ws_i.cell(r, 2).value
+                        if C.is12(c2):
+                            segmap2[(str(c2).strip(), str(ws_i.cell(r, 3).value))] = "±0" + half
         e3 = S.e3_of(master, sfx)
         base = round((e3.get("1.1") or 0) + (e3.get("1.2") or 0), 2)
         other = sum((e3.get(k) or 0) for k in ("2", "3", "4", "5", "6"))
@@ -56,7 +65,7 @@ def build(src, out_dir):
             if kind not in KINDS:
                 continue
             it["kind"] = kind
-            seg = segmap.get(it["code"], "未知段")
+            seg = segmap2.get((it["code"], str(it["name"])), "未知段")
             per_seg.setdefault(seg, []).append(it)
         for half in ("以下", "以上"):
             items = per_seg.get("±0" + half, [])

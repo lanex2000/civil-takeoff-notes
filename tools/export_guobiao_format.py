@@ -643,6 +643,9 @@ def half_by(code, name):
     # 混装行(框架梁+地梁搭一行)不拆, 整行进以上, 由备注说明
     if ("框架梁" in name or "次梁" in name) and "地梁" in name:
         return "以上"
+    # 2# 拆出的纯地梁行(名称含「基础地梁」或「地梁层」)归以下
+    if ("基础地梁" in name or "地梁层" in name) and "框架梁" not in name:
+        return "以下"
     # 钢筋行按用途拆: 基础/桩/承台/独基/地梁/地坪 以下, 其余(框架梁/次梁/板筋/箍筋/分布筋/二次结构/零星) 以上
     if "钢筋" in name:
         return "以下" if any(k in name for k in ("桩", "承台", "独基", "地梁", "基础", "地坪")) else "以上"
