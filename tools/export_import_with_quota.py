@@ -92,7 +92,7 @@ def build(src, out_dir):
     con.close()
     # 055: 市场价项按特征/同名定额补挂子行, 目标「清单有定额」覆盖率 >90%
     FALLBACK = (("主刚架钢柱", "MB0036"), ("主刚架钢梁", "MB0061"), ("吊车梁", "MB0077"),
-                ("抗风柱", "MB0036"), ("支撑、系杆", "MB0089"), ("檩条与墙梁", "MB0101"),
+                ("抗风柱", "MB0036"), ("支撑、系杆", "MB0089"), ("檩条与墙梁", "MB0097"),
                 ("节点板", "MB0128"), ("304不锈钢天沟", "MB0124"), ("地脚螺栓", "MB0135"),
                 ("防腐涂装(按重量)", "AP0261"), ("防腐涂装(按展开", "AP0262"),
                 ("墙面压型彩钢板", "MB0083"), ("屋面压型彩钢板", "MB0085"),
@@ -101,12 +101,16 @@ def build(src, out_dir):
                 ("消防水池内衬", "AJ0136"), ("水池盖板防水", "AJ0046"),
                 ("平屋面找平与防水", "AJ0016"), ("柱脚包封", "AE0113"))
 
-    def fallback_sub(nm):
+    def fallback_sub(nm, qty):
         for kw, deb in FALLBACK:
             if kw in str(nm):
                 v = lib.get(deb)
                 if v:
-                    return [dict(deb=deb, nm=v[0], unit=v[1], qty=None, price=v[2], amt=None)]
+                    # 055: 定额工程量 = 清单量 ÷ 定额基数(1000m3/100m2/100m/10m3/10m2 等)
+                    m = re.match(r"^(\d+)?", str(v[1]))
+                    base = int(m.group(1)) if m.group(1) else 1
+                    q = round(float(qty) / base, 4) if qty not in (None, "") else None
+                    return [dict(deb=deb, nm=v[0], unit=v[1], qty=q, price=v[2], amt=None)]
         return []
     out = openpyxl.Workbook()
     out.remove(out.active)
@@ -151,7 +155,7 @@ def build(src, out_dir):
             if not subs and ("综合脚手架" in str(name) or "垂直运输" in str(name)):
                 subs = synth_measure(str(name), ws0.cell(rr, 6).value or 0)
             if not subs:
-                subs = fallback_sub(str(name))
+                subs = fallback_sub(str(name), ws0.cell(rr, 6).value or 0)
             if not subs:
                 diffs.append((short, half, code, str(name), float(ws0.cell(rr, 8).value or 0), 0.0))
             qsum = 0.0
