@@ -1797,6 +1797,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         items.append((idx, code_of(d), clean_txt(d[1]), float(d[4]), clean_txt(d[3]),
                       float(d[5]), float(d[6]), sub, feature_of(d, b)))
     for u in rates.get("unit_priced", []):
+        # 2026-12-10 大人令: 3# 单层檐高 3.00m 不计垂直运输(同泰运门卫室), 综合脚手架保留
+        # 坑: 该跳过必须写在 F.1.2/导入页的发射循环里, 写进人工费基数循环不会改册
+        if b.startswith("3#") and "垂直运输" in str(u.get("name") or ""):
+            continue
         rate, sub = float(u.get("rate") or 0), u.get("sub", "")
         if u.get("tiers"):
             tiers = sorted(u["tiers"], key=lambda x: float(x["max_eave_m"]))
