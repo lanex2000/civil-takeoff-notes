@@ -66,3 +66,25 @@ def seg_map(wb, short):
                     if is12(ws.cell(r, 2).value):
                         out[str(ws.cell(r, 2).value).strip()] = "±0" + half
     return out
+
+def col_of(ws, name, header_row=None):
+    """按表头名取列号(1 基); 找不到返回 0
+
+    为什么要有它: 下游脚本原先按固定列位取 工程量/单价/合价, 一旦总册改列序就静默读错列
+    (踩过两次: E.3 税金取到税前造价、F.1.1 列序翻新)。以后一律按表头名取列。
+    header_row 省略时在 1~8 行内找含「序号」的行。
+    """
+    if header_row is None:
+        for r in range(1, 9):
+            for c in range(1, min(ws.max_column, 16) + 1):
+                if str(ws.cell(r, c).value or "").strip() == "序号":
+                    header_row = r
+                    break
+            if header_row:
+                break
+    if not header_row:
+        return 0
+    for c in range(1, ws.max_column + 1):
+        if str(ws.cell(header_row, c).value or "").strip() == name:
+            return c
+    return 0
