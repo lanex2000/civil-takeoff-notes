@@ -242,6 +242,16 @@ def build(src, out_dir):
             e3s.cell(rr7, 3).number_format = "#,##0.00"; rr7 += 1
         e3s.cell(rr7 + 1, 1, "注：专项子集, 取费按比例分摊, 非软件分段计算")
         e3s.cell(rr7 + 1, 1).font = Font(name=FONT, size=9)
+    # 空段导入页: 页名需与总册 23 类齐, 本段无柱梁板数据时保留页并注明
+    have = {(x["short"], x["half"]) for x in segs}
+    for bld in ("1#厂房", "2#综合楼", "3#门卫室"):
+        for half in ("以下", "以上"):
+            if (bld, half) in have:
+                continue
+            si2 = out.create_sheet("导入-%s-%s" % (bld, half))
+            for c, t in enumerate(["序号", "项目编码", "项目名称", "项目特征描述", "计量单位", "工程量", "综合单价", "合价"], 1):
+                cell = si2.cell(1, c, t); cell.font = Font(name=FONT, size=10, bold=True); cell.fill = HFILL; cell.border = BOX
+            si2.cell(2, 3, "本段无柱梁板清单（空段不列, 页保留以对齐页名）").font = Font(name=FONT, size=10)
     e4 = out.create_sheet("E.4 全口径补充汇总")
     S.head3(e4, "全口径补充汇总表", "柱梁板专项", 4)
     S.table_head(e4, ["序号", "单体", "含税合计(元)", "备注"], 3)
