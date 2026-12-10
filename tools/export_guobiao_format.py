@@ -137,6 +137,12 @@ _qp = os.path.join(HERE, "data", "de-quota-2020.json")
 if os.path.exists(_mp):
     with io.open(_mp, encoding="utf-8") as _mh:
         DE_MAP = {i["old_code"]: i["new_code"] for i in json.load(_mh)["items"]}
+CONC_MAP = {}
+_cp = os.path.join(HERE, "data", "conc-map.json")
+if os.path.exists(_cp):
+    with io.open(_cp, encoding="utf-8") as _ch:
+        CONC_MAP = json.load(_ch)
+
 if os.path.exists(_qp):
     with io.open(_qp, encoding="utf-8") as _qh:
         DE_QUOTA = json.load(_qh)["items"]
@@ -1544,6 +1550,13 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         quota[_nc] = (_q["dw"], _q["rgf"] or 0, _q["jxf"] or 0, _q["clf"] or 0,
                       _q["glf"] or 0, _q["lr"] or 0, _q.get("name", ""))
         _sc = unit_scale(_q["dw"])
+        # 商品混凝土换号(2026-12-10): 现拌/特细砂档 -> 同章节商品砼档, 单价取新子目 jj+glf+lr
+        if _nc in CONC_MAP:
+            _cc = CONC_MAP[_nc]
+            d[2] = _cc["new_code"]
+            quota[_cc["new_code"]] = (_cc["dw"], _cc["rgf"] or 0, _cc["jxf"] or 0, _cc["clf"] or 0,
+                                      _cc["glf"] or 0, _cc["lr"] or 0, _cc["name"])
+            _sc = unit_scale(_cc["dw"])
         d[5] = str(round(((_q["rgf"] or 0) + (_q["clf"] or 0) + (_q["jxf"] or 0)
                           + (_q["glf"] or 0) + (_q["lr"] or 0)) / _sc, 2))
         d[6] = str(round(float(d[4]) * float(d[5]), 2))
