@@ -1111,8 +1111,8 @@
   "quota_unit": "100m2",
   "quota_qty": null,
   "list_unit": "m2",
-  "qty": "793.480",
-  "price": "51.1",
+  "qty": "396.740",
+  "price": "102.20",
   "amt": "40546.83"
  },
  {
@@ -1706,18 +1706,6 @@
  {
   "bld": "3#门卫室及设备用房",
   "code": "",
-  "name": "水池盖板防水",
-  "quota_code": "",
-  "quota_unit": "",
-  "quota_qty": null,
-  "list_unit": "m2",
-  "qty": "152.910",
-  "price": "39.932",
-  "amt": "6106.0"
- },
- {
-  "bld": "3#门卫室及设备用房",
-  "code": "",
   "name": "消防水池内衬防水",
   "quota_code": "",
   "quota_unit": "",
@@ -1747,9 +1735,9 @@
   "quota_unit": "",
   "quota_qty": null,
   "list_unit": "m2",
-  "qty": "54.665",
-  "price": "503.89",
-  "amt": "27545.15"
+  "qty": "49.865",
+  "price": "503.8",
+  "amt": "25121.99"
  },
  {
   "bld": "3#门卫室及设备用房",
@@ -2239,9 +2227,9 @@
   "quota_unit": "",
   "quota_qty": null,
   "list_unit": "m2",
-  "qty": "64.044",
-  "price": "515.75",
-  "amt": "33030.69"
+  "qty": "59.244",
+  "price": "515.73",
+  "amt": "30553.91"
  },
  {
   "bld": "8#门卫室",
@@ -2635,9 +2623,9 @@
   "quota_unit": "",
   "quota_qty": null,
   "list_unit": "m2",
-  "qty": "64.044",
-  "price": "515.75",
-  "amt": "33030.69"
+  "qty": "59.244",
+  "price": "515.73",
+  "amt": "30553.91"
  },
  {
   "bld": "9#门卫室",
