@@ -1685,14 +1685,16 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     # C35 官方期价 434.00: 取 data/n10/matprice_nanchong_B_nanchong.csv 同档(电动拖式输送泵 六层及以下 砾石20mm), 较 C30 418.00 高 16.00
     # C35 定额基价 390.30: 川 2025 配合比表 de_sc25__fl_de.csv YA0011(C35 329.20) 较 YA0010(C30 313.91) 高 15.29, 对应 C30 375 + 15.29
     # C25 无独立期价栏目, 取 C20(381) 与 C30(418) 中值 400, 定额按 C20 350 + 10 推得
-    MAT = [("C35 商品混凝土", "C35", 434.0, 390.3, "m3"),
-           ("C25 商品混凝土", "C25", 400.0, 360.0, "m3"),
-           ("C30 商品混凝土", "C30", 418.0, 375.0, "m3"),
-           ("C20 商品混凝土", "C20", 381.0, 350.0, "m3"),
+    # 定额基价已换 2020 库值(DE_SC21 zh_cl): 商品混凝土 C15 330 / C20 340 / C25 350 / C30 370 / C35 380 元/m3
+    # 加气混凝土砌块 155.2 元/m3; 烧结多孔砖 KP1 350 元/千匹 ÷ 2.484 m3/千匹 = 140.9 元/m3
+    # 钢筋: 2020 库只有「成型钢筋 HRB400 5.0 元/kg(含加工)」, 无热轧带肋平材料价, 暂沿用 3,950 待核
+    MAT = [("C35 商品混凝土", "C35", 434.0, 380.0, "m3"),
+           ("C25 商品混凝土", "C25", 400.0, 350.0, "m3"),
+           ("C30 商品混凝土", "C30", 418.0, 370.0, "m3"),
+           ("C20 商品混凝土", "C20", 381.0, 340.0, "m3"),
            ("C15 商品混凝土", "C15", 366.0, 330.0, "m3"),
-           ("蒸压加气混凝土砌块", "蒸压加气混凝土砌块", 230.0, 255.0, "m3"),
-           # 页岩多孔砖无期价栏目, 市场价暂借加气块 230 元/m3(同策略), 定额材料价 178.70(AD0011 材料 1786.97/10m3), 待询
-           ("烧结页岩多孔砖(市场价暂估待询)", "页岩多孔砖", 230.0, 178.7, "m3"),
+           ("蒸压加气混凝土砌块", "蒸压加气混凝土砌块", 230.0, 155.2, "m3"),
+           ("烧结页岩多孔砖(市场价暂估待询)", "页岩多孔砖", 230.0, 140.9, "m3"),
            ("热轧带肋钢筋", "钢筋", 3060.0, 3950.0, "t")]
     qd = (qtymap or {}).get(b, {})
     ws9 = wb.create_sheet(("F.3 信息价调差(官方期价)" + SERIAL[b])[:31])
@@ -1715,14 +1717,17 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 nm = str(d[1])
                 if str(d[3]) != "m3":
                     continue
+                if str(d[8] or "").startswith("0101"):
+                    continue   # 0101 为土方, 名称里带「地坪」也不算混凝土调差(评审 P0-2.1)
                 if key == "C25" and ("C25" in nm or "二次结构" in nm):
                     # 二次结构暂估行名不带标号, 按图纸说明默认 C30 以外的 25 档归此(仅构造柱等小量)
                     tot += float(d[4])
                 elif key == "C35" and "C35" in nm:
                     # 承台改 C35 后原先既不在 C30 也无 C35 行, 调差额会整块悬空
                     tot += float(d[4])
-                elif key == "C30" and ("C30" in nm or "刚性地坪" in nm or "散水" in nm
+                elif key == "C30" and ("C30" in nm or "刚性地坪" in nm
                                      or "短柱" in nm or "灌注桩混凝土" in nm) and "垫层" not in nm:
+                    # 散水实际为 C20, 只归 C20 一档, 防双重调差(评审 P0-2.3)
                     tot += float(d[4])
                 elif key == "C20" and ("C20" in nm or "台阶" in nm or "散水" in nm
                                        or "首层" in nm or "底板" in nm
@@ -1736,8 +1741,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                     tot += float(d[4])
             q = round(tot, 3)
         elif key == "钢筋":
+            # 钢筋笼吊装是纯机械费, 不得按主材钢筋调差(评审 P0-2.2)
             q = round(sum(float(d[4]) for d in rows
-                          if "钢筋" in str(d[1]) and str(d[3]) == "t"), 3)
+                          if "钢筋" in str(d[1]) and "吊装" not in str(d[1]) and str(d[3]) == "t"), 3)
         elif key == "页岩多孔砖":
             q = round(sum(float(d[4]) for d in rows
                           if "页岩多孔砖" in str(d[1]) and str(d[3]) == "m3"), 3)
