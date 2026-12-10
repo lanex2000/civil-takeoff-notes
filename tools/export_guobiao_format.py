@@ -1988,6 +1988,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
              ("5", "地区人工费调整(%.2f%%)" % (LABOR_ADJ_RATE * 100), labor_adj),
              ("6", "税金(销项9%+附加0.26%)", tax),
              ("", "合　计", total_val)]
+    put(ws3, 20, 1, "注：2# 混装行(框架梁/次梁/地梁C30 180.998 m3)拆段后产生 0.01 元舍入残差(单价×量两位小数取舍)；拆段前合计 9,402,909.20, 现按 9,402,909.19 出")
     r = 4
     for no, name, val in lines:
         put(ws3, r, 1, no, CENTER)
