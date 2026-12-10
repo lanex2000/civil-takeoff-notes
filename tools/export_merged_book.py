@@ -130,12 +130,24 @@ def build(src, out_dir):
         print("[CHECK][MERGE] (%d) %s F.1.1 %.2f + F.1.2 %.2f = %.2f" % (n, cap, t11, t12, t11 + t12))
         # 导入页: 页名照抄总册
         si = merged.create_sheet("导入-%s-%s" % (x["short"], x["half"]))
-        for c, t in enumerate(["序号", "项目编码", "项目名称", "项目特征描述", "计量单位", "工程量", "综合单价", "合价"], 1):
+        _cols14 = ["序号", "项目编码", "项目名称", "项目特征描述", "计量单位", "工程量", "综合单价", "合价",
+                   "定额号", "定额名称", "定额单位", "定额工程量", "定额单价", "定额合价"]
+        for c, t in enumerate(_cols14, 1):
             cell = si.cell(1, c, t); cell.font = Font(name=FONT, size=10, bold=True); cell.fill = HFILL; cell.border = BOX
-        for i, y in enumerate(rows, 2):
-            for c, v in enumerate([i - 1, y[1], y[2], y[3], y[4], y[5], y[6], y[7]], 1):
-                cell = si.cell(i, c, v); cell.font = Font(name=FONT, size=10); cell.border = BOX
-            si.cell(i, 2).number_format = "@"
+        rr_i = 2
+        for i, y in enumerate(rows, 1):
+            for c, v in enumerate([i, y[1], y[2], y[3], y[4], y[5], y[6], y[7], None, None, None, None, None, None], 1):
+                cell = si.cell(rr_i, c, v); cell.font = Font(name=FONT, size=10); cell.border = BOX
+            si.cell(rr_i, 2).number_format = "@"; si.cell(rr_i, 8).number_format = "#,##0.00"
+            rr_i += 1
+            for k, sb in enumerate(_qmap.get((y[1], str(y[2])), []), 1):
+                qv = ["%d-%d" % (i, k), sb["deb"], sb["nm"], None, sb["unit"], None, None, None,
+                      sb["deb"], sb["nm"], sb["unit"], sb["qty"], sb["price"], sb["amt"]]
+                for c, v in enumerate(qv, 1):
+                    cell = si.cell(rr_i, c, v); cell.font = Font(name=FONT, size=9); cell.border = BOX
+                si.cell(rr_i, 9).number_format = "@"
+                si.cell(rr_i, 13).number_format = "#,##0.00"; si.cell(rr_i, 14).number_format = "#,##0.00"
+                rr_i += 1
         # F.2.1
         s8 = merged.create_sheet("F.2.1 综合单价分析表(表-09)(%d)" % n)
         S.head3(s8, "分部分项及单价措施项目综合单价分析表", cap, 11)
