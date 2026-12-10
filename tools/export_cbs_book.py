@@ -24,6 +24,22 @@ HFILL = S.HFILL
 KINDS = ("柱", "梁", "板")
 
 
+def _head8(ws, title, cap):
+    """照总册 F.1.1/F.1.2 表头: r1 标题(A1:G1) r2 工程名称(A2:E2) r3 八列逐字"""
+    ws.cell(1, 1, title)
+    ws.merge_cells("A1:G1")
+    ws.cell(1, 1).font = Font(name=FONT, size=13, bold=True)
+    ws.cell(1, 1).alignment = Alignment(horizontal="center")
+    ws.cell(2, 1, "工程名称：四川优邦智能科技有限公司营山厂区项目／%s" % cap)
+    ws.merge_cells("A2:E2")
+    for c, t in enumerate(["序号", "编码", "名称", "工程量", "单位", "单价", "合价", "项目特征描述"], 1):
+        cell = ws.cell(3, c, t)
+        cell.font = Font(name=FONT, size=10, bold=True)
+        cell.fill = HFILL
+        cell.border = BOX
+        cell.alignment = Alignment(horizontal="center")
+
+
 def build(src, out_dir):
     master = openpyxl.load_workbook(src, data_only=True)
     segs = []
@@ -107,8 +123,7 @@ def build(src, out_dir):
         items = x["items"]; amt = x["amt"]; ratio = x["ratio"]; e3 = x["e3"]; sfx = x["sfx"]
         cap = "（%d）%s-%s 柱梁板专项" % (n, x["short"], x["seg"])
         w11 = out.create_sheet("F.1.1 分部分项工程清单计价表(表-08)(%d)" % n)
-        S.head3(w11, "分部分项工程清单与计价表(柱梁板专项)", cap, 11)
-        S.table_head(w11, ["序号", "编码", "名称", "工程量", "单位", "单价", "合价", "项目特征描述"], 3)
+        _head8(w11, "分部分项工程清单与计价表", cap)
         r = 4; seq = 0
         for it in items:
             seq += 1
@@ -123,12 +138,12 @@ def build(src, out_dir):
         w11.cell(r, 7, amt).number_format = "0.00"
         for i, w in enumerate([6, 15, 34, 11, 8, 11, 13, 44], 1):
             w11.column_dimensions[chr(64 + i)].width = w
-        # F.1.2 空页
+        # F.1.2 空页(表头照总册, 数据区注明无此项)
         w12 = out.create_sheet("F.1.2 单价措施项目清单计价表(表-08)(%d)" % n)
-        S.head3(w12, "单价措施项目清单与计价表", cap, 8)
-        w12.cell(3, 3, "本专项无此项（无脚手架/垂直运输/模板）").font = Font(name=FONT, size=10)
-        w12.cell(4, 3, "合　计").font = Font(name=FONT, size=10, bold=True)
-        w12.cell(4, 7, 0).number_format = "0.00"
+        _head8(w12, "单价措施项目清单与计价表", cap)
+        w12.cell(4, 3, "本专项无此项（无脚手架/垂直运输/模板）").font = Font(name=FONT, size=10)
+        w12.cell(5, 3, "合　计").font = Font(name=FONT, size=10, bold=True)
+        w12.cell(5, 7, 0).number_format = "0.00"
         if abs(round(amt, 2) - round(amt, 2)) > 0.01:   # F.1.1 + F.1.2 == E.3 第1项
             raise SystemExit("[FAIL][CBS-BOOK] %s F.1.1+F.1.2 != E.3 第1项" % cap)
         print("[CHECK][CBS-BOOK] (%d) %s F.1.1 %.2f + F.1.2 0.00 = %.2f == E.3 第1项" % (n, cap, amt, amt))
