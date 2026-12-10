@@ -23,7 +23,7 @@ BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 HFILL = PatternFill("solid", fgColor="DCE6F1")
 DB = "D:/清单计价专家N10/DATABASE/DE_SC21.DB3"
 COLS = ["序号", "项目编码", "项目名称", "项目特征描述", "计量单位", "工程量", "综合单价", "合价",
-        "定额号", "定额名称"]
+        "定额号", "定额名称", "定额单位", "定额工程量", "定额单价", "定额合价"]
 SEGS = [("1#厂房", "以下"), ("1#厂房", "以上"), ("2#综合楼", "以下"), ("2#综合楼", "以上"),
         ("3#门卫室", "以下"), ("3#门卫室", "以上")]
 with open(os.path.join(HERE, "data", "measure-rates.json"), encoding="utf-8") as _fh:
@@ -141,7 +141,7 @@ def build(src, out_dir):
             name = ws0.cell(rr, 3).value
             n += 1
             vals = [n, code, name, ws0.cell(rr, 4).value, ws0.cell(rr, 5).value, ws0.cell(rr, 6).value,
-                    ws0.cell(rr, 7).value, ws0.cell(rr, 8).value, None, None]
+                    ws0.cell(rr, 7).value, ws0.cell(rr, 8).value, None, None, None, None, None, None]
             for c, v in enumerate(vals, 1):
                 cell = ws.cell(r, c, v)
                 cell.font = Font(name=FONT, size=10)
@@ -162,21 +162,23 @@ def build(src, out_dir):
             for k, sb in enumerate(subs, 1):
                 if sb["deb"] not in lib:
                     missing.append((code, sb["deb"]))
-                # 055: 定额子行要带定额工程量(软件按单位换算), 单价/合价留空防重复汇总
+                # 055: 合订本同款 14 列, 定额行带 单位/工程量/单价/合价, 斯维尔实测可识别
                 qvals = ["%d-%d" % (n, k), sb["deb"], "定额 " + str(sb["nm"]), None, sb["unit"],
-                         sb["qty"], None, None, sb["deb"], sb["nm"]]
+                         None, None, None, sb["deb"], sb["nm"], sb["unit"], sb["qty"], sb["price"], sb["amt"]]
                 for c, v in enumerate(qvals, 1):
                     cell = ws.cell(r, c, v)
                     cell.font = Font(name=FONT, size=9)
                     cell.border = BOX
                 ws.cell(r, 9).number_format = "@"
+                ws.cell(r, 13).number_format = "#,##0.00"
+                ws.cell(r, 14).number_format = "#,##0.00"
                 qsum += float(sb["amt"] or 0)
                 total_quota += 1
                 r += 1
             d = round(float(ws0.cell(rr, 8).value or 0) - qsum, 2)
             if abs(d) > 1.0:
                 diffs.append((short, half, code, str(name), float(ws0.cell(rr, 8).value or 0), round(qsum, 2)))
-        for col, w in zip("ABCDEFGHIJ", [8, 15, 34, 40, 10, 11, 11, 13, 10, 30]):
+        for col, w in zip("ABCDEFGHIJKLMN", [8, 15, 34, 40, 10, 11, 11, 13, 10, 30, 9, 11, 11, 13]):
             ws.column_dimensions[col].width = w
         print("  %-22s 清单 %2d 行 | 定额 %3d 行" % (src_name, n, sum(len(qmap.get((str(ws0.cell(rr,2).value).strip(), str(ws0.cell(rr,3).value)), []))
                                                      for rr in range(2, ws0.max_row+1) if is12(ws0.cell(rr,2).value))))
