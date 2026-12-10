@@ -2143,7 +2143,7 @@ def main():
         put(ws4b, 2, 1, "工程名称：%s" % proj, LEFT)
         for col, text in ((1, "序号"), (2, "单体"), (3, "土建毛坯(本册)"),
                           (4, "2026信息价调差"), (5, "补充土方"), (6, "补充门窗幕墙"),
-                          (7, "1#钢构彩钢地坪"), (8, "全口径含税合计")):
+                          (7, "1#钢构彩钢地坪(已并入 E.1)"), (8, "全口径含税合计")):
             c = ws4b.cell(row=3, column=col, value=text)
             c.font = Font(name=FONT, size=10, bold=True)
             c.alignment = CENTER
@@ -2154,7 +2154,8 @@ def main():
             # 058 并册: 0108 门窗已进 E.1 分部分项, E.4 门窗列清零防双计; 1# 钢构彩钢扣金刚砂卫生间 170.66 m2
             _win = 0.0
             _earth = 0.0   # 0101 土方已全进 F.1.1, 本列清零防双计
-            _steel = round(ov[4] - E4_STEEL_CUT.get(bb, 0.0), 2)
+            # 2026-12-10: 钢构已并入 E.1(13 条明细), 该列必须稳定为 0; 原写法用 0 - 天沟扣减残留会算出负数
+            _steel = round(ov[4] - E4_STEEL_CUT.get(bb, 0.0), 2) if ov[4] else 0.0
             # F.3 调差是除税口径, 加进含税总价前必须乘 1.09 增值税, 原来直接相加少算了税
             adj = round(ADJ_SEEN.get(bb, ov[1]) * 1.09, 2)   # 实测优先, 取不到才退回 067 快照
             base = info[bb]["total"]
