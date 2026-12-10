@@ -85,8 +85,29 @@ def parse_quota(wb, sfx):
 def build(src, out_dir):
     wb = openpyxl.load_workbook(src, data_only=True)
     con = sqlite3.connect("file:" + DB + "?mode=ro", uri=True)
-    lib = {r[0] for r in con.execute("select debh from tj_de")}
+    lib = {}
+    for _t in ("tj_de", "zp_de"):
+        for _r in con.execute("select debh,xmmc,dw,jj,glf,lr from %s" % _t):
+            lib.setdefault(_r[0], (_r[1], _r[2], round(_r[3] + _r[4] + _r[5], 2)))
     con.close()
+    # 055: 市场价项按特征/同名定额补挂子行, 目标「清单有定额」覆盖率 >90%
+    FALLBACK = (("主刚架钢柱", "MB0036"), ("主刚架钢梁", "MB0061"), ("吊车梁", "MB0077"),
+                ("抗风柱", "MB0036"), ("支撑、系杆", "MB0089"), ("檩条与墙梁", "MB0101"),
+                ("节点板", "MB0128"), ("304不锈钢天沟", "MB0124"), ("地脚螺栓", "MB0135"),
+                ("防腐涂装(按重量)", "AP0261"), ("防腐涂装(按展开", "AP0262"),
+                ("墙面压型彩钢板", "MB0083"), ("屋面压型彩钢板", "MB0085"),
+                ("钢护筒", "AC0071"), ("声测管", "AC0415"), ("钢筋笼吊装", "AC0197"),
+                ("余土弃置", "AA0090"), ("旋挖钻孔弃土", "AA0090"), ("入岩桩石方", "AA0090"),
+                ("消防水池内衬", "AJ0136"), ("水池盖板防水", "AJ0046"),
+                ("平屋面找平与防水", "AJ0016"), ("柱脚包封", "AE0113"))
+
+    def fallback_sub(nm):
+        for kw, deb in FALLBACK:
+            if kw in str(nm):
+                v = lib.get(deb)
+                if v:
+                    return [dict(deb=deb, nm=v[0], unit=v[1], qty=None, price=v[2], amt=None)]
+        return []
     out = openpyxl.Workbook()
     out.remove(out.active)
     total_list = total_quota = 0
@@ -129,6 +150,8 @@ def build(src, out_dir):
             subs = qmap.get((code, str(name)), [])
             if not subs and ("综合脚手架" in str(name) or "垂直运输" in str(name)):
                 subs = synth_measure(str(name), ws0.cell(rr, 6).value or 0)
+            if not subs:
+                subs = fallback_sub(str(name))
             if not subs:
                 diffs.append((short, half, code, str(name), float(ws0.cell(rr, 8).value or 0), 0.0))
             qsum = 0.0
