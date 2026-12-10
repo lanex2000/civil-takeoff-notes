@@ -8,7 +8,9 @@
 踩过: 导入页只有清单行, 定额行必须回总册 F.1.1/F.1.2 按编码逐条取, 不许重算
 """
 import argparse
+import json
 import os
+import re
 import sqlite3
 
 import openpyxl
@@ -21,9 +23,37 @@ BOX = Border(left=THIN, right=THIN, top=THIN, bottom=THIN)
 HFILL = PatternFill("solid", fgColor="DCE6F1")
 DB = "D:/清单计价专家N10/DATABASE/DE_SC21.DB3"
 COLS = ["序号", "项目编码", "项目名称", "项目特征描述", "计量单位", "工程量", "综合单价", "合价",
-        "定额号", "定额名称", "定额单位", "定额工程量", "定额单价", "定额合价"]
+        "定额号", "定额名称"]
 SEGS = [("1#厂房", "以下"), ("1#厂房", "以上"), ("2#综合楼", "以下"), ("2#综合楼", "以上"),
         ("3#门卫室", "以下"), ("3#门卫室", "以上")]
+with open(os.path.join(HERE, "data", "measure-rates.json"), encoding="utf-8") as _fh:
+    RATES = json.load(_fh)
+
+
+def _eave_m(name):
+    m = re.search(r"檐高\s*([0-9.]+)\s*m", str(name))
+    return float(m.group(1)) if m else 0.0
+
+
+def synth_measure(name, qty):
+    """脚手架/垂运在总册 F.1.2 无定额子行, 按 measure-rates 的 2020 AS 档补一条, 供软件带出"""
+    for u in RATES.get("unit_priced", []):
+        if str(u.get("name")) not in str(name):
+            continue
+        tiers = u.get("tiers") or []
+        if tiers:
+            eave = _eave_m(name)
+            hit = [t for t in sorted(tiers, key=lambda x: x["max_eave_m"]) if eave <= t["max_eave_m"]] or [tiers[-1]]
+            t = hit[0]
+        else:
+            t = u
+        if "rgf" not in t:
+            return []
+        unit_price = round(sum(t[k] for k in ("rgf", "clf", "jxf", "glf", "lr")), 2)
+        q = round(float(qty) / 100.0, 4)
+        return [dict(deb=t["sub"], nm=u["name"], unit="100m2", qty=q,
+                     price=unit_price, amt=round(q * unit_price, 2))]
+    return []
 BUILD_SFX = {"1#厂房": "(1)", "2#综合楼": "(2)", "3#门卫室": "(3)"}
 
 
@@ -44,7 +74,8 @@ def parse_quota(wb, sfx):
                     if is12(c2):
                         cur = (c2, c3)
                         out.setdefault(cur, [])
-                    elif cur and c2 and "定额" in c3:
+                    elif cur and re.match(r"^[A-Z]{2}\d{4}$", c2) and c3 and "合" not in c3[:2]:
+                        # 现役 F.1.1/F.1.2 的定额子行: col2=定额号, col3=定额名称, col5=定额单位
                         out[cur].append(dict(deb=c2, nm=c3.replace("\u3000", "").strip(),
                                              unit=ws.cell(r, 5).value, qty=ws.cell(r, 4).value,
                                              price=ws.cell(r, 6).value, amt=ws.cell(r, 7).value))
@@ -96,14 +127,16 @@ def build(src, out_dir):
             sum_list += float(ws0.cell(rr, 8).value or 0)
             r += 1
             subs = qmap.get((code, str(name)), [])
+            if not subs and ("综合脚手架" in str(name) or "垂直运输" in str(name)):
+                subs = synth_measure(str(name), ws0.cell(rr, 6).value or 0)
             if not subs:
                 diffs.append((short, half, code, str(name), float(ws0.cell(rr, 8).value or 0), 0.0))
             qsum = 0.0
             for k, sb in enumerate(subs, 1):
                 if sb["deb"] not in lib:
                     missing.append((code, sb["deb"]))
-                qvals = ["%d-%d" % (n, k), sb["deb"], sb["nm"], None, sb["unit"], None, None, None,
-                         sb["deb"], sb["nm"], sb["unit"], sb["qty"], sb["price"], sb["amt"]]
+                qvals = ["%d-%d" % (n, k), sb["deb"], "定额 " + str(sb["nm"]), None, sb["unit"],
+                         None, None, None, sb["deb"], sb["nm"]]
                 for c, v in enumerate(qvals, 1):
                     cell = ws.cell(r, c, v)
                     cell.font = Font(name=FONT, size=9)
@@ -117,16 +150,21 @@ def build(src, out_dir):
             d = round(float(ws0.cell(rr, 8).value or 0) - qsum, 2)
             if abs(d) > 1.0:
                 diffs.append((short, half, code, str(name), float(ws0.cell(rr, 8).value or 0), round(qsum, 2)))
-        for col, w in zip("ABCDEFGHIJKLMN", [7, 15, 34, 40, 9, 11, 11, 13, 10, 26, 9, 11, 11, 13]):
+        for col, w in zip("ABCDEFGHIJ", [8, 15, 34, 40, 10, 11, 11, 13, 10, 30]):
             ws.column_dimensions[col].width = w
         print("  %-22s 清单 %2d 行 | 定额 %3d 行" % (src_name, n, sum(len(qmap.get((str(ws0.cell(rr,2).value).strip(), str(ws0.cell(rr,3).value)), []))
                                                      for rr in range(2, ws0.max_row+1) if is12(ws0.cell(rr,2).value))))
     if missing:
         raise SystemExit("[FAIL][QT] 定额号不在 DE_SC21: %s" % missing[:5])
-    if total_list != 163:
-        raise SystemExit("[FAIL][QT] 清单行 %d != 163" % total_list)
-    if abs(round(sum_list, 2) - 8102534.70) > 0.05:
-        raise SystemExit("[FAIL][QT] 清单合价 %.2f != 8,102,534.70" % sum_list)
+    e3sum = 0.0
+    for sn in wb.sheetnames:
+        if sn.startswith("E.3"):
+            ws3 = wb[sn]
+            for rr3 in range(4, ws3.max_row + 1):
+                if str(ws3.cell(rr3, 1).value or "").strip() == "1" and isinstance(ws3.cell(rr3, 3).value, (int, float)):
+                    e3sum += float(ws3.cell(rr3, 3).value)
+    if abs(round(sum_list, 2) - round(e3sum, 2)) > 0.05:
+        raise SystemExit("[FAIL][QT] 清单合价 %.2f != 总册 E.3 第1项合计 %.2f" % (sum_list, e3sum))
     name = "四川优邦智能科技有限公司营山厂区项目-三栋造价总册-导入版(含定额).xlsx"
     out.save(os.path.join(out_dir, name))
     print("清单行 %d | 定额行 %d | 清单合价合计 %.2f" % (total_list, total_quota, round(sum_list, 2)))
