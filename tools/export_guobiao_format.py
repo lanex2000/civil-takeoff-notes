@@ -1657,6 +1657,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     mech_total = round(mech_total, 2)
 
     # 2026-12-10 二次统一算价(置于所有 append 之后): 清单行 -> 定额号 显式映射, 价 = 库价折算
+    # 坑: 换号只改 d[2] 与 quota[]; 算价必须在其后统一做. 若把 part_total 提前算, F.1.1 明细与合计行会打架
+    #     (实测 2# 明细 2,181,866.67 != 合计 2,182,267.97, 差 401.30, 退出码 1)
     # 二次换号(针对 append 在首轮换号之后的行): 现拌档 -> 商品砼档
     for d in rows:
         _o2 = str(d[2] or "")
@@ -1682,6 +1684,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         _sc3 = unit_scale(_qv2[0])
         d[5] = str(round((_qv2[1] + _qv2[2] + _qv2[3] + _qv2[4] + _qv2[5]) / _sc3, 2))
         d[6] = str(round(float(d[4]) * float(d[5]), 2))
+    # 坑: 按 d[2] 取价会漏掉 d[2] 为空、定额行只是展示行的清单行(C30刚性地坪曾因此保留 2025 旧价 453.67);
+    #     校验须按 quota_of_row 覆盖「有展示定额行」的全部清单行, 否则零违规与仍有旧价会同时成立
     _bad2 = []
     _ck2 = 0
     for d in rows:
@@ -2219,6 +2223,7 @@ def main():
     quota = load_quota()
     # 20 版定额预注册: 新号直接可从 quota 取价(jj+glf+lr 折算到定额单位), 与 data/n10 索引同构
     # 商品砼目标号一律以 conc-map 的库价覆盖(防被 2025 库同名号顶掉, 如 AE0066 在 2025 库是 4,536.70/10m3)
+    # 坑: 2025 库存在同号子目, 会覆盖商品砼价; CONC_MAP 必须在 load_quota 之后预注册, 才能压过 2025 同号
     for _o, _c in CONC_MAP.items():
         quota[_c["new_code"]] = (_c["dw"], _c["rgf"] or 0, _c["jxf"] or 0, _c["clf"] or 0,
                                  _c["glf"] or 0, _c["lr"] or 0, _c["name"])
