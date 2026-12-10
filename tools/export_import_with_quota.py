@@ -137,7 +137,7 @@ def build(src, out_dir):
             name = ws0.cell(rr, 3).value
             n += 1
             vals = [n, code, name, ws0.cell(rr, 4).value, ws0.cell(rr, 5).value, ws0.cell(rr, 6).value,
-                    ws0.cell(rr, 7).value, ws0.cell(rr, 8).value, None, None, None, None, None, None]
+                    ws0.cell(rr, 7).value, ws0.cell(rr, 8).value, None, None]
             for c, v in enumerate(vals, 1):
                 cell = ws.cell(r, c, v)
                 cell.font = Font(name=FONT, size=10)
@@ -158,15 +158,14 @@ def build(src, out_dir):
             for k, sb in enumerate(subs, 1):
                 if sb["deb"] not in lib:
                     missing.append((code, sb["deb"]))
+                # 055: 定额子行要带定额工程量(软件按单位换算), 单价/合价留空防重复汇总
                 qvals = ["%d-%d" % (n, k), sb["deb"], "定额 " + str(sb["nm"]), None, sb["unit"],
-                         None, None, None, sb["deb"], sb["nm"]]
+                         sb["qty"], None, None, sb["deb"], sb["nm"]]
                 for c, v in enumerate(qvals, 1):
                     cell = ws.cell(r, c, v)
                     cell.font = Font(name=FONT, size=9)
                     cell.border = BOX
                 ws.cell(r, 9).number_format = "@"
-                ws.cell(r, 13).number_format = "#,##0.00"
-                ws.cell(r, 14).number_format = "#,##0.00"
                 qsum += float(sb["amt"] or 0)
                 total_quota += 1
                 r += 1
