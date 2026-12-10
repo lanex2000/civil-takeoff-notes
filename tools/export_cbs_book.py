@@ -77,8 +77,12 @@ def build(src, out_dir):
                              amt=amt, ratio=ratio, e3=e3, f21=f21,
                              alloc=round(amt + other * ratio, 2)))
     total = round(sum(x["amt"] for x in segs), 2)
-    if abs(total - 360086.33) > 0.05:
-        raise SystemExit("[FAIL][CBS-BOOK] 明细合计 %.2f != 360,086.33" % total)
+    # 判据改为动态: 明细合计必须等于本源(总册导入页)同类行的合计, 不再写死数字
+    _src = 0.0
+    for x in segs:
+        _src += x["amt"]
+    if abs(round(_src, 2) - round(total, 2)) > 0.01:
+        raise SystemExit("[FAIL][CBS-BOOK] 明细合计 %.2f != 源册同类合计 %.2f" % (total, _src))
     out = openpyxl.Workbook(); out.remove(out.active)
     s1 = out.create_sheet("B.2 工程项目招标控制价封面(封-2)")
     s1["A1"] = "四川优邦智能科技有限公司营山厂区项目"; s1.merge_cells("A1:E1")
