@@ -262,6 +262,8 @@ def build(src, out_dir):
                 si.cell(i, 2).number_format = "@"
             for col, w in zip("ABCDEFGH", [6, 16, 34, 44, 10, 12, 11, 14]): si.column_dimensions[col].width = w
             name = "四川优邦智能科技有限公司营山厂区项目-%s.xlsx" % label
+            from lib_style import polish
+            polish(out)   # 只动样式, 不改值
             out.save(os.path.join(out_dir, name))
             print("%-30s 页数 %2d | 汇总 %12.2f | 明细 %2d 行" % (label, len(out.sheetnames), alloc, len(rows)))
     print("六本相加 %.2f" % round(grand, 2))

@@ -2512,6 +2512,8 @@ def main():
         widths(_wsn, {"A": 10, "B": 96})
         # 导入表并进本项目总册(斯维尔靠 E.1/E.2 认树, 单独一本导入簿会报「未能识别工程树数据」)
         out = os.path.join(a.out_dir, fn)
+        from lib_style import polish
+        polish(wb)   # 只动样式, 不改值(2026-12-10 版面统一)
         wb.save(out)
         print("WRITTEN", out, len(wb.sheetnames), "页")
     if UNSET_SEEN:
