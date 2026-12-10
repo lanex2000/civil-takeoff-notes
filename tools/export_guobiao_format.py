@@ -1681,6 +1681,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         # 2026-12-10 大人令: 3# 单层檐高 3.00m, 不计垂直运输(同泰运门卫室做法); 综合脚手架保留
         if b.startswith("3#") and "垂直运输" in str(u.get("name") or ""):
             continue
+        # 2026-12-10 大人令: 3# 履带式挖掘机进出场不单列(与 1# 统筹)
+        if b.startswith("3#") and "履带式挖掘机" in str(u.get("name") or ""):
+            continue
         rate = float(u.get("rate") or 0)
         if u.get("tiers"):
             tiers = sorted(u["tiers"], key=lambda x: float(x["max_eave_m"]))
@@ -1700,6 +1703,21 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             labor_extra += area * rate * qvv[1] / s6
     labor_total = round(labor_total + labor_extra, 2)
     mech_total = round(mech_total, 2)
+
+    # 2026-12-10 大人令: 删 9 条碎项(第 10 条 3# 履带进出场走 rates 侧单独跳过)
+    # 判定用 (单体, 名称): 编码在发射阶段才由 CODE_BY_NAME 映射, 此处用名称更准
+    _DROP_ANY = ("室内地坪超深开挖", "基底钎探", "桩头防水密封", "缺土外购", "反坎")
+    _DROP_SEG = {("3#门卫室及设备用房", "挖沟槽土方")}
+    _kept = []
+    for _d0 in rows:
+        _nm0 = str(_d0[1])
+        if any(_k in _nm0 for _k in _DROP_ANY) or (str(_d0[0]), _nm0) in _DROP_SEG:
+            continue
+        _kept.append(_d0)
+    if len(_kept) != len(rows):
+        print("[DROP] %s 删 %d 行: %s" % (b, len(rows) - len(_kept),
+                                        ", ".join(sorted({str(x[1]) for x in rows} - {str(x[1]) for x in _kept}))))
+    rows = _kept
 
     # 2026-12-10 二次统一算价(置于所有 append 之后): 清单行 -> 定额号 显式映射, 价 = 库价折算
     # 坑: 换号只改 d[2] 与 quota[]; 算价必须在其后统一做. 若把 part_total 提前算, F.1.1 明细与合计行会打架
