@@ -2,7 +2,7 @@
 
 本仓记录两个单位工程从图纸到清单的全过程: DWG/DXF 取数 -> 建模 -> 算量 -> 组价 -> 套清单定额
 对外报出的数字都能追到 `data/` 或 `参考资料/` 台账; 追不到的写「未验」
-上手只读本件. 进度与判据台账在 `PROGRESS.md`; 历史专项件在 `docs-archive/`(见 §七)
+上手只读本件. 进度与判据台账在 `PROGRESS.md`; 历史专项件见 git 历史(2026-12-10 前归档已清)
 
 > 来源 README.md(旧版) 开篇 + 17-接手与重建记录.md §六
 
@@ -132,7 +132,7 @@ python -X utf8 tools/dxf_leak_scan.py           # 图纸证据 vs 清单, 出防
 
 ## 七 归档与留痕
 
-- `docs-archive/` 49 件仍在 git 索引, 但当前工作树未检出(skip-worktree); 需要时 `git checkout -- docs-archive` 或解除 sparse 设置
+- `docs-archive/` 49 件已于 2026-12-10 从索引清除, 需要旧版从 git 历史 4ce68af 之前取
 - 旧读数、旧册一律可从 git 历史追溯, 本件删除处已逐条注明「旧值见 git 历史 <文件名>」
 - 本件只管上手; 进度、判据与逐轮读数在 `PROGRESS.md`
 
