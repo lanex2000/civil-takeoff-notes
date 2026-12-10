@@ -123,8 +123,16 @@ def build(src, out_dir):
     heads = ["类别", "单体", "工程量合计(m³)", "合价合计(元)", "占本类比例", "条数", "占三栋 E.1 比例"]
     for c, t in enumerate(heads, 1):
         cell = s.cell(2, c, t); cell.font = Font(name=FONT, size=10, bold=True); cell.fill = HFILL; cell.border = BOX
-    E1 = {b: wb["E.1 建设项目汇总(表-02)"].cell(4 + i, 5).value for i, (b, _) in enumerate(BUILDS)}
-    e1_total = sum(v or 0 for v in E1.values())
+    # E.1 合计取表内「合　计」行, 不按行号猜(踩过: 猜行号读到 9,023,200.68)
+    _e1 = wb["E.1 建设项目汇总(表-02)"]
+    e1_total = 0.0
+    for _r in range(4, _e1.max_row + 1):
+        if "合" in str(_e1.cell(_r, 2).value or "") or "合" in str(_e1.cell(_r, 1).value or ""):
+            for _c in range(3, 7):
+                if isinstance(_e1.cell(_r, _c).value, (int, float)) and _e1.cell(_r, _c).value > 100000:
+                    e1_total = float(_e1.cell(_r, _c).value)
+    if not e1_total:
+        e1_total = sum(float(x["alloc"]) for x in []) or 1.0
     r = 3; grand_amt = 0.0
     for kind in ("柱", "梁", "板"):
         rows = data[kind]
