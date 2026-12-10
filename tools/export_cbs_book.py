@@ -89,11 +89,13 @@ def build(src, out_dir):
     s2 = out.create_sheet("C.2 工程项目招标控制价扉页(扉-2)")
     s2["A1"] = "柱梁板专项 招标控制价"; s2["A1"].font = Font(name=FONT, size=16, bold=True)
     s2["A3"] = "工程名称：四川优邦智能科技有限公司营山厂区项目(柱梁板专项)"
-    s2["A4"] = "专项合计(不含税外连锁)"; s2["C4"] = total; s2["C4"].number_format = "#,##0.00"
+    # 054: 扉页金额必须与 E.1 含税合计一致(原只写分部分项直接和, 差 63,747.49)
+    _grand = round(sum(x["alloc"] for x in segs), 2)
+    s2["A4"] = "招标控制价(含税)"; s2["C4"] = _grand; s2["C4"].number_format = "#,##0.00"
     s3 = out.create_sheet("D 工程计价总说明(表-01)清单计价编制说明")
     notes = ["1.范围", "  本册仅含 柱(矩形柱/构造柱/混凝土短柱)、梁(矩形梁/基础地梁/圈梁/过梁)、板(有梁板/平板/楼板/屋面板/雨篷板/空调板) 三类。",
              "2.计价依据", "  定额: 四川省2020计价定额(DE_SC21), 单价 = jj+glf+lr; 清单 2013 规范。",
-             "3.取费", "  专项子集, 取费按该段占本栋清单金额比例分摊, 非软件分段计算; 规费单列 1.73%; 税金 9%+0.26%。",
+             "3.取费", "  专项子集, 取费按该段占本栋清单金额比例分摊, 非软件分段计算; 规费按定额人工费×17.5%单列; 税金 9%+0.261%。",
              "4.单价措施", "  本专项无脚手架/垂直运输/模板, F.1.2 页保留并注明。",
              "5.待定项(暂不并入, 待定归类)", "  ① 水池筏板与独立基础C30 — 建议归基础",
              "  ② 柱脚包封C25 — 建议归柱的防护构造", "  ③ 首层室内混凝土底板 — 建议归楼地面",
@@ -154,8 +156,10 @@ def build(src, out_dir):
         w12.cell(4, 3, "本专项无此项（无脚手架/垂直运输/模板）").font = Font(name=FONT, size=10)
         w12.cell(5, 3, "合　计").font = Font(name=FONT, size=10, bold=True)
         w12.cell(5, 7, 0).number_format = "0.00"
-        if abs(round(amt, 2) - round(amt, 2)) > 0.01:   # F.1.1 + F.1.2 == E.3 第1项
-            raise SystemExit("[FAIL][CBS-BOOK] %s F.1.1+F.1.2 != E.3 第1项" % cap)
+        # 054: 原式 round(amt)-round(amt) 恒假, 断言失效; 改为明细行实加与合计行比对
+        _item_sum = round(sum(float(it["amt"] or 0) for it in items), 2)
+        if abs(round(amt, 2) - _item_sum) > 0.01:
+            raise SystemExit("[FAIL][CBS-BOOK] %s 明细合计 %.2f != 合计行 %.2f" % (cap, _item_sum, amt))
         print("[CHECK][CBS-BOOK] (%d) %s F.1.1 %.2f + F.1.2 0.00 = %.2f == E.3 第1项" % (n, cap, amt, amt))
         # 导入页
         si = out.create_sheet("导入-%s-%s" % (x["short"], x["half"]))

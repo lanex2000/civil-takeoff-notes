@@ -4,7 +4,7 @@
 做什么: 以三栋造价总册为源, 按总册的 45 页页名规则重排合订本:
         头 4 页(B.2/C.2/D/E.1) + 六段各 12 页(与总册块同序同页名, 仅序号 1..6) + 尾 2 页(E.4/导入说明)
 入口: python -X utf8 tools/export_merged_book.py [--src 总册] [--out-dir 输出目录]
-判据: 页名集合 ⊇ 总册序号扩展版(允许的差异只有 (n) 序号); E.1 合计 9,402,909.20; 明细 160; 六段 [CHECK][MERGE]
+判据: 页名集合 ⊇ 总册序号扩展版(允许的差异只有 (n) 序号); E.1 合计 13,863,753.77; 明细 167; 六段 [CHECK][MERGE]
 变更: 2026-12-10 建; 改页名规则照抄总册(不再用【单体-段】后缀, 导入器按模板页名精确匹配)
 踩过: 带【…】后缀的页名 N10 一律报「未能识别工程树数据」; 缺 E.2 同样断树
 """
@@ -107,7 +107,7 @@ def build(src, out_dir):
     s3 = merged.create_sheet("D 工程计价总说明(表-01)清单计价编制说明")
     txt_sheet(s3, ["1.工程概况", "  本册含六个单位工程: 1#厂房/2#综合楼/3#门卫室及设备用房, 各分 ±0 以下/以上。",
                    "2.计价依据", "  定额: 四川省2020计价定额(DE_SC21), 单价 = jj+glf+lr; 清单: 2013 规范工程量清单项目。",
-                   "3.取费口径", "  总价措施 3.30%(安全文明 3.08% + 其他 0.22%); 规费单列 1.73%; 税金 9%+0.26%; 不设暂列金额。",
+                   "3.取费口径", "  总价措施 3.30%(安全文明 3.08% + 其他 0.22%, 基数含规费); 规费按定额人工费×17.5%单列; 税金 9%+0.261%; 不设暂列金额。",
                    "4.拆分口径", "  明细直取三栋造价总册导入页; 各段取费按本单体以下:以上清单金额比例分摊, 非软件分段计算。"])
     s4 = merged.create_sheet("E.1 建设项目汇总(表-02)")
     S.head3(s4, "建设项目招标控制价汇总表", "六单位工程合订本", 4)
@@ -290,12 +290,14 @@ def build(src, out_dir):
                 f3 = wb[nn]
                 for r2 in range(4, f3.max_row + 1):
                     if "合" in str(f3.cell(r2, 2).value or ""):
-                        adj = round((f3.cell(r2, 7).value or 0) * x["ratio"], 2)
+                        # 054: F.3 是除税值, 合订本 E.4 与总册同口径取含税(×1.090261), 原式连 9% 都没乘
+                        adj = round((f3.cell(r2, 7).value or 0) * x["ratio"] * 1.090261, 2)
         for c, v in enumerate([i2, "%s（±0%s）" % (x["short"], x["half"]), x["alloc"], adj], 1):
             cell = e4.cell(rr6, c, v); cell.font = Font(name=FONT, size=10); cell.border = BOX
         e4.cell(rr6, 3).number_format = "#,##0.00"; e4.cell(rr6, 4).number_format = "#,##0.00"; rr6 += 1
     e4.cell(rr6, 2, "合　计").font = Font(name=FONT, size=10, bold=True)
     e4.cell(rr6, 3, tot).number_format = "#,##0.00"
+    e4.cell(rr6, 4, round(sum(r[3].value or 0 for r in e4["A4:D%d" % (rr6 - 1)]), 2)).number_format = "#,##0.00"
     txt_page = merged.create_sheet("导入说明")
     txt_sheet(txt_page, ["导入说明", "1.本合订本按总册页名规则编排, 六个单位工程以 (1)..(6) 序号区分:",
                          "  (1)=1#厂房±0以下  (2)=1#厂房±0以上  (3)=2#综合楼±0以下",
