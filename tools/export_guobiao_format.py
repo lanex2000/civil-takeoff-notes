@@ -1597,6 +1597,28 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 _s = round(sum(float(x[6]) for x in _pr), 2)
                 _pr[0][6] = str(round(float(_pr[0][6]) + (_target - _s), 2))
 
+    # 2026-12-10 大人令: 统一算价 —— 换号结束后再按 quota 逐行重算一次, 防部分行沿用旧单价
+    for d in rows:
+        _qv = quota.get(str(d[2] or ""))
+        if not _qv:
+            continue
+        _sc2 = unit_scale(_qv[0])
+        d[5] = str(round((_qv[1] + _qv[2] + _qv[3] + _qv[4] + _qv[5]) / _sc2, 2))
+        d[6] = str(round(float(d[4]) * float(d[5]), 2))
+    # fail-closed: 全册逐行校验 单价 == 库价折算值, 任一不等即停
+    _bad = []
+    for d in rows:
+        _qv = quota.get(str(d[2] or ""))
+        if not _qv:
+            continue
+        _exp = round((_qv[1] + _qv[2] + _qv[3] + _qv[4] + _qv[5]) / unit_scale(_qv[0]), 2)
+        if abs(float(d[5]) - _exp) >= 0.02:
+            _bad.append((str(d[2]), str(d[1])[:24], float(d[5]), _exp))
+    if _bad:
+        for _x in _bad[:10]:
+            print("[FAIL][PRICE] %s %s 单价 %.2f 应为 %.2f" % _x)
+        raise SystemExit("[FAIL][PRICE] 单价与库价不符 %d 行" % len(_bad))
+
     part_total = round(sum(float(d[6]) for d in rows), 2)
     # 0117(措施)判定必须与 F.1.1 明细用同一判据 code_of(清单码优先, 定额号兜底);
     # 原先按 QDBM[d[2]] 只认定额号, 空定额号的行(如履带式旋挖钻机进出场 9,593.12)漏判,
