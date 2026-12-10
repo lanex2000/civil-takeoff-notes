@@ -79,6 +79,7 @@ def build(src, out_dir):
     total_detail = 0
     for x in segs:
         lb = x["label"]; rows = x["rows"]; ratio = x["ratio"]; e3 = x["e3"]; sfx = x["sfx"]
+        lbn = "%s-±0%s" % (x["short"], x["half"])   # 页名后缀用短名, 长名会顶过 31 字被截断
         s5 = merged.create_sheet(("E.3 单位工程汇总(表-04-1)【%s】" % lb)[:31])
         S.head3(s5, "单位工程招标控制价汇总表", lb, 3)
         S.table_head(s5, ["序号", "汇总内容", "金额（元）"], 3)
@@ -98,10 +99,10 @@ def build(src, out_dir):
             for c, v in enumerate([no, nm, val], 1):
                 cell = s5.cell(rr, c, v); cell.font = Font(name=FONT, size=10); cell.border = BOX
             s5.cell(rr, 3).number_format = "#,##0.00"; rr += 1
-        w11 = merged.create_sheet(("F.1.1 分部分项工程清单计价表(表-08)【%s】" % lb)[:31])
+        w11 = merged.create_sheet(("F.1.1 分部分项(表-08)【%s】" % lbn)[:31])
         t11 = S.detail_page(w11, "分部分项工程清单与计价表", lb,
                             [y for y in rows if not y[1].startswith("0117")], "分部%s")
-        w12 = merged.create_sheet(("F.1.2 单价措施项目清单计价表(表-08)【%s】" % lb)[:31])
+        w12 = merged.create_sheet(("F.1.2 单价措施(表-08)【%s】" % lbn)[:31])
         t12 = S.detail_page(w12, "单价措施项目清单与计价表", lb,
                             [y for y in rows if y[1].startswith("0117")], "分部%s")
         total_detail += len(rows)
