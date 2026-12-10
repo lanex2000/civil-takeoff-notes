@@ -50,6 +50,24 @@ STEEL = [
 ]
 
 
+# 定额对照: MB 在 zp_de(装配式/钢结构专章), AP 在 tj_de; 基价 = jj+glf+lr
+DEB = {
+    0: ("MB0036", "H形实腹柱 钢板拼接（≤10t）安装", "t", 8273.88),
+    1: ("MB0077", "钢吊车梁 安装", "t", 8233.08),
+    2: ("MB0036", "H形实腹柱 钢板拼接（≤10t）安装", "t", 8273.88),
+    3: ("MB0089", "钢支撑 型钢 安装", "t", 6270.25),
+    4: ("MB0097", "钢檩条 型钢 安装", "t", 6136.73),
+    5: ("MB0128", "零星钢构件", "t", 7112.27),
+    6: ("AP0261", "金属构件 喷环氧云铁漆 一遍（≤500kg）", "t", 757.25),
+    7: ("AP0262", "喷涂环氧云铁漆 一遍（>500kg）", "10m2", 152.36),
+    8: ("MB0135", "地脚螺栓安装", "套", 32.55),
+    9: ("", "MB 段无高强螺栓子目, 按材料价计", "", None),
+    10: ("", "MB 段无压型板子目, 按材料价计", "", None),
+    11: ("", "MB 段无压型板子目, 按材料价计", "", None),
+    12: ("MB0124", "钢天沟 不锈钢板 安装", "t", 14405.33),
+}
+
+
 def _head(ws, title, label, ncol):
     ws.cell(1, 1, title)
     ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=ncol)
@@ -118,17 +136,21 @@ def build_steel(out_dir):
     s6.cell(11, 1, "注：本册单价为泰运审定价口径, 未叠加取费; 若并入总册需按总册取费模板重算").font = Font(name=FONT, size=9)
     s7 = wb.create_sheet("F.1.1 分部分项工程清单计价表(表-08)(1)")
     _head(s7, "分部分项工程清单与计价表(0106 金属结构)", "1#厂房钢结构", 8)
-    for c, t in enumerate(["序号", "编码", "名称", "工程量", "单位", "单价", "合价", "项目特征描述"], 1):
+    for c, t in enumerate(["序号", "编码", "名称", "工程量", "单位", "单价", "合价", "定额号", "定额名称",
+                           "定额单位", "定额基价", "项目特征描述"], 1):
         cell = s7.cell(3, c, t); cell.font = Font(name=FONT, size=10, bold=True); cell.fill = HFILL; cell.border = BOX
     r = 4
     for i, (code, nm, unit, qty, price, feat) in enumerate(STEEL, 1):
-        for c, v in enumerate([i, code, nm, qty, unit, price, round(qty * price, 2), feat], 1):
+        deb, dnm, dunit, dbase = DEB[i - 1]
+        for c, v in enumerate([i, code, nm, qty, unit, price, round(qty * price, 2), deb, dnm, dunit, dbase, feat], 1):
             cell = s7.cell(r, c, v); cell.font = Font(name=FONT, size=10); cell.border = BOX
         s7.cell(r, 2).number_format = "@"; s7.cell(r, 7).number_format = "#,##0.00"
+        s7.cell(r, 11).number_format = "#,##0.00"
         r += 1
     s7.cell(r, 3, "合　计").font = Font(name=FONT, size=10, bold=True)
     s7.cell(r, 7, tot).number_format = "#,##0.00"
-    for col, w in zip("ABCDEFGH", [6, 16, 26, 11, 8, 12, 14, 52]):
+    s7.cell(r + 2, 1, "注：定额基价(MB 取 zp_de、AP 取 tj_de)含制作安装全口径, 高于本册采用的泰运审定价(市场包干价), 两者不可混用, 本册按审定价计").font = Font(name=FONT, size=9)
+    for col, w in zip("ABCDEFGHIJKL", [6, 16, 26, 11, 8, 12, 14, 10, 30, 9, 11, 46]):
         s7.column_dimensions[col].width = w
     s8 = wb.create_sheet("F.1.2 单价措施项目清单计价表(表-08)(1)")
     _head(s8, "单价措施项目清单与计价表", "1#厂房钢结构", 8)
