@@ -27,9 +27,7 @@ SEGS = [("1#厂房", "以下"), ("1#厂房", "以上"), ("2#综合楼", "以下"
 BUILD_SFX = {"1#厂房": "(1)", "2#综合楼": "(2)", "3#门卫室": "(3)"}
 
 
-def is12(v):
-    s = "" if v is None else str(v).strip()
-    return len(s) == 12 and s.isdigit()
+from lib_xlsx import is12   # 单一真源(2026-12-10 收编)
 
 
 def parse_quota(wb, sfx):
