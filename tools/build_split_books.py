@@ -108,7 +108,7 @@ def build(src, out_dir):
             e3 = e3_of(wb, bld, i)
             base_all = round((e3.get("1.1") or 0) + (e3.get("1.2") or 0), 2)
             ratio = (amt / base_all) if base_all else 0.0
-            other = sum((e3.get(k) or 0) for k in ("2", "3", "4", "5"))
+            other = sum((e3.get(k) or 0) for k in ("2", "3", "4", "5", "6"))
             allocated = round(amt + other * ratio, 2)
             totals.setdefault(half, 0.0)
             totals[half] += allocated
@@ -165,11 +165,12 @@ def build(src, out_dir):
                 cell = f.cell(2, c, t); cell.font = Font(name=FONT, size=10, bold=True)
                 cell.fill = HFILL; cell.border = BOX
             lines = [("1", "分部分项及单价措施项目", round(amt, 2)),
-                     ("2", "总价措施项目", round((e3.get("2") or 0) * ratio, 2)),
-                     ("2.1", "其中：安全文明施工费", round((e3.get("2.1") or 0) * ratio, 2)),
-                     ("3", "其他项目（暂列金额）", round((e3.get("3") or 0) * ratio, 2)),
-                     ("4", "地区人工费调整", round((e3.get("4") or 0) * ratio, 2)),
-                     ("5", "税金", round((e3.get("5") or 0) * ratio, 2)),
+                     ("2", "总价措施项目(3.30%)", round((e3.get("2") or 0) * ratio, 2)),
+                     ("2.1", "其中：安全文明施工费(3.08%)", round((e3.get("2.1") or 0) * ratio, 2)),
+                     ("3", "其他项目", round((e3.get("3") or 0) * ratio, 2)),
+                     ("4", "规费(1.73%)", round((e3.get("4") or 0) * ratio, 2)),
+                     ("5", "地区人工费调整(5.47%)", round((e3.get("5") or 0) * ratio, 2)),
+                     ("6", "税金(9%+0.26%)", round((e3.get("6") or 0) * ratio, 2)),
                      ("", "含税合计", round(amt + other * ratio, 2))]
             rr = 3
             for no, nm, val in lines:
