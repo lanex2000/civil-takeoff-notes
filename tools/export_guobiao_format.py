@@ -128,6 +128,18 @@ if os.path.exists(_jp2):
     with io.open(_jp2, encoding="utf-8") as _jh2:
         JY2 = json.load(_jh2)
 
+# 20 版定额(四川省2020, 实际库 DE_SC21.DB3): 64 条旧号 -> 新号的定稿映射 + 目标库单价(jj+glf+lr)
+DE_MAP = {}
+DE_QUOTA = {}
+_mp = os.path.join(HERE, "data", "de-map-2020.json")
+_qp = os.path.join(HERE, "data", "de-quota-2020.json")
+if os.path.exists(_mp):
+    with io.open(_mp, encoding="utf-8") as _mh:
+        DE_MAP = {i["old_code"]: i["new_code"] for i in json.load(_mh)["items"]}
+if os.path.exists(_qp):
+    with io.open(_qp, encoding="utf-8") as _qh:
+        DE_QUOTA = json.load(_qh)["items"]
+
 # 键名与清单名称同过 clean_txt 归一: 名称在生成时已收空格与全角括号, 键必须同步才查得到
 FEATURES = {clean_txt(_k): _v for _k, _v in _FEATURES_RAW.items()}
 
@@ -1376,6 +1388,24 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         else:
             d.append(new_code)
 
+    # 2026-12-10 大人定: 全套定额换到 20 版(DE_SC21). 清单编码与工程量一律不动,
+    # 只换定额号与定额单价(新单价 = 新库 jj+glf+lr, 单位沿用新库); 映射见 data/de-map-2020.json
+    for d in rows:
+        _old = str(d[2] or "")
+        if _old not in DE_MAP:
+            continue
+        _nc = DE_MAP[_old]
+        d[2] = _nc
+        _q = DE_QUOTA.get(_nc)
+        if not _q:
+            continue   # 库内无对应子目(成品栏杆): 定额号清空, 单价保留原市场综合价
+        quota[_nc] = (_q["dw"], _q["rgf"] or 0, _q["clf"] or 0, _q["jxf"] or 0,
+                      _q["glf"] or 0, _q["lr"] or 0, _q.get("name", ""))
+        _sc = unit_scale(_q["dw"])
+        d[5] = str(round(((_q["rgf"] or 0) + (_q["clf"] or 0) + (_q["jxf"] or 0)
+                          + (_q["glf"] or 0) + (_q["lr"] or 0)) / _sc, 2))
+        d[6] = str(round(float(d[4]) * float(d[5]), 2))
+
     part_total = round(sum(float(d[6]) for d in rows), 2)
     # 0117(措施)判定必须与 F.1.1 明细用同一判据 code_of(清单码优先, 定额号兜底);
     # 原先按 QDBM[d[2]] 只认定额号, 空定额号的行(如履带式旋挖钻机进出场 9,593.12)漏判,
@@ -1907,6 +1937,10 @@ def main():
     idx = {k: hs.index(k) for k in ("建筑面积(m2)", "分部分项(元)", "总价措施6.35%(元)",
                                     "单价措施(元)", "规费23%(元)", "税金9%(元)", "含税合计(元)")}
     quota = load_quota()
+    # 20 版定额预注册: 新号直接可从 quota 取价(jj+glf+lr 折算到定额单位), 与 data/n10 索引同构
+    for _c, _q in DE_QUOTA.items():
+        quota[_c] = (_q["dw"], _q["rgf"] or 0, _q["clf"] or 0, _q["jxf"] or 0,
+                     _q["glf"] or 0, _q["lr"] or 0, _q.get("name", ""))
     clgx = load_clgx()
     market = load_market()
     qtymap = load_qty()
