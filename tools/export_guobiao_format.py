@@ -671,6 +671,9 @@ def half_by(code, name):
         return "以下"
     if "地梁部分" in name:
         return "以下"
+    # 2026-12-10 大人令: 下列行按施工部位应归「以下」(原错放「以上」)
+    if any(k in name for k in ("声测管", "钢筋笼吊装", "进出场及安拆", "基础模板")):
+        return "以下"
     # 钢筋行按用途拆: 基础/桩/承台/独基/地梁/地坪 以下, 其余(框架梁/次梁/板筋/箍筋/分布筋/二次结构/零星) 以上
     if "钢筋" in name:
         return "以下" if any(k in name for k in ("桩", "承台", "独基", "地梁", "基础", "地坪")) else "以上"
@@ -1197,12 +1200,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             _fb_total += _amt
             continue
         if _src == "0109" and _nm.startswith("3.0mm 304"):
-            # 库内无 304 天沟子目, 按市场综合价 300 元/m2(含税) 折除税; 同时 E.4 1# 门窗已扣同额
-            _price = round(300.0 / 1.09, 2)
-            _amt = round(_qty * _price, 2)
-            rows.append([b, _nm, "", "m2", "%.3f" % _qty, str(_price), str(_amt),
-                         "304 不锈钢天沟市场综合价 300 元/m2(含税折除税), 暂估价, 待认价后调整", "010902001"])
-            _fb_total += _amt
+            # 2026-12-10 大人令: 天沟与钢构册 010606011001 合并为一条规范项(按 t 计, 泰运审定 16,464.84 元/t)
+            # 土建册原 138.7 m2 @275.23 这条整行删除, 由钢构行统一承载, 防两边重计
             continue
         _p_csv = (_r.get("单价") or "").strip()
         _fb_total += _fb_add(_nm, _deb, _r["单位"].strip(), _qty, _qd, _note,
@@ -1236,8 +1235,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
              "1.板型：压型彩钢板(含保温与檩条以上构造)\n2.单价取泰运区间 90~120 中值 105.00, 暂估价待认价后调整"),
             ("010606008001", "墙面压型彩钢板", "m2", 2920.00, 85.00,
              "1.板型：压型彩钢板墙面\n2.面积取下限 2,920 m2(区间 2,920~3,387)\n3.单价取区间 70~100 中值 85.00, 暂估价待认价后调整"),
-            ("010606011001", "304 不锈钢天沟(补差)", "t", 3.30, 4878.79,
-             "1.材质：304 不锈钢板天沟\n2.土建册已计 138.7 m2 @275.23 = 3.82 万, 本处仅计补差 1.61 万\n3.定额对照：MB0124"),
+            ("010606011001", "304 不锈钢天沟", "t", 3.30, 16464.84,
+             "1.材质：304 不锈钢板天沟\n2.量 3.30 t, 单价按泰运审定 16,464.84 元/t\n3.含土建册原列 138.7 m2 口径, 两者不重复(原 010902001001 行已删除)\n4.定额对照：MB0124"),
         ]
         for _c, _n, _u, _q, _p, _f in _steel:
             _a = round(_q * _p, 2)
@@ -1643,6 +1642,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     # 单价措施(脚手架/垂直运输)按子目人材机比例折人工计入调差基数, 原只算分部分项人工
     labor_extra = 0.0
     for u in rates.get("unit_priced", []):
+        # 2026-12-10 大人令: 3# 单层檐高 3.00m, 不计垂直运输(同泰运门卫室做法); 综合脚手架保留
+        if b.startswith("3#") and "垂直运输" in str(u.get("name") or ""):
+            continue
         rate = float(u.get("rate") or 0)
         if u.get("tiers"):
             tiers = sorted(u["tiers"], key=lambda x: float(x["max_eave_m"]))
