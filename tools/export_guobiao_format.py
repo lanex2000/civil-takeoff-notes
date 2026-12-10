@@ -1717,7 +1717,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         if not _qv2:
             continue
         _sc3 = unit_scale(_qv2[0])
-        d[5] = str(round((_qv2[1] + _qv2[2] + _qv2[3] + _qv2[4] + _qv2[5]) / _sc3, 2))
+        _base_p = (_qv2[1] + _qv2[2] + _qv2[3] + _qv2[4] + _qv2[5]) / _sc3
+        # 2026-12-10: 地区人工费调整 5.47% 按行并入综合单价(同额转移, 不再单独成行)
+        _labor_p = _qv2[1] / _sc3
+        d[5] = str(round(_base_p + _labor_p * LABOR_ADJ_RATE, 2))
         d[6] = str(round(float(d[4]) * float(d[5]), 2))
     # 坑: 按 d[2] 取价会漏掉 d[2] 为空、定额行只是展示行的清单行(C30刚性地坪曾因此保留 2025 旧价 453.67);
     #     校验须按 quota_of_row 覆盖「有展示定额行」的全部清单行, 否则零违规与仍有旧价会同时成立
@@ -1732,7 +1735,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         if not _qv3:
             continue
         _ck2 += 1
-        _exp2 = round((_qv3[1] + _qv3[2] + _qv3[3] + _qv3[4] + _qv3[5]) / unit_scale(_qv3[0]), 2)
+        # 断言口径已含 5.47% 人工费并入: 期望单价 = 库价折算 + 定额人工/单位系数 × 5.47%
+        _sc4 = unit_scale(_qv3[0])
+        _exp2 = round((_qv3[1] + _qv3[2] + _qv3[3] + _qv3[4] + _qv3[5]) / _sc4
+                      + _qv3[1] / _sc4 * LABOR_ADJ_RATE, 2)
         if abs(float(d[5]) - _exp2) >= 0.02:
             _bad2.append((_qn3, str(d[1])[:24], float(d[5]), _exp2))
     if _bad2:
@@ -1740,6 +1746,11 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             print("[FAIL][PRICE2] %s %s 单价 %.2f 应为 %.2f" % _x2)
         raise SystemExit("[FAIL][PRICE2] 单价与库价不符 %d 行" % len(_bad2))
     print("[CHECK][PRICE2] %s 校验 %d 行, 全部与库价一致" % (b, _ck2))
+
+    # 5.47% 并入单价后重算分部分项/单价措施基数, 供 F.4 与 E.3 使用(否则 F1.1 明细与合计行打架)
+    part_only = round(sum(float(d[6]) for d in rows if not (code_of(d) or "").startswith("0117")), 2)
+    unit_sum = round(sum(float(d[6]) for d in rows if (code_of(d) or "").startswith("0117")), 2)
+    part_total = round(part_only + unit_sum, 2)
 
     # ---------- F.1.1 分部分项(工程树: 段/目/小计) ----------
     ws = wb.create_sheet(("F.1.1 分部分项工程清单计价表(表-08)" + SERIAL[b]))
@@ -2176,11 +2187,16 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                  "F": 12.5, "G": 7.4, "H": 12.3, "I": 12.0})
 
     # ---------- E.3 单位工程汇总 ----------
-    labor_adj = round(labor_total * LABOR_ADJ_RATE, 2)
+    labor_adj = 0.0   # 已按行并入综合单价, 单列额记 0(见下方 5.47% 并入逻辑)
     # 税基与合计一律用 分部分项(不含模板) + 单价措施(含模板), 防模板重复
     # 泰运审定口径: 规费单列 1.73%(实测 27,716.86 ÷ 税前 1,605,048.55); 税金 = 销项 9% + 附加 0.26%
-    guifei = round((part_only + unit_sum + gen_sum + oth_sum) * 0.0173, 2)
-    tax = round((part_only + unit_sum + gen_sum + oth_sum + guifei + labor_adj) * 0.0926, 2)
+    # 2026-12-10 方案B: 规费改按定额人工费 x17.5%(费率由泰运审定件反算, 非法定公布费率)
+    # 5.47% 已按行并入单价, 故此处 labor_adj 记 0(保留变量供 E.3 显示)
+    guifei = round(labor_total * 0.175, 2)
+    _pretax = round(part_only + unit_sum + gen_sum + oth_sum + guifei, 2)
+    _vat = round(_pretax * 0.09, 2)
+    _add = round(_pretax * 0.00261, 2)
+    tax = round(_vat + _add, 2)
     total_val = round(part_only + unit_sum + gen_sum + oth_sum + guifei + labor_adj + tax, 2)
     ws2e = wb.create_sheet(("E.2 单项工程汇总(表-03)" + SERIAL[b]))
     banner(ws2e, "单项工程招标控制价/投标报价汇总表", 4)
@@ -2216,10 +2232,11 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
              ("3.2", "其中：专业工程暂估价", 0.0),
              ("3.3", "其中：计日工", 0.0),
              ("3.4", "其中：总承包服务费", 0.0),
-             ("4", "规费(1.73%)", guifei),
-             ("4.1", "其中：规费按泰运荣达营山同城审定件实测费率", guifei),
-             ("5", "地区人工费调整(%.2f%%)" % (LABOR_ADJ_RATE * 100), labor_adj),
-             ("6", "税金(销项9%+附加0.26%)", tax),
+             ("4", "规费(定额人工费×17.5%)", guifei),
+             ("4.1", "其中：费率由同城泰运荣达审定件反算, 非法定公布费率", guifei),
+             ("5", "税前不含税工程造价", _pretax),
+             ("6", "销项增值税(9.00%)", _vat),
+             ("6.1", "附加税(0.261%)", _add),
              ("", "合　计", total_val)]
     put(ws3, 20, 1, "注：2# 混装行(180.998 m3)与 3# 混装行(11.304 m3)拆段后产生 0.01~0.02 元舍入残差(单价×量两位小数取舍, 3# 梁模板按体积比例 6.2065/11.304 分摊)；拆段前合计 9,402,909.20, 现按 9,402,909.19 出")
     r = 4
