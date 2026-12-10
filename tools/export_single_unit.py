@@ -33,21 +33,8 @@ def is12(v):
     return len(s) == 12 and s.isdigit()
 
 
-def head3(ws, title, proj_bld, width):
-    ws.cell(1, 1, title)
-    ws.merge_cells(start_row=1, start_column=1, end_row=1, end_column=width)
-    ws.cell(1, 1).font = Font(name=FONT, size=13, bold=True)
-    ws.cell(1, 1).alignment = Alignment(horizontal="center")
-    ws.cell(2, 1, "工程名称：四川优邦智能科技有限公司营山厂区项目／%s" % proj_bld)
-    ws.merge_cells(start_row=2, start_column=1, end_row=2, end_column=4)
-
-
-def table_head(ws, cols, row=3):
-    for c, t in enumerate(cols, 1):
-        cell = ws.cell(row, c, t)
-        cell.font = Font(name=FONT, size=10, bold=True)
-        cell.fill = HFILL; cell.border = BOX
-        cell.alignment = Alignment(horizontal="center", vertical="center", wrap_text=True)
+# 表头函数统一由 lib_xlsx 提供(单一真源), 本文件只 re-export, 供 S.head3 / S.table_head 调用方继续工作
+from lib_xlsx import head3, table_head   # noqa: E402  (放在常量定义之后, 避免循环导入)
 
 
 def import_rows(wb, short, half):
