@@ -1,0 +1,1817 @@
+{
+ "meta": {
+  "old_lib": "册子现行(SC25 口径 2025), 旧单价取册子 F.1.1/F.1.2 定额行单价",
+  "new_lib": "DE_SC21.DB3 / tj_de (四川省2020-21)",
+  "price_formula": "jj+glf+lr",
+  "total": 64,
+  "exact": 23,
+  "manual": 36,
+  "todo": 5,
+  "generated": "2026-12-10",
+  "note": "草案, 仅供复核, 未用于重算"
+ },
+ "items": [
+  {
+   "old_code": "AA0009",
+   "old_name": "回填单独土方 机械夯填",
+   "old_price": 701.91,
+   "old_unit": "",
+   "new_code": "AA0083",
+   "new_name": "回填土 机械夯填",
+   "new_price": 704.6,
+   "new_formula": "608.5000000000001+29.8+66.3",
+   "basis": "manual",
+   "score": 0.533,
+   "status": "manual",
+   "note": "回填单独土方/回填基础土方 2020 库不分部位合并为「回填土 机械夯填」",
+   "candidates": [
+    {
+     "code": "AA0083",
+     "name": "回填土 机械夯填",
+     "price": 704.6,
+     "score": 0.533
+    },
+    {
+     "code": "AA0085",
+     "name": "买土 机械夯填",
+     "price": 1728.68,
+     "score": 0.429
+    },
+    {
+     "code": "AA0017",
+     "name": "机械装土方",
+     "price": 304.12,
+     "score": 0.308
+    }
+   ],
+   "new_unit": "100m3"
+  },
+  {
+   "old_code": "AA0012",
+   "old_name": "机械挖土方(大开挖)",
+   "old_price": 765.24,
+   "old_unit": "",
+   "new_code": "AA0003",
+   "new_name": "机械挖土方（大开挖）",
+   "new_price": 720.58,
+   "new_formula": "622.26+30.49+67.83",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "100m3"
+  },
+  {
+   "old_code": "AA0022",
+   "old_name": "挖掘机挖槽坑土方",
+   "old_price": 894.09,
+   "old_unit": "",
+   "new_code": "AA0015",
+   "new_name": "挖掘机挖槽坑土方",
+   "new_price": 1209.52,
+   "new_formula": "1044.49+51.18+113.85",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "100m3"
+  },
+  {
+   "old_code": "AA0068",
+   "old_name": "回填基础土方 机械夯填",
+   "old_price": 733.12,
+   "old_unit": "",
+   "new_code": "AA0083",
+   "new_name": "回填土 机械夯填",
+   "new_price": 704.6,
+   "new_formula": "608.5000000000001+29.8+66.3",
+   "basis": "manual",
+   "score": 0.533,
+   "status": "manual",
+   "note": "同上: 基础回填与房心回填共用库内「回填土 机械夯填」, 两旧号并一新号",
+   "candidates": [
+    {
+     "code": "AA0083",
+     "name": "回填土 机械夯填",
+     "price": 704.6,
+     "score": 0.533
+    },
+    {
+     "code": "AA0085",
+     "name": "买土 机械夯填",
+     "price": 1728.68,
+     "score": 0.429
+    },
+    {
+     "code": "AA0017",
+     "name": "机械装土方",
+     "price": 304.12,
+     "score": 0.308
+    }
+   ],
+   "new_unit": "100m3"
+  },
+  {
+   "old_code": "AA0072",
+   "old_name": "平整场地",
+   "old_price": 141.69,
+   "old_unit": "",
+   "new_code": "AA0001",
+   "new_name": "平整场地",
+   "new_price": 129.1,
+   "new_formula": "111.49+5.46+12.15",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AA0083",
+   "old_name": "自卸汽车运土 全程运距≤500m运距≤200m",
+   "old_price": 1901.07,
+   "old_unit": "",
+   "new_code": "AA0090",
+   "new_name": "机械运土方，总运距≤15km 运距≤1000m",
+   "new_price": 2510.74,
+   "new_formula": "2168.17+106.24+236.33",
+   "basis": "manual",
+   "score": 0.516,
+   "status": "TODO",
+   "note": "库内机械运土只有 运距≤1000m 档, 我方清单按 ≤500m; 运距档不一致, 待确认按哪档计",
+   "candidates": [
+    {
+     "code": "AA0086",
+     "name": "人力车运土方石渣，总运距≤500m 运距≤50m",
+     "price": 1348.61,
+     "score": 0.516
+    },
+    {
+     "code": "AA0088",
+     "name": "人力车运淤泥流砂，总运距≤500m 运距≤50m",
+     "price": 2111.5,
+     "score": 0.452
+    },
+    {
+     "code": "AA0087",
+     "name": "人力车运土方石渣，总运距≤500m 每增运50m",
+     "price": 325.17,
+     "score": 0.412
+    }
+   ],
+   "new_unit": "1000m3"
+  },
+  {
+   "old_code": "AA0091",
+   "old_name": "基底钎探",
+   "old_price": 525.24,
+   "old_unit": "",
+   "new_code": "AA0096",
+   "new_name": "基底钎探",
+   "new_price": 451.98,
+   "new_formula": "401.22+15.74+35.02",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AC0068",
+   "old_name": "凿桩头 灌注混凝土桩",
+   "old_price": 267.14,
+   "old_unit": "",
+   "new_code": "AC0069",
+   "new_name": "凿桩头 灌注混凝土桩",
+   "new_price": 229.75,
+   "new_formula": "180.19+15.14+34.42",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "m3"
+  },
+  {
+   "old_code": "AC0069",
+   "old_name": "桩头钢筋整理",
+   "old_price": 81.17,
+   "old_unit": "",
+   "new_code": "AC0070",
+   "new_name": "桩头钢筋整理",
+   "new_price": 67.89,
+   "new_formula": "53.25+4.47+10.17",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "10根"
+  },
+  {
+   "old_code": "AC0221",
+   "old_name": "干作业成孔灌注桩 旋挖钻机 钻孔(干作业) 一、二类土(桩径) ≤600mm",
+   "old_price": 2271.65,
+   "old_unit": "",
+   "new_code": "AC0222",
+   "new_name": "干作业成孔灌注桩 旋挖钻机钻孔(干作业) 一、二类土(桩径) ≤600mm",
+   "new_price": 2531.85,
+   "new_formula": "1991.3199999999997+165.11+375.42",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "10m"
+  },
+  {
+   "old_code": "AC0223",
+   "old_name": "干作业成孔灌注桩 旋挖钻机 钻孔(干作业) 一、二类土(桩径) ≤1000mm",
+   "old_price": 2346.24,
+   "old_unit": "",
+   "new_code": "AC0224",
+   "new_name": "干作业成孔灌注桩 旋挖钻机钻孔(干作业) 一、二类土(桩径) ≤1000mm",
+   "new_price": 2617.95,
+   "new_formula": "2059.12+170.7+388.13",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "10m"
+  },
+  {
+   "old_code": "AC0224",
+   "old_name": "干作业成孔灌注桩 旋挖钻机 钻孔(干作业) 一、二类土(桩径) ≤1200mm",
+   "old_price": 2376.24,
+   "old_unit": "",
+   "new_code": "AC0225",
+   "new_name": "干作业成孔灌注桩 旋挖钻机钻孔(干作业) 一、二类土(桩径) ≤1200mm",
+   "new_price": 2653.68,
+   "new_formula": "2087.18+173.04+393.46",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "10m"
+  },
+  {
+   "old_code": "AC0246",
+   "old_name": "干作业成孔灌注桩 旋挖钻机 钻孔(干作业) 较软岩(桩径) ≤600mm",
+   "old_price": 5210.87,
+   "old_unit": "",
+   "new_code": "AC0247",
+   "new_name": "干作业成孔灌注桩 旋挖钻机钻孔(干作业) 较软岩(桩径) ≤600mm",
+   "new_price": 6267.93,
+   "new_formula": "4929.92+408.7+929.31",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "10m"
+  },
+  {
+   "old_code": "AC0248",
+   "old_name": "干作业成孔灌注桩 旋挖钻机 钻孔(干作业) 较软岩(桩径) ≤1000mm",
+   "old_price": 5459.32,
+   "old_unit": "",
+   "new_code": "AC0249",
+   "new_name": "干作业成孔灌注桩 旋挖钻机钻孔(干作业) 较软岩(桩径) ≤1000mm",
+   "new_price": 6574.76,
+   "new_formula": "5171.6+428.6+974.56",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "10m"
+  },
+  {
+   "old_code": "AC0249",
+   "old_name": "干作业成孔灌注桩 旋挖钻机 钻孔(干作业) 较软岩(桩径) ≤1200mm",
+   "old_price": 5582.15,
+   "old_unit": "",
+   "new_code": "AC0250",
+   "new_name": "干作业成孔灌注桩 旋挖钻机钻孔(干作业) 较软岩(桩径) ≤1200mm",
+   "new_price": 6722.17,
+   "new_formula": "5287.46+438.24+996.47",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "10m"
+  },
+  {
+   "old_code": "AC0292",
+   "old_name": "混凝土灌注(干作业) 旋挖钻机 商品混凝土",
+   "old_price": 4891.14,
+   "old_unit": "",
+   "new_code": "AC0293",
+   "new_name": "干作业成孔灌注桩 混凝土灌注(干作业) 旋挖钻机 商品混凝土",
+   "new_price": 4859.75,
+   "new_formula": "4737.339999999999+37.39+85.02",
+   "basis": "manual",
+   "score": 0.848,
+   "status": "manual",
+   "note": "同为干作业旋挖商品混凝土灌注, 2020 库补「干作业成孔灌注桩」前缀",
+   "candidates": [
+    {
+     "code": "AC0293",
+     "name": "干作业成孔灌注桩 混凝土灌注(干作业) 旋挖钻机 商品混凝土",
+     "price": 4859.75,
+     "score": 0.848
+    },
+    {
+     "code": "AC0292",
+     "name": "干作业成孔灌注桩 混凝土灌注(干作业) 旋挖钻机 现场搅拌",
+     "price": 4798.86,
+     "score": 0.647
+    },
+    {
+     "code": "AC0295",
+     "name": "干作业成孔灌注桩 混凝土灌注(干作业) 钢护筒（或套管）部分 商品混凝土",
+     "price": 4725.74,
+     "score": 0.486
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AD0011",
+   "old_name": "烧结多孔砖240×115×90现拌混合砂浆",
+   "old_price": 5064.13,
+   "old_unit": "",
+   "new_code": "AD0030",
+   "new_name": "烧结多孔砖 115×115×240 混合砂浆（特细砂） M5",
+   "new_price": 3456.12,
+   "new_formula": "2985.46+143.77+326.89",
+   "basis": "manual",
+   "score": 0.684,
+   "status": "TODO",
+   "note": "库内只有 115×115×240 与 KP1/KP2 型, 无 240×115×90; 高度 90 vs 115 不一致, 待确认规格",
+   "candidates": [
+    {
+     "code": "AD0037",
+     "name": "烧结多孔砖 200×115×90 混合砂浆（细砂） M5",
+     "price": 4221.79,
+     "score": 0.684
+    },
+    {
+     "code": "AD0041",
+     "name": "烧结多孔砖 200×115×95 混合砂浆（细砂）",
+     "price": 4135.12,
+     "score": 0.667
+    },
+    {
+     "code": "AD0038",
+     "name": "烧结多孔砖 200×115×90 混合砂浆（特细砂） M5",
+     "price": 4202.2,
+     "score": 0.667
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AD0085",
+   "old_name": "加气混凝土砌块墙 现拌混合砂浆",
+   "old_price": 5297.29,
+   "old_unit": "",
+   "new_code": "AD0128",
+   "new_name": "加气混凝土砌块墙 混合砂浆(特细砂) M5",
+   "new_price": 3585.85,
+   "new_formula": "3142.68+135.37+307.8",
+   "basis": "manual",
+   "score": 0.69,
+   "status": "manual",
+   "note": "加气混凝土砌块墙 混合砂浆(特细砂) M5, 与现拌混合砂浆同口径",
+   "candidates": [
+    {
+     "code": "AD0127",
+     "name": "加气混凝土砌块墙 混合砂浆(细砂) M5",
+     "price": 3590.81,
+     "score": 0.714
+    },
+    {
+     "code": "AD0128",
+     "name": "加气混凝土砌块墙 混合砂浆(特细砂) M5",
+     "price": 3585.85,
+     "score": 0.69
+    },
+    {
+     "code": "AD0130",
+     "name": "加气混凝土砌块墙 湿拌砂浆",
+     "price": 3644.83,
+     "score": 0.667
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0001",
+   "old_name": "基础垫层 现拌混凝土",
+   "old_price": 4166.53,
+   "old_unit": "",
+   "new_code": "AE0001",
+   "new_name": "基础混凝土垫层(特细砂) C15",
+   "new_price": 3847.6,
+   "new_formula": "3517.93+100.37+229.3",
+   "basis": "manual",
+   "score": 0.4,
+   "status": "TODO",
+   "note": "2020 库基础混凝土垫层仅 C15(特细砂), 我方设计 C20; 等级不一致, 待定按 C15 计还是另换商品混凝土子目",
+   "candidates": [
+    {
+     "code": "AS0026",
+     "name": "混凝土模板及支架（撑） 基础垫层 木模板",
+     "price": 4546.95,
+     "score": 0.455
+    },
+    {
+     "code": "AS0027",
+     "name": "混凝土模板及支架（撑） 基础垫层 复合模板",
+     "price": 3236.79,
+     "score": 0.435
+    },
+    {
+     "code": "AE0001",
+     "name": "基础混凝土垫层(特细砂) C15",
+     "price": 3847.6,
+     "score": 0.4
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0002",
+   "old_name": "楼地面垫层 现拌混凝土",
+   "old_price": 3988.73,
+   "old_unit": "",
+   "new_code": "AE0002",
+   "new_name": "楼地面混凝土垫层(特细砂) C15",
+   "new_price": 3696.3,
+   "new_formula": "3408.3700000000003+87.66+200.27",
+   "basis": "manual",
+   "score": 0.556,
+   "status": "TODO",
+   "note": "2020 库楼地面混凝土垫层仅 C15(特细砂), 我方设计 C20/C25; 等级不一致, 待定",
+   "candidates": [
+    {
+     "code": "AE0004",
+     "name": "楼地面混凝土垫层 矿渣",
+     "price": 2340.6,
+     "score": 0.556
+    },
+    {
+     "code": "AE0003",
+     "name": "楼地面混凝土垫层 炉渣",
+     "price": 2387.8,
+     "score": 0.556
+    },
+    {
+     "code": "AD0249",
+     "name": "楼地面垫层 炉渣 干铺",
+     "price": 890.21,
+     "score": 0.471
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0010",
+   "old_name": "独立基础 现拌混凝土",
+   "old_price": 4532.89,
+   "old_unit": "",
+   "new_code": "AE0010",
+   "new_name": "独立基础(特细砂) 混凝土 C30",
+   "new_price": 4286.11,
+   "new_formula": "3943.6599999999994+104.26+238.19",
+   "basis": "manual",
+   "score": 0.5,
+   "status": "manual",
+   "note": "库内同名, 按父清单 C30 取 独立基础(特细砂) 混凝土 C30",
+   "candidates": [
+    {
+     "code": "AE0013",
+     "name": "独立基础 商品混凝土 C30",
+     "price": 4156.95,
+     "score": 0.526
+    },
+    {
+     "code": "AE0010",
+     "name": "独立基础(特细砂) 混凝土 C30",
+     "price": 4286.11,
+     "score": 0.5
+    },
+    {
+     "code": "AE0012",
+     "name": "独立基础 毛石商品混凝土 C30",
+     "price": 4008.93,
+     "score": 0.476
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0014",
+   "old_name": "满堂基础 现拌混凝土",
+   "old_price": 4455.36,
+   "old_unit": "",
+   "new_code": "AE0014",
+   "new_name": "满堂基础(特细砂) C30",
+   "new_price": 4221.3,
+   "new_formula": "3897.1200000000003+98.7+225.48",
+   "basis": "manual",
+   "score": 0.526,
+   "status": "manual",
+   "note": "库内同名, 满堂基础(特细砂) C30",
+   "candidates": [
+    {
+     "code": "AE0015",
+     "name": "满堂基础 商品混凝土 C30",
+     "price": 4172.07,
+     "score": 0.526
+    },
+    {
+     "code": "AS0030",
+     "name": "混凝土模板及支架（撑） 满堂基础 复合模板",
+     "price": 3920.24,
+     "score": 0.435
+    },
+    {
+     "code": "AR0022",
+     "name": "钢筋混凝土基础拆除",
+     "price": 506.45,
+     "score": 0.375
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0024",
+   "old_name": "矩形柱 现拌混凝土",
+   "old_price": 4559.18,
+   "old_unit": "",
+   "new_code": "AE0024",
+   "new_name": "现浇混凝土 矩形柱(特细砂) C30",
+   "new_price": 4288.76,
+   "new_formula": "3945.75+104.43+238.58",
+   "basis": "manual",
+   "score": 0.4,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 矩形柱(特细砂) C30",
+   "candidates": [
+    {
+     "code": "AE0025",
+     "name": "矩形柱 商品混凝土 C30",
+     "price": 4323.36,
+     "score": 0.471
+    },
+    {
+     "code": "AE0024",
+     "name": "现浇混凝土 矩形柱(特细砂) C30",
+     "price": 4288.76,
+     "score": 0.4
+    },
+    {
+     "code": "AS0040",
+     "name": "混凝土模板及支架（撑） 矩形柱 复合模板",
+     "price": 5270.56,
+     "score": 0.381
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0026",
+   "old_name": "构造柱 现拌混凝土",
+   "old_price": 5499.52,
+   "old_unit": "",
+   "new_code": "AE0026",
+   "new_name": "现浇混凝土 构造柱(特细砂) C20",
+   "new_price": 4295.11,
+   "new_formula": "3877.8199999999997+127.05+290.24",
+   "basis": "manual",
+   "score": 0.4,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 构造柱(特细砂) C20",
+   "candidates": [
+    {
+     "code": "AE0027",
+     "name": "构造柱 商品混凝土 C20",
+     "price": 4280.8,
+     "score": 0.471
+    },
+    {
+     "code": "AE0026",
+     "name": "现浇混凝土 构造柱(特细砂) C20",
+     "price": 4295.11,
+     "score": 0.4
+    },
+    {
+     "code": "AS0041",
+     "name": "混凝土模板及支架（撑） 构造柱 复合模板",
+     "price": 4892.17,
+     "score": 0.381
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0034",
+   "old_name": "基础梁 现拌混凝土",
+   "old_price": 4354.02,
+   "old_unit": "",
+   "new_code": "AE0034",
+   "new_name": "现浇混凝土 基础梁(特细砂) C30",
+   "new_price": 4116.46,
+   "new_formula": "3822.19+89.59+204.68",
+   "basis": "manual",
+   "score": 0.4,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 基础梁(特细砂) C30",
+   "candidates": [
+    {
+     "code": "AE0035",
+     "name": "基础梁 商品混凝土 C30",
+     "price": 4181.06,
+     "score": 0.471
+    },
+    {
+     "code": "AR0022",
+     "name": "钢筋混凝土基础拆除",
+     "price": 506.45,
+     "score": 0.4
+    },
+    {
+     "code": "AE0034",
+     "name": "现浇混凝土 基础梁(特细砂) C30",
+     "price": 4116.46,
+     "score": 0.4
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0036",
+   "old_name": "矩形梁 现拌混凝土",
+   "old_price": 4453.88,
+   "old_unit": "",
+   "new_code": "AE0036",
+   "new_name": "现浇混凝土 矩形梁(特细砂) C30",
+   "new_price": 4200.45,
+   "new_formula": "3882.8700000000003+96.69+220.89",
+   "basis": "manual",
+   "score": 0.4,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 矩形梁(特细砂) C30",
+   "candidates": [
+    {
+     "code": "AE0037",
+     "name": "矩形梁 商品混凝土 C30",
+     "price": 4196.69,
+     "score": 0.471
+    },
+    {
+     "code": "AE0036",
+     "name": "现浇混凝土 矩形梁(特细砂) C30",
+     "price": 4200.45,
+     "score": 0.4
+    },
+    {
+     "code": "AS0044",
+     "name": "混凝土模板及支架（撑） 矩形梁 复合模板",
+     "price": 5068.56,
+     "score": 0.381
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0040",
+   "old_name": "圈梁 现拌混凝土",
+   "old_price": 5033.22,
+   "old_unit": "",
+   "new_code": "AE0040",
+   "new_name": "现浇混凝土 圈梁(特细砂) C20",
+   "new_price": 4223.44,
+   "new_formula": "3829.0099999999993+120.09+274.34",
+   "basis": "manual",
+   "score": 0.4,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 圈梁(特细砂) C20",
+   "candidates": [
+    {
+     "code": "AR0021",
+     "name": "零星混凝土",
+     "price": 321.45,
+     "score": 0.4
+    },
+    {
+     "code": "AK0010",
+     "name": "矿渣混凝土",
+     "price": 3253.58,
+     "score": 0.4
+    },
+    {
+     "code": "AK0009",
+     "name": "炉渣混凝土",
+     "price": 3142.24,
+     "score": 0.4
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0042",
+   "old_name": "过梁 现拌混凝土",
+   "old_price": 5252.22,
+   "old_unit": "",
+   "new_code": "AE0042",
+   "new_name": "现浇混凝土 过梁(特细砂) C20",
+   "new_price": 4274.37,
+   "new_formula": "3868.9699999999993+123.43+281.97",
+   "basis": "manual",
+   "score": 0.4,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 过梁(特细砂) C20",
+   "candidates": [
+    {
+     "code": "AR0021",
+     "name": "零星混凝土",
+     "price": 321.45,
+     "score": 0.4
+    },
+    {
+     "code": "AK0010",
+     "name": "矿渣混凝土",
+     "price": 3253.58,
+     "score": 0.4
+    },
+    {
+     "code": "AK0009",
+     "name": "炉渣混凝土",
+     "price": 3142.24,
+     "score": 0.4
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0048",
+   "old_name": "直形墙 现拌混凝土",
+   "old_price": 4598.79,
+   "old_unit": "",
+   "new_code": "AE0049",
+   "new_name": "现浇混凝土 直形墙(墙厚≤500mm)(特细砂) C30",
+   "new_price": 4264.03,
+   "new_formula": "3927.4699999999993+102.47+234.09",
+   "basis": "manual",
+   "score": 0.5,
+   "status": "manual",
+   "note": "库内直形墙按墙厚分三档, 3# 池壁 300mm 落 ≤500mm 档",
+   "candidates": [
+    {
+     "code": "AB0064",
+     "name": "混凝土导墙 现场搅拌混凝土",
+     "price": 4093.35,
+     "score": 0.5
+    },
+    {
+     "code": "AE0051",
+     "name": "现浇混凝土 直形墙 商品混凝土 C30",
+     "price": 4366.54,
+     "score": 0.4
+    },
+    {
+     "code": "AS0052",
+     "name": "混凝土模板及支架（撑） 直形墙 复合模板",
+     "price": 5212.76,
+     "score": 0.381
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0066",
+   "old_name": "平板 现拌混凝土",
+   "old_price": 4536.68,
+   "old_unit": "",
+   "new_code": "AE0065",
+   "new_name": "现浇混凝土 平板(特细砂) C30",
+   "new_price": 4273.34,
+   "new_formula": "3941.17+101.13+231.04",
+   "basis": "manual",
+   "score": 0.4,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 平板(特细砂) C30",
+   "candidates": [
+    {
+     "code": "AR0021",
+     "name": "零星混凝土",
+     "price": 321.45,
+     "score": 0.4
+    },
+    {
+     "code": "AK0010",
+     "name": "矿渣混凝土",
+     "price": 3253.58,
+     "score": 0.4
+    },
+    {
+     "code": "AK0009",
+     "name": "炉渣混凝土",
+     "price": 3142.24,
+     "score": 0.4
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0090",
+   "old_name": "直形楼梯 现拌混凝土",
+   "old_price": 1451.45,
+   "old_unit": "",
+   "new_code": "AE0089",
+   "new_name": "现浇混凝土 直形楼梯(特细砂) C30",
+   "new_price": 1331.02,
+   "new_formula": "1163.18+51.1+116.74",
+   "basis": "manual",
+   "score": 0.455,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 直形楼梯(特细砂) C30(按 10m2 计)",
+   "candidates": [
+    {
+     "code": "AS0085",
+     "name": "混凝土模板及支架（撑） 直形楼梯 木模板",
+     "price": 1647.29,
+     "score": 0.455
+    },
+    {
+     "code": "AE0091",
+     "name": "现浇混凝土 直形楼梯 商品混凝土 C30",
+     "price": 1294.63,
+     "score": 0.455
+    },
+    {
+     "code": "AE0089",
+     "name": "现浇混凝土 直形楼梯(特细砂) C30",
+     "price": 1331.02,
+     "score": 0.455
+    }
+   ],
+   "new_unit": "10m2"
+  },
+  {
+   "old_code": "AE0098",
+   "old_name": "散水、坡道 现拌混凝土",
+   "old_price": 4582.65,
+   "old_unit": "",
+   "new_code": "AE0097",
+   "new_name": "现浇混凝土 散水、坡道(特细砂) C20",
+   "new_price": 4155.57,
+   "new_formula": "3782.4199999999996+113.61+259.54",
+   "basis": "manual",
+   "score": 0.455,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 散水、坡道(特细砂) C20",
+   "candidates": [
+    {
+     "code": "AE0098",
+     "name": "现浇混凝土 散水、坡道 商品混凝土 C20",
+     "price": 4019.25,
+     "score": 0.455
+    },
+    {
+     "code": "AE0097",
+     "name": "现浇混凝土 散水、坡道(特细砂) C20",
+     "price": 4155.57,
+     "score": 0.455
+    },
+    {
+     "code": "AR0019",
+     "name": "混凝土地面及散水拆除",
+     "price": 224.98,
+     "score": 0.353
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0106",
+   "old_name": "台阶 现拌混凝土",
+   "old_price": 4683.52,
+   "old_unit": "",
+   "new_code": "AE0105",
+   "new_name": "现浇混凝土 台阶(特细砂) C20",
+   "new_price": 4235.45,
+   "new_formula": "3840.74+120.17+274.54",
+   "basis": "manual",
+   "score": 0.4,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 台阶(特细砂) C20",
+   "candidates": [
+    {
+     "code": "AR0021",
+     "name": "零星混凝土",
+     "price": 321.45,
+     "score": 0.4
+    },
+    {
+     "code": "AK0010",
+     "name": "矿渣混凝土",
+     "price": 3253.58,
+     "score": 0.4
+    },
+    {
+     "code": "AK0009",
+     "name": "炉渣混凝土",
+     "price": 3142.24,
+     "score": 0.4
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0108",
+   "old_name": "压顶、扶手 现拌混凝土",
+   "old_price": 4769.89,
+   "old_unit": "",
+   "new_code": "AE0107",
+   "new_name": "现浇混凝土 压顶、扶手（特细砂） C20",
+   "new_price": 4306.07,
+   "new_formula": "3893.47+125.62+286.98",
+   "basis": "manual",
+   "score": 0.455,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 压顶、扶手(特细砂) C20",
+   "candidates": [
+    {
+     "code": "AE0107",
+     "name": "现浇混凝土 压顶、扶手（特细砂） C20",
+     "price": 4306.07,
+     "score": 0.455
+    },
+    {
+     "code": "AS0100",
+     "name": "混凝土模板及支架（撑） 扶手、压顶 木模板",
+     "price": 5750.55,
+     "score": 0.364
+    },
+    {
+     "code": "AE0108",
+     "name": "现浇混凝土 扶手、压顶 商品混凝土 C20",
+     "price": 4268.03,
+     "score": 0.364
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0112",
+   "old_name": "小型构件 现拌混凝土",
+   "old_price": 6006.59,
+   "old_unit": "",
+   "new_code": "AE0111",
+   "new_name": "现浇混凝土 小型构件 特细砂 C20",
+   "new_price": 5348.34,
+   "new_formula": "4726.429999999999+189.35+432.56",
+   "basis": "manual",
+   "score": 0.476,
+   "status": "manual",
+   "note": "库内同名, 现浇混凝土 小型构件 特细砂 C20",
+   "candidates": [
+    {
+     "code": "AE0133",
+     "name": "预制混凝土 小型构件安装 特细砂",
+     "price": 8052.47,
+     "score": 0.476
+    },
+    {
+     "code": "AS0093",
+     "name": "混凝土模板及支架（撑） 小型构件 木模板",
+     "price": 8752.72,
+     "score": 0.455
+    },
+    {
+     "code": "AE0113",
+     "name": "现浇混凝土 小型构件 商品混凝土 C20",
+     "price": 5086.14,
+     "score": 0.455
+    }
+   ],
+   "new_unit": "10m3"
+  },
+  {
+   "old_code": "AE0144",
+   "old_name": "混凝土模板及支撑 独立基础 复合模板",
+   "old_price": 5874.41,
+   "old_unit": "",
+   "new_code": "AS0028",
+   "new_name": "混凝土模板及支架（撑） 独立基础 复合模板",
+   "new_price": 5297.41,
+   "new_formula": "4857.650000000001+136.23+303.53",
+   "basis": "manual",
+   "score": 0.897,
+   "status": "manual",
+   "note": "2020 库模板改挂 AS 段, 名称加「及支架(撑)」",
+   "candidates": [
+    {
+     "code": "AS0028",
+     "name": "混凝土模板及支架（撑） 独立基础 复合模板",
+     "price": 5297.41,
+     "score": 0.897
+    },
+    {
+     "code": "AS0039",
+     "name": "混凝土模板及支架（撑） 杯形基础 复合模板",
+     "price": 5936.79,
+     "score": 0.69
+    },
+    {
+     "code": "AS0030",
+     "name": "混凝土模板及支架（撑） 满堂基础 复合模板",
+     "price": 3920.24,
+     "score": 0.69
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AE0146",
+   "old_name": "混凝土模板及支撑 满堂基础 复合模板",
+   "old_price": 4364.48,
+   "old_unit": "",
+   "new_code": "AS0030",
+   "new_name": "混凝土模板及支架（撑） 满堂基础 复合模板",
+   "new_price": 3920.24,
+   "new_formula": "3579.84+105.45+234.95",
+   "basis": "manual",
+   "score": 0.897,
+   "status": "manual",
+   "note": "同上, 满堂基础 复合模板",
+   "candidates": [
+    {
+     "code": "AS0030",
+     "name": "混凝土模板及支架（撑） 满堂基础 复合模板",
+     "price": 3920.24,
+     "score": 0.897
+    },
+    {
+     "code": "AS0039",
+     "name": "混凝土模板及支架（撑） 杯形基础 复合模板",
+     "price": 5936.79,
+     "score": 0.69
+    },
+    {
+     "code": "AS0029",
+     "name": "混凝土模板及支架（撑） 带形基础 复合模板",
+     "price": 4791.27,
+     "score": 0.69
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AE0155",
+   "old_name": "混凝土模板及支撑 矩形柱 复合模板",
+   "old_price": 5934.25,
+   "old_unit": "",
+   "new_code": "AS0040",
+   "new_name": "混凝土模板及支架（撑） 矩形柱 复合模板",
+   "new_price": 5270.56,
+   "new_formula": "4766.880000000001+156.03+347.65",
+   "basis": "manual",
+   "score": 0.889,
+   "status": "manual",
+   "note": "同上, 矩形柱 复合模板",
+   "candidates": [
+    {
+     "code": "AS0040",
+     "name": "混凝土模板及支架（撑） 矩形柱 复合模板",
+     "price": 5270.56,
+     "score": 0.889
+    },
+    {
+     "code": "AS0044",
+     "name": "混凝土模板及支架（撑） 矩形梁 复合模板",
+     "price": 5068.56,
+     "score": 0.741
+    },
+    {
+     "code": "AS0042",
+     "name": "混凝土模板及支架（撑） 异形柱 复合模板",
+     "price": 6815.18,
+     "score": 0.741
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AE0158",
+   "old_name": "混凝土模板及支撑 基础梁 复合模板",
+   "old_price": 5648,
+   "old_unit": "",
+   "new_code": "AS0043",
+   "new_name": "混凝土模板及支架（撑） 基础梁 复合模板",
+   "new_price": 4985.77,
+   "new_formula": "4482.260000000001+155.98+347.53",
+   "basis": "manual",
+   "score": 0.889,
+   "status": "manual",
+   "note": "同上, 基础梁 复合模板",
+   "candidates": [
+    {
+     "code": "AS0043",
+     "name": "混凝土模板及支架（撑） 基础梁 复合模板",
+     "price": 4985.77,
+     "score": 0.889
+    },
+    {
+     "code": "AS0027",
+     "name": "混凝土模板及支架（撑） 基础垫层 复合模板",
+     "price": 3236.79,
+     "score": 0.714
+    },
+    {
+     "code": "AS0049",
+     "name": "混凝土模板及支架（撑） 过梁 复合模板",
+     "price": 5986.66,
+     "score": 0.692
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AE0159",
+   "old_name": "混凝土模板及支撑 矩形梁 复合模板",
+   "old_price": 6379.91,
+   "old_unit": "",
+   "new_code": "AS0044",
+   "new_name": "混凝土模板及支架（撑） 矩形梁 复合模板",
+   "new_price": 5068.56,
+   "new_formula": "4551.91+160.05+356.6",
+   "basis": "manual",
+   "score": 0.889,
+   "status": "manual",
+   "note": "2020 库模板改挂 AS 段, 矩形梁 复合模板",
+   "candidates": [
+    {
+     "code": "AS0044",
+     "name": "混凝土模板及支架（撑） 矩形梁 复合模板",
+     "price": 5068.56,
+     "score": 0.889
+    },
+    {
+     "code": "AS0040",
+     "name": "混凝土模板及支架（撑） 矩形柱 复合模板",
+     "price": 5270.56,
+     "score": 0.741
+    },
+    {
+     "code": "AS0049",
+     "name": "混凝土模板及支架（撑） 过梁 复合模板",
+     "price": 5986.66,
+     "score": 0.692
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AE0171",
+   "old_name": "混凝土模板及支撑 直形墙 复合模板",
+   "old_price": 5876.44,
+   "old_unit": "",
+   "new_code": "AS0052",
+   "new_name": "混凝土模板及支架（撑） 直形墙 复合模板",
+   "new_price": 5212.76,
+   "new_formula": "4710.18+155.69+346.89",
+   "basis": "manual",
+   "score": 0.889,
+   "status": "manual",
+   "note": "同上, 直形墙 复合模板",
+   "candidates": [
+    {
+     "code": "AS0052",
+     "name": "混凝土模板及支架（撑） 直形墙 复合模板",
+     "price": 5212.76,
+     "score": 0.889
+    },
+    {
+     "code": "AS0086",
+     "name": "混凝土模板及支架（撑） 直形楼梯 复合模板",
+     "price": 1211.58,
+     "score": 0.714
+    },
+    {
+     "code": "AS0053",
+     "name": "混凝土模板及支架（撑） 挡土墙 复合模板",
+     "price": 5300.56,
+     "score": 0.667
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AE0179",
+   "old_name": "混凝土模板及支撑 平板 复合模板",
+   "old_price": 5579.47,
+   "old_unit": "",
+   "new_code": "AS0059",
+   "new_name": "混凝土模板及支架（撑） 平板 复合模板",
+   "new_price": 4964.84,
+   "new_formula": "4493.12+146.13+325.59",
+   "basis": "manual",
+   "score": 0.88,
+   "status": "manual",
+   "note": "同上, 平板 复合模板",
+   "candidates": [
+    {
+     "code": "AS0059",
+     "name": "混凝土模板及支架（撑） 平板 复合模板",
+     "price": 4964.84,
+     "score": 0.88
+    },
+    {
+     "code": "AS0113",
+     "name": "混凝土模板及支架（撑） 挂板 复合模板",
+     "price": 6538.41,
+     "score": 0.72
+    },
+    {
+     "code": "AS0071",
+     "name": "混凝土模板及支架（撑） 栏板 复合模板",
+     "price": 5882.11,
+     "score": 0.72
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AE0224",
+   "old_name": "混凝土模板及支撑 梁 每超过1m增加费",
+   "old_price": 651.35,
+   "old_unit": "",
+   "new_code": "AS0102",
+   "new_name": "混凝土模板及支架（撑） 梁 每超过1m增加费",
+   "new_price": 552.08,
+   "new_formula": "477.2800000000001+23.17+51.63",
+   "basis": "manual",
+   "score": 0.909,
+   "status": "manual",
+   "note": "同上, 梁 每超过1m增加费",
+   "candidates": [
+    {
+     "code": "AS0102",
+     "name": "混凝土模板及支架（撑） 梁 每超过1m增加费",
+     "price": 552.08,
+     "score": 0.909
+    },
+    {
+     "code": "AS0105",
+     "name": "混凝土模板及支架（撑） 墙 每超过1m增加费",
+     "price": 412.76,
+     "score": 0.788
+    },
+    {
+     "code": "AS0104",
+     "name": "混凝土模板及支架（撑） 柱 每超过1m增加费",
+     "price": 461.87,
+     "score": 0.788
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AE0225",
+   "old_name": "混凝土模板及支撑 板 每超过1m增加费",
+   "old_price": 682.4,
+   "old_unit": "",
+   "new_code": "AS0103",
+   "new_name": "混凝土模板及支架（撑） 板 每超过1m增加费",
+   "new_price": 580.6,
+   "new_formula": "501.57+24.48+54.55",
+   "basis": "manual",
+   "score": 0.909,
+   "status": "manual",
+   "note": "同上, 板 每超过1m增加费",
+   "candidates": [
+    {
+     "code": "AS0103",
+     "name": "混凝土模板及支架（撑） 板 每超过1m增加费",
+     "price": 580.6,
+     "score": 0.909
+    },
+    {
+     "code": "AS0105",
+     "name": "混凝土模板及支架（撑） 墙 每超过1m增加费",
+     "price": 412.76,
+     "score": 0.788
+    },
+    {
+     "code": "AS0104",
+     "name": "混凝土模板及支架（撑） 柱 每超过1m增加费",
+     "price": 461.87,
+     "score": 0.788
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AE0226",
+   "old_name": "混凝土模板及支撑 柱 每超过1m增加费",
+   "old_price": 541.87,
+   "old_unit": "",
+   "new_code": "AS0104",
+   "new_name": "混凝土模板及支架（撑） 柱 每超过1m增加费",
+   "new_price": 461.87,
+   "new_formula": "397.78999999999996+19.85+44.23",
+   "basis": "manual",
+   "score": 0.909,
+   "status": "manual",
+   "note": "同上, 柱 每超过1m增加费",
+   "candidates": [
+    {
+     "code": "AS0104",
+     "name": "混凝土模板及支架（撑） 柱 每超过1m增加费",
+     "price": 461.87,
+     "score": 0.909
+    },
+    {
+     "code": "AS0105",
+     "name": "混凝土模板及支架（撑） 墙 每超过1m增加费",
+     "price": 412.76,
+     "score": 0.788
+    },
+    {
+     "code": "AS0103",
+     "name": "混凝土模板及支架（撑） 板 每超过1m增加费",
+     "price": 580.6,
+     "score": 0.788
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AE0236",
+   "old_name": "现浇构件钢筋 钢筋 直径≤φ10",
+   "old_price": 5791.36,
+   "old_unit": "",
+   "new_code": "AE0141",
+   "new_name": "现浇构件钢筋 制作安装 直径≤φ10",
+   "new_price": 5644.91,
+   "new_formula": "5324.96+97.9+222.05",
+   "basis": "manual",
+   "score": 0.696,
+   "status": "manual",
+   "note": "无屈服要求的普通钢筋, 2020 库名「制作安装 直径≤φ10」",
+   "candidates": [
+    {
+     "code": "AE0141",
+     "name": "现浇构件钢筋 制作安装 直径≤φ10",
+     "price": 5644.91,
+     "score": 0.696
+    },
+    {
+     "code": "AE0143",
+     "name": "现浇构件钢筋 制作安装 直径＞φ16",
+     "price": 5663.53,
+     "score": 0.609
+    },
+    {
+     "code": "AE0142",
+     "name": "现浇构件钢筋 制作安装 直径φ12～16",
+     "price": 5690.97,
+     "score": 0.56
+    }
+   ],
+   "new_unit": "t"
+  },
+  {
+   "old_code": "AE0239",
+   "old_name": "现浇构件钢筋 带肋钢筋(屈服强度≥400) 直径≤φ10",
+   "old_price": 5977.18,
+   "old_unit": "",
+   "new_code": "AE0144",
+   "new_name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径≤φ10",
+   "new_price": 5771.07,
+   "new_formula": "5420.75+107.2+243.12",
+   "basis": "manual",
+   "score": 0.842,
+   "status": "manual",
+   "note": "带肋(≥400) 2020 库称「高强钢筋(屈服强度≥400)」, 直径 ≤φ10",
+   "candidates": [
+    {
+     "code": "AE0144",
+     "name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径≤φ10",
+     "price": 5771.07,
+     "score": 0.842
+    },
+    {
+     "code": "AE0146",
+     "name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径＞φ16",
+     "price": 5842.28,
+     "score": 0.789
+    },
+    {
+     "code": "AE0145",
+     "name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径φ12～16",
+     "price": 5817.37,
+     "score": 0.75
+    }
+   ],
+   "new_unit": "t"
+  },
+  {
+   "old_code": "AE0240",
+   "old_name": "现浇构件钢筋 带肋钢筋(屈服强度≥400) 直径φ12～16",
+   "old_price": 5793.44,
+   "old_unit": "",
+   "new_code": "AE0145",
+   "new_name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径φ12～16",
+   "new_price": 5817.37,
+   "new_formula": "5456.95+110.29+250.13",
+   "basis": "manual",
+   "score": 0.857,
+   "status": "manual",
+   "note": "同上, 直径 φ12~16",
+   "candidates": [
+    {
+     "code": "AE0145",
+     "name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径φ12～16",
+     "price": 5817.37,
+     "score": 0.857
+    },
+    {
+     "code": "AE0146",
+     "name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径＞φ16",
+     "price": 5842.28,
+     "score": 0.8
+    },
+    {
+     "code": "AE0144",
+     "name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径≤φ10",
+     "price": 5771.07,
+     "score": 0.75
+    }
+   ],
+   "new_unit": "t"
+  },
+  {
+   "old_code": "AE0241",
+   "old_name": "现浇构件钢筋 带肋钢筋(屈服强度≥400) 直径＞φ16",
+   "old_price": 5621.3,
+   "old_unit": "",
+   "new_code": "AE0146",
+   "new_name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径＞φ16",
+   "new_price": 5842.28,
+   "new_formula": "5461.42+116.54+264.32",
+   "basis": "manual",
+   "score": 0.842,
+   "status": "manual",
+   "note": "同上, 直径 >φ16",
+   "candidates": [
+    {
+     "code": "AE0146",
+     "name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径＞φ16",
+     "price": 5842.28,
+     "score": 0.842
+    },
+    {
+     "code": "AE0145",
+     "name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径φ12～16",
+     "price": 5817.37,
+     "score": 0.8
+    },
+    {
+     "code": "AE0144",
+     "name": "现浇构件钢筋 高强钢筋（屈服强度≥400） 直径≤φ10",
+     "price": 5771.07,
+     "score": 0.789
+    }
+   ],
+   "new_unit": "t"
+  },
+  {
+   "old_code": "AE0249",
+   "old_name": "钢筋网片 制作安装",
+   "old_price": 6048.74,
+   "old_unit": "",
+   "new_code": "AE0157",
+   "new_name": "钢筋网片 制作安装",
+   "new_price": 5986.06,
+   "new_formula": "5536.900000000001+137.44+311.72",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "t"
+  },
+  {
+   "old_code": "AJ0016",
+   "old_name": "屋面卷材防水 弹性体改性沥青防水卷材",
+   "old_price": 5373.77,
+   "old_unit": "",
+   "new_code": "AJ0016",
+   "new_name": "屋面卷材防水 弹性体改性沥青防水卷材",
+   "new_price": 5109.84,
+   "new_formula": "4844.56+81.62+183.66",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AJ0046",
+   "old_name": "屋面涂膜防水 聚合物水泥(JS)防水涂料 涂膜厚1.0mm",
+   "old_price": 2866.49,
+   "old_unit": "",
+   "new_code": "AJ0046",
+   "new_name": "屋面涂膜防水 聚合物水泥(JS)防水涂料 涂膜厚1.0mm",
+   "new_price": 1931.47,
+   "new_formula": "1726.3600000000001+63.11+142.0",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AJ0165",
+   "old_name": "墙面变形缝 钢板止水带",
+   "old_price": 663.95,
+   "old_unit": "",
+   "new_code": "AJ0163",
+   "new_name": "墙面变形缝 钢板止水带",
+   "new_price": 615.9,
+   "new_formula": "556.46+18.29+41.15",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "10m"
+  },
+  {
+   "old_code": "AK0041",
+   "old_name": "保温隔热屋面 干铺岩棉板 厚度(mm) ≤100",
+   "old_price": 2702.63,
+   "old_unit": "",
+   "new_code": "AK0040",
+   "new_name": "干铺岩棉板 厚度(mm) ≤100",
+   "new_price": 2569.58,
+   "new_formula": "2413.32+48.08+108.18",
+   "basis": "manual",
+   "score": 0.786,
+   "status": "manual",
+   "note": "干铺岩棉板 厚度(mm)≤100, 与我方 90mm 同档",
+   "candidates": [
+    {
+     "code": "AK0040",
+     "name": "干铺岩棉板 厚度(mm) ≤100",
+     "price": 2569.58,
+     "score": 0.786
+    },
+    {
+     "code": "AK0041",
+     "name": "干铺岩棉板 厚度(mm) ≤120",
+     "price": 3082.16,
+     "score": 0.643
+    },
+    {
+     "code": "AK0039",
+     "name": "干铺岩棉板 厚度(mm) ≤80",
+     "price": 2028.33,
+     "score": 0.593
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AL0010",
+   "old_name": "金刚砂耐磨楼地面",
+   "old_price": 4449.16,
+   "old_unit": "",
+   "new_code": "AL0013",
+   "new_name": "楼地面 金刚砂楼地面",
+   "new_price": 3145.63,
+   "new_formula": "2969.17+53.85+122.61",
+   "basis": "manual",
+   "score": 0.615,
+   "status": "manual",
+   "note": "2020 库名「楼地面 金刚砂楼地面」",
+   "candidates": [
+    {
+     "code": "AL0013",
+     "name": "楼地面 金刚砂楼地面",
+     "price": 3145.63,
+     "score": 0.615
+    },
+    {
+     "code": "AL0371",
+     "name": "晶面 楼地面",
+     "price": 3006.86,
+     "score": 0.364
+    },
+    {
+     "code": "AL0354",
+     "name": "防滑条 金刚砂",
+     "price": 271.17,
+     "score": 0.333
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AL0071",
+   "old_name": "地砖楼地面 现拌砂浆 每块面积≤0.36m2",
+   "old_price": 9798.84,
+   "old_unit": "",
+   "new_code": "AL0116",
+   "new_name": "地砖楼地面 ≤300mm×300mm 水泥砂浆",
+   "new_price": 7315.3,
+   "new_formula": "6607.54+216.08+491.68",
+   "basis": "manual",
+   "score": 0.452,
+   "status": "manual",
+   "note": "地砖 300×300 落 ≤300mm×300mm 水泥砂浆 档(现拌=水泥砂浆)",
+   "candidates": [
+    {
+     "code": "AL0130",
+     "name": "地砖楼地面 拼贴碎块面层 湿拌砂浆",
+     "price": 8650.56,
+     "score": 0.452
+    },
+    {
+     "code": "AL0129",
+     "name": "地砖楼地面 拼贴碎块面层 干混砂浆",
+     "price": 8841.8,
+     "score": 0.387
+    },
+    {
+     "code": "AL0128",
+     "name": "地砖楼地面 拼贴碎块面层 水泥砂浆",
+     "price": 8799.27,
+     "score": 0.387
+    }
+   ],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AP0277",
+   "old_name": "外墙抹灰面 真石漆",
+   "old_price": 7165.19,
+   "old_unit": "",
+   "new_code": "AP0314",
+   "new_name": "外墙抹灰面 真石漆",
+   "new_price": 6487.86,
+   "new_formula": "5993.01+151.08+343.77",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "100m2"
+  },
+  {
+   "old_code": "AQ0057",
+   "old_name": "成品金属栏杆栏板(包括扶手)",
+   "old_price": 1951.3,
+   "old_unit": "",
+   "new_code": "",
+   "new_name": "",
+   "new_price": null,
+   "new_formula": "",
+   "basis": "",
+   "score": 0.375,
+   "status": "TODO",
+   "note": "2020 库无「成品金属栏杆栏板」子目; 最近为 AQ0068 成品不锈钢管栏杆(带扶手) 直形, 口径不等, 待确认按哪条挂",
+   "candidates": [
+    {
+     "code": "AR0104",
+     "name": "金属栏杆拆除",
+     "price": 90.03,
+     "score": 0.375
+    },
+    {
+     "code": "AQ0075",
+     "name": "成品木扶手 型钢栏杆",
+     "price": 1511.89,
+     "score": 0.316
+    },
+    {
+     "code": "AQ0071",
+     "name": "成品铁花栏杆 铸铁栏板",
+     "price": 1424.87,
+     "score": 0.3
+    }
+   ]
+  },
+  {
+   "old_code": "AR0113",
+   "old_name": "大型机械设备进场费 履带式挖掘机(斗容量) ≤1m3",
+   "old_price": 3617.3,
+   "old_unit": "",
+   "new_code": "AS0202",
+   "new_name": "大型机械设备进场费 履带式挖掘机（斗容量） ≤1m3",
+   "new_price": 3434.27,
+   "new_formula": "2929.7299999999996+156.3+348.24",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "台次"
+  },
+  {
+   "old_code": "AR0117",
+   "old_name": "大型机械设备进场费 履带式起重机 提升质量 ≤30t",
+   "old_price": 4884.56,
+   "old_unit": "",
+   "new_code": "AS0206",
+   "new_name": "大型机械设备进场费 履带式起重机 提升质量 ≤30t",
+   "new_price": 4857.98,
+   "new_formula": "4133.379999999999+224.47+500.13",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "台次"
+  },
+  {
+   "old_code": "AR0140",
+   "old_name": "大型机械设备进场费 履带式旋挖钻机",
+   "old_price": 5665.78,
+   "old_unit": "",
+   "new_code": "AS0229",
+   "new_name": "大型机械设备进场费 履带式旋挖钻机",
+   "new_price": 5672.34,
+   "new_formula": "4821.18+263.67+587.49",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "台次"
+  },
+  {
+   "old_code": "AR0155",
+   "old_name": "大型机械一次安拆费 履带式旋挖钻机",
+   "old_price": 3898.02,
+   "old_unit": "",
+   "new_code": "AS0244",
+   "new_name": "大型机械一次安拆费 履带式旋挖钻机",
+   "new_price": 3912.48,
+   "new_formula": "3304.46+188.35+419.67",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "台次"
+  },
+  {
+   "old_code": "AR0168",
+   "old_name": "集水井 干砖砌排水井",
+   "old_price": 2765.77,
+   "old_unit": "",
+   "new_code": "AS0257",
+   "new_name": "集水井 干砖砌排水井",
+   "new_price": 2462.38,
+   "new_formula": "2205.15+79.69+177.54",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "座"
+  },
+  {
+   "old_code": "AR0184",
+   "old_name": "集水井排水",
+   "old_price": 56.05,
+   "old_unit": "",
+   "new_code": "AS0273",
+   "new_name": "集水井排水",
+   "new_price": 57.41,
+   "new_formula": "48.489999999999995+2.76+6.16",
+   "basis": "exact",
+   "score": 1.0,
+   "status": "auto",
+   "note": "名称归一后唯一同名命中",
+   "candidates": [],
+   "new_unit": "套天"
+  }
+ ]
+}
