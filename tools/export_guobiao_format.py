@@ -1656,6 +1656,52 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     labor_total = round(labor_total + labor_extra, 2)
     mech_total = round(mech_total, 2)
 
+    # 2026-12-10 二次统一算价(置于所有 append 之后): 清单行 -> 定额号 显式映射, 价 = 库价折算
+    # 二次换号(针对 append 在首轮换号之后的行): 现拌档 -> 商品砼档
+    for d in rows:
+        _o2 = str(d[2] or "")
+        if _o2 in CONC_MAP:
+            _cc2 = CONC_MAP[_o2]
+            d[2] = _cc2["new_code"]
+            quota[_cc2["new_code"]] = (_cc2["dw"], _cc2["rgf"] or 0, _cc2["jxf"] or 0, _cc2["clf"] or 0,
+                                       _cc2["glf"] or 0, _cc2["lr"] or 0, _cc2["name"])
+    _qor = {}
+    _cur2 = None
+    for d in rows:
+        _cd2 = code_of(d) or ""
+        if len(_cd2) == 12 and _cd2.isdigit():
+            _cur2 = d
+        elif _cur2 is not None and str(d[2] or "") and str(d[3] or "") != "":
+            _qor[id(_cur2)] = str(d[2])
+            _cur2 = None
+    for d in rows:
+        _qn2 = _qor.get(id(d)) or str(d[2] or "")
+        _qv2 = quota.get(_qn2)
+        if not _qv2:
+            continue
+        _sc3 = unit_scale(_qv2[0])
+        d[5] = str(round((_qv2[1] + _qv2[2] + _qv2[3] + _qv2[4] + _qv2[5]) / _sc3, 2))
+        d[6] = str(round(float(d[4]) * float(d[5]), 2))
+    _bad2 = []
+    _ck2 = 0
+    for d in rows:
+        _cd3 = code_of(d) or ""
+        if not (len(_cd3) == 12 and _cd3.isdigit()):
+            continue
+        _qn3 = _qor.get(id(d)) or str(d[2] or "")
+        _qv3 = quota.get(_qn3)
+        if not _qv3:
+            continue
+        _ck2 += 1
+        _exp2 = round((_qv3[1] + _qv3[2] + _qv3[3] + _qv3[4] + _qv3[5]) / unit_scale(_qv3[0]), 2)
+        if abs(float(d[5]) - _exp2) >= 0.02:
+            _bad2.append((_qn3, str(d[1])[:24], float(d[5]), _exp2))
+    if _bad2:
+        for _x2 in _bad2[:10]:
+            print("[FAIL][PRICE2] %s %s 单价 %.2f 应为 %.2f" % _x2)
+        raise SystemExit("[FAIL][PRICE2] 单价与库价不符 %d 行" % len(_bad2))
+    print("[CHECK][PRICE2] %s 校验 %d 行, 全部与库价一致" % (b, _ck2))
+
     # ---------- F.1.1 分部分项(工程树: 段/目/小计) ----------
     ws = wb.create_sheet(("F.1.1 分部分项工程清单计价表(表-08)" + SERIAL[b]))
     put_tree_head(ws, "分部分项工程清单与计价表", proj, b)
@@ -2172,6 +2218,10 @@ def main():
                                     "单价措施(元)", "规费23%(元)", "税金9%(元)", "含税合计(元)")}
     quota = load_quota()
     # 20 版定额预注册: 新号直接可从 quota 取价(jj+glf+lr 折算到定额单位), 与 data/n10 索引同构
+    # 商品砼目标号一律以 conc-map 的库价覆盖(防被 2025 库同名号顶掉, 如 AE0066 在 2025 库是 4,536.70/10m3)
+    for _o, _c in CONC_MAP.items():
+        quota[_c["new_code"]] = (_c["dw"], _c["rgf"] or 0, _c["jxf"] or 0, _c["clf"] or 0,
+                                 _c["glf"] or 0, _c["lr"] or 0, _c["name"])
     for _c, _q in DE_QUOTA.items():
         quota[_c] = (_q["dw"], _q["rgf"] or 0, _q["jxf"] or 0, _q["clf"] or 0,
                      _q["glf"] or 0, _q["lr"] or 0, _q.get("name", ""))
