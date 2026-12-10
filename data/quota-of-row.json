@@ -2185,15 +2185,15 @@
  },
  {
   "bld": "8#门卫室",
-  "code": "AK0026",
+  "code": "AK0027",
   "name": "AR002 屋面保温层",
-  "quota_code": "AK0026",
+  "quota_code": "AK0027",
   "quota_unit": "100m2",
   "quota_qty": null,
   "list_unit": "m2",
   "qty": "49.680",
-  "price": "17.29",
-  "amt": "858.97"
+  "price": "24.53",
+  "amt": "1218.65"
  },
  {
   "bld": "8#门卫室",
@@ -2581,15 +2581,15 @@
  },
  {
   "bld": "9#门卫室",
-  "code": "AK0026",
+  "code": "AK0027",
   "name": "AR002 屋面保温层",
-  "quota_code": "AK0026",
+  "quota_code": "AK0027",
   "quota_unit": "100m2",
   "quota_qty": null,
   "list_unit": "m2",
   "qty": "49.680",
-  "price": "17.29",
-  "amt": "858.97"
+  "price": "24.53",
+  "amt": "1218.65"
  },
  {
   "bld": "9#门卫室",

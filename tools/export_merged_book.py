@@ -290,8 +290,8 @@ def build(src, out_dir):
                 f3 = wb[nn]
                 for r2 in range(4, f3.max_row + 1):
                     if "合" in str(f3.cell(r2, 2).value or ""):
-                        # 054: F.3 是除税值, 合订本 E.4 与总册同口径取含税(×1.090261), 原式连 9% 都没乘
-                        adj = round((f3.cell(r2, 7).value or 0) * x["ratio"] * 1.090261, 2)
+                        # 055: F.3 是除税值, 合订本 E.4 与总册同口径取含税 ×1.09261(9%+0.261%)
+                        adj = round((f3.cell(r2, 7).value or 0) * x["ratio"] * 1.09261, 2)
         for c, v in enumerate([i2, "%s（±0%s）" % (x["short"], x["half"]), x["alloc"], adj], 1):
             cell = e4.cell(rr6, c, v); cell.font = Font(name=FONT, size=10); cell.border = BOX
         e4.cell(rr6, 3).number_format = "#,##0.00"; e4.cell(rr6, 4).number_format = "#,##0.00"; rr6 += 1
