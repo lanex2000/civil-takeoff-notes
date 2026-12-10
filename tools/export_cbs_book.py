@@ -295,6 +295,8 @@ def build(src, out_dir):
         ins.cell(i, 1, t).font = Font(name=FONT, size=10)
     ins.column_dimensions["A"].width = 120
     name = "四川优邦智能科技有限公司营山厂区项目-柱梁板专项.xlsx"
+    from lib_style import polish
+    polish(out)   # 只动样式, 不改值
     out.save(os.path.join(out_dir, name))
     print("页数 %d | 明细合计 %.2f | 段数 %d | %s" % (len(out.sheetnames), total, len(segs), name))
     return total

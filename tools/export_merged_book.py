@@ -302,6 +302,8 @@ def build(src, out_dir):
                          "  (4)=2#综合楼±0以上  (5)=3#门卫室±0以下  (6)=3#门卫室±0以上",
                          "2.定额库请选 四川省2020计价定额(DE_SC21)。", "3.取费按单体以下/以上比例分摊, 以软件重算结果为准。"])
     name = "四川优邦智能科技有限公司营山厂区项目-六单位工程合订本.xlsx"
+    from lib_style import polish
+    polish(merged)   # 只动样式, 不改值
     merged.save(os.path.join(out_dir, name))
     print("页数 %d | E.1 合计 %.2f | %s" % (len(merged.sheetnames), tot, name))
     return tot
