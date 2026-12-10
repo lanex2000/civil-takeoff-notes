@@ -165,8 +165,31 @@ def feature_by_name(nm):
     return clean_txt(FEATURES.get(clean_txt(nm), ""))
 
 
-def feature_of(d):
-    """清单特征: 名称表(全覆盖) > 定额号旧表; 缺号项(买土等)也由名称表兜住"""
+# 按栋特征覆盖: 同名项在不同单体口径不同(门窗樘数/柱层高/地坪部位), 不得共用一条
+FEAT_OVR = {
+    ("2#综合楼", "门窗工程(图纸台账综合价)"):
+        "1.门窗类型：按图纸门窗表(幕墙 + 门 102 樘), 含平开、推拉与大门的综合口径\n"
+        "2.材质：彩钢/铝合金/钢质综合, 按门窗表分型\n3.玻璃：中空玻璃 5+9A+5, 满足节能要求\n"
+        "4.计量口径：按洞口面积, 综合价含五金与安装\n5.单价来源：市场综合价",
+    ("3#门卫室及设备用房", "门窗工程(图纸台账综合价)"):
+        "1.门窗类型：按图纸门窗表(外门窗 12 樘 + 内门 3 樘, 合 15 樘)\n"
+        "2.材质：彩钢/铝合金/钢质综合, 按门窗表分型\n3.玻璃：中空玻璃 5+9A+5, 满足节能要求\n"
+        "4.计量口径：按洞口面积, 综合价含五金与安装\n5.单价来源：市场综合价",
+    ("3#门卫室及设备用房", "框架柱C30"):
+        "1.混凝土种类：商品混凝土\n2.强度等级：C30\n3.截面尺寸：按图\n4.浇筑部位：框架柱\n"
+        "5.浇筑高度：单层, 首层 3.00m(与檐高 3.00m 一致)\n6.不含柱模板与钢筋(另列)",
+    ("3#门卫室及设备用房", "室内地坪超深开挖"):
+        "1.土壤类别：三类土\n2.开挖部位：门卫室内地坪\n3.开挖深度：约 200~350mm\n"
+        "4.开挖方式：机械开挖, 一次成型\n5.余土处置：可用于回填, 余量按外运另计",
+}
+
+
+def feature_of(d, bld=None):
+    """清单特征: 按栋覆盖 > 名称表(全覆盖) > 定额号旧表; 缺号项(买土等)也由名称表兜住"""
+    if bld:
+        ov = FEAT_OVR.get((bld, str(d[1])))
+        if ov:
+            return clean_txt(ov)
     return feature_by_name(d[1]) or clean_txt(FEATURE.get(d[2], ""))
 
 
@@ -1738,7 +1761,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
                        round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
             items.append((len(items) + 1, code_of(d), clean_txt(d[1]), float(d[4]), clean_txt(d[3]),
-                          float(d[5]), float(d[6]), sub, feature_of(d)))
+                          float(d[5]), float(d[6]), sub, feature_of(d, b)))
         r, seq = emit_segment(ws, r, seq, fb_code or "-", fb_text, items, outline=True, hide=COLLAPSE)
     put(ws, r, 1, "")
     put(ws, r, 2, "")
@@ -1772,7 +1795,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
                    round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
         items.append((idx, code_of(d), clean_txt(d[1]), float(d[4]), clean_txt(d[3]),
-                      float(d[5]), float(d[6]), sub, feature_of(d)))
+                      float(d[5]), float(d[6]), sub, feature_of(d, b)))
     for u in rates.get("unit_priced", []):
         rate, sub = float(u.get("rate") or 0), u.get("sub", "")
         if u.get("tiers"):
