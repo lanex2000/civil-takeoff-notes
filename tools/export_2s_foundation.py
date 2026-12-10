@@ -39,7 +39,7 @@ def load(ws, seg):
                        price=ws.cell(r, 6).value, amt=float(ws.cell(r, 7).value or 0),
                        feat=ws.cell(r, 8).value, seg=seg, subs=[])
             out.append(cur)
-        elif cur is not None and c2 and c3.startswith("定额"):
+        elif cur is not None and c2 and not is12(c2):   # 定额子行: B 列非 12 位清单码
             cur["subs"].append(dict(deb=str(c2).strip(), nm=c3, unit=ws.cell(r, 5).value,
                                     qty=ws.cell(r, 4).value, price=ws.cell(r, 6).value,
                                     amt=ws.cell(r, 7).value))

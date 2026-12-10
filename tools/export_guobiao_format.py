@@ -765,7 +765,7 @@ def add_half_import_sheets(wb, ws111, ws112, b):
                                      ws_src.cell(row=r, column=7).value])
             elif name.startswith("　定额") and cur is not None:
                 # 子目行跟着所属清单走; 序号留空, 名称前加「定额 」
-                buckets[cur].append(["", code, "定额 " + name.replace("　定额 ", ""), "",
+                buckets[cur].append(["", code, name.replace("　定额 ", "").replace("定额 ", ""), "",
                                      ws_src.cell(row=r, column=5).value,
                                      ws_src.cell(row=r, column=4).value,
                                      ws_src.cell(row=r, column=6).value,
@@ -900,7 +900,7 @@ def emit_segment(ws, r, seq_no, fb_code, fb_text, items, outline=False, hide=Fal
             seq_no += 1
             put(ws, r, 1, seq_no)
             put(ws, r, 2, dno, fmt="@")
-            put(ws, r, 3, "　定额 " + clean_txt(dname), LEFT)
+            put(ws, r, 3, clean_txt(dname).replace("定额 ", ""), LEFT)   # 不加「定额」前缀: 成品件不带自用标记
             put(ws, r, 4, dqty, RIGHT, fmt="0.000")
             put(ws, r, 5, dunit)
             put(ws, r, 6, dprice, RIGHT, fmt="0.00")
@@ -1948,7 +1948,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         qv = quota.get(sub, None)
         comps = ([round(qv[k] / unit_scale(qv[0]), 2) for k in (1, 3, 2, 4, 5)]
                  if qv else [""] * 5)   # 无定额拆分就留空, 不填 0
-        cuoshi_items.append((code, "%s（定额 %s）" % (u["name"], sub), "m2", area, rate, comps))
+        cuoshi_items.append((code, "%s" % u["name"], "m2", area, rate, comps))   # 成品件不带「（定额 xx）」标记
     analysis_sheet("F.2.2 措施项目综合单价分析(表-09)", "分部分项及单价措施项目综合单价分析表(措施部分)", cuoshi_items)
 
     # ---------- G.1 其他项目 ----------
