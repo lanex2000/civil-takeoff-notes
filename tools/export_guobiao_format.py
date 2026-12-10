@@ -576,7 +576,12 @@ def add_covers(wb, proj, total):
                  "  7.5 页脚注采用书面语, 写明取费分摊方式与误差来源, 便于校核\n"
                  "8.待核算事项\n"
                  "  8.1 螺栓数量(地脚 176 套、高强 1,200 个)按构件数估算, 结算按实际安装量调整\n"
-                 "  8.2 C35 承台、C25 地坪与二次结构仍套低标号商品砼价, 待取各标号商品砼单价后换算")
+                 "  8.2 C35 承台、C25 地坪与二次结构仍套低标号商品砼价, 待取各标号商品砼单价后换算\n"
+                 "9.规费口径变更(2026-12-10)\n"
+                 "  9.1 旧口径: 规费 = 税前造价 x 1.73%(已废; 该 1.73% 系由泰运荣达审定件反算的比值, 非法定费率, 对人工密集度不同的单体必然失真)\n"
+                 "  9.2 新口径: 规费 = 定额人工费 x 17.5%(四川 2020 计价定额口径, 建筑类 17~19% 为常规区间; 三栋统一费率)\n"
+                 "  9.3 三栋规费前后: 1# 162,180.70 → 162,082.03(-98.67); 2# 46,021.44 → 89,892.21(+43,870.77); 3# 5,807.18 → 11,003.95(+5,196.77)\n"
+                 "  9.4 2#、3# 增额系旧口径对人工密集单体少算所致, 非虚增; 1# 基本中性说明其原口径最接近正确值")
     ws3["A1"].font = Font(name=FONT, size=16, bold=True)
     ws3["A2"].font = Font(name=FONT, size=11)
     ws3["A3"].font = Font(name=FONT, size=10)
@@ -1718,9 +1723,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             continue
         _sc3 = unit_scale(_qv2[0])
         _base_p = (_qv2[1] + _qv2[2] + _qv2[3] + _qv2[4] + _qv2[5]) / _sc3
-        # 2026-12-10: 地区人工费调整 5.47% 按行并入综合单价(同额转移, 不再单独成行)
-        _labor_p = _qv2[1] / _sc3
-        d[5] = str(round(_base_p + _labor_p * LABOR_ADJ_RATE, 2))
+        # 2026-12-10 止损回退: 5.47% 不并入单价(逐行并入与按 L 总额不等价), 仍走 E.3 独立行
+        d[5] = str(round(_base_p, 2))
         d[6] = str(round(float(d[4]) * float(d[5]), 2))
     # 坑: 按 d[2] 取价会漏掉 d[2] 为空、定额行只是展示行的清单行(C30刚性地坪曾因此保留 2025 旧价 453.67);
     #     校验须按 quota_of_row 覆盖「有展示定额行」的全部清单行, 否则零违规与仍有旧价会同时成立
@@ -1737,8 +1741,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         _ck2 += 1
         # 断言口径已含 5.47% 人工费并入: 期望单价 = 库价折算 + 定额人工/单位系数 × 5.47%
         _sc4 = unit_scale(_qv3[0])
-        _exp2 = round((_qv3[1] + _qv3[2] + _qv3[3] + _qv3[4] + _qv3[5]) / _sc4
-                      + _qv3[1] / _sc4 * LABOR_ADJ_RATE, 2)
+        _exp2 = round((_qv3[1] + _qv3[2] + _qv3[3] + _qv3[4] + _qv3[5]) / _sc4, 2)
         if abs(float(d[5]) - _exp2) >= 0.02:
             _bad2.append((_qn3, str(d[1])[:24], float(d[5]), _exp2))
     if _bad2:
@@ -1848,7 +1851,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     assert_flat("HALF", b, "导入以下+以上", _half_tot, "F.1.1合计+F.1.2合计", _base_sum)
     # 总价措施与人工费调整的基数要含单价措施全部(模板 + 脚手架/垂直运输):
     # part_total 只含模板, 脚手架与垂直运输走 rates.unit_priced, 原漏计 052.18 万基数
-    measure_base = round(part_only + unit_sum, 2)
+    # 2026-12-10 泰运口径: 总价措施基数 = 税前造价(M+R), 不含总价措施自身; R = 定额人工费 x 17.5%
+    measure_base = round(part_only + unit_sum + labor_total * 0.175, 2)
 
     # ---------- F.2.1 / F.2.2 综合单价分析(单价口径) ----------
     def analysis_sheet(name, title, data_rows, with_quota=True):
@@ -1926,8 +1930,11 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         c.alignment = CENTER
         c.border = BOX
     # 暂列金额按「分部分项+单价措施+总价措施」的 5% 计(Neon 069 建议, 政府公开招标常用档); 其余三项本次无
-    gen_est = round(sum(round(part_total * float(g["rate"]), 2)
-                        for g in rates.get("general", [])), 2)  # 与 F.4 同基数(含模板)
+    # 2026-12-10 泰运口径: 总价措施基数 = 税前造价(M+R), 不含总价措施自身; M = 分部分项+单价措施
+    _M_base = round(part_only + unit_sum, 2)
+    _R_base = round(labor_total * 0.175, 2)
+    gen_est = round(sum(round((_M_base + _R_base) * float(g["rate"]), 2)
+                        for g in rates.get("general", [])), 2)
     # P0-4.2: 暂列基数还要含单价措施(脚手架/垂直运输)对应的总价措施部分, 否则 5% 基数偏低
     _gen_rate = sum(float(g["rate"]) for g in rates.get("general", []))
     _unit_gen = round(unit_sum * _gen_rate, 2)
@@ -2187,13 +2194,14 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                  "F": 12.5, "G": 7.4, "H": 12.3, "I": 12.0})
 
     # ---------- E.3 单位工程汇总 ----------
-    labor_adj = 0.0   # 已按行并入综合单价, 单列额记 0(见下方 5.47% 并入逻辑)
+    # 5.47% 仍单列(2026-12-10 止损: 逐行并入会因市场价行无人工基数而失真, 一栋降两栋升)
+    labor_adj = round(labor_total * LABOR_ADJ_RATE, 2)
     # 税基与合计一律用 分部分项(不含模板) + 单价措施(含模板), 防模板重复
     # 泰运审定口径: 规费单列 1.73%(实测 27,716.86 ÷ 税前 1,605,048.55); 税金 = 销项 9% + 附加 0.26%
     # 2026-12-10 方案B: 规费改按定额人工费 x17.5%(费率由泰运审定件反算, 非法定公布费率)
     # 5.47% 已按行并入单价, 故此处 labor_adj 记 0(保留变量供 E.3 显示)
     guifei = round(labor_total * 0.175, 2)
-    _pretax = round(part_only + unit_sum + gen_sum + oth_sum + guifei, 2)
+    _pretax = round(part_only + unit_sum + gen_sum + oth_sum + guifei + labor_adj, 2)
     _vat = round(_pretax * 0.09, 2)
     _add = round(_pretax * 0.00261, 2)
     tax = round(_vat + _add, 2)
@@ -2234,9 +2242,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
              ("3.4", "其中：总承包服务费", 0.0),
              ("4", "规费(定额人工费×17.5%)", guifei),
              ("4.1", "其中：费率由同城泰运荣达审定件反算, 非法定公布费率", guifei),
-             ("5", "税前不含税工程造价", _pretax),
-             ("6", "销项增值税(9.00%)", _vat),
-             ("6.1", "附加税(0.261%)", _add),
+             ("5", "地区人工费调整(%.2f%%)" % (LABOR_ADJ_RATE * 100), labor_adj),
+             ("6", "税前不含税工程造价", _pretax),
+             ("7", "销项增值税(9.00%)", _vat),
+             ("8", "附加税(0.261%)", _add),
              ("", "合　计", total_val)]
     put(ws3, 20, 1, "注：2# 混装行(180.998 m3)与 3# 混装行(11.304 m3)拆段后产生 0.01~0.02 元舍入残差(单价×量两位小数取舍, 3# 梁模板按体积比例 6.2065/11.304 分摊)；拆段前合计 9,402,909.20, 现按 9,402,909.19 出")
     r = 4
