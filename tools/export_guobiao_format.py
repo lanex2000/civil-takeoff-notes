@@ -15,6 +15,7 @@ import csv
 import io
 import json
 import os
+import re
 
 import openpyxl
 from openpyxl.styles import Alignment, Border, Font, Side
@@ -83,10 +84,47 @@ OVERVIEW = {
     "9#门卫室": (68326.77, -4513.12, 632.23, 36003.65, 0.0),
 }
 # 项目特征描述: 按 GB50500 清单规范编号分条(参照件即此写法), 每项 3~5 条
-# 无定额号的市场暂估价项 FEATURE 里挂不上, 单列此表按名称落特征 —— 买土 25 元/m3 是暂估, 必须随清单写清来源
-FEATURE_BY_NAME = {
-    "缺土外购(买土)": "1.土源：外购(挖填平衡缺土 10.02 m3)\n2.单价口径：暂按 25 元/m3 暂估待询(区间 20~30 取中值)\n3.松方或天然方、运距与压实待确认",
-}
+# 项目特征真源: data/boq-features.json 按清单名称逐条写死(157 条全覆盖, 含编号分条),
+# 生成时优先取它, 其次才回落到下方按定额号的 FEATURE 旧表
+_FEATURES_RAW = {}
+_fp = os.path.join(HERE, "data", "boq-features.json")
+if os.path.exists(_fp):
+    with io.open(_fp, encoding="utf-8") as _fh:
+        _FEATURES_RAW = json.load(_fh)
+
+
+def clean_txt(s):
+    """收空格与全角标点: 中英/中文与数字之间不留空格, 逗号后不留空格, 括号内首尾不留空格
+
+    为什么只吃空格与制表符: 项目特征是多行编号文本, 用 \\s 会把换行一起吞掉
+    为什么保留中文与中文之间的单空格: 那是词间分隔("及支撑 矩形柱"), 收了反而难读
+    """
+    if not isinstance(s, str):
+        return s
+    t = s.replace("（", "(").replace("）", ")").replace("，", ",").replace("／", "/")
+    t = re.sub(r"(?<=[\u4e00-\u9fa5])[ \t\u00a0]+(?=[A-Za-z0-9])", "", t)
+    t = re.sub(r"(?<=[A-Za-z0-9])[ \t\u00a0]+(?=[\u4e00-\u9fa5])", "", t)
+    t = re.sub(r"(?<=[0-9])[ \t\u00a0]+(?=[A-Za-z])", "", t)
+    t = re.sub(r",[ \t\u00a0]+", ",", t)
+    t = re.sub(r"\([ \t\u00a0]+", "(", t)
+    t = re.sub(r"[ \t\u00a0]+\)", ")", t)
+    t = re.sub(r"[ \t\u00a0]{2,}", " ", t)
+    return t.strip(" \t\u00a0")
+
+
+# 键名与清单名称同过 clean_txt 归一: 名称在生成时已收空格与全角括号, 键必须同步才查得到
+FEATURES = {clean_txt(_k): _v for _k, _v in _FEATURES_RAW.items()}
+
+
+def feature_by_name(nm):
+    return clean_txt(FEATURES.get(clean_txt(nm), ""))
+
+
+def feature_of(d):
+    """清单特征: 名称表(全覆盖) > 定额号旧表; 缺号项(买土等)也由名称表兜住"""
+    return feature_by_name(d[1]) or clean_txt(FEATURE.get(d[2], ""))
+
+
 FEATURE = {
     "AC0189": "1.桩类型：泥浆护壁回旋钻孔灌注桩\n2.桩径：φ800\n3.混凝土种类：水下商品混凝土 C30\n4.施工方法：回旋钻机成孔、导管灌注、桩顶浮浆凿除",
     "AC0292": "1.桩类型：干作业机械旋挖嵌岩灌注桩\n2.桩径：φ600\n3.混凝土种类：商品混凝土 C30\n4.施工方法：旋挖钻机干作业成孔、导管灌注、桩顶浮浆凿除\n5.嵌岩深度：不小于 1.2m",
@@ -757,7 +795,7 @@ def emit_segment(ws, r, seq_no, fb_code, fb_text, items, outline=False, hide=Fal
             seq_no += 1
             put(ws, r, 1, seq_no)
             put(ws, r, 2, dno, fmt="@")
-            put(ws, r, 3, "　定额 " + dname, LEFT)
+            put(ws, r, 3, "　定额 " + clean_txt(dname), LEFT)
             put(ws, r, 4, dqty, RIGHT, fmt="0.000")
             put(ws, r, 5, dunit)
             put(ws, r, 6, dprice, RIGHT, fmt="0.00")
@@ -1349,8 +1387,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 # 定额行单价按定额单位计(不除单位系数), 合价才与清单行一致
                 sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
                        round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
-            items.append((len(items) + 1, code_of(d), d[1], float(d[4]), d[3], float(d[5]),
-                          float(d[6]), sub, FEATURE.get(d[2], "") or FEATURE_BY_NAME.get(str(d[1]), "")))
+            items.append((len(items) + 1, code_of(d), clean_txt(d[1]), float(d[4]), clean_txt(d[3]),
+                          float(d[5]), float(d[6]), sub, feature_of(d)))
         r, seq = emit_segment(ws, r, seq, fb_code or "-", fb_text, items, outline=True, hide=COLLAPSE)
     put(ws, r, 1, "")
     put(ws, r, 2, "")
@@ -1383,8 +1421,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
             # 定额子目单价按定额单位计, 不能再除单位系数: 100m2 子目除两次会把合价缩成 1/100
             sub = (d[2], qv[6] or d[1], round(float(d[4]) / sc, 3), qv[0],
                    round(qv[1] + qv[2] + qv[3] + qv[4] + qv[5], 2))
-        items.append((idx, code_of(d), d[1], float(d[4]), d[3], float(d[5]),
-                      float(d[6]), sub, FEATURE.get(d[2], "")))
+        items.append((idx, code_of(d), clean_txt(d[1]), float(d[4]), clean_txt(d[3]),
+                      float(d[5]), float(d[6]), sub, feature_of(d)))
     for u in rates.get("unit_priced", []):
         rate, sub = float(u.get("rate") or 0), u.get("sub", "")
         if u.get("tiers"):
@@ -1396,7 +1434,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         mcode = str(u["code"])
         if mcode.isdigit() and len(mcode) == 9:
             mcode += "001"   # 9 位大类码补 3 位顺序码, 与 12 位清单码对齐
-        items.append((idx, mcode, "%s（檐高 %.2f m）" % (u["name"], eave), area, "m2", rate, amt))
+        _nm_u = clean_txt("%s（檐高 %.2f m）" % (u["name"], eave))
+        items.append((idx, mcode, _nm_u, area, "m2", rate, amt, None, feature_by_name(_nm_u)))
     r, _ = emit_segment(ws2, r, 0, "0117", "措施项目", items, outline=True, hide=COLLAPSE)
     unit_sum = round(sum(x[6] for x in items), 2)
     put(ws2, r, 1, "")
