@@ -137,11 +137,14 @@ _qp = os.path.join(HERE, "data", "de-quota-2020.json")
 if os.path.exists(_mp):
     with io.open(_mp, encoding="utf-8") as _mh:
         DE_MAP = {i["old_code"]: i["new_code"] for i in json.load(_mh)["items"]}
+CONC_TARGETS = set()
 CONC_MAP = {}
 _cp = os.path.join(HERE, "data", "conc-map.json")
 if os.path.exists(_cp):
     with io.open(_cp, encoding="utf-8") as _ch:
         CONC_MAP = json.load(_ch)
+
+CONC_TARGETS = {v["new_code"] for v in CONC_MAP.values()}
 
 if os.path.exists(_qp):
     with io.open(_qp, encoding="utf-8") as _qh:
@@ -1554,6 +1557,8 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     # 只换定额号与定额单价(新单价 = 新库 jj+glf+lr, 单位沿用新库); 映射见 data/de-map-2020.json
     for d in rows:
         _old = str(d[2] or "")
+        if _old in CONC_TARGETS:
+            continue   # 已是商品砼档, DE_MAP 再换一次会把单价刷回旧值(此处曾是病灶)
         if _old not in DE_MAP:
             continue
         _nc = DE_MAP[_old]
