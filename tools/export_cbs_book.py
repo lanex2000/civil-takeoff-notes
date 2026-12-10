@@ -264,7 +264,7 @@ def build(src, out_dir):
             for c, v in enumerate([no, nm5, val], 1):
                 cell = e3s.cell(rr7, c, v); cell.font = Font(name=FONT, size=10); cell.border = BOX
             e3s.cell(rr7, 3).number_format = "#,##0.00"; rr7 += 1
-        e3s.cell(rr7 + 1, 1, "注：专项子集, 取费按比例分摊, 非软件分段计算")
+        e3s.cell(rr7 + 1, 1, "注：本例取费按清单金额比例分摊, 非软件分段计算结果")
         e3s.cell(rr7 + 1, 1).font = Font(name=FONT, size=9)
     # 空段导入页: 页名需与总册 23 类齐, 本段无柱梁板数据时保留页并注明
     have = {(x["short"], x["half"]) for x in segs}
