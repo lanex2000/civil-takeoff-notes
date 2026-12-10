@@ -1199,16 +1199,21 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         EXPECT[b] = round(EXPECT.get(b, 0.0) + round(sum(float(d[6]) for d in rows
                        if str(d[2]) in ("AE0239", "AE0240", "AE0241")) - _old_money, 2), 2)
 
-    # 2# 桩筋按验槽配筋折算(19Φ18 纵筋 + Φ8@200 螺旋箍 + Φ14@2m 焊接箍; φ900→14Φ18, φ600→10Φ18 待图确认)
-    # 主体(不含桩)66.14 t 沿用 55/35/10 分档, 桩筋按直径档叠加, 合计 85.16 t
-    if b == "2#综合楼" and JY2.get("rebar_t"):
-        _rt = JY2["rebar_t"]
-        _rq = {"AE0241": _rt["new_gt16"], "AE0240": _rt["new_d12_16"], "AE0239": _rt["new_le10"]}
+    # 桩筋按隐蔽记录真实配筋重算: 主体(不含桩)沿用 55/35/10, 桩筋按直径档叠加
+    # 1# ZJ-1 11Φ14; 2# ZJ-1 11Φ14 / ZJ-2 16Φ16 / ZJ-3~5 19Φ18; 箍筋 Φ8@200(桩端 @100 加密 5d) + Φ14 焊接箍每 2m
+    _rb_over = {}
+    _rb_note = ""
+    if b == "1#厂房" and JY1.get("rebar_split"):
+        _rb_over, _rb_note = JY1["rebar_split"], JY1.get("rebar_note", "")
+    elif b == "2#综合楼" and JY2.get("rebar_split"):
+        _rb_over, _rb_note = JY2["rebar_split"], JY2.get("rebar_note", "")
+    if _rb_over:
+        _rq = {"AE0241": _rb_over["gt16"], "AE0240": _rb_over["d12_16"], "AE0239": _rb_over["le10"]}
         for d in rows:
             if str(d[2]) in _rq and str(d[3]) == "t":
                 d[4] = "%.3f" % _rq[str(d[2])]
                 d[6] = str(round(float(d[4]) * float(d[5]), 2))
-                d[7] = "%s; 2# 桩筋按验槽折算(纵筋 19Φ18, φ900→14Φ18/φ600→10Φ18, 箍筋 Φ8@200 与 Φ14@2m 不变), 配筋待图纸确认" % (d[7] or "")
+                d[7] = "%s; 桩筋按隐蔽记录实配: %s" % (d[7] or "", _rb_note)
 
     # ---- 069 追加二: 桩基配套(弃土外运/旋挖钻机进出场/桩头密封) + 3# 降水 + 止水钢板 + 钎探 ----
     def _add2(nm, deb, unit, qty, qd, note, price=None):
