@@ -1651,8 +1651,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     # P0-4.2: 暂列基数还要含单价措施(脚手架/垂直运输)对应的总价措施部分, 否则 5% 基数偏低
     _gen_rate = sum(float(g["rate"]) for g in rates.get("general", []))
     _unit_gen = round(unit_sum * _gen_rate, 2)
-    zanlie = round((part_only + unit_sum + gen_est + _unit_gen) * 0.05, 2)
-    oth = [("暂列金额", zanlie, "按分部分项+单价措施+总价措施 5% 计, 可按招标文件调整"),
+    # 2026-12-10 泰运审定口径: 取消 5% 暂列金额(泰运 G.1 为空)
+    zanlie = 0.0
+    oth = [("暂列金额", zanlie, "泰运审定口径取消暂列金额(G.1 为空)"),
            ("专业工程暂估价", 0.0, "本次无(钢构、门窗幕墙已在 E.4 单列, 未作暂估价)"),
            ("计日工", 0.0, "本次无"),
            ("总承包服务费", 0.0, "本次无")]
@@ -1908,8 +1909,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     # ---------- E.3 单位工程汇总 ----------
     labor_adj = round(labor_total * LABOR_ADJ_RATE, 2)
     # 税基与合计一律用 分部分项(不含模板) + 单价措施(含模板), 防模板重复
-    tax = round((part_only + unit_sum + gen_sum + oth_sum + labor_adj) * 0.09, 2)
-    total_val = round(part_only + unit_sum + gen_sum + oth_sum + labor_adj + tax, 2)
+    # 泰运审定口径: 规费单列 1.73%(实测 27,716.86 ÷ 税前 1,605,048.55); 税金 = 销项 9% + 附加 0.26%
+    guifei = round((part_only + unit_sum + gen_sum + oth_sum) * 0.0173, 2)
+    tax = round((part_only + unit_sum + gen_sum + oth_sum + guifei + labor_adj) * 0.0926, 2)
+    total_val = round(part_only + unit_sum + gen_sum + oth_sum + guifei + labor_adj + tax, 2)
     ws2e = wb.create_sheet(("E.2 单项工程汇总(表-03)" + SERIAL[b]))
     banner(ws2e, "单项工程招标控制价/投标报价汇总表", 4)
     ws2e.merge_cells("A2:D2")
@@ -1944,8 +1947,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
              ("3.2", "其中：专业工程暂估价", 0.0),
              ("3.3", "其中：计日工", 0.0),
              ("3.4", "其中：总承包服务费", 0.0),
-             ("4", "地区人工费调整(%.2f%%)" % (LABOR_ADJ_RATE * 100), labor_adj),
-             ("5", "税金", tax),
+             ("4", "规费(1.73%)", guifei),
+             ("4.1", "其中：规费按泰运荣达营山同城审定件实测费率", guifei),
+             ("5", "地区人工费调整(%.2f%%)" % (LABOR_ADJ_RATE * 100), labor_adj),
+             ("6", "税金(销项9%+附加0.26%)", tax),
              ("", "合　计", total_val)]
     r = 4
     for no, name, val in lines:
