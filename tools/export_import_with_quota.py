@@ -91,7 +91,9 @@ def build(src, out_dir):
             lib.setdefault(_r[0], (_r[1], _r[2], round(_r[3] + _r[4] + _r[5], 2)))
     con.close()
     # 055: 市场价项按特征/同名定额补挂子行, 目标「清单有定额」覆盖率 >90%
-    FALLBACK = (("主刚架钢柱", "MB0036"), ("主刚架钢梁", "MB0061"), ("吊车梁", "MB0077"),
+    FALLBACK = (("砖胎膜", "AD0013"), ("栏杆", "AQ0062"), ("履带式旋挖钻机进出场", "AS0202"),
+                ("高强螺栓", "MB0135"),
+                ("主刚架钢柱", "MB0036"), ("主刚架钢梁", "MB0061"), ("吊车梁", "MB0077"),
                 ("抗风柱", "MB0036"), ("支撑、系杆", "MB0089"), ("檩条与墙梁", "MB0097"),
                 ("节点板", "MB0128"), ("304不锈钢天沟", "MB0124"), ("地脚螺栓", "MB0135"),
                 ("防腐涂装(按重量)", "AP0261"), ("防腐涂装(按展开", "AP0262"),
@@ -106,10 +108,11 @@ def build(src, out_dir):
             if kw in str(nm):
                 v = lib.get(deb)
                 if v:
-                    # 055: 定额工程量 = 清单量 ÷ 定额基数(1000m3/100m2/100m/10m3/10m2 等)
+                    # 055: 定额工程量 = 清单量 × 换算系数 ÷ 定额基数(1000m3/100m2/100m/10m3/10m2 等)
                     m = re.match(r"^(\d+)?", str(v[1]))
                     base = int(m.group(1)) if m.group(1) else 1
-                    q = round(float(qty) / base, 4) if qty not in (None, "") else None
+                    fac = 0.12 if kw == "砖胎膜" else 1.0   # 砖胎膜 120mm: m2 -> m3
+                    q = round(float(qty) * fac / base, 4) if qty not in (None, "") else None
                     return [dict(deb=deb, nm=v[0], unit=v[1], qty=q, price=v[2], amt=None)]
         return []
     out = openpyxl.Workbook()
