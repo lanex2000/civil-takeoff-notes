@@ -1065,10 +1065,10 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
                 delta += float(d[6]) - old
             elif "水池池壁双面模板" in nm:
                 old = float(d[6])
-                # 实测口径在 data/ub3s-formwork.csv: 直形墙模板(水池) 165.32 m2 = SCQ1 四段 L=27.1024 × 双面 × 3.05m
+                # 2026-12-10 评审 P0-3.2: 池壁按实际高度 5.15m 重算, 279.15 m2 = SCQ1 四段 L=27.1024 × 双面 × 5.15m(原 165.32 按 3.05m)
                 # 该表用 3.05m 高, 与池壁 5.15m 通高不一致, 两数据打架, 先按既有实测列并挂待核
-                d[4] = "165.320"
-                d[6] = str(round(float(d[5]) * 165.320, 2))
+                d[4] = "279.150"
+                d[6] = str(round(float(d[5]) * 279.150, 2))
                 d[7] = "按 data/ub3s-formwork.csv 实测: SCQ1 四段 L=27.1024 × 双面 × 3.05m; 高度与 5.15m 通高不一致待水施核"
                 delta += float(d[6]) - old
         # B2: 刚性地坪下 100mm C20 垫层 8.883 m3 + 双层双向 Φ8@200 钢筋网 0.702 t
@@ -1771,7 +1771,7 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     put(ws9, rr9, 7, adj_sum, RIGHT, bold=True, fmt="0.00")
     ws9.merge_cells(start_row=rr9 + 2, start_column=1, end_row=rr9 + 2, end_column=7)
     put(ws9, rr9 + 2, 1, "注：市场价取南充市 2026 年 01 期造价信息(营山栏目, 电动拖式泵混凝土与 HRB400E 钢筋); "
-                         "定额价取四川省 2025 年计价定额。仅计价差, 不另计管理费与利润。"
+                         "定额价取四川省2020年计价定额(DE_SC21)。仅计价差, 不另计管理费与利润。"
                          "本页仅作信息价对照, 未计入单位工程汇总。", LEFT)
     widths(ws9, {"A": 5, "B": 22, "C": 8, "D": 12, "E": 12, "F": 14, "G": 16})
 
