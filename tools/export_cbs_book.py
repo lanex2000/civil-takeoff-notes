@@ -28,6 +28,15 @@ KINDS = ("柱", "梁", "板")
 from lib_xlsx import head8 as _head8   # noqa: E402
 
 
+def _tax_of(e3):
+    """税金 = E.3 第 7 项销项增值税 + 第 8 项附加税; 2026-12-10 起 E.3 拆两行, 旧 '6' 已是税前造价
+    取不到就报错停, 不许默认 0 蒙过去"""
+    v7, v8 = e3.get("7"), e3.get("8")
+    if v7 is None and v8 is None:
+        raise SystemExit("[FAIL][TAX] E.3 缺第 7/8 项税金行, 拒出册")
+    return float(v7 or 0) + float(v8 or 0)
+
+
 def build(src, out_dir):
     master = openpyxl.load_workbook(src, data_only=True)
     segs = []
@@ -45,7 +54,7 @@ def build(src, out_dir):
                             segmap2[(str(c2).strip(), str(ws_i.cell(r, 3).value))] = "±0" + half
         e3 = S.e3_of(master, sfx)
         base = round((e3.get("1.1") or 0) + (e3.get("1.2") or 0), 2)
-        other = sum((e3.get(k) or 0) for k in ("2", "3", "4", "5", "6"))
+        other = sum((e3.get(k) or 0) for k in ("2", "3", "4", "5", "7", "8"))   # 6 已是税前造价(含1~5), 不能再加
         per_seg = {}
         f21 = S.f21_rows(master, sfx)
         for it in C.parse(master, sfx):
@@ -247,9 +256,10 @@ def build(src, out_dir):
                  ("2", "总价措施项目(3.30%)", round((e3.get("2") or 0) * ratio, 2)),
                  ("2.1", "其中：安全文明施工费(3.08%)", round((e3.get("2.1") or 0) * ratio, 2)),
                  ("3", "其他项目", round((e3.get("3") or 0) * ratio, 2)),
-                 ("4", "规费(1.73%)", round((e3.get("4") or 0) * ratio, 2)),
+                 ("4", "规费(定额人工费×17.5%)", round((e3.get("4") or 0) * ratio, 2)),
                  ("5", "地区人工费调整(5.47%)", round((e3.get("5") or 0) * ratio, 2)),
-                 ("6", "税金(9%+0.26%)", round((e3.get("6") or 0) * ratio, 2)),
+                 ("7", "销项增值税(9.00%)", round(float(e3.get("7") or 0) * ratio, 2)),
+                     ("8", "附加税(0.261%)", round(float(e3.get("8") or 0) * ratio, 2)),
                  ("", "含税合计", x["alloc"])]
         rr7 = 4
         for no, nm5, val in lines:
