@@ -1535,6 +1535,21 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         elif "声测管" in _nmk and len(d) > 8:
             d[8] = "010515010009"
 
+    # 2026-12-10 商品混凝土换号(外层独立判断, 不受 DE_MAP 是否存在约束): 现拌/特细砂档 -> 商品砼档
+    # 踩过: 原写法插在 DE_MAP 分支内且在 if not _q: continue 之后, 凡不在 de-quota 的行整段跳过, 换号没生效
+    for d in rows:
+        _co = str(d[2] or "")
+        if _co not in CONC_MAP:
+            continue
+        _cc = CONC_MAP[_co]
+        d[2] = _cc["new_code"]
+        quota[_cc["new_code"]] = (_cc["dw"], _cc["rgf"] or 0, _cc["jxf"] or 0, _cc["clf"] or 0,
+                                  _cc["glf"] or 0, _cc["lr"] or 0, _cc["name"])
+        _csc = unit_scale(_cc["dw"])
+        d[5] = str(round(((_cc["rgf"] or 0) + (_cc["jxf"] or 0) + (_cc["clf"] or 0)
+                          + (_cc["glf"] or 0) + (_cc["lr"] or 0)) / _csc, 2))
+        d[6] = str(round(float(d[4]) * float(d[5]), 2))
+
     # 2026-12-10 大人定: 全套定额换到 20 版(DE_SC21). 清单编码与工程量一律不动,
     # 只换定额号与定额单价(新单价 = 新库 jj+glf+lr, 单位沿用新库); 映射见 data/de-map-2020.json
     for d in rows:
