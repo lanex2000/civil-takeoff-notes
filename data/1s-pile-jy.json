@@ -1,0 +1,23 @@
+{
+ "source": "03-参考资料/1#厂房地基验槽记录数据提取.xlsx",
+ "note": "1# 桩基按验槽记录平均桩长 23.18 m 更新; 桩数保持 153 根(验槽只覆盖 136 根有记录的桩, 未记录不等于没有)",
+ "records": 139,
+ "piles": 153,
+ "piles_with_record": 136,
+ "avg_len_m": 23.18,
+ "pile_len_total_m": 3546.54,
+ "rock_ratio": 0.0601,
+ "rock_ratio_src": "验槽入岩 193.69 / 3,223.05 = 6.01%",
+ "soil_m": 3333.4,
+ "rock_m": 213.14,
+ "concrete_m3": 1002.86,
+ "spoil_m3": 1002.86,
+ "rock_spoil_m3": 60.26,
+ "head_m3": 21.63,
+ "head_roots": 153,
+ "waterproof_m2": 43.26,
+ "rebar_t": 223.1,
+ "rebar_per_m_kg": 62.92,
+ "cage_lift_t": 72.29,
+ "changed": "2026-12-10 口径二(153 根 × 23.18 m)"
+}
