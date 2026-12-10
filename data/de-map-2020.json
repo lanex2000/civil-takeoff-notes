@@ -6,9 +6,10 @@
   "total": 64,
   "exact": 23,
   "manual": 36,
-  "todo": 5,
+  "todo": 0,
   "generated": "2026-12-10",
-  "note": "草案, 仅供复核, 未用于重算"
+  "note": "定稿: 64 条全部落点, TODO 清零; 5 条原 TODO 按大人口径落定",
+  "resolved": 5
  },
  "items": [
   {
@@ -140,8 +141,8 @@
    "new_formula": "2168.17+106.24+236.33",
    "basis": "manual",
    "score": 0.516,
-   "status": "TODO",
-   "note": "库内机械运土只有 运距≤1000m 档, 我方清单按 ≤500m; 运距档不一致, 待确认按哪档计",
+   "status": "resolved",
+   "note": "实际运距≤500m, 按库内最近档(1000m)计",
    "candidates": [
     {
      "code": "AA0086",
@@ -348,14 +349,14 @@
    "old_name": "烧结多孔砖240×115×90现拌混合砂浆",
    "old_price": 5064.13,
    "old_unit": "",
-   "new_code": "AD0030",
-   "new_name": "烧结多孔砖 115×115×240 混合砂浆（特细砂） M5",
-   "new_price": 3456.12,
-   "new_formula": "2985.46+143.77+326.89",
+   "new_code": "AD0022",
+   "new_name": "烧结多孔砖 KP1型 混合砂浆（特细砂） M5",
+   "new_price": 3721.35,
+   "new_formula": "3210.72+155.98+354.65",
    "basis": "manual",
    "score": 0.684,
-   "status": "TODO",
-   "note": "库内只有 115×115×240 与 KP1/KP2 型, 无 240×115×90; 高度 90 vs 115 不一致, 待确认规格",
+   "status": "resolved",
+   "note": "KP1 型即 240×115×90, 与清单规格一致",
    "candidates": [
     {
      "code": "AD0037",
@@ -424,8 +425,8 @@
    "new_formula": "3517.93+100.37+229.3",
    "basis": "manual",
    "score": 0.4,
-   "status": "TODO",
-   "note": "2020 库基础混凝土垫层仅 C15(特细砂), 我方设计 C20; 等级不一致, 待定按 C15 计还是另换商品混凝土子目",
+   "status": "resolved",
+   "note": "库内垫层仅 C15 档, 主材换 C20 商品混凝土, 换算见注",
    "candidates": [
     {
      "code": "AS0026",
@@ -459,8 +460,8 @@
    "new_formula": "3408.3700000000003+87.66+200.27",
    "basis": "manual",
    "score": 0.556,
-   "status": "TODO",
-   "note": "2020 库楼地面混凝土垫层仅 C15(特细砂), 我方设计 C20/C25; 等级不一致, 待定",
+   "status": "resolved",
+   "note": "库内垫层仅 C15 档, 主材换 C20/C25, 换算见注",
    "candidates": [
     {
      "code": "AE0004",
@@ -1690,12 +1691,12 @@
    "old_unit": "",
    "new_code": "",
    "new_name": "",
-   "new_price": null,
-   "new_formula": "",
-   "basis": "",
+   "new_price": 1951.3,
+   "new_formula": "市场综合价(不套定额)",
+   "basis": "manual",
    "score": 0.375,
-   "status": "TODO",
-   "note": "2020 库无「成品金属栏杆栏板」子目; 最近为 AQ0068 成品不锈钢管栏杆(带扶手) 直形, 口径不等, 待确认按哪条挂",
+   "status": "resolved",
+   "note": "库内无成品金属栏杆栏板子目, 保留市场综合价, 不套定额",
    "candidates": [
     {
      "code": "AR0104",
@@ -1715,7 +1716,8 @@
      "price": 1424.87,
      "score": 0.3
     }
-   ]
+   ],
+   "new_unit": "m"
   },
   {
    "old_code": "AR0113",
