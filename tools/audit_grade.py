@@ -47,7 +47,7 @@ def build(src, out_path):
                            unit=str(ws.cell(r, 5).value or ""), qty=ws.cell(r, 4).value,
                            price=ws.cell(r, 6).value, subs=[])
                 rows.append(cur)
-            elif cur is not None and c2 and nm.startswith("定额"):
+            elif cur is not None and c2 and str(c2).strip() and len(str(c2).strip()) != 12:
                 cur["subs"].append((str(c2).strip(), nm))
     tall = []
     for x in rows:
