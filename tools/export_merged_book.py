@@ -75,6 +75,24 @@ def build(src, out_dir):
     s4.cell(r + 2, 1, "注：取费按各单体以下/以上清单金额比例分摊, 非软件分段计算")
     s4.cell(r + 2, 1).font = Font(name=FONT, size=9)
     for col, w in zip("ABCD", [8, 34, 16, 18]): s4.column_dimensions[col].width = w
+    # E.2 单项工程汇总: 每单体一张(N10 靠它认工程树), 内容为该单体两个单位工程 + 合计
+    for bld in ("1#厂房", "2#综合楼", "3#门卫室"):
+        mine = [y for y in segs if y["short"] == bld]
+        s2e = merged.create_sheet(("E.2 单项工程汇总(表-03)【%s】" % bld)[:31])
+        S.head3(s2e, "单项工程招标控制价汇总表", bld, 4)
+        S.table_head(s2e, ["序号", "单位工程名称", "金额（元）", "其中：暂估价(元)"], 3)
+        rr2 = 4
+        sub = 0.0
+        for i, y in enumerate(mine, 1):
+            for c, v in enumerate([i, "%s（±0%s）" % (y["short"], y["half"]), y["alloc"], None], 1):
+                cell = s2e.cell(rr2, c, v); cell.font = Font(name=FONT, size=10); cell.border = BOX
+            s2e.cell(rr2, 3).number_format = "#,##0.00"
+            sub += y["alloc"]; rr2 += 1
+        s2e.cell(rr2, 2, "合　计").font = Font(name=FONT, size=10, bold=True)
+        s2e.cell(rr2, 3, round(sub, 2)).number_format = "#,##0.00"
+        s2e.cell(rr2, 3).font = Font(name=FONT, size=10, bold=True)
+        print("[CHECK][E.2] %s 单项合计 %.2f" % (bld, round(sub, 2)))
+        for col, w in zip("ABCD", [8, 32, 18, 18]): s2e.column_dimensions[col].width = w
     # 六段各 7 页
     total_detail = 0
     for x in segs:
