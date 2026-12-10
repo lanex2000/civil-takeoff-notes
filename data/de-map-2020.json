@@ -3,7 +3,7 @@
   "old_lib": "册子现行(SC25 口径 2025), 旧单价取册子 F.1.1/F.1.2 定额行单价",
   "new_lib": "DE_SC21.DB3 / tj_de (四川省2020-21)",
   "price_formula": "jj+glf+lr",
-  "total": 64,
+  "total": 65,
   "exact": 23,
   "manual": 36,
   "todo": 0,
@@ -1814,6 +1814,21 @@
    "note": "名称归一后唯一同名命中",
    "candidates": [],
    "new_unit": "套天"
+  },
+  {
+   "old_code": "AE0166-楼梯模板(新增)",
+   "old_name": "混凝土模板及支撑 直形楼梯 复合模板(2025 无对应)",
+   "old_price": null,
+   "old_unit": "",
+   "new_code": "AS0086",
+   "new_name": "混凝土模板及支架（撑） 直形楼梯 复合模板",
+   "new_price": 1211.58,
+   "new_unit": "10m2水平投影面积",
+   "basis": "manual",
+   "score": 1.0,
+   "status": "resolved",
+   "note": "2# 现浇楼梯模板 110.25 m2 补行; 2020 库直形楼梯复合模板, 单价 = 1073.65+42.73+95.20 = 1211.58",
+   "candidates": []
   }
  ]
 }
