@@ -24,20 +24,8 @@ HFILL = S.HFILL
 KINDS = ("柱", "梁", "板")
 
 
-def _head8(ws, title, cap):
-    """照总册 F.1.1/F.1.2 表头: r1 标题(A1:G1) r2 工程名称(A2:E2) r3 八列逐字"""
-    ws.cell(1, 1, title)
-    ws.merge_cells("A1:G1")
-    ws.cell(1, 1).font = Font(name=FONT, size=13, bold=True)
-    ws.cell(1, 1).alignment = Alignment(horizontal="center")
-    ws.cell(2, 1, "工程名称：四川优邦智能科技有限公司营山厂区项目／%s" % cap)
-    ws.merge_cells("A2:E2")
-    for c, t in enumerate(["序号", "编码", "名称", "工程量", "单位", "单价", "合价", "项目特征描述"], 1):
-        cell = ws.cell(3, c, t)
-        cell.font = Font(name=FONT, size=10, bold=True)
-        cell.fill = HFILL
-        cell.border = BOX
-        cell.alignment = Alignment(horizontal="center")
+# 表头统一由 lib_xlsx 提供(2026-12-10 收编), 本地 _head8 已删除
+from lib_xlsx import head8 as _head8   # noqa: E402
 
 
 def build(src, out_dir):
