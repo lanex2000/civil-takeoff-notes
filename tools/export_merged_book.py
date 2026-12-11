@@ -8,6 +8,12 @@
 变更: 2026-12-10 建; 改页名规则照抄总册(不再用【单体-段】后缀, 导入器按模板页名精确匹配)
 踩过: 带【…】后缀的页名 N10 一律报「未能识别工程树数据」; 缺 E.2 同样断树
 """
+import os as _os, sys as _sys
+if _os.environ.get("CIVIL_ALLOW_LEGACY") != "1":
+    _sys.exit("[RETIRED 2026-12-11] 本脚本产 45 页/168 条旧口径册(E.3 13,662,668.99 / E.4 13,747,606.76), "
+              "与现役基准(全五栋 E.3 13,567,846.33 / E.4 13,641,042.65)脱钩, 已停用. "
+              "现役基准见 deliverables/cost/; 确需复算旧口径请先设 CIVIL_ALLOW_LEGACY=1.")
+
 import argparse
 import os
 
