@@ -2402,6 +2402,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     _add = round(_pretax * 0.00261, 2)
     tax = round(_vat + _add, 2)
     total_val = round(part_only + unit_sum + gen_sum + oth_sum + guifei + labor_adj + tax, 2)
+    _below = round(sum(float(d[6] or 0) for d in rows if half_of(d) == "以下"), 2)
+    _above = round(sum(float(d[6] or 0) for d in rows if half_of(d) == "以上"), 2)
+    _rb = _below / (_below + _above) if (_below + _above) else 0.0
     ws2e = wb.create_sheet(("E.2 单项工程汇总(表-03)" + SERIAL[b]))
     banner(ws2e, "单项工程招标控制价/投标报价汇总表", 4)
     ws2e.merge_cells("A2:D2")
@@ -2412,9 +2415,15 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
         c.alignment = CENTER
         c.border = BOX
     put(ws2e, 4, 1, 1)
-    put(ws2e, 4, 2, b + "（±0.00 以上及以下）", LEFT)
-    put(ws2e, 4, 3, total_val, RIGHT, fmt="0.00")
+    put(ws2e, 4, 2, b + "（±0.00 以下）", LEFT)
+    put(ws2e, 4, 3, round(total_val * _rb, 2), RIGHT, fmt="0.00")
     put(ws2e, 4, 4, "")
+    put(ws2e, 5, 1, 2)
+    put(ws2e, 5, 2, b + "（±0.00 以上）", LEFT)
+    put(ws2e, 5, 3, round(total_val * (1 - _rb), 2), RIGHT, fmt="0.00")
+    put(ws2e, 5, 4, "")
+    put(ws2e, 6, 2, "合　计", LEFT)
+    put(ws2e, 6, 3, total_val, RIGHT, fmt="0.00")
     widths(ws2e, {"A": 8, "B": 30, "C": 18, "D": 16})
 
     ws3 = wb.create_sheet(("E.3 单位工程汇总(表-04-1)" + SERIAL[b]))
