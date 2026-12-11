@@ -1902,9 +1902,9 @@ def build_unit(wb, b, proj, area, rows, rates, quota, refs, clgx=None, market=No
     if b == "2#综合楼":
         for _d5 in rows:
             if str(_d5[1]).startswith("4mm SBS 卷材 2 道"):
-                _d5[4] = "396.740"
+                _d5[4] = "544.210"
                 _d5[5] = "102.20"
-                _d5[6] = str(round(396.74 * 102.20, 2))
+                _d5[6] = str(round(544.21 * 102.20, 2))
 
     # 5.47% 并入单价后重算分部分项/单价措施基数, 供 F.4 与 E.3 使用(否则 F1.1 明细与合计行打架)
     part_only = round(sum(float(d[6]) for d in rows if not (code_of(d) or "").startswith("0117")), 2)
