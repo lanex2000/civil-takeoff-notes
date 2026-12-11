@@ -9,7 +9,7 @@
 | 路径 | 内容 |
 |---|---|
 | `deliverables/cost/` | 造价书: 三栋总册、六单位合订本、柱梁板专项、六分册、卓达册 |
-| `deliverables/cost/*导入版(工程树+定额).xlsx` | 唯一导入件(78 页合订本结构, 六张 F.1.1, 14 列, 清单 176 / 定额 176) |
+| `deliverables/cost/*导入版(工程树+定额).xlsx` | 唯一导入件(78 页合订本结构, 六张 F.1.1, 清单 166 / 定额 132) |
 | `deliverables/ifc/` `deliverables/dxf/` | 五栋 IFC4 模型、图纸转换件 |
 | `data/` | 可复算真源: 定额库、参数、台账 CSV、spec.json |
 | `tools/` | 建模、算量、计价、出册脚本 |
