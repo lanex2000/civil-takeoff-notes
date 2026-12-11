@@ -39,7 +39,20 @@ def detail_with_quota(ws, title, label, rows, qmap):
         cell.alignment = Alignment(horizontal="center")
     r = 4
     total = 0.0
+    _last = None
+    _fb = {"0101": "土石方工程", "0102": "地基处理与边坡支护", "0103": "桩基工程", "0104": "砌筑工程",
+           "0105": "混凝土及钢筋混凝土工程", "0106": "金属结构工程", "0107": "门窗工程", "0108": "门窗工程",
+           "0109": "屋面及防水工程", "0110": "保温隔热防腐", "0111": "楼地面装饰工程", "0112": "墙柱面装饰",
+           "0113": "天棚工程", "0114": "油漆涂料裱糊工程", "0115": "其他装饰", "0116": "拆除", "0117": "措施项目"}
     for x in rows:
+        _pref = str(x[1])[:4]
+        if _pref != _last:
+            for c, v in enumerate([None, _pref, _fb.get(_pref, ""), None, None, None, None, None], 1):
+                cell = ws.cell(r, c, v)
+                cell.font = Font(name=FONT, size=10, bold=True)
+                cell.border = BOX
+            r += 1
+            _last = _pref
         for c, v in enumerate([x[0], x[1], x[2], x[5], x[4], x[6], x[7], x[3]], 1):
             cell = ws.cell(r, c, v)
             cell.font = Font(name=FONT, size=10)
