@@ -19,6 +19,12 @@
   实测: 2026-12-10 三次尝试均卡在 [F1.1] 2# 明细 2,181,866.67 != 合计 2,182,267.97(差 401.30), 退出码 1。
   触发条件: 哪天要改取费链或新增映射表, 顺手按「装配行 → 换号 → 算价 → 取费 → 发射」整段重排再合并。
 """
+import os as _os, sys as _sys
+if _os.environ.get("CIVIL_ALLOW_LEGACY") != "1":
+    _sys.exit("[RETIRED 2026-12-11] 本脚本产 45 页/168 条旧口径册(E.3 13,662,668.99 / E.4 13,747,606.76), "
+              "与现役基准(全五栋 E.3 13,567,846.33 / E.4 13,641,042.65)脱钩, 已停用. "
+              "现役基准见 deliverables/cost/; 确需复算旧口径请先设 CIVIL_ALLOW_LEGACY=1.")
+
 import argparse
 import csv
 import io

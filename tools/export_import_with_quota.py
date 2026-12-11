@@ -7,6 +7,12 @@
 变更: 2026-12-10 建; 序号列用 层次写法(清单 1, 其下定额 1-1/1-2), 原纯清单版保留不动
 踩过: 导入页只有清单行, 定额行必须回总册 F.1.1/F.1.2 按编码逐条取, 不许重算
 """
+import os as _os, sys as _sys
+if _os.environ.get("CIVIL_ALLOW_LEGACY") != "1":
+    _sys.exit("[RETIRED 2026-12-11] 本脚本产 45 页/168 条旧口径册(E.3 13,662,668.99 / E.4 13,747,606.76), "
+              "与现役基准(全五栋 E.3 13,567,846.33 / E.4 13,641,042.65)脱钩, 已停用. "
+              "现役基准见 deliverables/cost/; 确需复算旧口径请先设 CIVIL_ALLOW_LEGACY=1.")
+
 import argparse
 import json
 import os
