@@ -1,6 +1,6 @@
 {
  "generated": "2026-12-09",
- "note": "只登记仓内现存交付件; 2026-12-09 清掉 51 条已删文件的死链. IFC 为 Neon 064 终审版, DXF 为图纸转换件.",
+ "note": "2026-12-09 历史快照(2026-12-15 标注): 只登记当时仓内文件; 之后造价册换版, 旧两本造价册路径已失效, 现役交付件以 deliverables/README.md 与目录实读为准. IFC 为 Neon 标杆版, DXF 为图纸转换件.",
  "items": [
   {
    "path": "deliverables/dxf/a_bldg_t3.dxf",

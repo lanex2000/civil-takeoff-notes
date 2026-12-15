@@ -1,18 +1,19 @@
 # deliverables — 可直接读取的图纸与模型数据
 
-全部为开放格式, 不装 AutoCAD/FreeCAD 也能解析; 清单与校验值见 `manifest.json`.
+全部为开放格式, 不装 AutoCAD/FreeCAD 也能解析; 现役交付件以本说明与目录实读为准, `manifest.json` 为 2026-12-09 历史快照.
 
 | 目录 | 内容 | 格式 | 读法 |
 |---|---|---|---|
-| `dxf/` | 五张 DWG→DXF 转换图纸(建施总图 + 四栋结构) | DXF | `ezdxf`(Python) / LibreCAD / AutoCAD |
-| `ifc/` | 2#/3#/8#/9# 四栋整栋模型 + 各栋 `自核.txt` | IFC4 | `ifcopenshell`(Python) / FreeCAD / BlenderBIM / 斯维尔 / 广联达 |
-| `../data/decode/` | 23 张定额与计算规则解码表 | CSV | Excel / pandas |
+| `dxf/` | 六张 DWG→DXF 转换图纸 | DXF | `ezdxf`(Python) / LibreCAD / AutoCAD |
+| `ifc/` | 1#/2#/3#/8#/9# 五栋整栋模型（Neon 标杆版） | IFC4 | `ifcopenshell`(Python) / FreeCAD / BlenderBIM / 斯维尔 / 广联达 |
+| `../../数据/_解码/` | 33 张定额与计算规则解码表（2026-11-22 快照） | CSV | Excel / pandas |
+| `../data/n10/` | 清单计价专家 N10 库抽取件（40 表，现役计价口径） | CSV | Excel / pandas |
 
 ## 快速验证(任选其一)
 
 ```python
 import ifcopenshell            # 读模型
-f = ifcopenshell.open('ifc/2#综合楼-整栋.ifc')
+f = ifcopenshell.open('ifc/2#综合楼-Neon标杆版-V3.ifc')
 print(len(f.by_type('IfcWall')), len(f.by_type('IfcOpeningElement')))
 
 import ezdxf                    # 读图纸
@@ -22,9 +23,9 @@ print(doc.dxfversion, len(doc.layers))
 
 ```python
 import sqlite3, csv              # 重建定额库
-# 见 ../data/decode/README.md 与 ../tools/quota_db.py
+# 见 ../data/n10/README.md 与 ../tools/quota_db.py
 ```
 
 ## 不入库的三样
 
-原始 DWG(客户原图)、`data/quota.db`(生成件)、`*.FCStd`(FreeCAD 二进制) —— 理由见 `manifest.json` 的 `excluded`.
+原始 DWG(客户原图)、`data/quota.db`(生成件)、`*.FCStd`(FreeCAD 二进制) 不入库; 原始 DWG 由客户保管.
