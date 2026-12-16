@@ -5,7 +5,7 @@
 | 目录 | 内容 | 格式 | 读法 |
 |---|---|---|---|
 | `dxf/` | 六张 DWG→DXF 转换图纸 | DXF | `ezdxf`(Python) / LibreCAD / AutoCAD |
-| `ifc/` | 1#/2#/3#/8#/9# 五栋整栋模型（Neon 标杆版） | IFC4 | `ifcopenshell`(Python) / FreeCAD / BlenderBIM / 斯维尔 / 广联达 |
+| `ifc/` | 仓内为旧 V2/V3 五栋 IFC4(仅供追溯); 现行 V5/V6/V5/V4/V4 在仓外归档包 zip, 见 `ifc/README.md` | IFC4 | `ifcopenshell`(Python) / FreeCAD / BlenderBIM / 斯维尔 / 广联达 |
 | `../../数据/_解码/` | 33 张定额与计算规则解码表（2026-11-22 快照） | CSV | Excel / pandas |
 | `../data/n10/` | 清单计价专家 N10 库抽取件（40 表，现役计价口径） | CSV | Excel / pandas |
 
