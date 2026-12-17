@@ -13,6 +13,9 @@
 | 路径 | 内容 |
 |---|---|
 | `deliverables/cost/` | 现役两本造价书: 优邦三栋 33 页(清单 189 / 定额子行 211)、卓达两栋 28 页(清单 86); 旧 45/78 页册在 `历史归档/` |
+| `deliverables/软件工程包/` | 当前项目GCFX工程包4件与N10导出`12.17.xlsx`; README同目录 |
+| `图纸/` | 源图DWG与转换件(不入git) |
+| `_归档包/` | 旧数据、旧交付、审校、停用脚本、信箱、扫描件、图纸包等归档(不入git) |
 | `deliverables/cost/` 两本 xlsx | 现役导入件: 优邦 33 页(6 张 14 列导入页, 189 清单 / 211 定额子行) / 卓达 28 页(4 张 14 列导入页, 86 清单 / 90 定额子行); 全五栋清单 275 |
 | `deliverables/ifc/` `deliverables/dxf/` | 仓内 IFC4 为旧 V2/V3 模型; 现行 V5/V6/V5/V4/V4 在仓外归档包 zip, 详见 `deliverables/ifc/README.md` |
 | `data/` | 可复算真源: 定额库、参数、台账 CSV、spec.json |

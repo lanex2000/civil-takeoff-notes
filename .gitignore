@@ -1,3 +1,6 @@
 __pycache__/
 *.pyc
 data/quota.db
+图纸/
+_归档包/
+*.lnk
