@@ -4,3 +4,9 @@ data/quota.db
 图纸/
 _归档包/
 *.lnk
+~$*
+*.tmp
+.DS_Store
+.vscode/
+.env
+.env.*

@@ -211,7 +211,7 @@ call runtime.newobject
 
 ```python
 import zipfile
-p = r"C:/Users/LANE/Desktop/建模与计价工作/03-参考资料/四川优邦智能科技有限公司营山厂区项目.GCFX"
+p = r"<USER_HOME>/Desktop/建模与计价工作/03-参考资料/四川优邦智能科技有限公司营山厂区项目.GCFX"
 with zipfile.ZipFile(p) as zf:
     idx = {n.replace("\\", "/"): n for n in zf.namelist()}
     b = zf.read(idx["0/2/3003"])

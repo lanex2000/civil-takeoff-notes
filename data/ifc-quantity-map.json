@@ -1,6 +1,6 @@
 {
  "meta": {
-  "note": "IFC 类×材质 → 清单+定额 映射; 供 tools/price_from_ifc.py 用",
+  "note": "IFC 类×材质 → 清单+定额 映射; 原供归档脚本 tools/price_from_ifc.py 用",
   "source": "参考资料/PJ-AB五栋IFC4精确算量汇总表.csv",
   "revision": "2026-12-09 修 065 两条: 钢构吨位不用 CSV 实体盒列(改台账+线重); 补 1# 地坪垫层与桩成孔"
  },
