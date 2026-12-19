@@ -43,7 +43,7 @@
 
 **现行交付件不再由仓内脚本生成**. 交付件为 `deliverables/cost/` 下两本(优邦三栋 33 页 / 卓达两栋 28 页), 来源于 2026-12-11 精简交付终版包, 并于 2026-12-16 完成 P0 规范洁净版整改(优邦 0 公式静态、卓达 803 公式保留; 全五栋 211 定额子行). 详见 `docs/接手说明.md` §10 与仓外 P0 整改报告.
 
-原五支导出脚本(`export_guobiao_format.py` / `export_single_unit.py` / `export_merged_book.py` / `export_cbs_book.py` / `export_import_with_quota.py`)**已于 2026-12-11 停用**: 它们产 45 页/168 条旧口径册(E.3 13,662,668.99 / E.4 13,747,606.76), 与现役基准脱钩. 直接运行会打印 RETIRED 并退出; 确要复算旧口径需先设 `CIVIL_ALLOW_LEGACY=1`.
+原 `tools/` 下五支导出脚本(已移出至仓外 `_归档包/`，`export_guobiao_format.py` / `export_single_unit.py` / `export_merged_book.py` / `export_cbs_book.py` / `export_import_with_quota.py`)**已于 2026-12-11 停用**: 它们产 45 页/168 条旧口径册(E.3 13,662,668.99 / E.4 13,747,606.76), 与现役基准脱钩. 直接运行会打印 RETIRED 并退出; 确要复算旧口径需先设 `CIVIL_ALLOW_LEGACY=1`.
 
 断言语义见 `docs/接手说明.md` §4(仅对旧口径脚本有效); 全绿才可交.
 
